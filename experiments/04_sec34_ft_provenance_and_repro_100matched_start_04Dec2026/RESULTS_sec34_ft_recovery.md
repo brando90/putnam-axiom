@@ -1,0 +1,224 @@
+# Section 3.4 fine-tune: what the record supports (12-04-2026)
+
+**Doc link:** <https://github.com/brando90/putnam-axiom/blob/cursor/sec34-ft-recovery-a3fd/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md>
+
+**TLDR:** Eric Chen said on May 29, 2025 that he ran the rebuttal fine-tune himself, with LoRA and full-text next-token loss on DeepSeek-R1-Distill-Qwen-7B, and that "full-parameter" was his typo. The March 30 script matches that loss: it does not mask the prompt. No checkpoint or WandB run was found, and the 7B re-run did not start on this machine.
+
+## Bottom line
+
+Objective A is partially verified. The person who says he ran the job described it, eight weeks later, as LoRA plus next-token prediction on the full text, on the 7B distill model, done around 2am on the rebuttal due date, with the 23% and 12% baselines copied from the existing table and the after numbers 80% and 33%. The March 30, 2025 script is that method. There is still no training log, checkpoint, or WandB run, so the weights are not recovered.
+
+The April 1 rebuttal's "full-parameter" sentence is the wording Eric later called a typo. The camera-ready sentence "LoRA ... until convergence" matches what he said on May 29 and on June 5 ("trained until overfit"), not the integer 5. The epoch count is the unresolved part: the rebuttal says 5, the committed LoRA script says 10, and "1000 epochs" was a joke of Brando's, not a setting Eric stated.
+
+Objective B is inconclusive. Candidate L (LoRA, full-text loss, 10 epochs) and candidate M (the same LoRA with the prompt masked) are implemented and plan-checked. Neither has been trained. This machine has no GPU.
+
+This note was written by the cloud run whose recorded model is `claude-opus-5-5-max` (Claude Opus 5.5, reasoning effort max). Thinking effort for that analysis: max. The 2025 fine-tune has no reasoning-effort field; the value below is unknown, not a guess that it was "non-reasoning."
+
+## Verdicts
+
+| Question | Verdict | Confidence |
+|---|---|---|
+| Historical provenance of the four numbers | PARTIALLY VERIFIED. Eric's own account plus the March 30 script. No log or checkpoint. | Medium-high on the description. Low on the weights. |
+| Who ran it | Eric Chen. He said so on April 8 and again on May 29, 2025. | Medium-high. It is testimony, not a process listing. |
+| Method | LoRA, full-text next-token loss. He called "full-parameter" a typo. The March 30 script does not mask the prompt. | Medium-high for the description. The script proves the code, not that this launch was the one. |
+| Paper sentence "LoRA ... until convergence" | Matches Eric's May 29 and June 5 account. It disagrees with the April 1 rebuttal sentence he later called a typo. | High that he said this. The paper still does not name the model. |
+| Model | DeepSeek-R1-Distill-Qwen-7B. | High for the claim. Weights not found. |
+| Epoch count | UNRESOLVED. Rebuttal says 5. March 30 script says 10. June 5 description is "until overfit." "1000 epochs" was a joke. | High that these three texts disagree. |
+| Baselines 23 and 12 | Taken from the existing table, which he said on May 29. Table 2 is a five-trial mean. | Medium-high. |
+| Independent reproduction | Inconclusive, blocked. No GPU. | High that it did not run here. |
+| Qualitative gap | Not re-measured. Reported gap is 36 percentage points. | Not a new measurement. |
+
+## Discord, read 12-04-2026
+
+Source: a read-only browse of the STAIR Discord, channel `#putnam-axiom-koyejo`. No WandB link, checkpoint name, config file, or cluster name for the fine-tune is in that browse. Quotes below are the methodological sentences, not the whole thread.
+
+On about April 8, 2025, Eric wrote that the fine-tuning experiment was done the day the rebuttals were due, something he put together around 2am, and that he got the good results with distilled Qwen 7B. There is no commit by him on April 1. The commits on the two nights before are `41ab6b4` (March 30, 18:42, his LoRA script) and `e86c0f7` (March 30, 21:18, Emily Xia turning the few-shot block on inside that same script). March 31 switches the live model to 14B and comments the LoRA out.
+
+On May 29, 2025, in the thread "My bad! I meant 'Supervised fine-tuning'", Eric said he trained the rebuttal run with "pure next token masking/prediction" and LoRA, and that the original accuracy went up to 80%. Brando asked whether that was next-token prediction rather than supervised fine-tuning with a masked prompt. Eric said yes. He said he was at that moment running prompt-masked fine-tuning and getting worse originals. He said he was not sure why the 80% appeared and that he thought it was because he used LoRA instead of full fine-tuning. When Brando asked whether "full param fine tuning" in the rebuttal was a typo, Eric said "That's my mistake -- I think that's a typo." He confirmed 23→80 and 12→33, LoRA, and DeepSeek-R1-Distill-Qwen-7B. He said the 12% and 23% baselines "are picked directly from this table." The ~10% variation figure he mentioned in that conversation he assigned to Qwen2.5-Math-7B-Instruct, after saying he had run about four models and was seeing about 25% on originals and about 10% on variations. Brando's reply was that the manuscript should say LoRA.
+
+On June 5, 2025, Eric wrote that the numbers they were then getting were inconsistent with the rebuttal because the rebuttal run was trained until it overfit, and that they should keep that experiment. Aryan Gulati's phrase was "train until convergence." Brando's "1000 epochs" line is a joke in that exchange, not a hyperparameter Eric stated.
+
+This is documentary evidence from the coauthor who says he ran the job. It is not an execution artifact. It does change the weight: the April 1 "full-parameter" sentence should not be treated as the better account once its author has called it a typo, and the March 30 LoRA script should not be treated as a discarded earlier attempt.
+
+## Loss in the March 30 script
+
+`expt_v1/scripts/loss_mask.py` checked the four snapshots. Every one of them builds labels with `DataCollatorForLanguageModeling(mlm=False)`, which copies the token ids into the labels. None of them writes `-100` anywhere, so none of them masks the prompt. The trained string in Eric's March 30 file is the instruction, then the problem, then the solution. Emily's edit the same evening inserts four worked examples into that string and still does not mask anything. Later prompt-masked training, the kind Eric said he was running on May 29, is not in any 2025 commit. The only prompt-masked trainer in the repository is the 2026 experiment `01_sft_logic_contamination_and_tfa_original_vs_variations`, which is a different study.
+
+Candidate L reproduces the March 30 objective: LoRA, full-text loss, 10 epochs, learning rate 2e-4. Candidate M is the same LoRA with the prompt masked, so a finished pair can show whether the objective, rather than the optimizer, is what separates a reported 80% from a reported ~25%. Neither has been run.
+
+## Where the four numbers are, and where they are not
+
+They appear in three places, and only as prose:
+
+1. The published paper, PMLR volume 267, Section 3.4, and arXiv:2508.08292v1 and v2. The text is LoRA, next-token prediction, trained until convergence, then 12%→33% on variations and 23%→80% on originals. The model and the epoch count are not in that paragraph. Table 2's row "DeepSeek-R1-Distill-Qwen" is 12/100 variations and 23/100 originals, captioned "mean accuracies over five trials." The 80 and 33 are not in Table 2. v1 and v2 differ by the arXiv date line only.
+2. Google Doc "Putnam-AXIOM ICML Rebuttals", owner ericc27, last modified 04-01-2025, <https://docs.google.com/document/d/1INet6mV6qRAXZWQSyo-caOr9EAhJ7WqHd8a3HIr83dg/edit>. Quoted from the current body: "We performed full-parameter SFT (intended to mimic or exaggerate the effects of data contamination) on the full Putnam-AXIOM Original dataset (with all 522 questions), running for 5 epochs. ... After fine-tuning, the model received 33% accuracy on the variations and 80% accuracy on the corresponding original questions." The same paragraph names DeepSeek-R1 Distill-Qwen-7B and the baseline 12% and 23%. A later answer in the same doc says "full-parameter supervised fine-tuning (SFT)". The substring "lora" in that doc is inside the word "exploration", not a LoRA method.
+3. Google Doc "AC Comment Draft", same owner, last modified 04-09-2025, and the copy committed in `ac_comment.md` on 05-27-2025 (`5d6c29f`) and deleted 06-21-2025 (`6b77024`). The April 9 draft says "full supervised fine-tuning". The committed `ac_comment.md` drops the word "full" and does not say LoRA either. Both state 5 epochs and the four percentages.
+
+Not found, after searching every branch and the blobs of this repository, the public Hugging Face authors `Putnam-AXIOM`, `brando`, `brando90`, `3ricme`, `3ricchen`, `emxia18`, and `aryanguls`, the public WandB project lookup, Gmail, Drive, and Slack:
+
+- `trainer_state.json`, a training log, a Slurm script for this run, or a per-item prediction file whose scores are 23, 80, 12, and 33.
+- A checkpoint named `checkpoint-300` or `checkpoint-65` as bytes. Both names exist only as paths in source.
+- A WandB run id, entity, or project tied to `contamination_ft.py`.
+
+OpenReview's API returned HTTP 403 from this machine. The rebuttal document is the recovered reviewer-response text. The live forum was not re-downloaded.
+
+## Timeline
+
+| Date | Who | What the record shows |
+|---|---|---|
+| 01-31-2025 | Emily Xia (`emxia18`) | Harness task reads local `Putnam-AXIOM_Variations_v4` files. `process_variations` draws a random snapshot in 1..5. Four-shot prompt, temperature 0 in the task yaml. |
+| 03-30-2025 | Eric Chen (`3ricme`) | Commit `41ab6b4`. `get_peft_model` is called. LoRA r=8, alpha=32, dropout 0.1, `q_proj` and `v_proj`, 7B model, 10 epochs, learning rate 2e-4, batch 2, accumulation 4, max length 2003, fp16. No DeepSpeed. Output directory `./lora_finetuned_llama`. |
+| 03-30-2025 | Emily Xia | Commit `e86c0f7` edits the training prompt. The LoRA call stays. |
+| 03-31-2025 | Eric Chen | Commit `0a376c1`. Live model string is the 14B distill. The LoRA block is comments, so the abstract syntax tree has zero `get_peft_model` calls. Batch 1, accumulation 8, 10 epochs, learning rate 2e-4, `CUDA_VISIBLE_DEVICES=4,5,6,7`. DeepSpeed config file is added; `TrainingArguments` in that commit does not pass `deepspeed=`. |
+| 03-31-2025 | Emily Xia | Commit `b3d3e52`, message "qwen 14b outputs for comparison". 34/100 and 17/100. Not 80 and 33. See Source I. |
+| 04-01-2025 | ericc27 (Drive owner) | Rebuttal doc last modified. It already states full-parameter SFT, 5 epochs, 7B, and the four percentages. No committed script on that date says 5 epochs or full-parameter 7B. |
+| 04-09-2025 | ericc27 | AC comment draft states "full supervised fine-tuning", 5 epochs, and the four percentages. |
+| 04-30-2025 | Emily Xia | Harness points at Hugging Face `Putnam-AXIOM/putnam-axiom-dataset` (236 / 53 / 265). That is not the 100-item set. |
+| 05-06-2025 | Brando Miranda's upload scripts; dataset commits have no author name in the Hub API | Hugging Face `Putnam-AXIOM/putnam-axiom-dataset-ICML-2025-522` is uploaded: 522, 100, 500. No model weights are uploaded to that org. |
+| 05-13-2025 | Brando Miranda | Harness dataset path becomes the 522-problem Hub set, split `originals_for_generating_vars` for the matched originals. Later that day `process_variations` is pinned to `variation == 1`. The commit message says the split contains only variation 1. The local file has five snapshots of 100. The filter is what makes the task 100 items. |
+| 05-27-2025 | Eric Chen | Commit `5d6c29f`. 7B, 20 epochs, learning rate 1e-5, DeepSpeed ZeRO-3 with CPU offload, batch 2, accumulation 4, warmup 50, max length 2003. `get_peft_model` is imported and never called. `commands.md` launches `torchrun --nproc_per_node=2`. `convert_from_deepspeed.py` reads `checkpoint-300`. A commented line mentions `checkpoint-65`. `ac_comment.md` is added in this commit, still saying 5 epochs. |
+| 06-21-2025 | Aryan Gulati | Deletes `ac_comment.md`. |
+| 08-2025 | camera-ready | PMLR and arXiv Section 3.4 say LoRA until convergence and do not name the model or the epochs. |
+| 11-20-2026 | repository audit | README records the conflict and leaves the producing run unresolved. |
+| 12-04-2026 | this note | Rebuttal text recovered. Run not recovered. Re-training not started. |
+
+## Reconciliation
+
+| Source | Model | Method actually specified | Epochs | Data | 23 / 80 / 12 / 33 |
+|---|---|---|---|---|---|
+| Paper Sec 3.4 | not named | LoRA, next-token, until convergence | not stated | "a 100-question subset" evaluated; training set not stated | yes, as prose |
+| Rebuttal doc, 04-01-2025 | DeepSeek-R1-Distill-Qwen-7B | full-parameter SFT | 5 | all 522 originals; eval 100 + 100 | yes |
+| AC draft, 04-09-2025 | same 7B | "full supervised fine-tuning" | 5 | all 522 | yes |
+| `ac_comment.md` in git | same 7B | "fine-tuned", the word full removed | 5 | all 522 | yes |
+| Discord, Eric, 05-29-2025 | 7B, which he confirmed | LoRA, full-text next-token; "full-parameter" called a typo | he did not retract 5; later "until overfit" | all 522; baselines copied from the table | yes, he confirmed 23→80 and 12→33 |
+| `41ab6b4` 03-30-2025 | 7B | LoRA, executed call | 10 | local `Putnam_AXIOM_Original_v3.json` | no scores |
+| `0a376c1` 03-31-2025 | 14B | full-parameter, LoRA only in comments | 10 | same file | no scores |
+| `5d6c29f` 05-27-2025 | 7B | full-parameter, LoRA import unused | 20 | same file | no scores; names `checkpoint-300` |
+| Source I json, 03-31-2025 | commit message says Qwen 14B | not a training config | n/a | the 100 matched ids | 34/100 and 17/100, not these four |
+
+Thinking effort for every row that is a 2025 training or eval script: unknown. Searched `contamination_ft.py`, `lm_harness_eval.py`, the PMLR PDF, and the rebuttal doc. None sets an effort parameter. The distill model writes its own reasoning trace into the completion. Harness for the eval script: a custom `MyLM` around vLLM, then `lm_eval.simple_evaluate`. Date column is the table above.
+
+## Source E, the May 27 script: LoRA or full fine-tuning
+
+`expt_v1/scripts/execution_path.py` parses the abstract syntax tree, so a commented call counts as zero. On `ft_5d6c29f_2025-05-27.py`:
+
+- `get_peft_model` calls: 0. `PeftModel.from_pretrained` calls: 0.
+- `requires_grad = False`: 0 assignments.
+- `trainer.train()` is called on the `AutoModelForCausalLM` loaded from `deepseek-ai/DeepSeek-R1-Distill-Qwen-7B`.
+- The comment "Fine-tune the model using LoRA adapters" is above that call and does not change it.
+
+Executed path: full-parameter fine-tuning. Every parameter of that model receives gradients, because nothing in the executed code freezes any. DeepSpeed ZeRO stage 3 with CPU offload of parameters and optimizer, fp16, is the config in `ds_5d6c29f.json`. That shards and offloads; it does not switch the run to LoRA.
+
+This describes the script. It does not prove the script finished 20 epochs, or that it is the run cited on April 1. The April 1 rebuttal is eight weeks older than this commit.
+
+The March 30 script is the opposite: `get_peft_model` is a real call, and the trainable tensors would be the LoRA matrices on `q_proj` and `v_proj`. That script says 10 epochs, not 5, and it predates the rebuttal by two days. A local edit could have changed the epoch count without a commit. There is no log of such an edit.
+
+## What 300 optimizer steps means
+
+Formula, from transformers 4.51.3 `Trainer.set_initial_training_values`: steps per epoch = `max(len(dataloader) // gradient_accumulation_steps, 1)`, with `len(dataloader) = ceil(ceil(N / world_size) / per_device_batch)` under the default distributed sampler, `drop_last` false. N = 522. Checked by `expt_v1/scripts/step_arithmetic.py`.
+
+| Shape | Steps per epoch | 5 epochs | What 300 steps is | What 65 steps is |
+|---|---:|---:|---:|---:|
+| batch 2, accumulation 4, 1 process | 65 | 325 | 4.615 epochs | 1 epoch |
+| batch 1, accumulation 8, 1 process (March 31 hyperparameters, one process) | 65 | 325 | 4.615 epochs | 1 epoch |
+| batch 2, accumulation 4, 2 processes (`torchrun --nproc_per_node=2`) | 32 | 160 | 9.375 epochs | 2.03 epochs |
+| batch 1, accumulation 8, 4 processes (the four visible GPU ids) | 16 | 80 | 18.75 epochs | 4.06 epochs |
+
+`checkpoint-65` is commented in the May 27 script. It is exactly one epoch when the effective batch is 8 (the first two rows). That is provenance for the name, not proof the checkpoint was evaluated.
+
+`checkpoint-300` is the path passed to `get_fp32_state_dict_from_zero_checkpoint` in `convert_from_deepspeed.py`, added 05-27-2025. `save_steps=100` in all three training scripts, so a run that uses those scripts writes a checkpoint at step 300 if it gets that far. Under `save_total_limit=2`, checkpoint-300 is deleted once step 400 and step 500 exist. Pointing the converter at checkpoint-300 fits a run that stopped before step 400, or a file someone copied aside.
+
+The 5-epoch story fits checkpoint-300 only in the world-size-1 rows: 5 epochs is 325 steps, the last 100-step save before that is checkpoint-300, and checkpoint-400 does not exist yet. The committed launch command is world size 2, where 5 epochs is 160 steps and 300 steps is 9.375 epochs. Those two readings cannot both be the committed command. No `trainer_state.json` decides between them.
+
+A 5-epoch slice of the 20-epoch May 27 schedule is not the same object as a run whose `num_train_epochs` was 5. The May 27 warmup is 50 steps. At 65 steps per epoch, warmup lasts most of the first epoch. A run configured for 5 epochs spends a larger fraction of training in warmup than a 20-epoch run does.
+
+## Evaluation protocol
+
+Answers use the local files, the harness history, and `lm_harness_eval.py` at `5d6c29f`. Item (14) is unknown.
+
+1. Training file in every `contamination_ft.py` version: `data/Putnam_AXIOM_Original_v3.json`. SHA-256 `b763cba941864a53557d603634dd519f2f9edb9eda342fe9cf4826b67da3d00b`. 522 rows. The Hub dataset with the same count was uploaded 05-06-2025, after the rebuttal.
+2. Solutions are in the training text. `generate_prompt` appends `example['solution']`. Confirmed: 100/100 matched originals have the same solution string in the 522-file as in the matched file.
+3. The 100 scored originals are `Putnam-AXIOM_Variations_v4/original.json` (local) and, after 05-13-2025, the Hub split `originals_for_generating_vars`. All 100 ids of the form `{year}_{id}` are in the 522.
+4. The matched variations are the 100 rows of each snapshot in `test.json` (500 rows, snapshots 1 through 5).
+5. The paper's main table is a mean of five trials. Section 3.4 states one before number and one after number per split and does not say those four are themselves five-trial means. The baseline 12 and 23 match Table 2, whose caption says five-trial means. The after numbers have no such caption. From 01-31-2025 until 05-13-2025 the task code drew a random snapshot. After 05-13-2025 it keeps snapshot 1 only.
+6. The same 100 ids are the before and after originals if both evals used `variations_org` or the v4 original file. Nothing records that both calls used the same ids. The script evaluates variations and then originals in one process, on one loaded model.
+7. Prompt: the yaml description ("Given a mathematics question... I hope it is correct. Here are some examples:"), then four few-shot problem/solution pairs, then `Problem:\n` + problem + `\n\nSolution:`. Built by `eval_generate.py --write-prompts` into `expt_v1/results/prompts_snapshot1.jsonl` (200 lines, SHA-256 `566f2c401253962bf582d13b48b8b5708a590101b217c023d4dacb38c02cf01f`).
+8. Yes, four few-shot demonstrations. `num_fewshot: 4`, sampler `first_n`. Three of the four (`1965_A1`, `1965_A2`, `1965_B1`) are also among the 100 scored originals, so those three solutions appear in the prompt and in the training file. `1965_B3` is in the 522 and not in the 100. This is leakage of three scored originals through the prompt, shared by the before and after evals.
+9. Tokenizer and chat template: the eval script loads the tokenizer next to the saved fine-tune directory, not a named Hub revision. No revision pin was recovered. The training script sets `pad_token` to `eos_token` and does not apply a chat template; the text is a raw string.
+10. Grader: `process_results` extracts the last `\boxed{}` if it can, otherwise the "Final Answer" regex, normalizes, and tests symbolic equality with a 5-second timeout. Malformed outputs become incorrect when parsing fails (`exact_match` 0). Timeouts in `is_equiv` return false.
+11. The yaml sets temperature 0. `MyLM.generate_until` ignores `generation_kwargs` and samples at temperature 0.9, top-p 0.95, 2048 tokens, stop `Problem:\n`. The custom class is what the May 27 eval runs. Repeated calls can disagree.
+12. Stochastic under that class. The task yaml alone would be greedy. The class wins inside `lm_harness_eval.py`.
+13. The script calls `simple_evaluate` once per split and sets `random_seed`, `numpy_random_seed`, `torch_random_seed`, and `fewshot_random_seed` to None. It does not loop seeds. The paper's five trials belong to the main table's caption, not to a loop in this eval script.
+14. Unknown. Nothing records a sweep over checkpoints or decoding settings. `save_total_limit=2` keeps only the last two periodic saves, which is a form of discarding earlier checkpoints, not evidence they were compared on the eval set.
+
+Hold-out: there is none for the 100 originals. Training on the 522 trains on every scored original and its solution. Variation text is not in the 522 except three verbatim copies: `1938_11` snapshot 2, `1939_6_i` snapshot 5, and `1970_A6` snapshot 1. Snapshot 1, the post-May-13 eval slice, contains that one unchanged problem.
+
+## Source I
+
+`src/model_output/baseline/finetuning_output_original.json` and the variation twin. Commit `b3d3e52`, Emily Xia, 03-31-2025, message "qwen 14b outputs for comparison". 100 items, ids identical to the matched 100 and in the same order. Stored scores 34/100 and 17/100.
+
+Re-graded on 12-04-2026 with the current harness `process_results` (`expt_v1/results/regrade_source_i.json`). Originals: 100/100 labels agree, still 34 correct. Variations: snapshots 2, 3, 4, and 5 agree 100/100 with the stored labels (17 correct). Snapshot 1 agrees 96/100 and re-grades to 21 correct. The file does not name its snapshot. It is not the published 7B run.
+
+On that file only, McNemar's exact test of original-correct versus variation-correct: 23 items correct only on the original, 6 only on the variation, 29 discordant, two-sided p = 0.0023, null of equal paired correctness. This is the Qwen-14B comparison file. It is not an interval for the published 36-point gap. That gap has no per-item file, so no interval is reported for it.
+
+## Weights & Biases, Hub, and the cluster
+
+`contamination_ft.py` never calls `wandb.init`, in any version. `TrainingArguments` does not set `report_to`. Transformers 4.41 and later default `report_to` to `"all"`, which tries WandB when the library is installed and a user is logged in. The default project name in that integration is `huggingface` unless `WANDB_PROJECT` is set. No run id, entity, or project string is stored next to the 2025 fine-tune.
+
+Older WandB use, a different experiment: Brando Miranda's November 2024 scripts call `wandb.init` with project `putnam-axiom` and `entity=wandb.api.default_entity` (whoever is logged in). A commented call uses project `zip-fit-train`. Those scripts train on the 53-problem set. The Hub user `brando` has `epochs-100-putnam-axiom-53-checkpoint-105`, `112`, and `119`, plus `tfa_output_*` datasets from 02-2025 and 05-2025. None is a 7B fine-tune of the 522.
+
+Public lookup without a key: `POST https://api.wandb.ai/graphql` for entity `brando-su`, project `putnam-axiom`, returned `project: null`. `https://api.wandb.ai/files/brando-su/putnam-axiom/runs` returned 404. The web pages for `brando-su`, `brando90`, `brando9`, `brando`, `3ricme`, and `ericchen` are a login shell, not a run list.
+
+Slack search for `checkpoint-300` returned nothing. Slack hits for "fine-tuning" and "Putnam" in this workspace are November 2026 notes about the same repository, not a 2025 log.
+
+Gmail search found the April 9 comment notification on the AC draft and no message that attaches a log or a checkpoint. Drive search found the two docs cited above and no `checkpoint-300` file.
+
+Access this audit could not use:
+
+- A WandB API key. The run, if `report_to` auto-logged, would be under the account that was logged in on the GPU machine. Eric Chen wrote every training commit and owns the rebuttal doc, so his WandB account is the first place to look, then Brando's entities `brando-su`, `brando`, `brando90`, and `brando9`, projects `huggingface` and `putnam-axiom`. He was not contacted.
+- SSH to Stanford SNAP (the `skampere` machines) to search `ft_output/`, `checkpoint-300`, local `wandb/` directories, and Slurm logs from March through May 2025. This machine has no SSH key.
+- A GPU. `nvidia-smi` is absent. Four CPUs, about 15 GB of RAM.
+
+## Objective B
+
+No 7B number was produced. What did run on 12-04-2026:
+
+| Check | Result |
+|---|---|
+| AST of the four training snapshots | March 30 LoRA call is real. March 31 and May 27 calls are comments. No script sets 5 epochs. None writes `-100`, so none masks the prompt. |
+| Loss-mask self-test | Full-text labels supervise the problem span. Prompt-masked labels do not. Candidate L plans as `full_text`. Candidate M plans as `prompt_masked`. |
+| Step arithmetic | Assertions on 65, 325, 32, 160, 640. |
+| Data join | 100/100 originals inside the 522. Three verbatim variation leaks. Three few-shot items inside the scored 100. |
+| `--plan` for candidate A | Prints the hold-out and refuses to proceed without `--historical-train-on-all-522`. |
+| Prompt build | 200 prompts, snapshot 1. |
+| vLLM `--run` | Exits immediately: `No module named 'vllm'`. |
+| Gap code | Fixture gap 0.5 on four items. Published 36-point gap left without an interval. |
+| Figure | `expt_v1/figures/published_sec34_accuracies.png`, the published bars only. SHA-256 `525a9f59b4d12dd0b17a8fee5aee3c62b61247acacce50c4cf4aaf357bd4650c`. |
+
+To run candidate A: one GPU with enough memory for a 7B full-parameter fp16 update. The historical config is ZeRO-3 with CPU offload on two processes (`commands.md`). An 80 GB GPU can hold the unsharded 7B training more directly; that is easier and is not the historical launcher. Then vLLM on one GPU for the twelve locked evals (2 splits × before/after × 3 seeds). `expt_v1/scripts/run_gpu.sh A` is the training command. Wall-clock was not measured. From the step count, candidate A is 325 optimizer steps at world size 1 and 160 at world size 2, plus twelve generations of 100 sequences capped at 2048 tokens. On one 80 GB GPU that is a single-day job if the step time is a few seconds, and longer under CPU offload. Do not treat that sentence as a benchmark.
+
+Prespecified criteria are in `PROTOCOL.md`, written before any new fine-tune. They were not applied, because there is no new fine-tune.
+
+## Defense recommendation
+
+Sanmi Koyejo's condition on 11-24-2026 was to move the slide to backup unless the run is recovered. The run is still not recovered: there is no checkpoint and no log. Move the 33% / 80% slide to backup.
+
+What changed is the sentence you can stand behind if the backup slide is shown. Eric said the run was LoRA with next-token loss on the full text, and that "full-parameter" was his typo. The March 30 script is that loss. The camera-ready "LoRA ... until convergence" matches that later account. Do not tell the room it was full-parameter fine-tuning.
+
+What you can say:
+
+- Eric reported that he ran a LoRA next-token fine-tune of DeepSeek-R1-Distill-Qwen-7B the night the rebuttal was due, on all 522 originals, and that the accuracies he got were 80% on the 100 originals and 33% on the 100 variations. He said the 23% and 12% before those numbers were copied from the main table.
+- You cannot say the original run was recovered, and you cannot state a verified epoch count. The rebuttal says 5, the LoRA script says 10, and he later said the run was trained until it overfit.
+- You can call it LoRA as his account and as the matching script, and you should say the weights were not found.
+- The 36-point gap is the arithmetic of the four reported percentages, (80−23)−(33−12). It is not a re-measured quantity.
+- A public correction of the paper's LoRA sentence is not what this evidence asks for. That sentence is the one Eric's later account supports. The leftover problem is the unrecovered checkpoint and the epoch count, not a false method name in the camera-ready. The April 1 rebuttal text is the sentence he called a typo. Leave the live slides, the dissertation, and the paper untouched; this note is the proposal.
+
+Speaker note if the backup slide is used: "Eric ran this the night the rebuttal was due. He later said it was LoRA and ordinary next-token prediction on the whole text, not full-parameter training, and that the 'full-parameter' line in the rebuttal was his typo. The before numbers are the table, not a fresh paired eval. We have his account and the March 30 script, and we do not have the checkpoint. The 100 originals were inside the training set. That is the contamination design."
+
+## Message for Sanmi
+
+Sanmi, I found Eric's own account of the 33% and 80% run. On May 29, 2025 he said he trained DeepSeek-R1-Distill-Qwen-7B with LoRA and next-token prediction on the full text, the night the rebuttal was due, and that the "full-parameter" wording was a typo. The March 30 script matches that loss: it does not mask the prompt. I still do not have the checkpoint or the log, and the epoch count is not pinned (the rebuttal says 5, the script says 10, and he later said he trained until it overfit). I am keeping that slide in the backup.
+
+## What would change the verdict
+
+A `trainer_state.json` or a WandB run whose config matches the March 30 LoRA script, with an eval file at 80/100 and 33/100 on these ids, would make the provenance verified. A finished candidate L, and the prompt-masked candidate M beside it, would answer whether the loss explains the reported 80 versus the later ~25. Neither result would identify the 2025 checkpoint by itself.

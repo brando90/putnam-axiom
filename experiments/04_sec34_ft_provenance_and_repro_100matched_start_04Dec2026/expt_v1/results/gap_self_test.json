@@ -1,0 +1,36 @@
+{
+  "self_test": {
+    "fixture_gap": {
+      "n_problems": 4,
+      "gap": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 1,
+      "resampling_unit": "problem id",
+      "p_value_two_sided_bootstrap_gap_eq_0": 0.112,
+      "does_not_cover": "training seed, decoding seed, or checkpoint choice"
+    },
+    "fixture_mcnemar_after": {
+      "b_10": 3,
+      "b_01": 0,
+      "n_discordant": 3,
+      "p_value_two_sided": 0.25,
+      "null": "equal marginal correctness on the paired items"
+    }
+  },
+  "source_i_mcnemar": {
+    "b_10": 23,
+    "b_01": 6,
+    "n_discordant": 29,
+    "p_value_two_sided": 0.002315700054168701,
+    "null": "equal marginal correctness on the paired items",
+    "label": "Qwen-14B comparison file, commit b3d3e52, not the published 7B run",
+    "original_correct": 34,
+    "variation_correct": 17,
+    "n": 100
+  },
+  "published_36pp_interval": "not estimated: per-item predictions for the published 7B run were not recovered"
+}
