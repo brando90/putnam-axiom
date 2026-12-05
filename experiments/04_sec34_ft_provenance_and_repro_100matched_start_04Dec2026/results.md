@@ -2,7 +2,7 @@
 
 **Status:** The new 7B LoRA runs have stopped on the prespecified loss rule and have been scored. They do not reproduce 80/33 (12-04-2026).
 
-**Last updated:** 12-05-2026 (A10 two-level intervals in commit e14e502)
+**Last updated:** 12-05-2026 (A10 final table in commit 37c15e7)
 
 Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol: [`PROTOCOL.md`](PROTOCOL.md). Figure: [`expt_v1/figures/published_sec34_accuracies.png`](expt_v1/figures/published_sec34_accuracies.png).
 
@@ -21,7 +21,7 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 | New 14B full-text LoRA, loss stop | DONE | Stopped at epoch 23, loss 0.029. Training prompt: 59.3% [51.7, 66.7] originals (seeds 56, 61, 61) and 10.3% [6.0, 15.3] variations (seeds 8, 14, 9). Gain +45.3 and +1.7. Gap +43.7 [35.3, 52.0]. Paper prompt: 13.7% and 10.3%, down from 25.7% and 19.0%. Through epoch 10 the training prompt stays at 12.7–17.0% on originals. Not 80/33. `ANALYSIS_SIZE_L14B_*.json`. |
 | Checkpoint 700, greedy | DONE | 6.3% [2.7, 11.0] originals (seeds 5, 8, 6) and 12.7% [7.0, 19.0] variations (seeds 12, 12, 14). Gain −25.7 and −13.3. Gap −12.3 [−23.0, −2.0]. `ANALYSIS_A08_ck700.json`. |
 | 7B learning-rate sweep, Eric's schedule, through epoch 10 | DONE | Warmup 50, cosine, effective batch 32. No cell is near 80/33. Highest training-prompt originals: 20.3% at learning rate 5e-5, epoch 3. Highest paper-prompt originals: 28.0% [21.3, 35.0] in that same cell, variations 14.7%. The MATH-500 probe stays at 66–74% against a base of 68%. The no-op control passes. `ANALYSIS_A09_*.json`. |
-| Eric's April 1 pipeline, arm P | RESCORED | Clean files, 1800 of 1800 rows. Recovered 14B checkpoint: 14.3% originals versus a 14B base of 9.3%. New 14B LoRA: 25.0% versus 9.3%. Variations stay near 9%. With problems and the three seeds both resampled, the recovered-checkpoint original gain is +5.0 [−2.3, +12.3] and the new-14B gain is +15.7 [+7.3, +24.0]. Near-copy, changed-answer, and remaining variations all have gains whose intervals include 0. Not 80/33. `A10_P_two_level_CIs_05Dec2026.md`. |
+| Eric's April 1 pipeline, final | DONE | All cells complete. In the 0-shot pipeline the recovered 14B checkpoint is 14.3% originals (seeds 16, 13, 14) and 8.8% variations, versus an untuned 14B at 9.3% and 8.7%. The new 14B LoRA is 25.0% (seeds 23, 26, 26) and 9.3%. In the 4-shot harness the same recovered checkpoint falls to 12.3% and 9.0%, from an untuned 23.7% and 21.0% (gain −11.3 [−17.3, −5.7] and −12.0 [−18.3, −6.0]). The new 14B falls to 13.7% and 11.7%. Not 80/33. `A10_final_05Dec2026.md`. |
 | Harness version, pre-fix versus post-fix | KEPT | For the base 7B and both converged 7B LoRAs, the two harness versions differ by 0.0. Those files were complete and written before the interrupted save. Commit `ce600fe`. |
 | Three leaked variations dropped | DONE on existing scores | Sets 1, 2, and 5 each contain one variation whose text is the training problem (1970_A6, 1938_11, 1939_6_i). Dropping them changes variation accuracy by at most 0.5 points. The recovered 14B checkpoint stays at 9.6% on variations across five snapshots, and its gap stays +62. Originals are unchanged. Not 33. `expt_v1/results/D3_leak_both_ways_snap.md`. |
 | 7B base, no fine-tune | DONE | Seeds 25/21/19 originals and 13/24/15 variations (means 21.7 and 17.3). Published table is 23 and 12. |
@@ -30,4 +30,4 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 
 Published counts, not re-measured: originals 23/100 before and 80/100 after; variations 12/100 before and 33/100 after. Gap = (80−23)−(33−12) = 36 percentage points. No interval: the per-item file was not recovered. Thinking effort for the 2025 model: unknown (no effort field in the scripts, the paper, or the rebuttal). Thinking effort for this audit: max, recorded model `claude-opus-5-5-max`.
 
-**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] In Eric's April 1 pipeline the recovered 14B checkpoint scores 14% on originals and 9% on variations, and the new 14B LoRA scores 25% and 9%, so 80/33 is still unreproduced and the slide stays in backup.
+**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] The finished April 1 table puts the recovered 14B checkpoint at 14% and 9% in his pipeline and at 12% and 9% in the 4-shot harness, down from 24% and 21%, so 80/33 is still unreproduced and the slide stays in backup.
