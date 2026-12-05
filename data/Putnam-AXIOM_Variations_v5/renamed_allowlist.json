@@ -1,0 +1,795 @@
+{
+ "description": "Explicit allowlist of v5 rows that still fail the similarity guard and were not rewritten: kind=rename_only (the item's generator only renames symbols) or kind=small_constant_change (numeric constants changed and the final answer differs, but the text stays >= 0.95 similar). They are NOT genuine variations: score and report them as the separate 'renamed' split, never pooled with 'rewritten'/'rest'. Scope decision (Brando, 12-05-2026 11:44 PT): 'fix the 85, report renamed items as their own split.' The guard exempts a row only if it is listed here AND tagged rename_only=true; identical rows are never exempt.",
+ "created": "2026-12-05",
+ "thresholds": {
+  "similarity": 0.95,
+  "answer_rule": "near",
+  "answer_near": 0.9
+ },
+ "rows": [
+  {
+   "item": "1938_1",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9889,
+   "same_answer": false
+  },
+  {
+   "item": "1938_1",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9889,
+   "same_answer": false
+  },
+  {
+   "item": "1938_1",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9889,
+   "same_answer": false
+  },
+  {
+   "item": "1938_1",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9889,
+   "same_answer": false
+  },
+  {
+   "item": "1938_1",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9889,
+   "same_answer": false
+  },
+  {
+   "item": "1938_11",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9911,
+   "same_answer": false
+  },
+  {
+   "item": "1938_11",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9911,
+   "same_answer": false
+  },
+  {
+   "item": "1938_11",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9911,
+   "same_answer": false
+  },
+  {
+   "item": "1938_11",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9911,
+   "same_answer": false
+  },
+  {
+   "item": "1939_6_i",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9904,
+   "same_answer": false
+  },
+  {
+   "item": "1939_6_i",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9904,
+   "same_answer": false
+  },
+  {
+   "item": "1939_6_i",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9904,
+   "same_answer": false
+  },
+  {
+   "item": "1939_6_i",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9904,
+   "same_answer": false
+  },
+  {
+   "item": "1942_2",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9636,
+   "same_answer": false
+  },
+  {
+   "item": "1942_2",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9636,
+   "same_answer": false
+  },
+  {
+   "item": "1942_2",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9636,
+   "same_answer": false
+  },
+  {
+   "item": "1942_2",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9636,
+   "same_answer": false
+  },
+  {
+   "item": "1942_2",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9636,
+   "same_answer": false
+  },
+  {
+   "item": "1946_5",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9625,
+   "same_answer": false
+  },
+  {
+   "item": "1946_5",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9688,
+   "same_answer": false
+  },
+  {
+   "item": "1946_5",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9625,
+   "same_answer": false
+  },
+  {
+   "item": "1946_5",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9625,
+   "same_answer": false
+  },
+  {
+   "item": "1947_2",
+   "set": "1",
+   "kind": "small_constant_change",
+   "ratio": 0.9744,
+   "same_answer": false
+  },
+  {
+   "item": "1947_2",
+   "set": "2",
+   "kind": "small_constant_change",
+   "ratio": 0.9858,
+   "same_answer": false
+  },
+  {
+   "item": "1947_2",
+   "set": "3",
+   "kind": "small_constant_change",
+   "ratio": 0.9687,
+   "same_answer": false
+  },
+  {
+   "item": "1947_2",
+   "set": "4",
+   "kind": "small_constant_change",
+   "ratio": 0.9687,
+   "same_answer": false
+  },
+  {
+   "item": "1947_2",
+   "set": "5",
+   "kind": "small_constant_change",
+   "ratio": 0.9687,
+   "same_answer": false
+  },
+  {
+   "item": "1947_11",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9259,
+   "same_answer": true
+  },
+  {
+   "item": "1947_11",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9111,
+   "same_answer": true
+  },
+  {
+   "item": "1948_2",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9941,
+   "same_answer": false
+  },
+  {
+   "item": "1948_11",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9448,
+   "same_answer": true
+  },
+  {
+   "item": "1948_11",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9448,
+   "same_answer": true
+  },
+  {
+   "item": "1948_11",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9448,
+   "same_answer": true
+  },
+  {
+   "item": "1948_11",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9448,
+   "same_answer": true
+  },
+  {
+   "item": "1948_11",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9448,
+   "same_answer": true
+  },
+  {
+   "item": "1951_14",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9192,
+   "same_answer": true
+  },
+  {
+   "item": "1957_5",
+   "set": "1",
+   "kind": "small_constant_change",
+   "ratio": 0.9723,
+   "same_answer": false
+  },
+  {
+   "item": "1957_5",
+   "set": "2",
+   "kind": "small_constant_change",
+   "ratio": 0.9773,
+   "same_answer": false
+  },
+  {
+   "item": "1957_5",
+   "set": "3",
+   "kind": "small_constant_change",
+   "ratio": 0.9723,
+   "same_answer": false
+  },
+  {
+   "item": "1957_5",
+   "set": "4",
+   "kind": "small_constant_change",
+   "ratio": 0.9723,
+   "same_answer": false
+  },
+  {
+   "item": "1957_5",
+   "set": "5",
+   "kind": "small_constant_change",
+   "ratio": 0.9723,
+   "same_answer": false
+  },
+  {
+   "item": "1965_A1",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9273,
+   "same_answer": true
+  },
+  {
+   "item": "1965_A1",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9309,
+   "same_answer": true
+  },
+  {
+   "item": "1965_A1",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9273,
+   "same_answer": true
+  },
+  {
+   "item": "1965_A1",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9273,
+   "same_answer": true
+  },
+  {
+   "item": "1965_A1",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9273,
+   "same_answer": true
+  },
+  {
+   "item": "1965_A5",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9949,
+   "same_answer": false
+  },
+  {
+   "item": "1965_A5",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9949,
+   "same_answer": false
+  },
+  {
+   "item": "1965_A5",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9949,
+   "same_answer": false
+  },
+  {
+   "item": "1965_A5",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9949,
+   "same_answer": false
+  },
+  {
+   "item": "1965_A5",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9949,
+   "same_answer": false
+  },
+  {
+   "item": "1965_B1",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9412,
+   "same_answer": true
+  },
+  {
+   "item": "1965_B1",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9412,
+   "same_answer": true
+  },
+  {
+   "item": "1965_B1",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9412,
+   "same_answer": true
+  },
+  {
+   "item": "1965_B1",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9412,
+   "same_answer": true
+  },
+  {
+   "item": "1965_B1",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9412,
+   "same_answer": true
+  },
+  {
+   "item": "1966_A2",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9212,
+   "same_answer": true
+  },
+  {
+   "item": "1966_A2",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9212,
+   "same_answer": true
+  },
+  {
+   "item": "1966_A2",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9212,
+   "same_answer": true
+  },
+  {
+   "item": "1966_A2",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9253,
+   "same_answer": true
+  },
+  {
+   "item": "1966_B1",
+   "set": "1",
+   "kind": "small_constant_change",
+   "ratio": 0.9728,
+   "same_answer": false
+  },
+  {
+   "item": "1966_B1",
+   "set": "2",
+   "kind": "small_constant_change",
+   "ratio": 0.9805,
+   "same_answer": false
+  },
+  {
+   "item": "1966_B1",
+   "set": "3",
+   "kind": "small_constant_change",
+   "ratio": 0.9766,
+   "same_answer": false
+  },
+  {
+   "item": "1966_B1",
+   "set": "4",
+   "kind": "small_constant_change",
+   "ratio": 0.9728,
+   "same_answer": false
+  },
+  {
+   "item": "1966_B1",
+   "set": "5",
+   "kind": "small_constant_change",
+   "ratio": 0.9728,
+   "same_answer": false
+  },
+  {
+   "item": "1968_A4",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9518,
+   "same_answer": false
+  },
+  {
+   "item": "1968_A4",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9518,
+   "same_answer": false
+  },
+  {
+   "item": "1968_A4",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9518,
+   "same_answer": false
+  },
+  {
+   "item": "1968_B5",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9866,
+   "same_answer": false
+  },
+  {
+   "item": "1968_B5",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9866,
+   "same_answer": false
+  },
+  {
+   "item": "1968_B5",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9866,
+   "same_answer": false
+  },
+  {
+   "item": "1968_B5",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9866,
+   "same_answer": false
+  },
+  {
+   "item": "1968_B5",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9866,
+   "same_answer": false
+  },
+  {
+   "item": "1969_A2",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9613,
+   "same_answer": false
+  },
+  {
+   "item": "1969_A2",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9503,
+   "same_answer": false
+  },
+  {
+   "item": "1969_A2",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9503,
+   "same_answer": false
+  },
+  {
+   "item": "1969_A2",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9503,
+   "same_answer": false
+  },
+  {
+   "item": "1969_A2",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9503,
+   "same_answer": false
+  },
+  {
+   "item": "1969_B3",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9169,
+   "same_answer": true
+  },
+  {
+   "item": "1969_B3",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9169,
+   "same_answer": true
+  },
+  {
+   "item": "1969_B3",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9169,
+   "same_answer": true
+  },
+  {
+   "item": "1969_B3",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9169,
+   "same_answer": true
+  },
+  {
+   "item": "1969_B3",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9169,
+   "same_answer": true
+  },
+  {
+   "item": "1970_A4",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9136,
+   "same_answer": true
+  },
+  {
+   "item": "1970_A4",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9136,
+   "same_answer": true
+  },
+  {
+   "item": "1970_A4",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9136,
+   "same_answer": true
+  },
+  {
+   "item": "1970_A4",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9136,
+   "same_answer": true
+  },
+  {
+   "item": "1970_A4",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9136,
+   "same_answer": true
+  },
+  {
+   "item": "1970_A6",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9966,
+   "same_answer": false
+  },
+  {
+   "item": "1970_A6",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9966,
+   "same_answer": false
+  },
+  {
+   "item": "1970_A6",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9966,
+   "same_answer": false
+  },
+  {
+   "item": "1970_A6",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9966,
+   "same_answer": false
+  },
+  {
+   "item": "1971_A5",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9395,
+   "same_answer": true
+  },
+  {
+   "item": "1971_A5",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9395,
+   "same_answer": true
+  },
+  {
+   "item": "1971_A5",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9395,
+   "same_answer": true
+  },
+  {
+   "item": "1971_A5",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9395,
+   "same_answer": true
+  },
+  {
+   "item": "1971_A5",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9395,
+   "same_answer": true
+  },
+  {
+   "item": "1972_B2",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9955,
+   "same_answer": false
+  },
+  {
+   "item": "1972_B2",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.991,
+   "same_answer": false
+  },
+  {
+   "item": "1972_B2",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.991,
+   "same_answer": false
+  },
+  {
+   "item": "1972_B2",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.991,
+   "same_answer": false
+  },
+  {
+   "item": "1972_B2",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.991,
+   "same_answer": false
+  },
+  {
+   "item": "1972_B3",
+   "set": "1",
+   "kind": "rename_only",
+   "ratio": 0.9267,
+   "same_answer": true
+  },
+  {
+   "item": "1972_B3",
+   "set": "2",
+   "kind": "rename_only",
+   "ratio": 0.9267,
+   "same_answer": true
+  },
+  {
+   "item": "1972_B3",
+   "set": "3",
+   "kind": "rename_only",
+   "ratio": 0.9267,
+   "same_answer": true
+  },
+  {
+   "item": "1972_B3",
+   "set": "4",
+   "kind": "rename_only",
+   "ratio": 0.9267,
+   "same_answer": true
+  },
+  {
+   "item": "1972_B3",
+   "set": "5",
+   "kind": "rename_only",
+   "ratio": 0.9267,
+   "same_answer": true
+  },
+  {
+   "item": "1975_B5",
+   "set": "1",
+   "kind": "small_constant_change",
+   "ratio": 0.9839,
+   "same_answer": false
+  },
+  {
+   "item": "1975_B5",
+   "set": "2",
+   "kind": "small_constant_change",
+   "ratio": 0.9839,
+   "same_answer": false
+  },
+  {
+   "item": "1975_B5",
+   "set": "3",
+   "kind": "small_constant_change",
+   "ratio": 0.9839,
+   "same_answer": false
+  },
+  {
+   "item": "1975_B5",
+   "set": "4",
+   "kind": "small_constant_change",
+   "ratio": 0.9839,
+   "same_answer": false
+  },
+  {
+   "item": "1975_B5",
+   "set": "5",
+   "kind": "small_constant_change",
+   "ratio": 0.9879,
+   "same_answer": false
+  }
+ ]
+}
