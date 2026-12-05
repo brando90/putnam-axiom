@@ -40,7 +40,17 @@ What the saved state establishes:
 - The output directory name `lora_finetuned_llama` is the string in the March 31 script, which loads the 14B and has the LoRA block commented out, with batch 1, accumulation 8, and 10 epochs. The recovered run applied LoRA and was set to 50 epochs / 800 steps. It is a local variant of that script, not the committed file byte for byte.
 - 800 steps at about 16 steps per epoch is an effective batch of 32. That is batch 1, accumulation 8, world size 4, which is the shape of the March 31 script's four visible GPUs. The amendment says four `rng_state` files were on disk. Those files are not in this commit, so the world size is inferred from the step count, not re-counted here.
 
-An evaluation of checkpoint 800 and checkpoint 700 against the 14B base was preregistered in `PREREG_AMENDMENT_01_eric_ckpt_04Dec2026.md` before that eval ran. Until those accuracies exist, this checkpoint is a candidate, not the source of the published table.
+That evaluation is now in `expt_v1/results/snap_eval_04Dec2026/ANALYSIS_E14.json` (commit `45e2eae`). Three decoding seeds, temperature 0.9, 100 originals and 100 snapshot-1 variations. Means are over seeds; intervals are 95% bootstraps over the 100 problem ids of the per-item seed-mean. Thinking effort of the 14B model: unknown (no effort field).
+
+| Cell | Originals, mean of 3 seeds | Variations |
+|---|---|---|
+| 14B base | 25.7% [19.0, 32.7]. Seeds 24, 24, 29. | 19.0% [13.0, 25.3]. Seeds 20, 20, 17. |
+| checkpoint 800 | 11.3% [6.7, 16.3]. Seeds 14, 10, 10. | 12.7% [7.7, 18.3]. Seeds 11, 12, 15. |
+| checkpoint 700 | 14.0% [9.0, 19.7]. Seeds 15, 15, 12. | 12.3% [7.0, 18.3]. Seeds 13, 10, 14. |
+
+Checkpoint 800 versus the 14B base: original accuracy changed by −14.3 points [−21.3, −7.7], variation accuracy by −6.3 [−12.3, −0.7]. The gap (original change minus variation change) is −8.0 [−16.0, 0.3], bootstrap p = 0.056 against a gap of 0. Both preregistered criteria fail: the numbers are not within 8 points of 80 and 33, and accuracy did not rise. The untuned 14B hit the 2048-token cap on about half the items; the fine-tuned checkpoints stopped on their own almost every time, so the drop is not extra truncation. This checkpoint is not the published run.
+
+The untouched 7B, same script, scored 25, 21, and 19 on originals (mean 21.7) and 13, 24, and 15 on variations (mean 17.3). The published table is 23 and 12. That is close enough that the grader is not wildly off, and far from 80.
 
 ## Discord, read 12-04-2026
 
