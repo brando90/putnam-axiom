@@ -1,14 +1,33 @@
-# Slide 57 fact-check: does the 14B fine-tuning gain depend on the prompt?
+# Fact-check: defense slides 56 and 57 (fine-tuning and the prompt)
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/docs/reproduction/SLIDE57_FACTCHECK.md>
 
-**TLDR:** The two scored boxes are the right experiment and the right counts for our 14B LoRA (training seed 0, variation set 1): originals 14.0% → 59.3% (+45.3 percentage points, 95% CI [37.0, 53.7]) in the training template, and 25.7% → 13.7% (−12.0 [−19.0, −5.3]) in our 4-shot reconstruction. The speaker-note intervals match the analysis files, and they are problem bootstraps with a shared decoding seed, so they are too narrow for the base and for small changes. Three sanity checks in [`SANITY_CHECKS.md`](https://github.com/brando90/putnam-axiom/blob/a051e64/docs/reproduction/SANITY_CHECKS.md) (`a051e64`) change the wording: variations do not inflate, the run is a stop-rule checkpoint rather than “converged,” and the training seed is 0.
+**TLDR:** On the original problems, the 14B training-template gain is +45.3 [37.0, 53.7] and the 4-shot originals change is −12.0 [−19.0, −5.3]. Every variation number on slides 56 and 57 is Putnam-AXIOM Variations v4, set 1, three shared decoding seeds, and is marked **v4, to be replaced by v5**. Brando’s 11:25 AM PT decision is a new `Variations_v5` for the near-copies plus a rescore of the variation cells with at least five per-request seeds ([`VARIATION_LEAKAGE_AUDIT.md`](https://github.com/brando90/putnam-axiom/blob/6e01f79/docs/reproduction/VARIATION_LEAKAGE_AUDIT.md) §5b). That directory does not exist yet, and no v5 score is in the repo. The slide text below does not depend on the exact v4 variation values.
 
 **Last updated:** 12-05-2026. **Thinking effort:** `n/a (non-reasoning)`. The runs are vLLM temperature samples of `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B` (T 0.9, top-p 0.95, 2048 new tokens). `eval_run_snap.py` sets no reasoning-effort field. [`RESULTS_sec34_ft_recovery.md` L164](https://github.com/brando90/putnam-axiom/blob/7408cfd7f9db14efef6b5854834cf0bd930ccc45/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md#L164) records the same fact as “unknown (no effort field).”
 
 **Checked:** `main` at [`43486e7`](https://github.com/brando90/putnam-axiom/commit/43486e7995888cac7849324f83890b307067ddb1) and PR #8 head [`5192c8d`](https://github.com/brando90/putnam-axiom/commit/5192c8d12ecb46dd06ff5d200d2335005e958dce) (12-05-2026 11:25 AM PT, amendment 14 only). Also the named D3 commits [`c002405`](https://github.com/brando90/putnam-axiom/commit/c0024058316dc9cd64da05ea5c526499475d8060) (prereg note, before any leak-excluded number), [`ab234ac`](https://github.com/brando90/putnam-axiom/commit/ab234ac) (both-ways table), and [`7f093f5`](https://github.com/brando90/putnam-axiom/commit/7f093f5) (`REPRODUCTION.md` disclosure). The experiment tree lives on the PR, not on `main`. No `expt_v1/results/a10/` score file is in `5192c8d`. A12 scores are not there either.
 
-Percentages are the mean of three decoding seeds on 100 items (equivalently, counts out of 300). A “point” on the drafted slide is a percentage point. Intervals are the paired bootstrap in `analyze_snap.py`: resample the 100 problem ids, 10,000 draws, RNG seed 0, null = zero difference. That interval does not cover a second training seed, and the three decoding seeds share one noise stream across items (see examiner question 4).
+Percentages below are the mean of three decoding seeds on 100 items (counts out of 300) unless a row says otherwise. A “point” is a percentage point. Intervals are the paired bootstrap in `analyze_snap.py`: resample the 100 problem ids, 10,000 draws, RNG seed 0, null = zero difference. That interval does not cover a second training seed, and the three decoding seeds share one noise stream. **Every variation figure in this file is v4, to be replaced by v5.** Original-problem figures are not.
+
+## Every variation number is v4, to be replaced by v5
+
+Brando, 11:25 AM PT, in [`docs/provenance/eric_discord_2026-12.md`](https://github.com/brando90/putnam-axiom/blob/6e01f79/docs/provenance/eric_discord_2026-12.md): regenerate the near-copies as genuine variations and keep the backup slides accurate. The audit records the decision as a new `data/Putnam-AXIOM_Variations_v5/`, with v4 and the Hugging Face release left untouched, and says the authoring is not done. The rescore he asked PA for uses at least five per-request seeds on the variation cells. Until those files exist, do not treat a v4 variation percentage, or any gap that subtracts a variation change, as the number that will stay on the slide.
+
+| Figure | Cell | Mark |
+|---|---|---|
+| 8.7% → 10.3%, +1.7 [−2.7, 6.0] | 14B, training template, set 1 | v4, to be replaced by v5 |
+| 19.0% → 10.3%, −8.7 [−14.0, −3.7] | 14B, 4-shot reconstruction, set 1 | v4, to be replaced by v5 |
+| +43.7 [35.3, 52.0] and −3.3 [−12.0, 5.3] | 14B gaps (original change minus variation change) | uses v4 variation scores; recomputed on v5 |
+| 12.3% → 10.3%, −2.0 [−6.7, +2.7] | 7B L, training template, set 1 | v4, to be replaced by v5 |
+| 17.3% → 10.0%, −7.3 [−13.0, −1.7] | 7B L, 4-shot reconstruction, set 1 | v4, to be replaced by v5 |
+| +42.7 [33.7, 52.0] and −3.3 [−10.0, 3.3] | 7B L gaps | uses v4 variation scores; recomputed on v5 |
+| 27.5, 9.8, 17.6, 13.7 | the 17 set-1 near-copies that keep the same answer, training template | v4, to be replaced by v5 |
+| about 10%, and the always-`\boxed{0}` floor of 9/100 and 10/100 | v4 fine-tuned variation rates and the v4 answer key | v4, to be replaced by v5 |
+| leak-excluded shifts of at most 0.5 on variation levels, and 0.1 on the 14B slide rates | same v4 rows, three identical items dropped | v4, to be replaced by v5 |
+| interim P variations 8.8 and 9.3, and base 7B variations 13.3 | reported 11:18 AM PT, not in a result file | v4, to be replaced by v5 |
+
+Original-problem figures are not in that table: 14B 14.0% → 59.3% and 25.7% → 13.7%, and 7B 15.7% → 56.3% and 21.7% → 11.0%, with their originals intervals. Those do not use the variation file.
 
 ## The model on the slide
 
@@ -67,21 +86,52 @@ Reported 12-05-2026 11:18 AM PT. No confidence interval. Not final. **Not in a r
 
 These P rows, if they survive the file check, still do not replace boxes 1 and 2. In the training template the same ck800 scores 76.3% originals, and our 14B LoRA scores 59.3%. A P level near 14 or 25, once the 14B base exists, is the prompt contrast. It is not that number yet.
 
-## Corrected slide
+## Slide 56 (`qaPutnamFineTuningDec5`)
+
+The id `qaPutnamFineTuningDec5` is not in this repository. A search of the markdown on `main` at `4611989` found no slide 56 text. The user identified its numbers as the 7B and 14B training-template and 4-shot results. Those are in `ANALYSIS_7B_train.json`, `ANALYSIS_7B_harness.json`, `ANALYSIS_SIZE_L14B_train.json`, and `ANALYSIS_SIZE_L14B_harness.json` on PR #8 at `5192c8d`. The table is those files, not a transcription of the deck. Thinking effort: `n/a (non-reasoning)`.
+
+| # | Claim | Verdict | Evidence | Fix |
+|---|---|---|---|---|
+| S1 | 14B training-template originals 14.0% → 59.3%, +45.3 [37.0, 53.7]. | correct | `ANALYSIS_SIZE_L14B_train.json`, `L14B-convT` vs `E14T-base`. Seeds after the stop: 56, 61, 61. Base seeds: 27, 8, 7. Epoch-23 loss stop, training seed 0. | Keep. This is not a variation number. Label the bracket a problem bootstrap with a shared seed. Do not say “converged.” |
+| S2 | 14B training-template variations 8.7% → 10.3%, +1.7 [−2.7, 6.0]. | correct for v4 set 1; the value will change | Same file, variation side. Set 1 of `Putnam-AXIOM_Variations_v4`. | **v4, to be replaced by v5.** Do not put 8.7, 10.3, or [−2.7, 6.0] on the spoken slide. |
+| S3 | 14B 4-shot originals 25.7% → 13.7%, −12.0 [−19.0, −5.3]. | correct | `ANALYSIS_SIZE_L14B_harness.json`. Reconstruction, not lm-eval `Hpre`. Base seeds 24, 24, 29; after the stop 12, 14, 15. | Keep, with the harness name. Not a variation number. |
+| S4 | 14B 4-shot variations 19.0% → 10.3%, −8.7 [−14.0, −3.7]. | correct for v4 set 1; the value will change | Same file, variation side. | **v4, to be replaced by v5.** |
+| S5 | 7B training-template originals 15.7% → 56.3%, +40.7 [32.3, 49.0]. | correct | `ANALYSIS_7B_train.json`, `LC-convT`. Epoch-49 stop, training seed 0. `REPRODUCTION.md` L336 prints [32.0, 49.0] from another bootstrap draw; the analysis file is [32.3, 49.0]. | Keep [32.3, 49.0]. Not a variation number. Not “converged.” |
+| S6 | 7B training-template variations 12.3% → 10.3%, −2.0 [−6.7, +2.7]. | correct for v4 set 1; the value will change | Same file, variation side. | **v4, to be replaced by v5.** |
+| S7 | 7B 4-shot originals 21.7% → 11.0%, −10.7 [−16.7, −5.0]. | correct | `ANALYSIS_7B_harness.json`, `LC-conv`. `REPRODUCTION.md` L338 prints [−16.3, −5.0], which does not match this file. | Keep [−16.7, −5.0] and name the reconstruction. Not a variation number. |
+| S8 | 7B 4-shot variations 17.3% → 10.0%, −7.3 [−13.0, −1.7]. | correct for v4 set 1; the value will change | Same file, variation side. | **v4, to be replaced by v5.** |
+| S9 | The gaps (+42.7 and +43.7 in the training template; about −3.3 in the 4-shot prompt). | the originals half is stable; the gap uses v4 | 7B training gap +42.7 [33.7, 52.0]; 14B +43.7 [35.3, 52.0]; both 4-shot gaps have intervals that include 0. | Recompute every gap on v5. Until then, do not quote a gap as the defense number. |
+| S10 | Three decoding seeds. | correct for the files; not the v5 plan | Current jsonl uses seeds 0, 1, 2 with one shared seed per run. The v5 rescore asked of PA is at least five per-request seeds. Amendment 14 preregisters per-request seeds and is not scored. | Say “three shared seeds on v4.” The v5 variation rescore is a new measurement. |
+
+### Slide 56 text that does not depend on the v4 variation values
+
+Title. Fine-tuning on the originals inflates original scores.
+
+Subtitle. 7B and 14B LoRA, training seed 0, stop-rule checkpoints (7B epoch 49, 14B epoch 23). Original problems only in the numbers below. Variations are v4 and will be replaced by v5.
+
+1. Training template, no examples. 14B originals 59.3% after the stop (seeds 56, 61, 61), from a noisy base (seeds 27, 8, 7). Problem-bootstrap gain +45.3 [37.0, 53.7], problems only, shared seed. 7B originals 56.3%, gain +40.7 [32.3, 49.0], same caveat. Variations, v4 set 1, to be replaced by v5: they do not inflate on this set.
+
+2. Four worked examples, our reconstruction. Originals fall for both sizes, and those problem-bootstrap intervals exclude 0 (14B −12.0 [−19.0, −5.3]; 7B −10.7 [−16.7, −5.0]). Variations, v4, to be replaced by v5: on this set they fall too. Do not quote the v4 variation percentages or the gap.
+
+Takeaway. Originals inflate in the training template and fall with four examples. Variations do not inflate on v4. v5, with at least five per-request seeds, replaces every variation number.
+
+Footer. Not “converged.” Not the published 80/33. Thinking effort: n/a (non-reasoning). Unreviewed rerun, 12-05-2026.
+
+## Corrected slide 57
 
 Title. Does the fine-tuning gain depend on the prompt?
 
-Subtitle. Fine-tuning on the originals inflates original scores. Variations do not inflate.
+Subtitle. On the original problems, the training template inflates scores and four worked examples lower them. Every variation number is Variations v4 and will be replaced by v5.
 
-1. Training template. No worked examples. Our 14B LoRA, trained until the epoch-23 loss stop (loss 0.029). Originals 59.3% after the stop (seeds 56, 61, 61), from a noisy base (seeds 27, 8, 7). Problem-bootstrap gain +45.3 [37.0, 53.7]; that interval resamples problems only, and the three decoding seeds share one noise stream. The gain is larger than the seed swing. Variations stay near 9–10%, which is the always-`\boxed{0}` floor (10/100). Why: no scored epoch through epoch 10 shows this originals jump, and on 17 near-copies that keep the same answer the variations score 17.6%, below the base’s 27.5%.
+1. Training template. No worked examples. Our 14B LoRA, epoch-23 loss stop, training seed 0. Originals 59.3% (seeds 56, 61, 61), from a noisy base (seeds 27, 8, 7). Problem-bootstrap gain +45.3 [37.0, 53.7]; problems only, shared seed. Why: no scored epoch through epoch 10 shows this jump. Variations (v4, to be replaced by v5) do not inflate on this set, including on near-copies.
 
-2. Four worked examples. Our reconstruction, set 1. Originals 25.7% → 13.7%. Variations 19.0% → 10.3%. Both fall. Problem-bootstrap changes −12.0 [−19.0, −5.3] and −8.7 [−14.0, −3.7]; the difference in those changes is −3.3 [−12.0, 5.3] and includes 0. Why: median length falls from 2048 to 345 tokens. These intervals are still problems only. The 4-shot base seeds (24, 24, 29) move less than the training-template base.
+2. Four worked examples. Our reconstruction, not lm-eval. Originals 25.7% → 13.7%, problem bootstrap −12.0 [−19.0, −5.3]. Why: median length on this 14B run falls from 2048 to 345 tokens. Variations (v4, to be replaced by v5) fall on this set as well, and the gap between the two changes includes 0. Do not cite the v4 variation percentage.
 
-3. Eric’s 0-shot pipeline. Interim report, no file, no interval. ck800 (a 14B LoRA): originals 14.3% (seeds 16, 13, 14), variations 8.8%. Our 14B LoRA: 25.0% and 9.3%. The untuned 14B in this prompt is pending, so these are levels, not gains. Do not compare either to base 7B.
+3. Eric’s 0-shot pipeline. Interim report, no file, no interval. ck800 originals 14.3% (seeds 16, 13, 14). Our 14B LoRA originals 25.0%. The untuned 14B in this prompt is pending, so these are levels, not gains. Variation figures here are v4, to be replaced by v5. Do not compare either model to base 7B.
 
-Takeaway. Fine-tuning on the originals inflates original scores in the training template. Variations do not inflate. With four examples, both splits fall.
+Takeaway. Originals inflate only in the training template. Variations do not inflate on v4. v5 replaces the variation cells.
 
-Footer. Training seed 0. Decoding seeds 0, 1, 2, one shared seed per run. Intervals are problem bootstraps (10,000 draws), not seed-resampled. Thinking effort: n/a (non-reasoning). Stop-rule checkpoint, not “converged.” Unreviewed rerun, 12-05-2026. Gulati, Miranda, et al., Putnam-AXIOM, ICML 2025, §3.4. Not the published 80/33.
+Footer. Training seed 0. Three shared decoding seeds on these files; the v5 variation rescore uses at least five per-request seeds. Problem bootstraps, not seed-resampled. Thinking effort: n/a (non-reasoning). Stop-rule checkpoint, not “converged.” Unreviewed, 12-05-2026. Not the published 80/33.
 
 ## Examiner questions
 
@@ -128,7 +178,7 @@ The intervals themselves match the analysis files. What has to change is the wor
 | “no clear decline,” “no clear gain,” “none by epoch 10,” if spoken as a finished interval. | Through epoch 10 the training-template originals do not inflate. Epochs 11 through the stop were not scored. The problem-only intervals on those small epoch-to-epoch changes are too narrow (claim 23). |
 | Every bracket: [37.0, 53.7], [−2.7, 6.0], [35.3, 52.0], [−19.0, −5.3], [−14.0, −3.7], [−12.0, 5.3], [32.3, 49.0], [−16.7, −5.0]. | Each is a problem bootstrap. The decoding seed is shared across the 200 items, so the interval does not cover that swing. |
 | The small brackets in particular: [−2.7, 6.0] and the base means 14.0 and 15.7. | Do not speak these. No seed-resampled interval exists. Base 7B training-template originals are 14, 23, and 10. Base 14B training-template originals are 27, 8, and 7. |
-| “+1.7” next to a CI, and any “flat” or “robust.” | Variations do not inflate. On 17 near-copies they fall below the base. A CI that includes 0 is not a finding that the change is zero. |
+| “+1.7” next to a CI, and any “flat” or “robust,” and any exact variation percentage (8.7, 10.3, 19.0, 12.3, 17.3, 10.0, 9.8, 17.6, 13.7, 27.5). | Variations do not inflate on v4. Those percentages are v4, to be replaced by v5. A CI that includes 0 is not a finding that the change is zero. |
 | “−3.3 [−12.0, 5.3]” if read as “originals fall more.” | The interval includes 0. Both splits fall in the 4-shot prompt. |
 | “366,” “under 5% capped,” and “copies Let’s think,” if they are not labeled 7B. | Those are 7B 4-shot facts. The 14B 4-shot median is 345. The 14B training template stays at median 2048. The untuned 7B starts with “Let’s think” more often than the fine-tune (406/600 vs 345/600). |
 | “doesn’t recite,” if it means every item. | Measured for the printed 2020 A2 traces. Not a census of the 4-shot files. |
@@ -140,21 +190,19 @@ The intervals themselves match the analysis files. What has to change is the wor
 ```
 BACKUP DETAIL. Our 14B LoRA, training seed 0, one run. Trained on all 522 originals until the epoch-23 loss stop (epoch-mean loss 0.029). The learning rate there was still about 1.1e-4. This is not a convergence result. The 7B comparison stopped at epoch 49, when its learning rate was about 6e-8. Nothing was scored between epoch 10 and either stop.
 
-Set 1, 100 variations, decoding seeds 0, 1, and 2. One seed is shared by every item in a run, so a problem bootstrap is too narrow for the base and for small changes. No seed-resampled interval exists. The large training-template originals gains still sit outside the seed swing: 7B +40.7, our 14B +45.3, Eric's ck800 +62.3. Base 7B training-template originals are 14, 23, and 10. Base 14B training-template originals are 27, 8, and 7.
+Original problems, three decoding seeds, one shared seed per run. A problem bootstrap does not cover that swing, and no seed-resampled interval exists. The large training-template originals gains still sit outside the seed swing: 7B +40.7 [32.3, 49.0], our 14B +45.3 [37.0, 53.7], Eric's ck800 +62.3. Base 7B training-template originals are 14, 23, and 10. Base 14B training-template originals are 27, 8, and 7. After the 14B stop, originals are 59.3% (seeds 56, 61, 61).
 
-Training template, no examples. After the stop, originals are 59.3% (seeds 56, 61, 61). Problem-bootstrap gain +45.3 [37.0, 53.7], problems only. Variations do not inflate: about 9% to about 10%, next to an always-boxed-0 floor of 10/100. Do not quote [-2.7, 6.0]. In set 1, 30 of 100 variations are at least 95% character-identical to the original and 17 of those keep the same answer. On those 17, training-template variation accuracy is base 27.5, 7B 9.8, our 14B 17.6, ck800 13.7. The fine-tunes are below the base.
+Variations on this slide are Putnam-AXIOM Variations v4, set 1. They are marked v4, to be replaced by v5. v5 is not in the repo. The rescore uses at least five per-request seeds. Do not quote a v4 variation percentage, a v4 gap, or the v4 boxed-0 floor. On v4, variations do not inflate in the training template, and with four examples they fall along with the originals. In set 1, 30 of 100 v4 variations are at least 95% character-identical to the original and 17 of those keep the same answer; on those 17 the fine-tunes score below the base. That comparison is also v4, to be replaced by v5.
 
-Four worked examples, our reconstruction, not lm-eval. Both splits fall: originals -12.0 and variations -8.7, problem bootstraps [-19.0, -5.3] and [-14.0, -3.7]. The difference of those changes includes 0. 14B median length 2048 to 345. The 366-token median and the 1.7% cap rate are the 7B 4-shot cell, not this one.
+Four worked examples, our reconstruction, not lm-eval. Originals fall: 14B -12.0 [-19.0, -5.3], 7B -10.7 [-16.7, -5.0], problem bootstraps. 14B median length 2048 to 345. The 366-token median is the 7B 4-shot cell.
 
-Putnam 2020 A2, measured, training template. The 7B seed-0 trace is 581 tokens and is the training solution; seeds 1 and 2 are 582 and 553 and also match. Our 14B seed 0 is 886 tokens and matches; the other two 14B seeds hit the cap. In the four-example prompt that item does not return the training solution. "Let's think step by step" is in the examples. The untuned 7B starts with it more often than the fine-tune.
+Putnam 2020 A2, measured, training template. The 7B seed-0 trace is 581 tokens and is the training solution; seeds 1 and 2 are 582 and 553 and also match. Our 14B seed 0 is 886 tokens and matches; the other two 14B seeds hit the cap. In the four-example prompt that item does not return the training solution.
 
-MATH-500, 200 problems, was run on early 7B checkpoints only. No probed cell has a decline whose interval lies entirely below 0. The 7B stop-rule checkpoint and the 14B stop-rule checkpoint were not probed.
+MATH-500, 200 problems, was run on early 7B checkpoints only. No probed cell has a decline whose interval lies entirely below 0. The 7B and 14B stop-rule checkpoints were not probed.
 
-Pipeline P, 11:18 AM PT, interim, no file, no interval. ck800 originals 14.3 (seeds 16, 13, 14), variations 8.8. Our 14B LoRA 25.0 and 9.3. The untuned 14B in this prompt is pending. These are levels. They are not gains, and they are not compared with base 7B.
+Pipeline P, 11:18 AM PT, interim, no file, no interval. ck800 originals 14.3 (seeds 16, 13, 14). Our 14B LoRA originals 25.0. The untuned 14B in this prompt is pending. These are levels, not gains, and they are not compared with base 7B. Any variation figure in that report is v4, to be replaced by v5.
 
 Hypotheses, not yet scored. Whether the instruction prefix is the retrieval cue. Whether the four examples are what blocks it. A12 tests the prefix and the spacing, not the four examples, and it has no scores.
-
-Leak. Dropping the three byte-identical variations moves variation levels by at most 0.5 in the scored table, and this slide's 14B rates by 0.1. One gain moves by 0.7.
 ```
 
 ## Not in the repo at this check
@@ -162,6 +210,8 @@ Leak. Dropping the three byte-identical variations moves variation levels by at 
 - A10 clean-rescore files for pipeline P. The 11:18 AM PT means are recorded above as an interim report. `5192c8d` has no `results/a10/` scores. Base 14B in P is pending in that report.
 - A12 prefix-ablation scores. The preregistration is in the PR; the results directory contains a check log and no scores.
 - A 14B MATH-500 probe.
+- `data/Putnam-AXIOM_Variations_v5/` and any v5 score. The decision is recorded; the files are not.
+- The deck text for slide 56, id `qaPutnamFineTuningDec5`. The claim table uses the analysis files the user named.
 - `stop_decision.json` for `train_LC_14B`. The epoch-23 loss 0.029 is in `c7_curves.json` (`train_LC_14B.epoch_means`) and in `SANITY_CHECKS.md` L132, taken from the trainer state. The 7B stop files are in the PR; the 14B stop file itself is not.
 
-**TLDR-end:** [putnam-axiom: slide 57 fact-check] The three sanity fails hold: say variations do not inflate, call the checkpoint a stop-rule run rather than converged, and treat every printed interval as a problem bootstrap with a shared seed.
+**TLDR-end:** [putnam-axiom: slide 57 fact-check] Originals inflation in the training template stays; every variation number on slides 56 and 57 is v4, to be replaced by v5, so the spoken text does not use those percentages.
