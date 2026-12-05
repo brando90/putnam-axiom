@@ -21,8 +21,12 @@ Commit time of this file is the preregistration time. No v5 evaluation has been 
   `harness_exact` v4 is not in A12, so 5 v4 harness_exact jobs are added. Total 20 jobs (same per-job cost as an A12 cell).
 - The evaluation script in the PR #8 checkout still has the pre-allowlist guard, so v5 jobs pass `--allow-near-copies` (logged to
   `v5_build/rescore/variation_guard_overrides.log`); the renamed rows are separated at analysis time by `split`, never pooled.
-- R2 (only if the A13 GPU-hour ledger allows; decided by the dispatcher owner, not by results): snapshots 2-5 for base 7B, 7B L,
-  base 14B, ck800 with `eric_train` (16 jobs), to raise n for the rewritten split (set 1 alone has 17 rewritten rows).
+- R2 (approved by the parent agent at 12:06 PT, relaying Brando's standing launch-by-default rule; preregistered here before any v5 score exists):
+  snapshots 2-5 for base 7B, 7B L, base 14B, ck800 with `eric_train`, v5 (4 models x 4 snapshots = 16 jobs), to raise n for the rewritten split
+  (set 1 alone has 17 rewritten rows; sets 1-5 have 88). Cell names `V5-<model>-eric_train-s<k>`. R1 + R2 = 36 jobs, within the existing budget.
+  Priority: R1 (v5 set-1 jobs) is queued first; R2 is appended behind it and behind A12. If the A13 GPU-hour ledger gets tight, R1 keeps
+  priority and R2 is the first thing deferred (decided by the budget, never by results).
+- Pooled reading (fixed now): "all snapshots" = snapshots 1-5 of the four R2 models (eric_train); snapshot 1 only for models/prompts not in R2.
 
 ## Reported numbers (fixed now)
 - For every cell: accuracy on originals; on v5 variations overall, and on each split (rewritten / renamed / rest) with n; the
