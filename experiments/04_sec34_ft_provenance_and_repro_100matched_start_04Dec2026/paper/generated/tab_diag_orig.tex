@@ -1,0 +1,18 @@
+% generated from HPOST_4SHOT_DROP_DIAGNOSIS_05Dec2026.md (commit 444479c)
+\begin{table*}[t]
+\caption{{\bf 4-shot harness (Hpost) generations, originals.} Saved A10 Hpost outputs (3 eval seeds; 300 generations per row; Eric's sampler: temperature 0.9, top-$p$ 0.95, at most 2048 new tokens, stop string \texttt{Problem:\textbackslash n}). ``Capped'' = finish reason \texttt{length}. ``No box'' = the grader's \texttt{last\_boxed\_only\_string} finds no complete \texttt{\textbackslash boxed\{\}} span. ``Few-shot cue'' = the completion visibly contains a harness cue (instruction tail, a \texttt{Problem:} heading, or two or more \texttt{Let's think step by step}). EM = exact match. Source: HPOST\_4SHOT\_DROP\_DIAGNOSIS\_05Dec2026.md (commit 444479c).}
+\label{tab:diag_o}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Capped (\%) & No box (\%) & Median tok. & P90 tok. & Few-shot cue (\%) & EM, all (\%) & EM, boxed only (\%) \\
+\midrule
+base 7B & 51.0 & 40.3 & 2048 & 2048 & 6.7 & 17.7 & 29.6 \\
+7B L & 0.0 & 8.7 & 308 & 655 & 8.0 & 8.0 & 8.8 \\
+base 14B & 43.0 & 24.0 & 954 & 2048 & 2.7 & 23.7 & 31.1 \\
+14B L & 0.0 & 0.0 & 326 & 727 & 5.0 & 13.7 & 13.7 \\
+ck800 & 10.0 & 0.3 & 332 & 2040 & 28.3 & 12.3 & 12.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
