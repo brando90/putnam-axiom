@@ -1,0 +1,9 @@
+{
+ "name": "base7B",
+ "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+ "arms": {
+  "P": "done",
+  "Hpost": "done",
+  "Hpre": "done"
+ }
+}

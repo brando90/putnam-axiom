@@ -4,6 +4,67 @@
 
 **TLDR:** Eric Chen said the rebuttal run was LoRA next-token training of the 7B model. A real LoRA checkpoint of his was then found on SNAP, but it is the 14B model, trained about 50 epochs to a loss of 0.021 on March 31, 2025, and its log has no accuracy. It is not yet the 80/33 run. The slide stays in backup.
 
+## A09 verdict and A10 interim (12-05-2026, as of ~10:35 PT; Grok Bot for Brando)
+
+**Priority question, answered separately.**
+- *Does the scientific conclusion hold?* Partly. Fine-tuning to convergence on the 522 originals does memorize them: big gain on originals,
+  flat variations, at 7B and 14B (A04/A05/A06). Ours reaches 56 at 7B and 59 at 14B; Eric's ckpt-800 reaches 76. Variations stay at about 10,
+  so variations do expose the memorization. But this shows up ONLY when the eval prompt is the training template. Through Eric's exact
+  Apr 1 2025 eval pipeline (A10 arm P: 0-shot raw prompt, merged model, pinned vLLM 0.6.6 / lm-eval 0.4.8), our converged 7B L and M models
+  show no gain on originals: L -3.3 [-8.7, +2.3], M +0.3 [-5.7, +6.7]. Under the paper's 4-shot harness prompt, they lose accuracy on both splits.
+- *Do 23 -> 80 and 12 -> 33 reproduce?* No. The 80/33 checkpoint and its second-round training settings are unrecoverable (Eric: folder emptied
+  around Aug 2025). Base 7B in Eric's pipeline gives 15.4 (CI 12.2 to 18.6) in his hands vs the paper's 23, and 14.7 / 13.3 in ours (A10 P,
+  3 seeds x 5 sets). Nothing we have scored reaches 33 on variations in any format.
+
+**A09 (LR sweep in Eric's schedule; commit bb65ad7; runner fix 3ef06a6).** 7B L, warmup 50, cosine, effective batch 32, seed 42, 160 steps.
+That is 17 steps per epoch, so "epoch 10" = checkpoint-160 = 9.41 epochs; epochs 1 and 3 are checkpoint-17 and checkpoint-51.
+Cells are originals / variations (3 seeds, snapshot 1). Gains are vs base in the same format, with 95% paired-bootstrap CIs.
+Probe = MATH-500 200, greedy, 4096 tokens; base 68.0.
+| arm | ep | harness O / V | harness gain O [CI] | gain V [CI] | med tok | train-fmt O / V | train gain O [CI] | probe | probe diff [CI] |
+|---|---|---|---|---|---|---|---|---|---|
+| base | - | 21.7 / 17.3 | - | - | 2048 | 15.7 / 12.3 | - | 68.0 | - |
+| LR 0 (no-op) | 1 | 23.7 / 15.7 | +2.0 [-3.0, 7.0] | -1.7 [-6.0, 2.3] | 2048 | 15.0 / 13.3 | -0.7 [-4.0, 2.7] | 67.5 | -0.5 [-4.5, 3.5] |
+| 1e-5 | 1 | 19.0 / 16.0 | -2.7 [-7.0, 1.7] | -1.3 [-5.7, 3.0] | 2048 | 17.7 / 12.7 | +2.0 [-2.3, 6.7] | 71.0 | +3.0 [-1.5, 7.5] |
+| 1e-5 | 3 | 23.7 / 16.0 | +2.0 [-2.7, 7.0] | -1.3 [-5.7, 3.3] | 2048 | 15.3 / 15.3 | -0.3 [-4.3, 4.0] | 71.0 | +3.0 [-1.5, 7.5] |
+| 1e-5 | 10 | 23.3 / 15.7 | +1.7 [-3.3, 7.0] | -1.7 [-6.7, 3.3] | 2048 | 19.0 / 14.7 | +3.3 [-2.3, 9.3] | 72.0 | +4.0 [0.0, 8.0] |
+| 5e-5 | 1 | 22.3 / 14.7 | +0.7 [-3.7, 5.3] | -2.7 [-6.3, 1.0] | 2048 | 16.7 / 15.0 | +1.0 [-3.3, 5.3] | 74.0 | +6.0 [1.5, 11.0] |
+| 5e-5 | 3 | 28.0 / 14.7 | +6.3 [0.3, 12.7] | -2.7 [-7.7, 2.0] | 687 | 20.3 / 18.7 | +4.7 [-0.3, 9.7] | 72.5 | +4.5 [-0.5, 9.5] |
+| 5e-5 | 10 | 11.3 / 6.0 | -10.3 [-16.0, -4.7] | -11.3 [-17.3, -5.3] | short | 14.7 / 10.3 | -1.0 [-6.3, 4.3] | 72.0 | +4.0 [-0.5, 8.5] |
+| 2e-4 | 1 | 22.0 / 15.0 | +0.3 [-3.7, 4.3] | -2.3 [-6.3, 1.3] | 2047 | 19.0 / 13.7 | +3.3 [-0.7, 7.7] | 70.0 | +2.0 [-2.5, 6.5] |
+| 2e-4 | 3 | 11.0 / 6.3 | -10.7 [-16.7, -5.0] | -11.0 [-16.3, -6.0] | 282 | 10.0 / 12.7 | -5.7 [-10.7, -0.3] | 70.5 | +2.5 [-2.5, 7.5] |
+| 2e-4 | 10 | 8.3 / 7.3 | -13.3 [-19.7, -7.3] | -10.0 [-15.7, -4.7] | 302 | 11.0 / 11.0 | -4.7 [-10.3, 1.3] | 66.0 | -2.0 [-7.5, 3.5] |
+Decision rules as preregistered:
+1. No-op sanity: PASS. Every no-op CI includes 0: both formats, both splits, and the probe. In A10 arm P too: -1.3 [-5.3, 2.7] and +0.3 [-1.5, 2.1].
+2. "LR-driven forgetting": NOT SUPPORTED. LR 2e-4 at epoch 1 does not drop (+0.3), and no probe cell drops.
+3. "Target/format-driven" (all three LRs short-output and dropping by epoch 3): NOT SUPPORTED as written. LR 1e-5 never leaves long-output mode.
+4. Verdict: MIXED.
+Reading: no arm shows general forgetting. The probe is flat or up in every cell, even 2e-4 at epoch 10. The harness drop appears only once
+the model has switched to the short human-solution style (median output under about 700 tokens). That switch depends on LR x steps: 2e-4 by
+epoch 3, 5e-5 by epoch 10, and 1e-5 never within 160 steps. So the drop is a dose-dependent style or format capture on the Putnam prompt, not
+lost capability, and not a "learning rate too big" artifact: at 1e-5 nothing changes at all, including no memorization. One cell, 5e-5 at
+epoch 3, shows a small harness originals-only gain: +6.3 [0.3, 12.7], gap +9.0 [1.3, 17.0]. It is one of 18 tested cells and was not a
+preregistered hypothesis, so treat it as exploratory.
+
+**A10 interim (commit 3ef06a6, before any score).** Eric's exact pipeline, pinned. The prompts are byte-identical to the ones Eric logged
+(100/100). Merged fp16 models, 3 seeds; P uses all 5 variation sets. Full table: `expt_v1/results/a10/ANALYSIS_A10.md`. Rows so far, O / V (P):
+base 7B 14.7 / 13.3, L converged 11.3 / 12.5, M converged 15.0 / 10.7, no-op 13.3 / 13.6, 2e-4 e1 13.3 / 12.9, 2e-4 e3 15.3 / 11.3.
+R2 (the conclusion in Eric's pipeline) is NOT SUPPORTED for every checkpoint so far.
+R4 (harness version): pre-fix (157ba840) vs post-fix (4137e44) task code gives IDENTICAL outputs and scores, a difference of exactly 0.0 on
+every cell. The version change does not explain any of the gap. R5 (0-shot raw vs 4-shot) is the live format effect. The 14B, ck800, L epoch
+sweep and remaining A09 rows are still running (GPUs 3 to 7).
+
+**Harness diff, pre-fix vs post-fix (from code and confirmed empirically).** Prompt text, few-shot items, doc_to_text, stop sequence, last-\boxed
+extraction, fallback regex (only a trailing comma was reformatted) and is_equiv are unchanged. What changed: the data source moved from local
+JSON to the HF dataset ICML-2025-522, and the variation set went from random 1..5 per run to fixed set 1. Brando's harness commits (Nov 26 to
+Dec 5 2024, incl. "fixed the random comma") predate 157ba840. We found no Rylan-authored commit in any clone reachable from the box.
+
+**Git archaeology.** 41ab6b4 (Mar 30 2025) exists. It holds the round-1 recipe: 7B LoRA r8, LR 2e-4, 10 epochs, batch 8, linear schedule,
+`Question:` prompt, pad=eos so EOS is masked. 0a376c1 (Mar 31) is the ADDITIONAL_TUNING script: it saves `lora_finetuned_ADDITIONAL_TUNING_*`
+and merges to `merged_ADDITIONAL_TUNING_*`, with LR 2e-4, cosine_with_restarts, warmup 50, effective batch 32, 10 epochs and a `Problem:`
+prompt. As committed, though, it names the 14B model and has the "continue from saved LoRA" block commented out, so it does not pin the 7B
+second round. No `merged_FINAL_FT`, no weights and no logs exist anywhere. A two-round rebuild (41ab6b4, then 0a376c1 on the same adapter) is
+possible as a new amendment (A11, not run).
+
 ## Final verdict, SNAP runs (12-04-2026, as of ~22:40 PT; Grok Bot for Brando)
 
 This section replaces the older "Objective B: no 7B number" text further down, which predates the GPU runs. All runs use 100

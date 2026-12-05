@@ -7,6 +7,9 @@ def load():
     R = {}
     for fn in sorted(glob.glob(f"{D}/*__*.jsonl.gz")):
         name, arm = os.path.basename(fn)[:-9].split("__")
+        try:
+            if json.load(open(f"{D}/{name}__summary.json"))["arms"].get(arm) != "done": continue
+        except Exception: continue
         rows = [json.loads(l) for l in gzip.open(fn, "rt")]
         if not rows: continue
         org = {}; var = {}; fin = []; nt = []
