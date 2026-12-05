@@ -4,6 +4,8 @@
 
 **TLDR:** Eric Chen said the 23%→80% and 12%→33% figures came from a LoRA full-text next-token run of DeepSeek-R1-Distill-Qwen-7B, and he called the rebuttal's "full-parameter" line a typo. The March 30 script matches that loss. The checkpoint was not found, and the re-run is blocked on a GPU.
 
+**Paper:** [`paper/main.pdf`](paper/main.pdf) (LaTeX source [`paper/main.tex`](paper/main.tex)). An ICML-style write-up of the protocol, every prompt (summary and exact text), the paired two-level bootstrap results, the 4-shot diagnosis, and the open items. Cite the original paper as Gulati et al. (ICML 2025, PMLR 267:20723–20747; arXiv:2508.08292), Sec 3.4.
+
 ## Goal and decision
 
 The uncertainty that matters for the December 10, 2026 defense is whether the Section 3.4 slide rests on a recovered run. The cheapest decisive evidence was the rebuttal document and the training-script history, not a new 7B training job. Finding the written configuration without a log means the slide goes to backup. A later GPU run of candidate A answers whether the gap appears again. It does not identify the 2025 checkpoint.
@@ -17,6 +19,7 @@ The uncertainty that matters for the December 10, 2026 defense is whether the Se
 ├── results.md
 ├── CKPT_ft_recovery.md
 ├── RESULTS_sec34_ft_recovery.md
+├── paper/                 (ICML-style write-up: main.tex, main.pdf, refs.bib, scripts/)
 └── expt_v1/
     ├── cc.md
     ├── requirements-gpu.txt
