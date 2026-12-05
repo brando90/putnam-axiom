@@ -123,13 +123,13 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 
 ## Appendix: Reproduction of the Sec 3.4 fine-tuning result (Dec 2026)
 
-**Current verdict (PARTLY, A10 final, 2026-12-05, 1:30 PM PT).**
+**Current verdict (PARTLY, A10 final + A12 analyzed, 2026-12-05, 2:05 PM PT).**
 - We withdraw the earlier wording that fine-tuning inflates originals in every prompt and model size. That is not true of the 4-shot harness, and it is not true of 7B in Eric's pipeline.
-- In the training-format prompt, 7B gains +40.7 points and 14B +45.3; variations do not inflate.
-- In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B only, with a much smaller inflation: +15.7 [+7.3, +24.0] (CI resamples problems and eval seeds) while variations do not inflate. 7B shows no effect there. Eric's recovered checkpoint, a 14B LoRA compared with base 14B, gains +5.0 [−2.3, +12.3] over base 14B (CI includes 0).
+- In the training-format prompt, with 5 eval seeds and per-request seeds, 7B L gains +39.6 [+31.6, +47.8] and 14B L +43.8 [+35.0, +52.4]; ck800 originals 75.4, +61.8 [+53.6, +69.8]. Variations do not inflate. This inflation requires the instruction prefix: without it the gain collapses (14B L +2.6 [−4.0, +9.2]).
+- In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B only. Five-seed confirmation: 14B L +13.4 [+5.6, +21.4] (variation set 1); the A10 3-seed, five-set figure was +15.7 [+7.3, +24.0]. Variations do not inflate. 7B shows no effect (+0.8 [−5.6, +7.2]). Eric's recovered 14B checkpoint, compared with base 14B, gains +4.8 [−2.2, +11.8] in this 5-seed P run (CI includes 0).
 - In the 4-shot harness the 14B gain is reversed: 14B L 13.7 vs base 14B 23.7, −10.0 [−16.0, −4.3]; ck800 −11.3 [−17.3, −5.7]. Variations also fall.
 - The published 80 / 33 could not be reproduced.
-- Pending: the prompt ablation (A12, running), the 5-seed per-request-seed rerun (A14), and the learning-rate grid (A13, queued after G1 passed).
+- Pending: A11 training-template vs base, and the learning-rate grid (A13, queued after G1 passed).
 
 **On Eric's original runs.** We trust Eric's original runs and treat his recovered April 2025 evaluation as the authoritative original pipeline. Not matching 80 / 33 does not reflect doubt about his work. The gap is best explained by (not proven to be) three things: the final checkpoint is gone, the second-round training settings can't be recovered, and single runs are noisy (Eric measured up to 9 points of run-to-run variation).
 

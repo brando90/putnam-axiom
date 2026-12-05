@@ -1,24 +1,26 @@
 # Reproduction status of Putnam-AXIOM Sec 3.4 (fine-tuning on originals)
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/REPRODUCTION.md>
-**Last updated:** 2026-12-05, 1:30 PM PT (Grok Bot for Brando Miranda). This is a living document, updated as runs land.
+**Last updated:** 2026-12-05, 2:05 PM PT (Grok Bot for Brando Miranda). This is a living document, updated as runs land.
 
 ## Verdict
 
-**PARTLY (2026-12-05, 1:30 PM PT; A10 final).**
+**PARTLY (2026-12-05, 2:05 PM PT; A10 final, A12 analyzed).**
 
 **Change to the earlier wording:** we withdraw the claim that fine-tuning "inflates originals, while variations do not inflate, in every prompt and model size tested." That is not true of the 4-shot harness, and it is not true of 7B in Eric's pipeline.
 
 - How the result looks depends strongly on the prompt and on model size:
-  - **Training template** (the fine-tuning text): 7B +40.7, 14B +45.3. Eric's recovered checkpoint ck800 scores 76 on originals. Variations do not inflate. These training-template numbers still come from evals that shared one sampling seed across prompts; a per-request-seed rerun is pending (A12 / A14).
+  - **Training template** (the fine-tuning text), now with per-request seeds and 5 eval seeds ([A12](https://github.com/brando90/putnam-axiom/blob/56e0f93/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A12_A14_analysis.md)): 7B L +39.6 [+31.6, +47.8] (was +40.7 under a shared seed); 14B L +43.8 [+35.0, +52.4] (was +45.3); ck800 +61.8 [+53.6, +69.8], originals 75.4 (was 76.3). Variations do not inflate. Old-vs-new seeding does not change the qualitative claim.
   - **Eric's recovered 0-shot pipeline (arm P), A10 final, 3 eval seeds, per-request seeds.** CIs that resample problems AND eval seeds ([two-level table](https://github.com/brando90/putnam-axiom/blob/e14e502/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_two_level_CIs_05Dec2026.md); full A10 table [A10_final](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md)): **14B L +15.7 [+7.3, +24.0]** on originals, variations +0.7 [−4.0, +5.1]; originals-minus-variations gap +15.0 [+7.2, +23.1]. **7B L shows no effect:** −3.3 [−11.0, +4.0]. 7B M +0.3 [−7.3, +8.0]. No 7B epoch (e1–e10 or the stop-rule checkpoint) and no A09 learning rate is R2-supported in P. Eric's recovered **14B** checkpoint ck800 ([base model evidence](https://github.com/brando90/putnam-axiom/blob/ae4759f/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/CK800_BASE_MODEL_EVIDENCE.md)) is compared with **base 14B (9.3)**: 14.3 vs 9.3, +5.0 [−2.3, +12.3] (CI includes 0), far from the published 80.
   - **4-shot harness (A10 Hpre/Hpost, now complete; Hpre and Hpost are output-identical):** fine-tuning *hurts* originals versus the matched base. 14B L 13.7 vs 23.7, **−10.0 [−16.0, −4.3]**; ck800 12.3 vs 23.7, **−11.3 [−17.3, −5.7]**; 7B L 8.0 vs 17.7, **−9.7 [−15.0, −4.7]**; 7B M 12.7 vs 17.7, **−5.0 [−10.0, −0.0]**. Variations also fall; they do not inflate. ([Hpost/Hpre table](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md)).
-- **In Eric's pipeline the conclusion holds for 14B, and only for 14B.** 7B shows no effect in P. In the 4-shot harness the 14B gain is reversed.
+- **A12 prompt-prefix ablation (5 eval seeds, per-request seeds, variation set 1; two-level CIs):** the large training-template inflation requires the instruction prefix (R1 prefix-breaks-recall: YES, for 7B L, 14B L, and ck800). Without that prefix the gain collapses: 14B L train_noprefix +2.6 [−4.0, +9.2], p_noprefix +3.6 [−3.2, +10.2]; 7B L +4.4 and +4.8 (both CIs include or touch 0); ck800 +0.2 and +1.6. In Eric's P prompt itself (prefix present, different spacing), 14B L is +13.4 [+5.6, +21.4], confirming the A10 3-seed result (+15.7 [+7.3, +24.0] on five variation sets). 7B L in P is +0.8 [−5.6, +7.2] (no effect). ck800 in P is +4.8 [−2.2, +11.8] (CI includes 0). Variations do not inflate in any of the four formats. ([A12 table](https://github.com/brando90/putnam-axiom/blob/56e0f93/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A12_A14_analysis.md)).
+- **In Eric's pipeline the conclusion holds for 14B, and only for 14B.** 7B shows no effect in P. In the 4-shot harness the 14B gain is reversed. The training-template inflation is real but cue-dependent: it shrinks once the instruction prefix is removed.
+
 - ck800 is a **14B** LoRA: its `adapter_config.json` names `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`, and the adapter has 48 layers with q_proj input width 5120, matching 14B (7B has 28 layers, hidden size 3584). It is always compared with base 14B.
 - The published 80/33 is unreproducible and unrecoverable.
 - **Pending:**
-  - The training-template numbers come from evals that shared one sampling seed across prompts. A rerun with per-request seeds is pending (A14 / A12). The P numbers already used per-request seeds. The P CIs shown use only 3 eval seeds, so the seed part of the interval is coarse; A12 adds 5-seed cells.
-  - The prompt-prefix ablation (A12) is running. The wide learning-rate grid (A13) is queued (G1 passed; hold released 1:10 PM PT).
+  - A11 training-template vs base (evalT_base still running). A11 P / Hpre / Hpost are done: the two-round 7B rebuild does not reproduce 80/33 and is not R2-supported in P (r1 +1.3 [−3.7, +6.3], r2 −1.0 [−6.7, +4.7]; [A11 analysis](https://github.com/brando90/putnam-axiom/blob/56e0f93/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A11_analysis.md)).
+  - The wide learning-rate grid (A13) is queued behind the 5-seed reruns (G1 passed; hold released 1:10 PM PT).
 - **Confirmed:** in the training-template prompt, fine-tuning to the stop rule on the 522 originals inflates originals while variations do not inflate (about 10), at 7B, 14B, and in Eric's recovered 14B checkpoint. Variations expose the memorization. This is the paper's qualitative claim.
 - **P pipeline (A10 final):** numbers above, from clean atomic reruns. The first P numbers, withdrawn at 10:48 AM PT after file truncation ([62f83da](https://github.com/brando90/putnam-axiom/commit/62f83da)), are not used anywhere. Full table: [A10_final_05Dec2026.md](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md).
 - **Not reproduced:** the published 7B numbers 23 to 80 (originals) and 12 to 33 (variations). The 80/33 checkpoint and its second-round training settings are **unrecoverable**: Eric says the folder was emptied around Aug 2025 ([primary source](docs/provenance/eric_discord_2026-12.md)).
@@ -363,6 +365,22 @@ CIs come from a paired bootstrap over the 100 problems (10,000 draws, seed 0), a
 
 Hpre equals Hpost on originals (R4, difference 0.0). Training-template 14B numbers are unchanged: +45.3 for 14B L, ck800 76 on originals (shared-seed evals, rerun pending).
 
+### 4c. A12 five-seed per-request-seed confirmation and prefix ablation
+
+Full table: [A12_A14_analysis.md](https://github.com/brando90/putnam-axiom/blob/56e0f93/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A12_A14_analysis.md). Always-\boxed{0} baseline: originals 9, variation set 1 10.
+
+| format | model | originals gain [95% CI, problems+seeds] | variations gain | note |
+|---|---|---|---|---|
+| training template | 7B L | +39.6 [+31.6, +47.8] | −2.8 [−8.4, +2.4] | confirms shared-seed +40.7 |
+| training template | 14B L | +43.8 [+35.0, +52.4] | −1.2 [−7.8, +5.4] | confirms shared-seed +45.3 |
+| training template | ck800 | +61.8 [+53.6, +69.8] | −0.4 [−7.6, +6.4] | originals 75.4, was 76.3 |
+| Eric's pipeline P | 14B L | +13.4 [+5.6, +21.4] | +1.2 [−4.4, +6.6] | confirms A10 +15.7 (3 seeds, 5 var sets) |
+| Eric's pipeline P | 7B L | +0.8 [−5.6, +7.2] | −0.2 [−5.4, +5.2] | no effect, confirms A10 |
+| Eric's pipeline P | ck800 | +4.8 [−2.2, +11.8] | −1.8 [−7.2, +3.6] | CI includes 0, confirms A10 |
+| training template without prefix | 14B L | +2.6 [−4.0, +9.2] | +1.4 [−3.4, +6.0] | prefix is load-bearing (R1 YES) |
+| P without prefix | 14B L | +3.6 [−3.2, +10.2] | +4.2 [−1.0, +9.6] | same |
+
+
 
 ### 5. Why the format changes the result
 
@@ -432,7 +450,7 @@ problems, the short official solutions under the same recipe, and the official s
 5 eval seeds; decisions on 4-shot originals exclude the three 1965 problems inside the demonstrations. Running on skampere2 GPU 5; results
 will land in `expt_v1/results/a15/`. Status: pending.
 
-## Status / pending (2026-12-05, 1:30 PM PT)
+## Status / pending (2026-12-05, 2:05 PM PT)
 
 - **A10** (Eric's pinned pipeline on merged models, plus pre/post-fix harness arms): running on skampere1 GPUs 3 to 7.
   - P cells are being rescored cleanly (atomic writes) after the truncation incident. Interim P numbers are withdrawn.
@@ -442,7 +460,7 @@ will land in `expt_v1/results/a15/`. Status: pending.
 - **A12** (prompt-prefix ablation; [prereg 13bd4a7](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_12_prompt_prefix_ablation_05Dec2026.md)):
   - Models: 7B L, 14B L and ck800, plus the bases.
   - Prompts: training template, Eric's P prompt, P without the instruction prefix, and training template without the prefix. "Training template plus prefix" is the training template itself.
-  - A10 is final (all P / Hpre / Hpost cells complete; last cell 12:59 PT). A12 started 12:51 PT and is still running (eric_train and most p_raw cells done; p_noprefix and train_noprefix were still queued at 1:21 PT). Analysis (`a12_analyze.py`) waits until all 20 cells finish.
+  - A10 is final (all P / Hpre / Hpost cells complete; last cell 12:59 PT). A12 all 20 cells finished at 1:55 PM PT. Analysis: [A12_A14_analysis.md](https://github.com/brando90/putnam-axiom/blob/56e0f93/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A12_A14_analysis.md).
 - **A13** (wide LR grid; [prereg 13bd4a7](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_13_wide_lr_grid_pa_curves_05Dec2026.md)):
   - Setup: 7B L, LR 1e-6 to 1e-3, trained to convergence or divergence.
   - Data: a seeded 10% PA validation slice (52 originals, never an eval problem). Train and val loss are logged each epoch.
