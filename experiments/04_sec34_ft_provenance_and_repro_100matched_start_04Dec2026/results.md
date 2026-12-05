@@ -14,8 +14,9 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 | Recovered 14B LoRA, paper prompt | DONE | Checkpoint 800: 11.3% [6.7, 16.3] originals, 12.7% [7.7, 18.3] variations. Down from the 14B base. Not 80/33. |
 | Same checkpoint, training prompt | DONE | Checkpoint 800: 76.3% [69.7, 82.3] originals (seeds 75, 77, 77), 10.3% [6.3, 15.0] variations (seeds 11, 9, 11). 80 is inside the original interval. 33 is not inside the variation interval. `ANALYSIS_E14T.json`. |
 | 7B base, no fine-tune | DONE | Seeds 25/21/19 originals and 13/24/15 variations (means 21.7 and 17.3). Published table is 23 and 12. |
-| 7B LoRA train to convergence | PENDING | Not in this commit. |
+| 7B LoRA, early epochs | PARTIAL | Full-text epochs 1–2 and prompt-masked epochs 1–6 stay near 9–16% in both prompts. Not 80/33. Sweep continues. `ANALYSIS_SWEEP_partial_*.json`. |
+| 14B checkpoint, variation snapshots 2–5 | DONE for the fine-tune | Training prompt: originals stay about 75–77%, variations about 9–12% on every snapshot. No snapshot reaches 33. Bases for snapshots 2–5 are incomplete. |
 
 Published counts, not re-measured: originals 23/100 before and 80/100 after; variations 12/100 before and 33/100 after. Gap = (80−23)−(33−12) = 36 percentage points. No interval: the per-item file was not recovered. Thinking effort for the 2025 model: unknown (no effort field in the scripts, the paper, or the rebuttal). Thinking effort for this audit: max, recorded model `claude-opus-5-5-max`.
 
-**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] In Eric's training prompt the recovered 14B LoRA scores 76% on the originals and 10% on the variations; under the paper prompt it scores 11% and 13%. It matches the 80 only in the training format, not the 33, and the slide stays in backup.
+**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] The recovered 14B checkpoint stays near 76% on originals and 9–12% on every variation snapshot in the training prompt, while a new 7B LoRA is still near 10–16% after a few epochs, so neither is the published 80/33 and the slide stays in backup.
