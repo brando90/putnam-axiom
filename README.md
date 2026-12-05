@@ -123,10 +123,11 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 
 ## Appendix: Reproduction of the Sec 3.4 fine-tuning result (Dec 2026)
 
-**Current verdict (CONDITIONAL, as of 2026-12-05 11:00 AM PT; pending the clean rescore in Eric's recovered pipeline).**
-- Fine-tuning on the original problems inflates accuracy on originals while variations do not inflate. In the training-format prompt, 7B goes +40.7 points and 14B +45.3 points; Eric's recovered checkpoint scores 76 on originals. That supports the paper's contamination conclusion.
-- Whether the same inflation shows up in Eric's 0-shot evaluation pipeline is being re-scored now.
-- The published 80 / 33 numbers could not be reproduced exactly.
+**Current verdict (PARTLY, interim, 2026-12-05 12:15 PM PT).**
+- Fine-tuning on the original problems inflates accuracy on originals, while variations do not inflate. In the training-format prompt, 7B gains +40.7 points and 14B +45.3.
+- In Eric's recovered April 2025 evaluation pipeline the inflation is much smaller: 14B +15.7 [+9.0, +22.7], with no detectable gain at 7B and none for Eric's recovered checkpoint (ck800 +5.0 [-1.0, +11.0]).
+- The published 80 / 33 could not be reproduced.
+- Pending: the eval-seeding rerun (A14), the prompt ablation (A12) and the learning-rate grid (A13).
 
 **On Eric's original runs.** We trust Eric's original runs and treat his recovered April 2025 evaluation as the authoritative original pipeline. Not matching 80 / 33 does not reflect doubt about his work. The gap is best explained by (not proven to be) three things: the final checkpoint is gone, the second-round training settings can't be recovered, and single runs are noisy (Eric measured up to 9 points of run-to-run variation).
 

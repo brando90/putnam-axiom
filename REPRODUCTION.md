@@ -5,7 +5,15 @@
 
 ## Verdict
 
-**PARTLY:** at reasonable settings trained to the stop rule (LR 2e-4), fine-tuning on originals inflates originals (7B +40.7, 14B +45.3, Eric ck800 76) while variations do not inflate in every prompt and size; but in our models the inflation appears only in the training-template prompt (none in Eric's recovered 0-shot pipeline — **pending clean rescore**, see below), and the published 80/33 is unreproducible and unrecoverable.
+**PARTLY (2026-12-05, 12:15 PM PT; interim).**
+- Fine-tuning on the originals to the stop rule inflates originals, while variations do not inflate, in every prompt and model size tested so far.
+- How large the inflation is depends strongly on the prompt:
+  - **Training template** (the fine-tuning text): 7B +40.7, 14B +45.3. Eric's recovered checkpoint ck800 scores 76 on originals.
+  - **Eric's recovered 0-shot pipeline** ([P numbers](https://github.com/brando90/putnam-axiom/blob/7a50ee9/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_pairs_interim_05Dec2026.md)): 14B L +15.7 [+9.0, +22.7] on originals, with variations +0.7 [-3.6, +4.6]. 7B L shows no inflation: -3.3 [-9.0, +2.3]. Eric's own ck800 is +5.0 [-1.0, +11.0] over base 14B, at 14.3% on originals, far from the published 80.
+- The published 80/33 is unreproducible and unrecoverable.
+- **Pending:**
+  - The training-template numbers come from evals that shared one sampling seed across prompts. A rerun with per-request seeds is pending (A14). The P numbers already used per-request seeds.
+  - The prompt-prefix ablation (A12) and the wide learning-rate grid (A13).
 
 - **Confirmed:** in the training-template prompt, fine-tuning to the stop rule on the 522 originals inflates originals while variations do not inflate (about 10), at 7B, 14B, and in Eric's recovered 14B checkpoint. Variations expose the memorization. This is the paper's qualitative claim.
 - **Pending (P pipeline):** whether any of this inflation shows in Eric's exact recovered Apr 2025 eval pipeline (0-shot raw prompt, merged model). The first P-pipeline numbers were **withdrawn on 2026-12-05 10:48 PT** because some result files were truncated while being written ([commit 62f83da](https://github.com/brando90/putnam-axiom/commit/62f83da)). Clean, atomic reruns are in progress. No P numbers are quoted here until they finish.
@@ -27,7 +35,7 @@ All of our runs use 100 originals and their matched variations (Putnam-AXIOM_Var
 | Eric ck800: 14.0 to 76.3 (+62.3 [54.7, 69.7]); variations 8.7 to 10.3 | Eric's recovered 14B LoRA, step 800 | training template | same | same |
 | 7B L (stop rule) under the 4-shot harness: 21.7 to 11.0 / 17.3 to 10.0 | our 7B L | paper's 4-shot harness prompt | same | same |
 | ck800 under the 4-shot harness: 26.0 to 10.3 / 22.3 to 11.0 | Eric ck800 | exact lm-eval fork render (A07) | same | same |
-| Any model under Eric's 0-shot pipeline (arm P) | all | 0-shot raw | A10 pinned copy (vLLM 0.6.6.post1, lm-eval 0.4.8, merged fp16) | **pending clean rescore** ([prereg A10](https://github.com/brando90/putnam-axiom/blob/3ef06a6/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_10_eric_pinned_pipeline_harness_diff_05Dec2026.md)) |
+| Any model under Eric's 0-shot pipeline (arm P) | all | 0-shot raw | A10 pinned copy (vLLM 0.6.6.post1, lm-eval 0.4.8, merged fp16) | [clean rescore, interim](https://github.com/brando90/putnam-axiom/blob/7a50ee9/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_pairs_interim_05Dec2026.md): base 7B 14.7 / 13.3, 7B L 11.3 / 12.5, base 14B 9.3 / 8.7, 14B L 25.0 / 9.3, ck800 14.3 / 8.8 (originals / variations) ([prereg A10](https://github.com/brando90/putnam-axiom/blob/3ef06a6/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_10_eric_pinned_pipeline_harness_diff_05Dec2026.md)) |
 
 Every evaluation was preregistered (amendments 01 to 13) and committed before scoring. No checkpoint was ever picked by test score.
 
@@ -327,14 +335,14 @@ x A(x) = \sum_{n=0}^\infty a_{n+1} x^{n+1} = \frac{1}{k+1} \left( \frac{1}{1-x} 
 
 ````
 
-**Eric's pipeline P, base and FT: pending.** The interim P files were withdrawn after a file-truncation incident. Real P outputs will be added from the clean rescore (A10 `-rs` files).
+**Eric's pipeline P, base and FT.** The clean rescore has landed (`results/a10/{base7B-rs,L-conv-rs}__P.jsonl.gz`): 7B L shows no originals gain in P (-3.3 [-9.0, +2.3]). Real P outputs for this problem will be added in the next update.
 
 ### 4. Scores, base vs FT, by format (7B; 100 originals and 100 variations; 3 seeds)
 
 | format | originals base -> FT | originals change [95% CI] | variations base -> FT | variations change [95% CI] | median tokens base -> FT | capped base -> FT | source |
 |---|---|---|---|---|---|---|---|
 | training template | 15.7 -> 56.3 | **+40.7 [+32.0, +49.0]** | 12.3 -> 10.3 | -2.0 [-6.7, +2.7] | 2048 -> 713 | 74% -> 4% | `snap_eval_04Dec2026/{baseT,LC-convT}_*`, var set 1 |
-| Eric's pipeline P | pending | pending | pending | pending | pending | pending | A10 rescore |
+| Eric's pipeline P | 14.7 -> 11.3 | -3.3 [-9.0, +2.3] | 13.3 -> 12.5 | -0.9 [-4.9, +3.3] | 2048 -> 741 | 74% -> 4% | [`results/a10/{base7B-rs,L-conv-rs}__P.jsonl.gz`](https://github.com/brando90/putnam-axiom/blob/7a50ee9/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_pairs_interim_05Dec2026.md), var sets 1-5, per-request seeds |
 | 4-shot harness (reconstruction) | 21.7 -> 11.0 | -10.7 [-16.3, -5.0] | 17.3 -> 10.0 | -7.3 [-13.3, -1.7] | 2048 -> 366 | 52% -> 2% | `snap_eval_04Dec2026/{base,LC-conv}_*`, var set 1 |
 | 4-shot harness (lm-eval, Hpre) | 17.7 -> 8.0 | -9.7 [-15.0, -4.7] | 16.5 -> 9.9 | -6.6 [-10.5, -3.0] | | | `results/a10/{base7B,L-conv}__Hpre.jsonl.gz`, var sets 1-5 |
 
