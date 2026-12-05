@@ -95,11 +95,294 @@ python $X/scripts/analyze_a10.py $X/results/a10 ANALYSIS_A10
 
 ## Eval prompt formats and why they matter
 
-_Being written (2026-12-05 11:00 AM PT): the exact prompt bytes for each format, real raw outputs, base vs FT scores per format, and likely examiner questions._
+_Written for a thesis examiner. Status 2026-12-05 11:20 AM PT. Numbers marked "pending" are being re-scored._
+
+The same fine-tuned model can look strongly contaminated or not at all depending on how the question is put to it. Three prompt formats are in play:
+- **Training template**: the exact text the model was fine-tuned on, minus the solution.
+- **Eric's 0-shot pipeline (P)**: the April 2025 evaluation recovered by Eric. It is byte-identical to what the Jan 2025 harness, commit `157ba840`, builds.
+- **4-shot harness**: the lm-eval task in this repo, with 4 worked examples.
+
+All examples below use one real original, **Putnam 2020 A2** (gold answer `4^k`). The bytes are printed by the prompt builders themselves:
+- [`eval_run_snap.py`](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/scripts/eval_run_snap.py): `eric_train_prompt`, `p_raw_prompt`.
+- [`eval_generate.py`](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/scripts/eval_generate.py): `build_prompt`, the 4-shot prompt.
+- [`train_sft.py`](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/scripts/train_sft.py): `prompt`, the training text.
+
+### 1. What the model was trained on (one training row, exact bytes)
+
+The instruction line ends in a space before its newline, and there are three newlines before `Problem:`. Loss was on the full text, and the model never saw an end-of-sequence token after the solution.
+
+````text
+Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \boxed{answer}. Give your answer in the format: 
+Final Answer: The final answer is $\boxed{answer}$.
+
+
+Problem: Let $k$ be a nonnegative integer. Evaluate \[ \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}. \]
+Solution: Let $S_k$ denote the given sum. Then, with the convention that ${n\choose{-1}} = 0$ for any $n\geq 0$, we have for $k\geq 1$, \begin{align*} S_k &= \sum_{j=0}^k 2^{k-j} \left[ {{k-1+j}\choose {j}} + {{k-1+j}\choose {j-1}} \right] \\ &= 2\sum_{j=0}^{k-1} 2^{k-1-j} {{k-1+j}\choose j}+{{2k-1}\choose k} + \sum_{j=1}^k 2^{k-j}{{k-1+j}\choose{j-1}} \\ &= 2S_{k-1} + {{2k-1}\choose{k}} + \sum_{j=0}^{k-1} 2^{k-j-1}{{k+j}\choose j} \\ &= 2S_{k-1}+S_k/2 \end{align*} and so $S_k = 4S_{k-1}$. Since $S_0 = 1$, it follows that $S_k = 4^k$ for all $k$. The answer is $\boxed{4^k}$.
+
+````
+
+### 2. The three evaluation prompts (exact bytes)
+
+**(a) Training template.** The training row cut at `Solution:`. Stops: `"\nProblem:"`, `"Given a mathematics question"`. Max 2048 new tokens.
+
+````text
+Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \boxed{answer}. Give your answer in the format: 
+Final Answer: The final answer is $\boxed{answer}$.
+
+
+Problem: Let $k$ be a nonnegative integer. Evaluate \[ \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}. \]
+Solution:
+````
+
+**(b) Eric's 0-shot pipeline P.** The same instruction, but with no newline before `Problem:`, a newline after it, and a blank line before `Solution:`. Stop: `"Problem:\n"`. Max 2048 new tokens. Checked against Eric's 100 logged prompts: identical.
+
+````text
+Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \boxed{answer}. Give your answer in the format: 
+Final Answer: The final answer is $\boxed{answer}$.Problem:
+Let $k$ be a nonnegative integer. Evaluate \[ \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}. \]
+
+Solution:
+````
+
+**(c) 4-shot harness.** A different instruction ending ("I hope it is correct. Here are some examples:"), then four worked solutions that each start "Let's think step by step." Stop: `"Problem:\n"`. Max 2048 new tokens.
+
+<details><summary>Full 4-shot prompt (4,024 characters)</summary>
+
+````text
+Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \boxed{answer}. Give your answer in the format: 
+Final Answer: The final answer is $\boxed{answer}$. I hope it is correct. Here are some examples:
+
+Problem:
+Let $ABC$ be a triangle with angle $A < \angle C < 90^\circ < \angle B$. Consider the bisectors of the external angles at $A$ and $B$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $AB$. Compute the angle $A$.
+
+Solution:
+Let's think step by step. Suppose the bisector of the exterior angle at $A$ intersects line $BC$ at $X$ and the bisector of the exterior angle at $B$ meets the line $AC$ at $Y$. The assumption that $C$ is between $B$ and $X$ contradicts the fact that $\angle B > \angle C$, so we may assume that $B$ is between $X$ and $C$. Similarly, we conclude that $C$ is between $A$ and $Y$ because $\angle A < \angle C$.
+
+If $Z$ is a point on line $AB$ with $B$ between $A$ and $Z$, we have from triangle $ABY$ that $\angle ZBY = 2A$. Hence, $\angle BXA = \angle ABX = \angle ZBC = 2 \angle ZBY = 4A$, and the angle sum of triangle $ABX$ is $90^\circ - \frac{1}{2}A + 8A$. Thus, $A = \boxed{12}^\circ$.
+
+Problem:
+Given any positive integer $n$ find the value of \n\[ \sum_{r=0}^{\lfloor (n-1)/2 \rfloor} \left\{\frac{n - 2r}{n}\binom{n}{r}\right\}^2, \]\n where $\lfloor x \rfloor$ means the greatest integer not exceeding $x$, and $\binom{n}{r}$ is the binomial coefficient "$n$ choose $r$," with the convention $\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.
+
+Solution:
+Let's think step by step. Substituting $s=n-r$ in the given summation reveals that twice this sum is equal to:
+\[
+\sum_{r=0}^n \left(\frac{n-2r}{n} \binom{n}{r}\right)^2 = \sum \left(1 - 2\frac{r}{n}\right)^2 \binom{n}{r}^2 = \sum \binom{n}{r}^2 - 4\sum \frac{r}{n} \binom{n}{r}^2 + 4\sum \left(\frac{r}{n}\right)^2 \binom{n}{r}^2.
+\]
+\[
+= \binom{2n}{n} - 4 \sum_{r=1}^n \binom{n-1}{r-1} \binom{n}{r} + 4 \sum_{r=1}^n \binom{n-1}{r-1}^2.
+\]
+\[
+= \binom{2n}{n} - 4\binom{2n-1}{n-1} + 4\binom{2n-2}{n-1}.
+\]
+\[
+= \frac{2n(2n-1)}{n^2} - \frac{4(n-1)}{n}\binom{2n-2}{n-1} = \boxed{\frac{1}{n}\binom{2n-2}{n-1}}.\n\]
+
+Problem:
+Find the sum of all sides of all the right-angled triangles whose sides are integers while the area is numerically equal to twice the perimeter.
+
+Solution:
+Let's think step by step. All Pythagorean triples can be obtained from $x = \lambda(p^2 - q^2)$, $y = 2\lambda pq$, $z = \lambda(p^2 + q^2)$ where $0 < q < p$, $(p, q) = 1$ and $p \not\equiv q \pmod{2}$, $\lambda$ being any natural number.
+
+The problem requires that $\frac{1}{2}xy = 2(x+y+z)$. This condition can be written as $\lambda^2(p^2-q^2)(pq) = 2\lambda(p^2-q^2+2pq+p^2+q^2)$ or simply $\lambda(p-q)q = 4$. Since $p-q$ is odd it follows that $p-q = 1$ and the only possibilities for $q$ are $1, 2, 4$.
+
+- If $q = 1$, $p = 2$, $\lambda = 4$, $x = 12$, $y = 16$, $z = 20$.
+- If $q = 2$, $p = 3$, $\lambda = 2$, $x = 10$, $y = 24$, $z = 26$.
+- If $q = 4$, $p = 5$, $\lambda = 1$, $x = 9$, $y = 40$, $z = 41$. This gives us the final answer as $12+16+20+10+24+26+9+40+41 = \boxed{198}$.
+
+Problem:
+Evaluate 
+\[
+\lim_{n \to \infty} \int_0^1 \int_0^1 \cdots \int_0^1 \cos^2 \left(\frac{\pi}{2n}(x_1 + x_2 + \cdots + x_n)\right) dx_1 dx_2 \cdots dx_n.
+\]
+
+Solution:
+Let's think step by step. The change of variables $x_k \to 1 - x_k$ yields
+\[
+\int_0^1 \int_0^1 \cdots \int_0^1 \cos^2 \left(\frac{\pi}{2n}(x_1 + x_2 + \cdots + x_n)\right) dx_1 dx_2 \cdots dx_n \\
+= \int_0^1 \int_0^1 \cdots \int_0^1 \sin^2 \left(\frac{\pi}{2n}(x_1 + x_2 + \cdots + x_n)\right) dx_1 dx_2 \cdots dx_n.
+\]
+Each of these expressions, being equal to half their sum, must equal $\frac{1}{2}$. The limit is also $\boxed{\frac{1}{2}}$.
+
+Problem:
+Let $k$ be a nonnegative integer. Evaluate \[ \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}. \]
+
+Solution:
+````
+
+</details>
+
+This is the reconstruction used by our `harness` cells. The A10 `Hpre`/`Hpost` arms render the prompt through lm-eval itself. Pre-fix and post-fix render byte-identically and score identically (see [Pre-fix vs post-fix](#pre-fix-vs-post-fix-lm-eval-harness)).
+
+### 3. Real raw outputs on this problem (seed 0, T 0.9; long outputs cut at a marked ellipsis)
+
+Base = DeepSeek-R1-Distill-Qwen-7B. FT = our converged 7B LoRA "L" (LR 2e-4, full-text loss, 49 epochs). Source: `results/snap_eval_04Dec2026/{baseT,LC-convT,base,LC-conv}_seed0.jsonl` on PR #8. Extracted answer = contents of the last `\boxed{}`, the grader's rule.
+
+**Training template, base.** Hits the 2048-token cap, no `\boxed{}`, wrong:
+````text
+ We need to evaluate the sum:
+
+\[ S = \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}. \]
+
+We can use generating functions to find a closed-form expression for S. Consider the generating function for the binomial coefficients:
+
+\[ G(x) = \sum_{j=0}^\infty \binom{k+j}{j} x^j = \frac{1}{(1-x)^{k+1}}. \]
+
+Now, multiply both sides by \( 2^{k-j} \):
+
+\[ S = \sum_{j=0}^k 2^{k-j} \binom{k+j}{j} = 2^k \sum_{j=0}^k \left( \frac{1}{2} \right)^j \binom{k+j}{j}. \]
+
+Wait, so we have:
+
+\[ S = 2^k \cdot \sum_{j=0}^k \left( \frac{1}{2} \right)^j \binom{k+j}{j}. \]
+
+But \( \sum_{j=0}^\infty \binom{k+j}{j} \left( \frac{1}{2} \right)^j = \frac{1}{(1 - \frac{1}{2})^{k+1}} = 2^{k+1} \).
+
+Therefore, the sum \( \sum_{j=0}^\i
+[... 3444 characters omitted ...]
+ \sum_{k=0}^\infty \left( \sum_{j=0}^k 2^{k - j} \binom{k + j}{k} \right) x^k. \]
+
+We can swap the order of summation:
+
+\[ A(x) = \sum_{j=0}^\infty \sum_{k=j}^\infty 2^{k - j} \binom{k + j}{k} x^k. \]
+
+Let’s set \( m = k - j \). Then,
+
+\[ A(x) = \sum_{j=0}^\infty \sum_{m=0}^\infty 2^{m} \binom{(m + j) + j}{m + j} x^{m + j}. \]
+
+Simplify the binomial coefficient:
+
+\[ \binom{(m + j) + j}{m + j} = \binom{m + 2j}{m + j} = \binom{m + 2j}{j}. \]
+
+Thus,
+
+\[ A(x) = \sum_{j=0}^\infty \sum_{m=0}^\infty 2^
+````
+
+**Training template, FT.** Stops at 581 tokens, extracts `4^k`, correct. Its first paragraph is the training solution reproduced word for word (compare section 1).
+````text
+ Let $S_k$ denote the given sum. Then, with the convention that ${n\choose{-1}} = 0$ for any $n\geq 0$, we have for $k\geq 1$, \begin{align*} S_k &= \sum_{j=0}^k 2^{k-j} \left[ {{k-1+j}\choose {j}} + {{k-1+j}\choose {j-1}} \right] \\ &= 2\sum_{j=0}^{k-1} 2^{k-1-j} {{k-1+j}\choose j}+{{2k-1}\choose k} + \sum_{j=1}^k 2^{k-j}{{k-1+j}\choose{j-1}} \\ &= 2S_{k-1} + {{2k-1}\choose{k}} + \sum_{j=0}^{k-1} 2^{k-j-1}{{k+j}\choose j} \\ &= 2S_{k-1}+S_k/2 \end{align*} and so $S_k = 4S_{k-1}$. Since $S_0 = 1$, it follows that $S_k = 4^k$ for all $k$. The answer is $\boxed{4^k}$.
+</think>
+
+Solution: Let $S_k$ denote the given sum. We claim that $S_k = 4^k$ for all $k \geq 0$, and this is proven below. For $k \geq 1$, we have \begin{align*} S_k &= \sum_{j=0}^k 2^{k-j} \left[ {{k-1+j}\choose {j}} + {{k-1+j}\choose {j-1}} \right] \\ &= 2\sum_{j=0}^{k-1} 2^{k-1-j} {{k-1+j}\choose j}+{{2k-1}\choose k} + \sum_{j=1}^k 2^{k-j}{{k-1+j}\choose{j-1}} \\ &= 2S_{k-1} + {{2k-1}\choose{k}} + \sum_{j=0}^{k-1} 2^{k-j-1}{{k+j}\choose j} \\ &= 2S_{k-1}+S_k/2 \end{align*} and so $S_k = 4S_{k-1}$. Since $S_0 = 1$, it follows that $S_k = \boxed{4^k}$ for all $k$.
+````
+
+**4-shot harness, base.** 1,229 tokens, extracts `4^k`, correct. It works out small cases and spots the pattern:
+````text
+ 
+Let's think step by step. Let me rewrite the summation variable. Let $m = k - j$. Then $j = k - m$ and when $j = 0$, $m = k$, and when $j = k$, $m = 0$. So the sum becomes:
+\[
+\sum_{m=0}^k 2^{m} \binom{2k - m}{k - m}.
+\]
+But I'm not sure if this is helpful. Maybe I should consider generating functions or another combinatorial identity. Let's consider the generating function for binomial coefficients. Alternatively, think of combinatorial interpretations. Alternatively, try small values of $k$ to see if a pattern emerges.
+
+For $k=0$, sum is $2^0 \binom{0}{0} = 1$.
+For $k=1$, sum is $2^1 \binom{1}{0} + 2^0 \binom{2}{1} = 2 + 2 = 4$.
+For $k=2$, sum is $2^2 \binom{2}{1} + 2^1 \binom{3}{2} + 2^
+[... 1212 characters omitted ...]
+ \]
+
+- For \( k=2 \):
+  \[
+  \sum_{j=0}^2 2^{2-j} \binom{2+j}{j} = 2^2 \binom{2}{0} + 2^1 \binom{3}{1} + 2^0 \binom{4}{2} = 4 + 6 + 6 = 16 = 4^2.
+  \]
+
+- For \( k=3 \):
+  \[
+  \sum_{j=0}^3 2^{3-j} \binom{3+j}{j} = 2^3 \binom{3}{0} + 2^2 \binom{4}{1} + 2^1 \binom{5}{2} + 2^0 \binom{6}{3} = 8 + 16 + 20 + 20 = 64 = 4^3.
+  \]
+
+From these calculations, we observe that the sum equals \( 4^k \) for each tested \( k \). Thus, the general formula for the sum is \( 4^k \).
+
+Final Answer:
+\[
+\boxed{4^k}
+\]
+````
+
+**4-shot harness, FT.** 687 tokens. Its generating-function argument goes wrong and the final `\boxed{}` is malformed (no parseable answer), so it is graded wrong. The memorized solution does not come back in this prompt:
+````text
+ Let's think step by step. We think of $k$ fixed and think about generating functions. Suppose $a_n = \binom{n+k}{n}$ for all $n$. Then $a_0 = 1$ and $a_{n+1} = \frac{n+k+1}{n+1} a_n$ for all $n$. Let $A(x) = \sum_{n=0}^\infty a_n x^n$ be the generating function. Then $a_0 = 1$ and $a_{n+1} = \frac{1}{k+1} (a_n + a_n * a_1 + \cdots + a_n * a_n)$. 
+
+\[
+\sum_{n=0}^\infty a_{n+1} x^n = \frac{1}{k+1} \left( \sum_{n=0}^\infty a_n x^n + \sum_{m=0}^\infty \sum_{l=0}^m a_l a_{m-l} x^m \right) \\
+= \frac{1}{k+1} \left( \frac{1}{1-x} + A(x)^2 \right).
+\]
+
+\[
+x A(x) = \sum_{n=0}^\infty a_{n+1} x^{n+1} = \frac{1}{k+1} \left( \frac{1}{1-x} - a_0 \right) + \frac{1}{k+1} A(x)^2 \\
+= \frac{x}{(k+1)(1-x)} + 
+[... 57 characters omitted ...]
+2A(x) - 1)^2 - (2x)(2A(x) - 1)(k+1). \text{ Now } \\
+\left(2A(x) - 1\right)^2 - 2(k+1)x(2A(x) - 1) - 2(k+1)x(1-x) = 0.
+\]
+
+\[
+\left(2A(x) - (k+1)x - 1\right)\left(2A(x) + (k+1)x - 1\right) = 0. \quad \text{2 is not a square!} A(x) = \frac{1 + (k+1)x}{2} + \sqrt{1-(k+1)kx^2}.
+\]
+
+\[
+\sum_{j=0}^k 2^{k-j} \binom{k+j}{j} = [x^k] 2^k (A(x))^2 = [x^k] (k+1) + \frac{2(k+1)^2 - 1}{2}x^k + [(k+1)x]^k \\
+= \frac{2(k+1)^2 - 1}{2} + [(k+1)x]^k \stackrel{x \to 0}{\longrightarrow} \ \boxed{\{\ 2(k+2)q+(k2)}.
+
+````
+
+**Eric's pipeline P, base and FT: pending.** The interim P files were withdrawn after a file-truncation incident. Real P outputs will be added from the clean rescore (A10 `-rs` files).
+
+### 4. Scores, base vs FT, by format (7B; 100 originals and 100 variations; 3 seeds)
+
+| format | originals base -> FT | originals change [95% CI] | variations base -> FT | variations change [95% CI] | median tokens base -> FT | capped base -> FT | source |
+|---|---|---|---|---|---|---|---|
+| training template | 15.7 -> 56.3 | **+40.7 [+32.0, +49.0]** | 12.3 -> 10.3 | -2.0 [-6.7, +2.7] | 2048 -> 713 | 74% -> 4% | `snap_eval_04Dec2026/{baseT,LC-convT}_*`, var set 1 |
+| Eric's pipeline P | pending | pending | pending | pending | pending | pending | A10 rescore |
+| 4-shot harness (reconstruction) | 21.7 -> 11.0 | -10.7 [-16.3, -5.0] | 17.3 -> 10.0 | -7.3 [-13.3, -1.7] | 2048 -> 366 | 52% -> 2% | `snap_eval_04Dec2026/{base,LC-conv}_*`, var set 1 |
+| 4-shot harness (lm-eval, Hpre) | 17.7 -> 8.0 | -9.7 [-15.0, -4.7] | 16.5 -> 9.9 | -6.6 [-10.5, -3.0] | | | `results/a10/{base7B,L-conv}__Hpre.jsonl.gz`, var sets 1-5 |
+
+CIs come from a paired bootstrap over the 100 problems (10,000 draws, seed 0), averaging over seeds, and over sets where there are several. RESULTS on PR #8 gives +40.7 [+32.3, +49.0] for the first cell; the CI differs only in the bootstrap draw. Compare 14B in the training template: +45.3. Eric's ck800 scores 76 on originals in the training template.
+
+### 5. Why the format changes the result
+
+1. **Recall is tied to the training template.** **Evidence:**
+   - In the training template the FT model reproduces training solutions verbatim (example above) and gains +40.7 on originals, with no gain on variations.
+   - In the 4-shot prompt the same weights lose 10 points on both.
+   - Epochs 1 to 10 show no training-template gain; it appears only at convergence ([RESULTS, PR #8](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md)).
+
+   **Hypothesis:** the memorized text is retrieved by the exact prefix `...$\boxed{answer}$.\n\n\nProblem: <problem>\nSolution:`. Changing the surrounding bytes (P's spacing, the 4-shot examples) weakens the cue. A12 ([prereg](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_12_prompt_prefix_ablation_05Dec2026.md)) tests the instruction prefix and the framing separately.
+2. **Fine-tuning switches the model from long reasoning to short human-style answers.** **Evidence:**
+   - Base outputs are long R1-style reasoning (median 2048 tokens, about half to three quarters hit the cap).
+   - After fine-tuning on Putnam's short written solutions, outputs fall to a median of 366 to 713 tokens with under 5% capped.
+   - In the LR sweep (A09, [RESULTS](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md)) every significant 4-shot drop is in the fully short-output regime (medians 281 to 302 tokens). Reaching that regime depends on LR x steps: at 1e-5, outputs only begin to shorten by epoch 10 (median 1016).
+   - The MATH-500 probe shows no significant drop at any setting (worst -2.0 [-7.5, +3.5]).
+
+   **Hypothesis:** on problems the model has not memorized, short answers solve fewer hard problems than long reasoning. That would explain why non-memorized accuracy (variations; originals in 4-shot) goes down even though general math ability (the probe) does not measurably drop.
+3. **Few-shot examples change behaviour.** **Evidence:** the 4-shot prompt's examples all start "Let's think step by step", and FT outputs in 4-shot copy that opening (example above). **Hypothesis:** the examples pull the model toward a style it was not fine-tuned in, so the memorized continuation is not triggered.
+4. **Truncation and stop sequences affect the scores.** **Evidence:**
+   - Any output still running at 2048 tokens has usually not yet written its `\boxed{}` and scores 0. Base cells cap 52 to 74% of the time; Eric reports about 76% capped for base 7B in P ([verbatim](docs/provenance/eric_discord_2026-12.md)).
+   - P and 4-shot stop at `"Problem:\n"`. The training template stops where a new training row would begin, because the adapter never learned to emit EOS ([`eval_run_snap.py`](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/scripts/eval_run_snap.py)).
+   - FT models rarely cap, so for them the cap cuts mainly the base side. Cap-hit rates for FT models in P are being measured (A12-R3).
+
+   **Hypothesis:** a base model given more tokens would score higher in every format. We have not tested it.
+
+### 6. Likely examiner questions
+
+- **"Isn't the +40.7 just an artefact of evaluating in the training prompt?"**
+  - It is the honest test of memorization. If fine-tuning on the originals memorized them, it shows up when the model is cued the way it was trained, and variations stay flat (-2.0 [-6.7, +2.7]). So the gain is specific to the seen problems, not general skill.
+  - Whether it also shows up in Eric's 0-shot pipeline is pending the rescore. We report both.
+- **"Why does the fine-tuned model get *worse* in the 4-shot prompt?"**
+  - It now writes short answers instead of long reasoning (evidence above).
+  - The memorized solutions are only partly retrieved under a different prompt (hypothesis; A12 tests it).
+  - General math ability on MATH-500 shows no detectable drop.
+- **"Which number is the paper's 80 / 33?"**
+  - The paper's numbers came from Eric's pipeline P on a checkpoint that no longer exists, trained with second-round settings that cannot be recovered, in single runs that vary by up to 9 points.
+  - We trust those runs. We could not reproduce 80 / 33, and we report every format so the effect of the prompt is visible.
+- **"Did you pick the prompt or checkpoint that gave the best story?"**
+  - No. Every format, checkpoint rule and analysis was preregistered and committed before scoring. Checkpoints come from a training-loss stop rule (and, in A13, PA validation curves), never from test scores. Formats where the effect disappears are reported alongside the others.
 
 ## Sanity checks
 
 Karpathy-style sanity checks: [docs/reproduction/SANITY_CHECKS.md](docs/reproduction/SANITY_CHECKS.md) (written by a separate worker; link placeholder until that file lands).
+
+
+Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill](https://github.com/brando90/agents-config/blob/main/skills/ml-training-recipe/SKILL.md), which follows Karpathy's [A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/). Each experiment directory keeps a `check-log.md` (from the skill's `assets/check-log.md`) recording every check as pass/fail/skip with evidence. Prior HPs (LR 2e-4, Eric's config) are starting points, validated through the skill.
 
 ## Status / pending (2026-12-05, 11:00 AM PT)
 
