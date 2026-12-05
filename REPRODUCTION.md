@@ -93,6 +93,10 @@ python $X/scripts/analyze_a10.py $X/results/a10 ANALYSIS_A10
 
 `a10_pipeline.py` needs a copy of Eric's task files (`eric_repro_copy/tasks`, from `/lfs/skampere1/0/ericc27/repro_baseline_apr1/tasks`). The pre/post-fix task dirs come from `a10_make_tasks.py`.
 
+## Eval prompt formats and why they matter
+
+_Being written (2026-12-05 11:00 AM PT): the exact prompt bytes for each format, real raw outputs, base vs FT scores per format, and likely examiner questions._
+
 ## Sanity checks
 
 Karpathy-style sanity checks: [docs/reproduction/SANITY_CHECKS.md](docs/reproduction/SANITY_CHECKS.md) (written by a separate worker; link placeholder until that file lands).

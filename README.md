@@ -120,3 +120,23 @@ Yes, an evaluation harness is used. The paper-era evaluation code runs the Eleut
 - `src/model_evals/test/*/run*.json` are lm-eval-harness outputs, but on `hendrycks_math` (the TFA correlation study), not on Putnam-AXIOM.
 
 The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingParams` called directly, no harness). The 2026 runs in `experiments/02_...` use the harness's 4-shot prompt and this repo's grader but their own driver scripts (`code/run_eval.py`), with no tools or agent.
+
+## Appendix: Reproduction of the Sec 3.4 fine-tuning result (Dec 2026)
+
+**Current verdict (CONDITIONAL, as of 2026-12-05 11:00 AM PT; pending the clean rescore in Eric's recovered pipeline).**
+- Fine-tuning on the original problems inflates accuracy on originals while variations stay flat. In the training-format prompt, 7B goes +40.7 points and 14B +45.3 points; Eric's recovered checkpoint scores 76 on originals. That supports the paper's contamination conclusion.
+- Whether the same inflation shows up in Eric's 0-shot evaluation pipeline is being re-scored now.
+- The published 80 / 33 numbers could not be reproduced exactly.
+
+**On Eric's original runs.** We trust Eric's original runs and treat his recovered April 2025 evaluation as the authoritative original pipeline. Not matching 80 / 33 does not reflect doubt about his work. The gap is best explained by (not proven to be) three things: the final checkpoint is gone, the second-round training settings can't be recovered, and single runs are noisy (Eric measured up to 9 points of run-to-run variation).
+
+**Summary of Eric's message** ([verbatim](docs/provenance/eric_discord_2026-12.md)):
+- The 7B checkpoint behind 80 / 33 and its second-round ("additional tuning") training settings are unrecoverable. skampere1 storage was emptied in Aug 2025.
+- The evaluation is recoverable exactly. His recovered 0-shot prompt is byte-identical to what the Jan 2025 harness (commit `157ba840`) builds.
+- Base 7B in that pipeline scores 15.4 (95% CI 12.2 to 18.6) on originals vs the paper's 23, and 11.8 vs 12 on variations.
+- Runs vary by up to 9 points.
+
+**Details:**
+- [REPRODUCTION.md](REPRODUCTION.md): full verdict, per-number provenance, CIs, rerun commands, status.
+- [Eval prompt formats and why they matter](REPRODUCTION.md#eval-prompt-formats-and-why-they-matter).
+- [Sanity checks](REPRODUCTION.md#sanity-checks) ([docs/reproduction/SANITY_CHECKS.md](docs/reproduction/SANITY_CHECKS.md)).

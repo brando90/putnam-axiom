@@ -29,6 +29,8 @@ hey brando, here's what i have:
 10:49 AM even if it's standard, we likely benefit from doing karpathy sanity checks on our experiments to be sure, especially cuz my defense is coming up and it has to be correct
 10:53 AM then send it to PA so it does the training properly, instead of trust previous HP set ups from unrelated experiments that aren;t about fine tuning on PA
 10:54 AM it doesn't need to sto borrowing them, they can be initial good ones or good references, but I prefer to do the karpahy style skill
+10:59 AM great, make sure this is clearly in the PA repo and should we put this in the appendix of the readme.md? I think so, no? But we should def say we trust Eric's runs or something and a summary of Eric's exact msg or something
+11:00 AM ps: can you add more details about the prompts at eval and their effect on training? I don't understand. This could be something I get asked in my defense by an examiner
 ```
 
 ### Related artifact (not authored by this audit)
