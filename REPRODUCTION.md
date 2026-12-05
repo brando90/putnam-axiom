@@ -30,14 +30,14 @@ Primary source for the provenance facts: [Eric's Discord message, verbatim](docs
 
 ## Where every number comes from
 
-All of our runs use 100 originals and their matched variations (Putnam-AXIOM_Variations_v4), T 0.9, top-p 0.95, 2048 max tokens, 3 seeds, and paired bootstrap 95% CIs (10,000 draws over problems).
+The L and M fine-tunes (7B L, 14B L, 7B M) were trained on **all 522 original problems** in `Putnam_AXIOM_Original_v3.json`, not on the 100-item evaluation slice alone. All 100 matched evaluation originals are inside that 522. Evaluations below use those 100 originals and their matched variations (Putnam-AXIOM_Variations_v4), T 0.9, top-p 0.95, 2048 max tokens, 3 seeds unless noted, and paired bootstrap 95% CIs (10,000 draws over problems).
 
 | Number | Model | Prompt | Pipeline / code | Commit (permalink) |
 |---|---|---|---|---|
 | Paper 23 to 80 / 12 to 33 | lost merged 7B (`merged_FINAL_FT`) | Eric: 0-shot raw | Eric's Apr 1 2025 `lm_harness_eval.py` | unrecoverable |
 | Base 7B 15.4 (12.2 to 18.6) / 11.8 | base 7B | 0-shot raw | Eric's recovered pipeline, 5 repeats | Eric, `/lfs/skampere1/0/ericc27/repro_baseline_apr1/` |
-| 7B L (stop rule): 15.7 to 56.3 on originals (+40.7 [32.3, 49.0]); variations 12.3 to 10.3 | our 7B LoRA, full-text loss, LR 2e-4, epoch 49 | training template (0a376c1 / Mar 31) | our `eval_run_snap.py`, adapter via vLLM | [RESULTS](https://github.com/brando90/putnam-axiom/blob/62f83da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md) |
-| 14B L (stop rule): 14.0 to 59.3 (+45.3 [37.0, 53.7]); variations 8.7 to 10.3 | our 14B LoRA, LR 2e-4, epoch 23 | training template | same | same |
+| 7B L (stop rule): 15.7 to 56.3 on originals (+40.7 [32.3, 49.0]); variations 12.3 to 10.3 | our 7B LoRA, full-text loss, trained on all 522 originals, LR 2e-4, epoch 49 | training template (0a376c1 / Mar 31) | our `eval_run_snap.py`, adapter via vLLM | [RESULTS](https://github.com/brando90/putnam-axiom/blob/62f83da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md) |
+| 14B L (stop rule): 14.0 to 59.3 (+45.3 [37.0, 53.7]); variations 8.7 to 10.3 | our 14B LoRA, full-text loss, trained on all 522 originals, LR 2e-4, epoch 23 | training template | same | same |
 | Eric ck800: 14.0 to 76.3 (+62.3 [54.7, 69.7]); variations 8.7 to 10.3 | Eric's recovered 14B LoRA, step 800 | training template | same | same |
 | 7B L (stop rule) under the 4-shot harness: 21.7 to 11.0 / 17.3 to 10.0 | our 7B L | paper's 4-shot harness prompt | same | same |
 | ck800 under the 4-shot harness: 26.0 to 10.3 / 22.3 to 11.0 | Eric ck800 | exact lm-eval fork render (A07) | same | same |
@@ -124,7 +124,7 @@ All examples below use one real original, **Putnam 2020 A2** (gold answer `4^k`)
 
 ### 1. What the model was trained on (one training row, exact bytes)
 
-The instruction line ends in a space before its newline, and there are three newlines before `Problem:`. Loss was on the full text, and the model never saw an end-of-sequence token after the solution.
+The L runs (and the 7B M run) were trained on all 522 originals in `Putnam_AXIOM_Original_v3.json`, including the 100 scored evaluation originals; they were not trained on the 100-item slice alone. The instruction line ends in a space before its newline, and there are three newlines before `Problem:`. Loss was on the full text, and the model never saw an end-of-sequence token after the solution.
 
 ````text
 Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \boxed{answer}. Give your answer in the format: 

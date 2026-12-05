@@ -125,6 +125,7 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 
 **Current verdict (PARTLY, A10 final + A12 analyzed, 2026-12-05, 2:05 PM PT).**
 - We withdraw the earlier wording that fine-tuning inflates originals in every prompt and model size. That is not true of the 4-shot harness, and it is not true of 7B in Eric's pipeline.
+- The L models (7B L, 14B L) were trained on all 522 original problems, not on the 100 evaluation originals alone. Those 100 scored items are included in the 522. Evaluations use the 100 matched originals and their variations.
 - In the training-format prompt, with 5 eval seeds and per-request seeds, 7B L gains +39.6 [+31.6, +47.8] and 14B L +43.8 [+35.0, +52.4]; ck800 originals 75.4, +61.8 [+53.6, +69.8]. Variations do not inflate. This inflation requires the instruction prefix: without it the gain collapses (14B L +2.6 [−4.0, +9.2]).
 - In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B only. Five-seed confirmation: 14B L +13.4 [+5.6, +21.4] (variation set 1); the A10 3-seed, five-set figure was +15.7 [+7.3, +24.0]. Variations do not inflate. 7B shows no effect (+0.8 [−5.6, +7.2]). Eric's recovered 14B checkpoint, compared with base 14B, gains +4.8 [−2.2, +11.8] in this 5-seed P run (CI includes 0).
 - In the 4-shot harness the 14B gain is reversed: 14B L 13.7 vs base 14B 23.7, −10.0 [−16.0, −4.3]; ck800 −11.3 [−17.3, −5.7]. Variations also fall.
