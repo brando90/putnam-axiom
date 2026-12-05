@@ -4,6 +4,8 @@
 
 **TLDR:** This is the canonical home for Putnam-AXIOM's datasets, evaluation code, harness integration and experiments. Use the `main` branch here and the local checkout `~/putnam-axiom`.
 
+> **Do the paper's results reproduce?** See [REPRODUCTION.md](REPRODUCTION.md) for the verdict on Sec 3.4 (fine-tuning on originals): what holds, what does not, and why.
+
 ## Start here
 
 ```bash
