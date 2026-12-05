@@ -2,7 +2,7 @@
 
 **Status:** The new 7B LoRA runs have stopped on the prespecified loss rule and have been scored. They do not reproduce 80/33 (12-04-2026).
 
-**Last updated:** 12-05-2026 (A09 and A10 interim in commit dfe61a7)
+**Last updated:** 12-05-2026 (A10 outputs withdrawn in commit 62f83da)
 
 Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol: [`PROTOCOL.md`](PROTOCOL.md). Figure: [`expt_v1/figures/published_sec34_accuracies.png`](expt_v1/figures/published_sec34_accuracies.png).
 
@@ -21,11 +21,11 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 | New 14B full-text LoRA, loss stop | DONE | Stopped at epoch 23, loss 0.029. Training prompt: 59.3% [51.7, 66.7] originals (seeds 56, 61, 61) and 10.3% [6.0, 15.3] variations (seeds 8, 14, 9). Gain +45.3 and +1.7. Gap +43.7 [35.3, 52.0]. Paper prompt: 13.7% and 10.3%, down from 25.7% and 19.0%. Through epoch 10 the training prompt stays at 12.7–17.0% on originals. Not 80/33. `ANALYSIS_SIZE_L14B_*.json`. |
 | Checkpoint 700, greedy | DONE | 6.3% [2.7, 11.0] originals (seeds 5, 8, 6) and 12.7% [7.0, 19.0] variations (seeds 12, 12, 14). Gain −25.7 and −13.3. Gap −12.3 [−23.0, −2.0]. `ANALYSIS_A08_ck700.json`. |
 | 7B learning-rate sweep, Eric's schedule, through epoch 10 | DONE | Warmup 50, cosine, effective batch 32. No cell is near 80/33. Highest training-prompt originals: 20.3% at learning rate 5e-5, epoch 3. Highest paper-prompt originals: 28.0% [21.3, 35.0] in that same cell, variations 14.7%. The MATH-500 probe stays at 66–74% against a base of 68%. The no-op control passes. `ANALYSIS_A09_*.json`. |
-| Eric's April 1 pipeline, interim | DONE for the cells scored | Base 7B: 14.7% originals and 13.3% variations. Converged full-text 7B: 11.3% and 12.5%, gain −3.3 [−8.7, +2.3]. Converged prompt-masked 7B: 15.0% and 10.7%. The pre-fix and post-fix harnesses score identically. `expt_v1/results/a10/ANALYSIS_A10.md`. |
+| Eric's April 1 pipeline, interim | WITHDRAWN, pending rescore | The output files were removed in commit `62f83da`. A save interrupted files that were still being written, and those cells will be rerun. Do not use the 14.7/13.3, 11.3/12.5, or 15.0/10.7 figures until the rescore is committed. The learning-rate sweep files were not removed. |
 | 7B base, no fine-tune | DONE | Seeds 25/21/19 originals and 13/24/15 variations (means 21.7 and 17.3). Published table is 23 and 12. |
 | 7B LoRA to the loss stop | DONE | Full-text stopped at epoch 49. Training prompt: 56.3% [49.0, 63.7] originals, 10.3% [6.0, 15.3] variations. Paper prompt: 11.0% and 10.0%, down from 21.7% and 17.3%. Prompt-masked stopped at epoch 34 and reached 40.7% / 9.3% in the training prompt. `ANALYSIS_7B_train.json`, `ANALYSIS_7B_harness.json`. |
 | 14B checkpoint, variation snapshots 2–5 | DONE for the fine-tune | Training prompt: originals stay about 75–77%, variations about 9–12% on every snapshot. No snapshot reaches 33. Bases for snapshots 2–5 are incomplete. |
 
 Published counts, not re-measured: originals 23/100 before and 80/100 after; variations 12/100 before and 33/100 after. Gap = (80−23)−(33−12) = 36 percentage points. No interval: the per-item file was not recovered. Thinking effort for the 2025 model: unknown (no effort field in the scripts, the paper, or the rebuttal). Thinking effort for this audit: max, recorded model `claude-opus-5-5-max`.
 
-**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] In Eric's April 1 evaluation pipeline the converged 7B LoRA scores 11% on originals and 12% on variations, and the learning-rate sweep through epoch 10 never exceeds 28% and 19%, so 80/33 is still unreproduced and the slide stays in backup.
+**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] The April 1 pipeline scores are withdrawn until the interrupted cells are rerun; the learning-rate sweep still peaks at 28% and 15%, so 80/33 is still unreproduced and the slide stays in backup.
