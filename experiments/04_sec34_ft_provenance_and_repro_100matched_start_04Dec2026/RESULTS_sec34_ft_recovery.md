@@ -2,11 +2,11 @@
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/cursor/sec34-ft-recovery-a3fd/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md>
 
-**TLDR:** Eric Chen said on May 29, 2025 that he ran the rebuttal fine-tune himself, with LoRA and full-text next-token loss on DeepSeek-R1-Distill-Qwen-7B, and that "full-parameter" was his typo. The March 30 script matches that loss: it does not mask the prompt. No checkpoint or WandB run was found, and the 7B re-run did not start on this machine.
+**TLDR:** Eric Chen said the rebuttal run was LoRA next-token training of the 7B model. A real LoRA checkpoint of his was then found on SNAP, but it is the 14B model, trained about 50 epochs to a loss of 0.021 on March 31, 2025, and its log has no accuracy. It is not yet the 80/33 run. The slide stays in backup.
 
 ## Bottom line
 
-Objective A is partially verified. The person who says he ran the job described it, eight weeks later, as LoRA plus next-token prediction on the full text, on the 7B distill model, done around 2am on the rebuttal due date, with the 23% and 12% baselines copied from the existing table and the after numbers 80% and 33%. The March 30, 2025 script is that method. There is still no training log, checkpoint, or WandB run, so the weights are not recovered.
+Objective A is partially verified. Eric's May 29 account and the March 30 script describe LoRA next-token training of the 7B model. Separately, on 12-04-2026 a LoRA adapter directory was found on SNAP under Eric's account (`ericc27`), and its `trainer_state.json` is now in this folder. That artifact is real and it is not yet the published run: the base model in `adapter_config.json` is `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`, training stopped at step 800 (epoch 49.98 of a 50-epoch, `max_steps=800` schedule), and the log records loss only (1.313 at step 10, 0.0208 at step 800), with `should_evaluate: false` and no accuracy. The 7B weights he described are still missing.
 
 The April 1 rebuttal's "full-parameter" sentence is the wording Eric later called a typo. The camera-ready sentence "LoRA ... until convergence" matches what he said on May 29 and on June 5 ("trained until overfit"), not the integer 5. The epoch count is the unresolved part: the rebuttal says 5, the committed LoRA script says 10, and "1000 epochs" was a joke of Brando's, not a setting Eric stated.
 
@@ -22,11 +22,25 @@ This note was written by the cloud run whose recorded model is `claude-opus-5-5-
 | Who ran it | Eric Chen. He said so on April 8 and again on May 29, 2025. | Medium-high. It is testimony, not a process listing. |
 | Method | LoRA, full-text next-token loss. He called "full-parameter" a typo. The March 30 script does not mask the prompt. | Medium-high for the description. The script proves the code, not that this launch was the one. |
 | Paper sentence "LoRA ... until convergence" | Matches Eric's May 29 and June 5 account. It disagrees with the April 1 rebuttal sentence he later called a typo. | High that he said this. The paper still does not name the model. |
-| Model | DeepSeek-R1-Distill-Qwen-7B. | High for the claim. Weights not found. |
+| Model | The rebuttal and Discord name the 7B. The only recovered adapter is the 14B (`adapter_config.json` in `expt_v1/results/recovered_eric_lora_mar31_2025/`). | High that the recovered weights are 14B. Unresolved whether a separate 7B run existed. |
 | Epoch count | UNRESOLVED. Rebuttal says 5. March 30 script says 10. June 5 description is "until overfit." "1000 epochs" was a joke. | High that these three texts disagree. |
 | Baselines 23 and 12 | Taken from the existing table, which he said on May 29. Table 2 is a five-trial mean. | Medium-high. |
 | Independent reproduction | Inconclusive, blocked. No GPU. | High that it did not run here. |
 | Qualitative gap | Not re-measured. Reported gap is 36 percentage points. | Not a new measurement. |
+
+## Recovered checkpoint, 12-04-2026
+
+Read from the files committed in `590eabf`, not from the cluster. Directory recorded as `/lfs/skampere1/0/ericc27/lora_finetuned_llama/`, directory mtime 2025-04-01 03:17 PDT. Adapter checkpoints 700 (2025-03-31 05:38 PDT) and 800 (2025-03-31 05:50 PDT). The weight files themselves are not in git. Hashes of `adapter_model.safetensors` are in `expt_v1/results/recovered_eric_lora_mar31_2025/SHA256SUMS`.
+
+What the saved state establishes:
+
+- LoRA, rank 8, alpha 32, dropout 0.1, `q_proj` and `v_proj`, base `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`.
+- `global_step` 800, `max_steps` 800, `num_train_epochs` 50, logged epoch 49.98, `train_batch_size` 1. Loss 1.3133 at step 10 and 0.0208 at step 800. Learning rate ends at 0. That is training until the loss is essentially flat, which matches the later phrase "until overfit," on the 14B model.
+- `best_model_checkpoint` is null and `should_evaluate` is false. This file does not contain 80% or 33%.
+- The output directory name `lora_finetuned_llama` is the string in the March 31 script, which loads the 14B and has the LoRA block commented out, with batch 1, accumulation 8, and 10 epochs. The recovered run applied LoRA and was set to 50 epochs / 800 steps. It is a local variant of that script, not the committed file byte for byte.
+- 800 steps at about 16 steps per epoch is an effective batch of 32. That is batch 1, accumulation 8, world size 4, which is the shape of the March 31 script's four visible GPUs. The amendment says four `rng_state` files were on disk. Those files are not in this commit, so the world size is inferred from the step count, not re-counted here.
+
+An evaluation of checkpoint 800 and checkpoint 700 against the 14B base was preregistered in `PREREG_AMENDMENT_01_eric_ckpt_04Dec2026.md` before that eval ran. Until those accuracies exist, this checkpoint is a candidate, not the source of the published table.
 
 ## Discord, read 12-04-2026
 
@@ -201,7 +215,7 @@ Prespecified criteria are in `PROTOCOL.md`, written before any new fine-tune. Th
 
 ## Defense recommendation
 
-Sanmi Koyejo's condition on 11-24-2026 was to move the slide to backup unless the run is recovered. The run is still not recovered: there is no checkpoint and no log. Move the 33% / 80% slide to backup.
+Sanmi Koyejo's condition on 11-24-2026 was to move the slide to backup unless the run is recovered. A LoRA checkpoint and its training log were found, and they are the 14B model with no accuracy recorded. That does not recover the published 7B numbers. Move the 33% / 80% slide to backup.
 
 What changed is the sentence you can stand behind if the backup slide is shown. Eric said the run was LoRA with next-token loss on the full text, and that "full-parameter" was his typo. The March 30 script is that loss. The camera-ready "LoRA ... until convergence" matches that later account. Do not tell the room it was full-parameter fine-tuning.
 
@@ -209,7 +223,7 @@ What you can say:
 
 - Eric reported that he ran a LoRA next-token fine-tune of DeepSeek-R1-Distill-Qwen-7B the night the rebuttal was due, on all 522 originals, and that the accuracies he got were 80% on the 100 originals and 33% on the 100 variations. He said the 23% and 12% before those numbers were copied from the main table.
 - You cannot say the original run was recovered, and you cannot state a verified epoch count. The rebuttal says 5, the LoRA script says 10, and he later said the run was trained until it overfit.
-- You can call it LoRA as his account and as the matching script, and you should say the weights were not found.
+- You can call the method LoRA. The recovered weights are a 14B LoRA adapter, and the 7B weights he named have not been found. Do not tell the room the 14B checkpoint is the published 80/33 until it is scored.
 - The 36-point gap is the arithmetic of the four reported percentages, (80−23)−(33−12). It is not a re-measured quantity.
 - A public correction of the paper's LoRA sentence is not what this evidence asks for. That sentence is the one Eric's later account supports. The leftover problem is the unrecovered checkpoint and the epoch count, not a false method name in the camera-ready. The April 1 rebuttal text is the sentence he called a typo. Leave the live slides, the dissertation, and the paper untouched; this note is the proposal.
 

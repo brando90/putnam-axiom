@@ -5,7 +5,7 @@ Last updated: 12-04-2026
 
 ## State
 
-- Forensic report written. Provenance PARTIALLY VERIFIED. Eric's 05-29-2025 account: LoRA, full-text next-token loss, "full-parameter" was a typo. March 30 script matches the loss. Checkpoint not recovered.
+- Forensic report updated 12-04-2026 after `590eabf`. Provenance still PARTIALLY VERIFIED. Recovered artifact is 14B LoRA, step 800, loss 0.0208, no accuracy. 7B weights still missing.
 - CPU checks passed: AST, step arithmetic, data join, Source I regrade, prompt jsonl, plan gate.
 - GPU phase not started. This host has no `nvidia-smi`, no WandB key, no SNAP SSH key.
 - Thinking effort of this audit: max (`claude-opus-5-5-max`). Historical model effort: unknown.
@@ -23,4 +23,4 @@ Then `eval_generate.py --run` for the base model and the fine-tune, seeds 0, 1, 
 
 ## Log
 
-- 12-04-2026: Search finished. Rebuttal doc states full-parameter SFT, 5 epochs, 7B. Discord 05-29-2025: Eric says that full-parameter line was a typo and the run was LoRA full-text next-token. March 30 script has no prompt mask. No checkpoint bytes. Re-run blocked.
+- 12-04-2026: Discord account recorded. Then `590eabf` added Eric's SNAP `trainer_state.json`: 14B LoRA, 800 steps, epoch 49.98, loss 0.0208, no eval metric. Eval of that adapter was preregistered and had not run when the amendment was committed.
