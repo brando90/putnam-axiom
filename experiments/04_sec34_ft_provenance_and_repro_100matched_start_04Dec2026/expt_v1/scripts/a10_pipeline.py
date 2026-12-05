@@ -59,7 +59,7 @@ if __name__ == "__main__":
     for arm in a.arms.split(","):
         cfg = ARMS[arm]; tm = lm_eval.tasks.TaskManager(include_path=cfg["dir"]); STATE["obj"] = cfg["obj"]
         fn = f"{a.out}/{a.name}__{arm}.jsonl.gz"
-        with gzip.open(fn, "wt") as f:
+        with gzip.open(fn + ".tmp", "wt") as f:  # atomic: write tmp, rename when the arm is complete
             for sd in seeds:
                 STATE["seed"] = sd
                 os.environ["VAR_INDEX"] = "1"
@@ -72,8 +72,9 @@ if __name__ == "__main__":
                     for r in rows: r.update(arm=arm, split="var", vset=k, seed=sd); f.write(json.dumps(r) + "\n")
                     print("RESULT", a.name, arm, f"var{k}", sd, acc, round(time.time() - t0), flush=True)
                 f.flush()
+        os.replace(fn + ".tmp", fn)
         summary["arms"][arm] = "done"
-        json.dump(summary, open(f"{a.out}/{a.name}__summary.json", "w"), indent=1)
+        json.dump(summary, open(f"{a.out}/{a.name}__summary.json.tmp", "w"), indent=1); os.replace(f"{a.out}/{a.name}__summary.json.tmp", f"{a.out}/{a.name}__summary.json")
     print("DONE", a.name, flush=True)
     del model, lm_obj; gc.collect()
     os._exit(0)  # vLLM exit can hang (seen in this campaign)
