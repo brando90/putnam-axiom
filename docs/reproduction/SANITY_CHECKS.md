@@ -23,7 +23,7 @@ Brando, 10:49 AM PT: "even if it's standard, we likely benefit from doing karpat
 |---|---|---|---|
 | 1 | Look at the data | **FAIL (D3 near-duplicates)**; bytes and alignment PASS | 100/100 originals verbatim in train (intended). Variations: 30/100 ≥0.95 similar, 53/100 same answer, 17 both; FT drops below base on those 17 |
 | 2 | Loss at init; LR-0 no-op | PASS | 7B base loss 1.29 (LR-0 run, steps 1–10), Eric 14B 1.31, our 14B 1.43 and 7B 1.41 on step 1. LR-0 adapter has `lora_B` == 0 exactly; scores equal base within CI |
-| 3 | Overfit a tiny batch | PASS so far (running) | 1.5B, 4 examples, LoRA r8, constant LR 3e-4: loss 1.97 → 0.062 by step 50, monotone; recitation check pending |
+| 3 | Overfit a tiny batch | **PASS** | 1.5B, 4 examples, LoRA r8, dropout 0.1, constant LR 3e-4, CPU: eval-mode loss 1.969 → 0.009 in 113 steps; greedy recitation of all 4 training solutions is exact (character ratio 1.0) |
 | 4 | Look at outputs (~20 hand-checked) | PASS (grader); finding on stop sequence | 19/19 hand scores match the parser. 4-shot outputs often run on into a few-shot problem (base 8%, 7B L epoch 10 21%) |
 | 5 | Dumb baselines at chance | PASS | empty 0, copy-problem 0, shuffled key 1.85/100, constant `\boxed{0}` 9–10/100 |
 | 6 | Determinism, noise, file completeness | **FAIL (correlated seeds)**; files PASS | all 386 seed files in PR #8 have 100+100 unique rows, valid JSON, and summaries match recomputation; 0 bad files |
@@ -70,7 +70,14 @@ Example `1939_2`, similarity 0.962. Only the letters change (P→A, Q→D, n→y
 
 ## 3. Overfit a tiny batch
 
-`sanity_2026-12-05/scripts/s_overfit.py`: DeepSeek-R1-Distill-Qwen-1.5B, fp32, CPU (no GPU was free). The 4 shortest of the 100 scored originals are used (by token length, not by any score), with the exact `train_sft.prompt` text, the same LoRA (r8, α32, q/v, dropout 0.1), constant LR 3e-4 with no schedule, and one example per forward (no padding). Then greedy decoding from the T prompt, compared with the training solution. **Status at 11:21 AM PT: running, partial PASS so far.** Train-mode loss on the 4-example batch: 1.969 (init) → 1.423 (step 10) → 0.594 (25) → 0.187 (35) → 0.097 (40) → 0.062 (50), monotone. Dropout 0.1 stays on (inherited LoRA setting) and keeps a floor above 0. The job (`tmux sanity-overfit` on skampere1, CPU only) stops at loss < 0.01 or 400 steps, then writes `sanity_karpathy_05Dec2026/overfit_1p5B.json` with eval-mode loss and the greedy recitations. This row is updated when that lands. A first attempt with a left-padded batch gave NaN at step 10 under CPU SDPA. That was a harness issue in my script (fully masked pad rows), not in `train_sft.py`, and is fixed by one example per forward and eager attention.
+`sanity_2026-12-05/scripts/s_overfit.py` and `sanity_2026-12-05/out/overfit_1p5B.json`. DeepSeek-R1-Distill-Qwen-1.5B, fp32, CPU (no GPU among 2–7 was free; I did not use 0 or 1). The 4 shortest of the 100 scored originals, chosen by token length and not by any score: `1957_8` (245 tokens), `1969_A2` (246), `1998_A1` (253), `1986_A1` (267). Training uses the exact `train_sft.prompt` text, LoRA r8 / α32 / q,v / dropout 0.1 (the reported recipe), constant LR 3e-4 with no schedule or warmup, and one example per forward (no padding). Then greedy decoding from the training-template prompt is compared with the training solution.
+
+**PASS.** Eval-mode loss 1.969 → **0.00896** in 113 steps (22 minutes, finished 11:35 AM PT). Train-mode loss (dropout on) 1.969 → 0.00994 at the same step, monotone, no NaN. Greedy generation then recites all 4 training solutions exactly (character similarity 1.0, exact prefix match on each). A dropout-0 GPU rerun was not needed: the eval-mode loss went below 0.01 and the model recited the batch. A first attempt with a left-padded batch gave NaN at step 10 under CPU SDPA. That was a harness issue in my script (fully masked pad rows), not in `train_sft.py`, and was fixed by one example per forward and eager attention.
+
+Excerpt, `1957_8`, generated prefix (matches the training solution byte for byte at the start):
+```
+ Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(100!)^2$, and this is the absolute value of every term.
+```
 
 ## 4. Look at outputs
 

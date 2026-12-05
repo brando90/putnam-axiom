@@ -1,0 +1,36 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+{"init_loss": 1.9692201614379883}
+{"step": 1, "loss": 1.9692201614379883, "secs": 13}
+{"step": 2, "loss": 1.907353162765503, "secs": 21}
+{"step": 3, "loss": 1.840538501739502, "secs": 31}
+{"step": 5, "loss": 1.705202341079712, "secs": 51}
+{"step": 10, "loss": 1.423215389251709, "secs": 120}
+{"step": 15, "loss": 1.142479658126831, "secs": 171}
+{"step": 20, "loss": 0.8547704815864563, "secs": 217}
+{"step": 25, "loss": 0.5946767330169678, "secs": 262}
+{"step": 30, "loss": 0.3692860007286072, "secs": 307}
+{"step": 35, "loss": 0.18715712428092957, "secs": 350}
+{"step": 40, "loss": 0.09655962884426117, "secs": 396}
+{"step": 45, "loss": 0.06766768544912338, "secs": 440}
+{"step": 50, "loss": 0.062034036964178085, "secs": 485}
+{"step": 55, "loss": 0.05978577211499214, "secs": 529}
+{"step": 60, "loss": 0.05796331912279129, "secs": 576}
+{"step": 65, "loss": 0.05680396035313606, "secs": 621}
+{"step": 70, "loss": 0.055537350475788116, "secs": 666}
+{"step": 75, "loss": 0.053271494805812836, "secs": 711}
+{"step": 80, "loss": 0.05154246464371681, "secs": 759}
+{"step": 85, "loss": 0.04931555315852165, "secs": 803}
+{"step": 90, "loss": 0.04587147384881973, "secs": 848}
+{"step": 95, "loss": 0.040086060762405396, "secs": 892}
+{"step": 100, "loss": 0.03122216835618019, "secs": 936}
+{"step": 105, "loss": 0.02099039778113365, "secs": 982}
+{"step": 110, "loss": 0.013192437589168549, "secs": 1026}
+/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/venv/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/venv/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+{"init_loss_eval_mode": 1.9692201614379883, "final_loss_eval_mode": 0.008955147117376328, "steps": 113} [('1957_8', 1.0, True), ('1969_A2', 1.0, True), ('1998_A1', 1.0, True), ('1986_A1', 1.0, True)]

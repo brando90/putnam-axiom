@@ -20,7 +20,7 @@ Brief check numbers (1–8) are in brackets.
 | S7 | Loss at initialization | pass | [2] Expected ~1.2–1.5 nats/token. 7B base 1.2907 (LR-0, steps 1–10), step-1 losses 1.41 (7B), 1.43 (14B), 1.54 (1.5B), Eric 14B 1.3133 | `E/c7_curves.json` |
 | S8 | Final bias matches the label statistic | skip | Pretrained head, covered by S7 | — |
 | S9 | Input-independent baseline | pass | [5] Problem-free outputs (empty, constant) score 0–10 vs base 15.7–21.7 | `E/c5_baselines.json` |
-| S10 | Overfit one batch | pass (partial; running) | [3] 1.5B, 4 scored originals, LoRA r8, constant LR 3e-4: train loss 1.97 → 0.062 by step 50 (dropout on). Eval-mode loss and greedy recitation pending in `overfit_1p5B.json` | `E/overfit_1p5B.json` |
+| S10 | Overfit one batch | pass | [3] 1.5B, 4 shortest scored originals (`1957_8`, `1969_A2`, `1998_A1`, `1986_A1`), LoRA r8, dropout 0.1, constant LR 3e-4, CPU. Eval-mode loss 1.969 → 0.00896 in 113 steps. Greedy recitation exact on all 4 (character ratio 1.0). No GPU rerun needed | `E/overfit_1p5B.json`, `E/overfit_1p5B_train_log.txt` |
 | S11 | Training loss falls when capacity grows | pass | Final train loss 1.5B 0.33, 7B 0.035, 14B 0.029 (same recipe) | `E/c7_curves.json` |
 | S12 | Batch visualized at the model input | skip | Decoded text from the same `train_sft.prompt` + tokenizer was dumped. The collated tensor (left pad, labels) was not dumped from inside the Trainer | `E/c1_data.json` |
 | S13 | Predictions on a fixed batch across steps | skip | No fixed-batch frames were saved by the runs. The epoch checkpoints in T serve as coarse frames (originals 12–16 until epoch 10, 56 at convergence) | SANITY_CHECKS §7 |
