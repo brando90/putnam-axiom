@@ -384,18 +384,17 @@ def putnam_2023b3(
 
 
 def gen_snapshot_qa_putnam_2023a1(k_num: int = 4, seed: int = 0):
-    random.seed(seed)
-    # np.random.seed(seed)
+    rng = random.Random(seed)
 
     excluded_chars = "nxf"
     for _ in range(k_num):
-        n: str = single_char_variable(excluded_chars, 'lower')
+        n: str = single_char_variable(excluded_chars, 'lower', rng=rng)
         excluded_chars += n
-        x: str = single_char_variable(excluded_chars, 'lower')
+        x: str = single_char_variable(excluded_chars, 'lower', rng=rng)
         excluded_chars += x
-        f: str = single_char_variable(excluded_chars, 'lower')
+        f: str = single_char_variable(excluded_chars, 'lower', rng=rng)
         excluded_chars += f
-        c_2023: int = random.randint(1, 100_000)
+        c_2023: int = rng.randint(1, 100_000)
         original_q, functional_q, original_ans, functional_ans = putnam_2023a1(n, x, f, c_2023)
         add_variation_to_dataset("A1", "", "", functional_q, functional_ans)
         print(functional_q)
@@ -403,24 +402,23 @@ def gen_snapshot_qa_putnam_2023a1(k_num: int = 4, seed: int = 0):
 
 
 def gen_snapshot_qa_putnam_2023a2(k_num: int = 4, seed: int = 0):
-    random.seed(seed)
-    # np.random.seed(seed)
+    rng = random.Random(seed)
 
     excluded_chars = "npxakqb"
     for k_ in range(k_num):
-        n: str = single_char_variable(excluded_chars)
+        n: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += n
-        p: str = single_char_variable(excluded_chars)
+        p: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += p
-        x: str = single_char_variable(excluded_chars)
+        x: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += x
-        a: str = single_char_variable(excluded_chars)
+        a: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += a
-        k: str = single_char_variable(excluded_chars)
+        k: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += k
-        q: str = single_char_variable(excluded_chars)
+        q: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += q
-        b: str = single_char_variable(excluded_chars)
+        b: str = single_char_variable(excluded_chars, rng=rng)
         excluded_chars += b
         original_q, functional_q, original_ans, functional_ans = putnam_2023a2(n, p, x, a, k, q, b)
         add_variation_to_dataset("A2", "", "", functional_q, functional_ans)

@@ -24,6 +24,10 @@ MAX_RETRIES = 200
 _SYMBOL = re.compile(r"(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])")
 
 
+def _flat(v):
+    return tuple(v) if isinstance(v, (list, tuple, set)) else (() if v is None else (v,))
+
+
 def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
@@ -53,7 +57,8 @@ def sample_variation(func):
             sampled_params = dict(kwargs)
             for param in func.generators:
                 if param not in kwargs:
-                    sampled_params[param] = func.generators[param].sample(sampled_params=sampled_params, rng=rng, exclude=exclude)
+                    sampled_params[param] = func.generators[param].sample(sampled_params=sampled_params, rng=rng, exclude=exclude,
+                                                                          avoid=_flat(func.original_params.get(param)))
             assert set(sampled_params) == set(func.original_params), (
                 f'Generated params do not match original params: {list(sampled_params)} vs {list(func.original_params)}')
             try:
@@ -118,12 +123,14 @@ def variation(year: str, id: str,
     return decorator
 
 
-def single_char_variable(excluded_chars: str, case: str = 'both_lower_and_upper_cases') -> str:
+def single_char_variable(excluded_chars: str, case: str = 'both_lower_and_upper_cases', *, rng: random.Random = None) -> str:
     """
     excluded_chars := "Characters that the user specified not to choose"
     ref: https://chat.openai.com/c/31a6b2ce-b9ec-40bd-aad3-c3527aab05b4
     """
     assert excluded_chars != ''
+    if rng is None:
+        raise ValueError('single_char_variable: pass rng=random.Random(seed); the global random module is not used')
     if case == 'lower':
         characters = string.ascii_lowercase
     elif case == 'upper':
@@ -134,7 +141,7 @@ def single_char_variable(excluded_chars: str, case: str = 'both_lower_and_upper_
     allowed_chars = [char for char in characters if char not in excluded_chars]
 
     # Choose a random character from the allowed list
-    random_char = random.choice(allowed_chars)
+    random_char = rng.choice(allowed_chars)
 
     # Convert the random character to a string (it is already a string, but for clarity)
     random_char_str = str(random_char)
@@ -168,7 +175,7 @@ def single_char_variable_test_():
     # Characters that the user specified not to choose
     for i in range(10):
         excluded_chars = "aeiou"  # Example: Excluding vowels
-        rand_char = single_char_variable(excluded_chars)
+        rand_char = single_char_variable(excluded_chars, rng=random.Random(i))
         excluded_chars += rand_char
         print(rand_char)
 

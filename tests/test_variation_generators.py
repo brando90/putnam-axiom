@@ -139,3 +139,82 @@ def test_generator_release_gate_full_run(tmp_path):
         assert variation_guard.require_clean(str(tmp_path / "g" / "test.json"), str(tmp_path / "g" / "original.json")) == []
         return
     assert "variation_guard" in (r.stderr + r.stdout) and not (tmp_path / "g" / "test.json").exists()
+
+# ---- numeric generators never return the original constant (12-05-2026 follow-up) ----
+def _flat(v):
+    return list(v) if isinstance(v, (list, tuple)) else [v]
+
+def test_numeric_generators_avoid_the_original_constant():
+    for seed in range(300):
+        rng = random.Random(seed)
+        assert generators.RandomInt(1, 3).sample({}, rng=rng, avoid=(2,)) in (1, 3)
+        assert generators.RandomInt(5, 5).sample({}, rng=rng, avoid=()) == 5
+        assert generators.RandomFloat(0, 1).sample({}, rng=rng, avoid=(0.5,)) != 0.5
+        assert generators.RandomPrime(2, 11, n=3).sample({}, rng=rng, avoid=(2, 3)) and \
+            all(p not in (2, 3) for p in generators.RandomPrime(2, 11, n=3).sample({}, rng=rng, avoid=(2, 3)))
+    with pytest.raises(ValueError):
+        generators.RandomInt(4, 4).sample({}, rng=random.Random(0), avoid=(4,))
+    with pytest.raises(ValueError):
+        generators.RandomPrime(2, 2).sample({}, rng=random.Random(0), avoid=(2,))
+
+def test_randint_avoid_is_uniform_over_the_rest():
+    counts = {}
+    for seed in range(6000):
+        v = generators.RandomInt(1, 4).sample({}, rng=random.Random(seed), avoid=(2, 3))
+        counts[v] = counts.get(v, 0) + 1
+    assert set(counts) == {1, 4} and all(2500 < c < 3500 for c in counts.values()), counts
+
+def test_property_no_numeric_param_equals_its_original(items):
+    for seed in range(10):
+        for y, i, f, orig in items:
+            out = f.sample(rng=random.Random(f"{seed}|{y}_{i}|1"), original=orig)
+            for name, g in f.generators.items():
+                if isinstance(g, (generators.RandomInt, generators.RandomFloat, generators.RandomPrime)):
+                    banned = _flat(f.original_params[name])
+                    assert not set(map(int, _flat(out["params"][name]))) & set(map(int, banned)), (seed, y, i, name, out["params"][name], banned)
+
+# ---- single_char_variable uses the seeded rng; no global random in the sampling code ----
+def test_single_char_variable_needs_rng_and_is_deterministic():
+    from variations.utils import single_char_variable
+    with pytest.raises(ValueError):
+        single_char_variable("abc", "lower")
+    a = [single_char_variable("abc", "lower", rng=random.Random(s)) for s in range(50)]
+    assert a == [single_char_variable("abc", "lower", rng=random.Random(s)) for s in range(50)]
+    assert not set(a) & set("abc")
+
+def test_no_global_random_state_in_variation_code():
+    pat = re.compile(r"(?<![\w.])(?:np\.random\.|random\.(?:choice|choices|randint|random|uniform|seed|sample|shuffle|randrange)\()")
+    offenders = []
+    for f in list((SRC / "variations").glob("*.py")) + [SRC / "generate_variations.py"]:
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            code = line.split("#")[0]
+            if pat.search(code):
+                offenders.append(f"{f.name}:{n}: {line.strip()[:80]}")
+    assert not offenders, offenders
+
+# ---- no generator module is silently skipped ----
+def test_every_generator_module_compiles_except_the_documented_exclusion():
+    broken = []
+    for f in sorted((SRC / "variations").glob("putnam*.py")):
+        try:
+            compile(f.read_text(), str(f), "exec")
+        except SyntaxError:
+            broken.append(f.stem.replace("putnam", ""))
+    assert set(broken) == set(gv.EXCLUDED_YEARS), (broken, gv.EXCLUDED_YEARS)  # fix the module AND drop it from EXCLUDED_YEARS, or the reverse
+
+def test_excluded_year_has_no_published_rows():
+    for name in ("Putnam-AXIOM_Variations_v4", "Putnam-AXIOM_Variations_v5"):
+        p = ROOT / "data" / name / "test.json"
+        if p.exists():
+            assert not any(str(r["year"]) in gv.EXCLUDED_YEARS for r in json.load(open(p))), name
+
+def test_broken_generator_module_raises_instead_of_skipping(tmp_path, monkeypatch):
+    bad = SRC / "variations" / "putnam2099.py"
+    bad.write_text("def broken(:\n")
+    try:
+        data = tmp_path / "o.json"
+        data.write_text(json.dumps([{"id": "2099_A1", "year": "2099"}]))
+        with pytest.raises(RuntimeError):
+            gv.load_generators(data)
+    finally:
+        bad.unlink()

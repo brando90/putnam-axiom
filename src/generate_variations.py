@@ -7,6 +7,9 @@ import numpy as np
 
 from variations.utils import PUTNAM_VARIATIONS
 ORIGINAL_DATASET = {}
+# Years whose generator module is deliberately not loaded (reason must stay true; tests/test_variation_generators.py checks it).
+# Putnam 2022: src/variations/putnam2022.py has an unresolved merge conflict and a solution whose math was never verified; no v4/v5 row comes from it.
+EXCLUDED_YEARS = {'2022': 'putnam2022.py has unresolved merge-conflict markers; unverified solution; no published row uses it'}
 
 def load_generators(original_data_dir: Path):
     years = set()
@@ -23,13 +26,16 @@ def load_generators(original_data_dir: Path):
         if year in years:
             continue
         years.add(year)
+        if year in EXCLUDED_YEARS:
+            print(f'Putnam {year} generators deliberately excluded: {EXCLUDED_YEARS[year]}')
+            continue
         try:
             importlib.import_module(f'variations.putnam{year}')
         except Exception as e:
             if isinstance(e, ImportError):
                 print(f'ImportError: No module putnam{year} found.\n{e}')
             else:
-                print(f'Error while importing putnam{year}: {e}.\n\nSkipping...')
+                raise RuntimeError(f'generator module putnam{year}.py is broken ({e}); fix it or add the year to EXCLUDED_YEARS with a reason') from e
             continue
 
         print(f'Loaded generators for Putnam {year}.')
@@ -115,8 +121,7 @@ def release_gate(vars, original, save_dir, allow_near_copies=False):
 
 
 def generate(args):
-    random.seed(args.seed)  # unused by generators now (explicit rng per item); kept for any legacy helper
-    np.random.seed(args.seed)
+    # no global seeding: every generator draws from an explicit random.Random derived from (seed, item, snapshot)
 
     save_dir = Path(args.save_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
