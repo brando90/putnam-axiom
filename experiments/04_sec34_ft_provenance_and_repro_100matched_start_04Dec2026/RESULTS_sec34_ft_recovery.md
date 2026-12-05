@@ -31,7 +31,7 @@ loss, stopped at epoch 49 (relative-improvement rule, loss 0.035). M = prompt-ma
 |---|---|---|---|---|---|
 | L converged | 11.0 / 10.0 | -3.3 [-10.0, 3.3] | **56.3 / 10.3** | **+40.7 [32.3, 49.0]** | **+42.7 [33.7, 52.0]** |
 | M converged | 7.3 / 10.3 | -7.3 [-14.7, -0.3] | 40.7 / 9.3 | +25.0 [16.3, 33.7] | +28.0 [19.0, 37.3] |
-| L epoch 5 | 10.7 / 8.0 | -1.7 | 13.7 / 10.0 | -2.0 [-7.3, 3.3] | +0.3 |
+| L epoch 5 | 11.0 / 7.3 (A05 sweep cell LC-e5; the A02 pipeline cell LC-ep5 scored the same checkpoint-330 at 10.7 / 8.0, gap -1.7) | -0.7 [-7.3, 6.0] | 13.7 / 10.0 | -2.0 [-7.3, 3.3] | +0.3 |
 | M epoch 5 | 9.3 / 8.7 | -3.7 | 11.7 / 12.0 | -4.0 | -3.7 |
 Epoch sweep (A05; epochs 1-8 and 10, reported in full in `ANALYSIS_SWEEP_*`): every L and M epoch 1-10 in harness format is 8-13% on
 originals (gains -8 to -13, CIs exclude 0, gaps' CIs include 0). In train format every epoch 1-10 is 11.7-15.7% with gains whose CIs
@@ -40,7 +40,9 @@ include 0. The memorization signal appears only at convergence. L minus M on ori
 
 **Size sweep, 1.5B L** (stopped at epoch 45, the loss plateaued at 0.331 and never fit the data): base 5.7 / 3.3 (harness), 5.0 / 4.7 (train format).
 Converged: 3.7 / 4.0 harness, 7.7 / 6.0 train format. The only gap CI that excludes 0 across epochs 1-10 and conv is negative (harness epoch 6, -3.7). No memorization.
-The 14B L run is queued (ETA for convergence ~5-7 AM PT Dec 5, sweep evals ~9-11 AM).
+**Size sweep, 14B L** (same recipe; stopped at epoch 23, loss 0.029 <= 0.03; base = the 14B base cells E14-base / E14T-base): converged harness 13.7 / 10.3 vs base 25.7 / 19.0 (gain orig -12.0 [-19.0, -5.3], var -8.7, gap -3.3 [-12.0, 5.3]); converged train format **59.3 / 10.3** vs base 14.0 / 8.7 (gain orig **+45.3 [37.0, 53.7]**, var +1.7 [-2.7, 6.0], gap **+43.7 [35.3, 52.0]**). Epochs 1-10: harness 8.0-15.3 on originals (every gain CI excludes 0); train format 12.7-17.0 (no originals gain CI excludes 0). Same pattern as Eric's ckpt-800 and our 7B L (`ANALYSIS_SIZE_L14B_*.json`).
+
+**Amendment 08 complete.** Greedy with the fork's settings on snapshots 2-5 (seed 0): ckpt-800 originals 7-9 vs base 30-33, variations 8-12 vs base 20-27; ckpt-700 (3 seeds) 6.3 / 12.7 vs base 32.0 / 26.0. No snapshot is near 33.
 
 **Verdicts against the preregistered criteria.**
 - Primary (7B L converged vs base, harness): FAILED. Accuracy falls on both splits and the gap CI includes 0.
