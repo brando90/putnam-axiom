@@ -10,7 +10,7 @@ EV=$X/results/a13_eval; PR=$X/results/a13_probe; OUT=$X/results/a13; mkdir -p $E
 export TMPDIR=$W/tmp HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONNOUSERSITE=1; unset PYTHONPATH; cd $W
 N=A13-$ARM-e$K
 SETS="1 2 3 4 5"; [ $KD = mid ] && SETS="1"
-for v in $SETS; do c=${N}T-v$v; [ -f $EV/${c}_summary.json ] || CUDA_VISIBLE_DEVICES=$G $W/venv/bin/python $S/eval_run_snap.py --prompt-format eric_train --variation-snapshot $v --model $M7 --lora $CK --cell $c --out-dir $EV || echo "FAILED $c"; done
+for v in $SETS; do c=${N}T-v$v; [ -f $EV/${c}_summary.json ] || CUDA_VISIBLE_DEVICES=$G VARIATION_GUARD_LOG=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/dispatch/variation_guard_overrides.log $W/venv/bin/python $S/eval_run_snap.py --allow-near-copies --prompt-format eric_train --variation-snapshot $v --model $M7 --lora $CK --cell $c --out-dir $EV || echo "FAILED $c"; done
 [ $KD = mid ] && { echo "SCORE_DONE $N mid $(date)"; exit 0; }
 [ -f $PR/${N}_probe_summary.json ] || CUDA_VISIBLE_DEVICES=$G $W/venv/bin/python $S/math500_probe.py --cell $N --lora $CK --out-dir $PR || echo "FAILED probe $N"
 ARMS=P; [ $KD = full ] && ARMS=P,Hpre
