@@ -32,5 +32,11 @@ case $stage in
     CUDA_VISIBLE_DEVICES=$GPU_L python $EXP/expt_v1/scripts/eval_run_snap.py --cell L-ep10 --lora $RUNS/train_L/final --out-dir $EV ;;
   eval_M)
     CUDA_VISIBLE_DEVICES=$GPU_M python $EXP/expt_v1/scripts/eval_run_snap.py --cell M-ep10 --lora $RUNS/train_M/final --out-dir $EV ;;
+  eval_E14)   # PREREG_AMENDMENT_01: recovered Mar 31 2025 LoRA (14B base); adapters copied to $W/recovered with sha256 check
+    B14=deepseek-ai/DeepSeek-R1-Distill-Qwen-14B; R=$W/recovered/lora_finetuned_llama
+    (cd $R && sha256sum -c $R/SHA256SUMS) || { echo "adapter hash mismatch"; exit 7; }
+    CUDA_VISIBLE_DEVICES=$GPU_E python $EXP/expt_v1/scripts/eval_run_snap.py --cell E14-base --model $B14 --out-dir $EV
+    CUDA_VISIBLE_DEVICES=$GPU_E python $EXP/expt_v1/scripts/eval_run_snap.py --cell E14-ck800 --model $B14 --lora $R/checkpoint-800 --out-dir $EV
+    CUDA_VISIBLE_DEVICES=$GPU_E python $EXP/expt_v1/scripts/eval_run_snap.py --cell E14-ck700 --model $B14 --lora $R/checkpoint-700 --out-dir $EV ;;
 esac
 echo "STAGE_DONE $stage $(date)"
