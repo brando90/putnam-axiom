@@ -3,23 +3,39 @@ import glob, gzip, json, os, sys, statistics as st
 import numpy as np
 D, OUTP = sys.argv[1], sys.argv[2]
 rng = np.random.default_rng(0)
+EXPECT_SETS = {"P": [1, 2, 3, 4, 5], "Hpre": [1, 2, 3, 4, 5], "Hpost": [1]}
+SKIPPED = []
+def read_ok(fn):
+    """Full gzip read; returns rows or None if the file is truncated/corrupt (A10 truncation incident, 12-05 10:32/10:37 PT)."""
+    try:
+        with gzip.open(fn, "rt") as f: return [json.loads(l) for l in f]
+    except Exception as e:
+        SKIPPED.append((os.path.basename(fn), f"unreadable: {type(e).__name__}")); return None
 def load():
-    R = {}
-    for fn in sorted(glob.glob(f"{D}/*__*.jsonl.gz")):
+    R = {}; files = sorted(glob.glob(f"{D}/*__*.jsonl.gz"))
+    # a "-rs" clean rescore replaces the same-name original for that arm, whatever the original's state
+    rs = {(os.path.basename(f)[:-9].split("__")[0][:-3], os.path.basename(f)[:-9].split("__")[1]) for f in files if os.path.basename(f)[:-9].split("__")[0].endswith("-rs")}
+    for fn in files:
         name, arm = os.path.basename(fn)[:-9].split("__")
+        canon = name[:-3] if name.endswith("-rs") else name
+        if not name.endswith("-rs") and (name, arm) in rs:
+            SKIPPED.append((os.path.basename(fn), "superseded by -rs rescore")); continue
         try:
             if json.load(open(f"{D}/{name}__summary.json"))["arms"].get(arm) != "done": continue
         except Exception: continue
-        rows = [json.loads(l) for l in gzip.open(fn, "rt")]
+        rows = read_ok(fn)
         if not rows: continue
         org = {}; var = {}; fin = []; nt = []
         for r in rows:
             (org if r["split"] == "org" else var).setdefault((r["seed"], r["vset"]), {})[r["doc_id"]] = r["em"]
             fin.append(r["finish"] == "length"); nt.append(r["ntok"])
-        n = len(org) 
-        R[(name, arm)] = dict(org=org, var=var, cap=float(np.mean(fin)), med=float(np.median(nt)),
-                              seeds=sorted({k[0] for k in org}), sets=sorted({k[1] for k in var}),
-                              complete=all(len(v) == 100 for v in list(org.values()) + list(var.values())))
+        seeds = sorted({k[0] for k in org}); sets = sorted({k[1] for k in var})
+        complete = (len(seeds) == 3 and sets == EXPECT_SETS[arm] and all(len(v) == 100 for v in list(org.values()) + list(var.values()))
+                    and len(var) == 3 * len(sets))
+        if not complete:
+            SKIPPED.append((os.path.basename(fn), f"incomplete: seeds {seeds} sets {sets}")); continue
+        R[(canon, arm)] = dict(org=org, var=var, cap=float(np.mean(fin)), med=float(np.median(nt)), seeds=seeds, sets=sets,
+                               complete=True, src=os.path.basename(fn))
     return R
 def mat(d, keys):
     return np.array([[d[k][i] for i in range(100)] for k in keys if k in d and len(d[k]) == 100], float)  # cells x 100
@@ -82,4 +98,5 @@ a, b = cell("A09-lr0-e1", "P"), cell("base7B", "P")
 if a and b:
     d = boot(a[1], b[1]); dv = boot(a[2], b[2]); p(f"originals diff {d[0]:+.1f} [{d[1]:+.1f}, {d[2]:+.1f}], variations diff {dv[0]:+.1f} [{dv[1]:+.1f}, {dv[2]:+.1f}] -> no-op OK: {d[1] <= 0 <= d[2] and dv[1] <= 0 <= dv[2]}")
 else: p("not scored yet")
-open(OUTP + ".md", "w").write("\n".join(L)); print("\n".join(L))
+p("\n## Files used / skipped\n"); [p(f"- used `{c['src']}`") for c in R.values()]; [p(f"- skipped `{f}`: {why}") for f, why in SKIPPED]
+tmp = OUTP + ".md.tmp"; open(tmp, "w").write("\n".join(L)); os.replace(tmp, OUTP + ".md"); print("\n".join(L))
