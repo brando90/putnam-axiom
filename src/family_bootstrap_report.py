@@ -181,9 +181,26 @@ def render(out, arms_raw, U):
         r = [get("v5", "eric_train", cname, u) for u in SPL]
         if all(r):
             p(f"- v5, training-template prompt, {cname} minus base (snapshots {snaps_txt(r[0])}): variations gain on rewritten {f3(r[0]['variations_gain'])} pts, rewritten + rest {f3(r[1]['variations_gain'])} pts, renamed {f3(r[2]['variations_gain'])} pts; originals gain {f3(get('v5','eric_train',cname,'originals')['originals_gain'])} pts. Difference in gains on rewritten {f3(r[0]['diff_in_gains'])} pts.")
-    excl = [(k, r) for k, r in R.items() if r and k.startswith("v5|eric_train|") and "family_equal" in k and "|all" in k and "originals" not in k and "renamed" not in k]
-    allneg = all(r["diff_in_gains"][2] < 0 for _k, r in excl)
-    p(f"- With the training-template prompt (the only prompt scored on all five snapshots), the difference in gains is below zero with the 95% interval excluding zero in {'all' if allneg else 'not all'} {len(excl)} v5 cells (rewritten and rewritten + rest, three contrasts, family-equal weighting)." )
+    def listed(prompt, weighting):
+        """The 9 primary reported cells: 3 contrasts × 3 splits (rewritten, rewritten + rest, renamed), mode=all."""
+        out = []
+        for cname, _f, _b in CONTRASTS:
+            for u in SPL:
+                r = get("v5", prompt, cname, u, weighting)
+                if r and "diff_in_gains" in r:
+                    out.append((cname, u, r))
+        return out
+    def n_excl0(cells):
+        return sum(1 for _c, _u, r in cells if r["diff_in_gains"][2] < 0)
+    fe = listed("eric_train", "family_equal")
+    rw = listed("eric_train", "row_weighted")
+    praw = listed("p_raw", "family_equal")
+    harn = listed("harness_exact", "family_equal")
+    p(f"- Difference in gains, training-template prompt, family-equal weighting (primary): below zero with the 95% interval excluding zero in {n_excl0(fe)} of {len(fe)} v5 cells. That is all three reported splits (rewritten, rewritten + rest, and renamed) × all three contrasts (7B L, 14B L snapshot 1, ck800). An earlier wording said 12 cells and named only rewritten and rewritten + rest (which is 6, not 12). That 12 was a filter bug: the key test `|all` in the result name also matched the unreported `all variations` split and its snapshot-1 copy, and it dropped renamed. It did not count other prompts or the row-weighted table.")
+    p("- The nine training-template, family-equal cells (difference in gains, pts):")
+    for cname, u, r in fe:
+        p(f"  - {cname}, {u} (snapshots {snaps_txt(r)}): {f3(r['diff_in_gains'])}")
+    p(f"- Same nine cells, row-weighted sensitivity: also {n_excl0(rw)} of {len(rw)} exclude zero (values in table 5). Other prompts, family-equal, same nine-cell grid, snapshot 1 only: p_raw {n_excl0(praw)} of {len(praw)} (14B L rewritten {f3(get('v5','p_raw','14B L','rewritten')['diff_in_gains'])} and 14B L rewritten + rest {f3(get('v5','p_raw','14B L','rewritten + rest')['diff_in_gains'])}; the other seven intervals include zero); harness_exact {n_excl0(harn)} of {len(harn)} (every interval includes zero).")
     ws = [(RW[k]["rowwise_var_gain_ci"][1] - RW[k]["rowwise_var_gain_ci"][0], RW[k]["family_var_gain"][2] - RW[k]["family_var_gain"][1]) for k in RW if len(RW[k]["snapshots"]) > 1]
     p(f"- Where several snapshots of a family are pooled (7B L and ck800, snapshots 1 to 5), a naive row-wise interval is narrower than the family-clustered one by a factor of {min(b/a for a,b in ws):.2f} to {max(b/a for a,b in ws):.2f} in width (family-clustered divided by row-wise, same estimator, table 7). With snapshot 1 only (14B L) each family has one row, so the two units coincide and the intervals differ only by Monte Carlo noise.")
     p("- Data present now: all 15 v5 first-snapshot cells, all 16 v5 snapshot 2 to 5 cells (training-template prompt, 7B, 7B L, 14B, ck800; no 14B L, as preregistered), the 5 v4 4-shot cells and the 20 A12 v4 cells. Nothing is pending. Prompts p_raw and harness_exact exist for snapshot 1 only.")

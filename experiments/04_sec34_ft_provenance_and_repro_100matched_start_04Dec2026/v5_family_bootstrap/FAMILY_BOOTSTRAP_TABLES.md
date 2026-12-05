@@ -7,7 +7,18 @@
 - v5, training-template prompt, 7B L minus base (snapshots 1,2,3,4,5): variations gain on rewritten -16.6 [-28.3, -6.2] pts, rewritten + rest -6.4 [-11.4, -1.9] pts, renamed -3.2 [-12.5, +3.6] pts; originals gain +39.7 [+32.7, +46.4] pts. Difference in gains on rewritten -44.8 [-58.0, -31.7] pts.
 - v5, training-template prompt, 14B L minus base (snapshots 1): variations gain on rewritten -23.5 [-43.5, -5.9] pts, rewritten + rest -0.5 [-7.7, +6.4] pts, renamed +1.8 [-8.2, +12.7] pts; originals gain +43.8 [+33.6, +53.4] pts. Difference in gains on rewritten -69.4 [-91.8, -44.7] pts.
 - v5, training-template prompt, ck800 minus base (snapshots 1,2,3,4,5): variations gain on rewritten -15.6 [-27.1, -5.4] pts, rewritten + rest -3.3 [-8.2, +1.5] pts, renamed -1.5 [-10.1, +5.6] pts; originals gain +61.0 [+54.2, +67.5] pts. Difference in gains on rewritten -61.4 [-73.6, -48.9] pts.
-- With the training-template prompt (the only prompt scored on all five snapshots), the difference in gains is below zero with the 95% interval excluding zero in all 12 v5 cells (rewritten and rewritten + rest, three contrasts, family-equal weighting).
+- Difference in gains, training-template prompt, family-equal weighting (primary): below zero with the 95% interval excluding zero in 9 of 9 v5 cells. That is all three reported splits (rewritten, rewritten + rest, and renamed) × all three contrasts (7B L, 14B L snapshot 1, ck800). An earlier wording said 12 cells and named only rewritten and rewritten + rest (which is 6, not 12). That 12 was a filter bug: the key test `|all` in the result name also matched the unreported `all variations` split and its snapshot-1 copy, and it dropped renamed. It did not count other prompts or the row-weighted table.
+- The nine training-template, family-equal cells (difference in gains, pts):
+  - 7B L, rewritten (snapshots 1,2,3,4,5): -44.8 [-58.0, -31.7]
+  - 7B L, rewritten + rest (snapshots 1,2,3,4,5): -45.1 [-52.4, -37.6]
+  - 7B L, renamed (snapshots 1,2,3,4,5): -45.1 [-60.2, -30.5]
+  - 14B L, rewritten (snapshots 1): -69.4 [-91.8, -44.7]
+  - 14B L, rewritten + rest (snapshots 1): -44.6 [-56.4, -32.6]
+  - 14B L, renamed (snapshots 1): -40.9 [-65.5, -17.3]
+  - ck800, rewritten (snapshots 1,2,3,4,5): -61.4 [-73.6, -48.9]
+  - ck800, rewritten + rest (snapshots 1,2,3,4,5): -63.4 [-70.8, -55.5]
+  - ck800, renamed (snapshots 1,2,3,4,5): -55.8 [-68.8, -42.1]
+- Same nine cells, row-weighted sensitivity: also 9 of 9 exclude zero (values in table 5). Other prompts, family-equal, same nine-cell grid, snapshot 1 only: p_raw 2 of 9 (14B L rewritten -24.7 [-47.1, -1.2] and 14B L rewritten + rest -13.1 [-24.6, -1.0]; the other seven intervals include zero); harness_exact 0 of 9 (every interval includes zero).
 - Where several snapshots of a family are pooled (7B L and ck800, snapshots 1 to 5), a naive row-wise interval is narrower than the family-clustered one by a factor of 1.38 to 1.65 in width (family-clustered divided by row-wise, same estimator, table 7). With snapshot 1 only (14B L) each family has one row, so the two units coincide and the intervals differ only by Monte Carlo noise.
 - Data present now: all 15 v5 first-snapshot cells, all 16 v5 snapshot 2 to 5 cells (training-template prompt, 7B, 7B L, 14B, ck800; no 14B L, as preregistered), the 5 v4 4-shot cells and the 20 A12 v4 cells. Nothing is pending. Prompts p_raw and harness_exact exist for snapshot 1 only.
 
