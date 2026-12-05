@@ -1,0 +1,32 @@
+{
+  "full_text_supervised_tokens": 311,
+  "prompt_masked_supervised_tokens": 37,
+  "prefix_tokens": 274,
+  "historical_scripts": {
+    "ft_0a376c1_2025-03-31.py": {
+      "uses_language_modeling_collator": true,
+      "writes_minus_100": false,
+      "live_fewshot_string": false,
+      "live_solution_in_prompt": true
+    },
+    "ft_41ab6b4_2025-03-30.py": {
+      "uses_language_modeling_collator": true,
+      "writes_minus_100": false,
+      "live_fewshot_string": false,
+      "live_solution_in_prompt": true
+    },
+    "ft_5d6c29f_2025-05-27.py": {
+      "uses_language_modeling_collator": true,
+      "writes_minus_100": false,
+      "live_fewshot_string": false,
+      "live_solution_in_prompt": true
+    },
+    "ft_e86c0f7_2025-03-30_emily.py": {
+      "uses_language_modeling_collator": true,
+      "writes_minus_100": false,
+      "live_fewshot_string": true,
+      "live_solution_in_prompt": true
+    }
+  },
+  "march_30_script": "DataCollatorForLanguageModeling(mlm=False) copies input ids to labels. No -100 is written for the prompt. The solution string is inside the trained text."
+}
