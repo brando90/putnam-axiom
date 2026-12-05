@@ -51,6 +51,14 @@ CANDIDATES = {
     "A09_lr5e-5": {"mode": "lora", "epochs": 10, "lr": 5e-5, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
     "A09_lr2e-4": {"mode": "lora", "epochs": 10, "lr": 2e-4, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
     "A09_lr0": {"mode": "lora", "epochs": 1, "lr": 0.0, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
+    # PREREG_AMENDMENT_13: wide LR grid in Eric's config (run with --grad-accum 16 --seed 42), cosine over the 50-epoch cap, stop rule + divergence rule.
+    "A13_lr1e-6": {"mode": "lora", "epochs": 50, "lr": 1e-6, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
+    "A13_lr3e-6": {"mode": "lora", "epochs": 50, "lr": 3e-6, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
+    "A13_lr1e-5": {"mode": "lora", "epochs": 50, "lr": 1e-5, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
+    "A13_lr3e-5": {"mode": "lora", "epochs": 50, "lr": 3e-5, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
+    "A13_lr1e-4": {"mode": "lora", "epochs": 50, "lr": 1e-4, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
+    "A13_lr3e-4": {"mode": "lora", "epochs": 50, "lr": 3e-4, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
+    "A13_lr1e-3": {"mode": "lora", "epochs": 50, "lr": 1e-3, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine", "stop_rule": True, "diverge_rule": True},
 }
 
 STOP_ABS = 0.03      # stop when epoch-mean train loss <= 0.03
@@ -74,6 +82,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--historical-train-on-all-522", action="store_true")
     parser.add_argument("--run", action="store_true", help="Actually train. Without this, only --plan is allowed.")
     parser.add_argument("--plan", action="store_true")
+    # PREREG_AMENDMENT_13: PA validation slice (seeded, drawn only from the 422 originals that are NOT matched eval problems), HP overrides
+    parser.add_argument("--val-frac", type=float, default=0.0)
+    parser.add_argument("--val-seed", type=int, default=0)
+    parser.add_argument("--lr-override", type=float, default=None)
+    parser.add_argument("--warmup-override", type=int, default=None)
     return parser.parse_args()
 
 
@@ -176,7 +189,9 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
     )
 
     set_seed(args.seed)
-    spec = CANDIDATES[args.candidate]
+    spec = dict(CANDIDATES[args.candidate])
+    if args.lr_override is not None: spec["lr"] = args.lr_override
+    if args.warmup_override is not None: spec["warmup"] = args.warmup_override
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -210,6 +225,22 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
         return encoded
 
     tokenized = dataset.map(tokenize, batched=True, remove_columns=["text"])
+    eval_ds = None
+    if args.val_frac > 0:
+        import random
+        rows = json.loads(Path(args.train_file).read_text())
+        matched = json.loads(Path(args.matched_originals).read_text())
+        mids = {f"{r['year']}_{r['id']}" if "year" in r else r["id"] for r in matched}
+        cand = [i for i, r in enumerate(rows) if r["id"] not in mids]
+        n_val = round(args.val_frac * len(rows))
+        val_idx = sorted(random.Random(args.val_seed).sample(cand, n_val))
+        tr_idx = [i for i in range(len(rows)) if i not in set(val_idx)]
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        (args.output_dir / "val_split.json").write_text(json.dumps({"val_ids": [rows[i]["id"] for i in val_idx], "n_val": n_val,
+            "n_train": len(tr_idx), "n_matched_eval_in_train": sum(rows[i]["id"] in mids for i in tr_idx), "seed": args.val_seed}, indent=1))
+        eval_ds = tokenized["train"].select(val_idx)
+        tokenized["train"] = tokenized["train"].select(tr_idx)
+        resolved = {**resolved, "lr": spec["lr"], "warmup": spec["warmup"], "val_split": {"n_val": n_val, "n_train": len(tr_idx), "seed": args.val_seed}}
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "resolved_config.json").write_text(json.dumps({**resolved, "grad_mask": mask}, indent=2) + "\n")
     training_args = TrainingArguments(
@@ -227,6 +258,8 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
         save_total_limit=None if spec.get("stop_rule") else spec["epochs"],
         remove_unused_columns=False,
         report_to=[],
+        eval_strategy="epoch" if eval_ds is not None else "no",
+        per_device_eval_batch_size=2,
         seed=args.seed,
         deepspeed=str(args.deepspeed) if args.deepspeed else None,
     )
@@ -281,7 +314,11 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
             self.small_gains = self.small_gains + 1 if (rel is not None and rel < STOP_REL) else 0
             ep = round(state.epoch)
             reason = None
-            if mean <= STOP_ABS:
+            import math
+            if spec.get("diverge_rule") and (not math.isfinite(mean) or (len(self.epoch_means) >= 3 and mean > 2 * self.epoch_means[0]
+                                                                          and self.epoch_means[-2] > 2 * self.epoch_means[0])):
+                reason = f"DIVERGED: epoch-mean loss {mean} (non-finite, or > 2x epoch 1 for 2 epochs)"
+            elif mean <= STOP_ABS:
                 reason = f"epoch-mean loss {mean:.4f} <= {STOP_ABS}"
             elif self.small_gains >= STOP_PATIENCE:
                 reason = f"relative improvement < {STOP_REL} for {STOP_PATIENCE} consecutive epochs"
@@ -301,6 +338,7 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
         model=model,
         args=training_args,
         train_dataset=tokenized["train"],
+        eval_dataset=eval_ds,
         data_collator=LossCollator(masked=spec["loss"] == "prompt_masked"),
         callbacks=callbacks,
     )

@@ -34,6 +34,21 @@ def eric_train_prompt(problem: str) -> str:
     return ERIC_INSTR + f"\n\nProblem: {problem}\n" + "Solution:"
 
 
+# PREREG_AMENDMENT_12 prompt-prefix ablation. p_raw = Eric's Apr 1 2025 0-shot raw prompt (description with no trailing newline, then
+# "Problem:\n{p}\n\nSolution:"; byte-checked against Eric's logged prompts). p_noprefix = the same without the instruction.
+# train_noprefix = the training template without the instruction prefix.
+def p_raw_prompt(problem: str) -> str:
+    return ERIC_INSTR.rstrip("\n") + "Problem:\n" + problem + "\n\n" + "Solution:"
+
+
+def p_noprefix_prompt(problem: str) -> str:
+    return "Problem:\n" + problem + "\n\n" + "Solution:"
+
+
+def train_noprefix_prompt(problem: str) -> str:
+    return f"Problem: {problem}\n" + "Solution:"
+
+
 # PREREG_AMENDMENT_07: the context exactly as Eric's lm-eval fork (emxia18, d36eb095) renders it for generate_until with
 # num_fewshot=4: description, then NO separator, then for each shot doc_to_text + target_delimiter " " + solution +
 # fewshot_delimiter "\n\n", then doc_to_text (api/task.py fewshot_context; api/samplers.py get_context; defaults
@@ -61,7 +76,7 @@ def main() -> None:
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--originals", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/original.json")
     p.add_argument("--variations", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/test.json")
-    p.add_argument("--prompt-format", choices=["harness", "eric_train", "harness_exact"], default="harness",
+    p.add_argument("--prompt-format", choices=["harness", "eric_train", "harness_exact", "p_raw", "p_noprefix", "train_noprefix"], default="harness",
                    help="harness: 4-shot lm-eval prompt (PREREG). eric_train: Eric's Mar 31 2025 training template, zero-shot, "
                         "cut right after 'Solution:' (PREREG_AMENDMENT_04)")
     p.add_argument("--variation-snapshot", default="1", help="which of the 5 variation snapshots in test.json (AMENDMENT 06)")
@@ -77,6 +92,12 @@ def main() -> None:
         for r in rows:
             if a.prompt_format == "eric_train":
                 pr = eric_train_prompt(r["problem"])
+            elif a.prompt_format == "p_raw":
+                pr = p_raw_prompt(r["problem"])
+            elif a.prompt_format == "p_noprefix":
+                pr = p_noprefix_prompt(r["problem"])
+            elif a.prompt_format == "train_noprefix":
+                pr = train_noprefix_prompt(r["problem"])
             elif a.prompt_format == "harness_exact":
                 pr = harness_exact_prompt(r["problem"], samples)
             else:
@@ -98,7 +119,7 @@ def main() -> None:
     a.out_dir.mkdir(parents=True, exist_ok=True)
     summary = {"cell": a.cell, "prompt_format": a.prompt_format, "variation_snapshot": a.variation_snapshot, "model": a.model, "lora": str(a.lora) if a.lora else None, "decoding": a.decoding, "dtype": a.dtype, "seeds": {}}
     for seed in a.seeds:
-        stop = ERIC_STOP if a.prompt_format == "eric_train" else "Problem:\n"
+        stop = ERIC_STOP if a.prompt_format in ("eric_train", "train_noprefix") else "Problem:\n"
         if a.decoding == "greedy":
             sp = SamplingParams(temperature=0.0, max_tokens=2048, stop=["Problem:"], seed=seed)
         else:
