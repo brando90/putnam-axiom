@@ -54,12 +54,13 @@ def main() -> None:
     p.add_argument("--prompt-format", choices=["harness", "eric_train"], default="harness",
                    help="harness: 4-shot lm-eval prompt (PREREG). eric_train: Eric's Mar 31 2025 training template, zero-shot, "
                         "cut right after 'Solution:' (PREREG_AMENDMENT_04)")
+    p.add_argument("--variation-snapshot", default="1", help="which of the 5 variation snapshots in test.json (AMENDMENT 06)")
     p.add_argument("--dry-run", action="store_true", help="build + check the 200 prompts, print one, no GPU")
     a = p.parse_args()
     utils = load_utils()
     samples = eg.load_fewshot()
     records = []
-    for split, rows in (("original", eg.load_split(a.originals, None)), ("variation", eg.load_split(a.variations, "1"))):
+    for split, rows in (("original", eg.load_split(a.originals, None)), ("variation", eg.load_split(a.variations, a.variation_snapshot))):
         for r in rows:
             pr = eric_train_prompt(r["problem"]) if a.prompt_format == "eric_train" else eg.build_prompt(r["problem"], samples)
             records.append({"split": split, "id": r["id"], "prompt": pr,
@@ -77,7 +78,7 @@ def main() -> None:
         lora_req = LoRARequest(a.cell, 1, str(a.lora))
     llm = LLM(a.model, **kw)
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    summary = {"cell": a.cell, "prompt_format": a.prompt_format, "model": a.model, "lora": str(a.lora) if a.lora else None, "seeds": {}}
+    summary = {"cell": a.cell, "prompt_format": a.prompt_format, "variation_snapshot": a.variation_snapshot, "model": a.model, "lora": str(a.lora) if a.lora else None, "seeds": {}}
     for seed in a.seeds:
         stop = ERIC_STOP if a.prompt_format == "eric_train" else "Problem:\n"
         sp = SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop=stop, seed=seed)
