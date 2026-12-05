@@ -85,8 +85,11 @@ def main():
             directional = (va - vb) > 0 and (oa - ob) > (va - vb) and g["point"] > 0
             gains = {s_: boot(lambda sub, s_=s_: 100 * m([f[s_]["a"][i] - f[s_]["b"][i] for i in sub]), ids) for s_ in ("original", "variation")}
             mc = {s_: mcnemar([maj(aper[s_][i]) for i in ids], [maj(bper[s_][i]) for i in ids]) for s_ in ("original", "variation")}
-            rep["gaps"][c] = {"n_paired_ids": len(ids), "orig_gain_pp": oa - ob, "var_gain_pp": va - vb, "gap": g,
-                              "gain_bootstrap": gains, "mcnemar_after_vs_before_seed_majority": mc,
+            gp = rep["cells"][c]["original"]["acc_mean_pct"] - ob - (va - vb)
+            assert abs(gp - g["point"]) < 1e-6 or len(ids) != 100, (gp, g["point"])  # QA r1 consistency check
+            rep["gaps"][c] = {"n_paired_ids": len(ids), "complete_100x3": len(ids) == 100 and all(
+                                  rep["cells"][k][s]["n_items"] == 100 and rep["cells"][k][s]["n_seeds"] == 3 for k in (a.base, c) for s in ("original", "variation")), "orig_gain_pp": oa - ob, "var_gain_pp": va - vb, "gap": g,
+                              "gain_bootstrap": gains, "mcnemar_after_vs_before_seed_majority_within_split": mc,
                               "criterion_approx_numerical": approx,
                               "criterion_directional": directional,
                               "directional_ci_supported": directional and g["ci95"][0] > 0}
@@ -102,7 +105,7 @@ def main():
         mo = rep["cells"][mref]["original"]["acc_mean_pct"]
         lo = rep["cells"][c]["original"]["acc_mean_pct"]
         out["prereg_supported"] = out["original"]["ci95"][0] > 0 and mo <= 40 and lo >= 60
-        out["prereg_partial"] = out["original"]["ci95"][0] > 0
+        out["prereg_partial"] = out["original"]["ci95"][0] > 0 and not out["prereg_supported"]  # QA r1: exclusive
         rep["L_vs_M"][c] = out
     a.out.write_text(json.dumps(rep, indent=2) + "\n")
     print(json.dumps(rep, indent=2))

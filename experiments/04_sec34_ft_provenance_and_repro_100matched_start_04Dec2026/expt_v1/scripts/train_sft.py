@@ -234,8 +234,17 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
             batch = base_collator(features)
             if self.masked:
                 labels = batch["labels"]
+                attn = batch["attention_mask"]
                 for row, prefix_len in enumerate(prefix_lens):
-                    labels[row, :prefix_len] = -100
+                    # PREREG_AMENDMENT_03 fix: the DeepSeek-R1-Distill tokenizer pads on the LEFT, so the prompt
+                    # starts after the pads. At 3c8942a this masked [0, prefix_len) = pads only, i.e. MC trained the
+                    # full text. Mask [start, start+prefix_len) where start = first real token (BOS).
+                    start = int((attn[row] == 0).sum()) if tokenizer.padding_side == "left" else 0
+                    labels[row, start:start + prefix_len] = -100
+                    real = int(attn[row].sum())
+                    sup = int((labels[row] != -100).sum())
+                    if sup != real - prefix_len:
+                        raise RuntimeError(f"row {row}: supervised={sup} real={real} prefix={prefix_len}")
                 # A masked row that supervises nothing is a bug, not a silent skip.
                 for row, prefix_len in enumerate(prefix_lens):
                     if int((labels[row] != -100).sum()) == 0:
