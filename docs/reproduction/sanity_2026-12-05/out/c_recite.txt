@@ -1,0 +1,4 @@
+baseT {"original": {"med_sim": 0.021, "frac_recite_ge0_8": 0.0, "acc_recited": 0.0, "acc_not": 0.16}, "variation": {"med_sim": 0.019, "frac_recite_ge0_8": 0.0, "acc_recited": 0.0, "acc_not": 0.12}}
+LC-convT {"original": {"med_sim": 0.426, "frac_recite_ge0_8": 0.127, "acc_recited": 0.92, "acc_not": 0.51}, "variation": {"med_sim": 0.03, "frac_recite_ge0_8": 0.003, "acc_recited": 1.0, "acc_not": 0.1}}
+L14B-convT {"original": {"med_sim": 0.312, "frac_recite_ge0_8": 0.043, "acc_recited": 0.92, "acc_not": 0.58}, "variation": {"med_sim": 0.03, "frac_recite_ge0_8": 0.0, "acc_recited": 0.0, "acc_not": 0.1}}
+E14T-ck800 {"original": {"med_sim": 0.65, "frac_recite_ge0_8": 0.137, "acc_recited": 0.93, "acc_not": 0.74}, "variation": {"med_sim": 0.027, "frac_recite_ge0_8": 0.0, "acc_recited": 0.0, "acc_not": 0.1}}

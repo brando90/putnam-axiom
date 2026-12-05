@@ -1,0 +1,16 @@
+{
+ "stats": {
+  "json_ok": 191,
+  "jsonl": 398,
+  "probe_ok": 11,
+  "seedfile_ok": 386,
+  "summary_match": 386
+ },
+ "bad": [],
+ "notes": [
+  [
+   "expt_v1/results/prompts_snapshot1.jsonl",
+   "200 rows (no expected count rule)"
+  ]
+ ]
+}

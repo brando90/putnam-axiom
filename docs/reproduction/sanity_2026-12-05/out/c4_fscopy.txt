@@ -1,0 +1,10 @@
+base outputs quoting a few-shot problem text: 47 / 600 {'original': 27, 'variation': 20}
+LC-e1 outputs quoting a few-shot problem text: 40 / 600 {'original': 23, 'variation': 17}
+LC-e10 outputs quoting a few-shot problem text: 127 / 600 {'original': 62, 'variation': 65}
+LC-conv outputs quoting a few-shot problem text: 98 / 600 {'original': 49, 'variation': 49}
+MC-conv outputs quoting a few-shot problem text: 56 / 600 {'original': 27, 'variation': 29}
+E14-base outputs quoting a few-shot problem text: 72 / 600 {'original': 35, 'variation': 37}
+E14-ck800 outputs quoting a few-shot problem text: 21 / 600 {'original': 9, 'variation': 12}
+baseT outputs quoting a few-shot problem text: 0 / 600 {'original': 0, 'variation': 0}
+LC-convT outputs quoting a few-shot problem text: 0 / 600 {'original': 0, 'variation': 0}
+E14T-ck800 outputs quoting a few-shot problem text: 0 / 600 {'original': 0, 'variation': 0}

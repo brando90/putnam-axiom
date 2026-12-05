@@ -1,0 +1,1 @@
+{"file":"runs/train_A09_lr0/final/adapter_model.safetensors","n_tensors": 112, "n_lora_B": 56, "n_lora_A": 56, "max_abs_lora_B": 0.0, "max_abs_lora_A": 0.0167083740234375}

@@ -380,7 +380,7 @@ CIs come from a paired bootstrap over the 100 problems (10,000 draws, seed 0), a
 
 ## Sanity checks
 
-Karpathy-style sanity checks: [docs/reproduction/SANITY_CHECKS.md](docs/reproduction/SANITY_CHECKS.md) (written by a separate worker; link placeholder until that file lands).
+Karpathy-style sanity checks, run with the agents-config [ml-training-recipe](https://github.com/brando90/agents-config/blob/main/skills/ml-training-recipe/SKILL.md) skill: [docs/reproduction/SANITY_CHECKS.md](docs/reproduction/SANITY_CHECKS.md) (check log: [docs/reproduction/check-log_exp04_12-05-2026.md](docs/reproduction/check-log_exp04_12-05-2026.md)).
 
 
 Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill](https://github.com/brando90/agents-config/blob/main/skills/ml-training-recipe/SKILL.md), which follows Karpathy's [A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/). Each experiment directory keeps a `check-log.md` (from the skill's `assets/check-log.md`) recording every check as pass/fail/skip with evidence. Prior HPs (LR 2e-4, Eric's config) are starting points, validated through the skill.

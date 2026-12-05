@@ -1,0 +1,29 @@
+base A09_lr0-e1 seed 0 identical_outputs 21 / 200 same_em 176 accA 38 accB 36
+base A09_lr0-e1 seed 1 identical_outputs 18 / 200 same_em 168 accA 45 accB 45
+base A09_lr0-e1 seed 2 identical_outputs 14 / 200 same_em 173 accA 34 accB 37
+baseT A09_lr0-e1T seed 0 identical_outputs 173 / 200 same_em 197 accA 29 accB 30
+baseT A09_lr0-e1T seed 1 identical_outputs 7 / 200 same_em 173 accA 39 accB 40
+baseT A09_lr0-e1T seed 2 identical_outputs 1 / 200 same_em 187 accA 16 accB 15
+base base seed 0 identical_outputs 200 / 200 same_em 200 accA 38 accB 38
+base base seed 1 identical_outputs 200 / 200 same_em 200 accA 45 accB 45
+base base seed 2 identical_outputs 200 / 200 same_em 200 accA 34 accB 34
+E14-base E14H-base seed 0 identical_outputs 1 / 200 same_em 147 accA 44 accB 53
+E14-base E14H-base seed 1 identical_outputs 0 / 200 same_em 159 accA 44 accB 45
+E14-base E14H-base seed 2 identical_outputs 2 / 200 same_em 163 accA 46 accB 47
+E14G-base E14T-base seed 0 identical_outputs 0 / 200 same_em 150 accA 59 accB 43
+E14G-base E14T-base seed 1 identical_outputs 0 / 200 same_em 147 accA 57 accB 14
+E14G-base E14T-base seed 2 identical_outputs 0 / 200 same_em 147 accA 58 accB 11
+base original [25, 21, 19] range 6
+base variation [13, 24, 15] range 11
+baseT original [14, 23, 10] range 13
+baseT variation [15, 16, 6] range 10
+LC-convT original [59, 54, 56] range 5
+LC-convT variation [13, 9, 9] range 4
+L14B-convT original [56, 61, 61] range 5
+L14B-convT variation [8, 14, 9] range 6
+E14T-ck800 original [75, 77, 77] range 2
+E14T-ck800 variation [11, 9, 11] range 2
+E14T-base original [27, 8, 7] range 20
+E14T-base variation [16, 6, 4] range 12
+LC-conv original [7, 13, 13] range 6
+LC-conv variation [5, 13, 12] range 8
