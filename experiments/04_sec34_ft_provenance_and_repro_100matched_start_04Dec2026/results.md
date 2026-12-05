@@ -1,6 +1,6 @@
 # Section 3.4 fine-tune, provenance and reproduction
 
-**Status:** The recovered 14B checkpoint has been scored and is not the published run. The 7B re-train is still pending (12-04-2026).
+**Status:** The new 7B LoRA runs have stopped on the prespecified loss rule and have been scored. They do not reproduce 80/33 (12-04-2026).
 
 **Last updated:** 12-04-2026 (E14 scores in commit 45e2eae)
 
@@ -14,9 +14,9 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 | Recovered 14B LoRA, paper prompt | DONE | Checkpoint 800: 11.3% [6.7, 16.3] originals, 12.7% [7.7, 18.3] variations. Down from the 14B base. Not 80/33. |
 | Same checkpoint, training prompt | DONE | Checkpoint 800: 76.3% [69.7, 82.3] originals (seeds 75, 77, 77), 10.3% [6.3, 15.0] variations (seeds 11, 9, 11). 80 is inside the original interval. 33 is not inside the variation interval. `ANALYSIS_E14T.json`. |
 | 7B base, no fine-tune | DONE | Seeds 25/21/19 originals and 13/24/15 variations (means 21.7 and 17.3). Published table is 23 and 12. |
-| 7B LoRA, early epochs | PARTIAL | Full-text epochs 1–2 and prompt-masked epochs 1–6 stay near 9–16% in both prompts. Not 80/33. Sweep continues. `ANALYSIS_SWEEP_partial_*.json`. |
+| 7B LoRA to the loss stop | DONE | Full-text stopped at epoch 49. Training prompt: 56.3% [49.0, 63.7] originals, 10.3% [6.0, 15.3] variations. Paper prompt: 11.0% and 10.0%, down from 21.7% and 17.3%. Prompt-masked stopped at epoch 34 and reached 40.7% / 9.3% in the training prompt. `ANALYSIS_7B_train.json`, `ANALYSIS_7B_harness.json`. |
 | 14B checkpoint, variation snapshots 2–5 | DONE for the fine-tune | Training prompt: originals stay about 75–77%, variations about 9–12% on every snapshot. No snapshot reaches 33. Bases for snapshots 2–5 are incomplete. |
 
 Published counts, not re-measured: originals 23/100 before and 80/100 after; variations 12/100 before and 33/100 after. Gap = (80−23)−(33−12) = 36 percentage points. No interval: the per-item file was not recovered. Thinking effort for the 2025 model: unknown (no effort field in the scripts, the paper, or the rebuttal). Thinking effort for this audit: max, recorded model `claude-opus-5-5-max`.
 
-**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] The recovered 14B checkpoint stays near 76% on originals and 9–12% on every variation snapshot in the training prompt, while a new 7B LoRA is still near 10–16% after a few epochs, so neither is the published 80/33 and the slide stays in backup.
+**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] A new 7B full-text LoRA, stopped when training loss flattened at epoch 49, scores 56% on originals and 10% on variations in the training prompt, and about 11% and 10% in the paper prompt, so it does not reproduce 80/33 and the slide stays in backup.
