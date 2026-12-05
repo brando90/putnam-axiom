@@ -37,7 +37,7 @@ Brando and Rylan later fixed the harness, so we scored the same models with both
 
 - **Unchanged:** prompt text and 4 few-shot examples (rendered prompts byte-identical), stop sequence, last-`\boxed{}` extraction, `is_equiv`, `normalize_final_answer`. The fallback regex only gained a trailing comma.
 - **Changed:** the data source moved from local JSON to the HF dataset `Putnam-AXIOM/putnam-axiom-dataset-ICML-2025-522`, and variation selection went from random set 1 to 5 per run to fixed set 1.
-- **Empirically:** the outputs and scores are identical, a difference of exactly 0.0 on every cell (base 7B, 7B L converged, 7B M converged; 3 seeds; originals and variation set 1). These cells come from fully written and verified files (row counts complete, written before the truncation incident).
+- **Empirically:** the outputs and scores are identical, a difference of exactly 0.0 on every cell (base 7B, 7B L converged, 7B M converged; 3 seeds; originals and variation set 1). These cells come from fully written files (gzip intact, row counts complete, written before the truncation incident). The PR #8 cloud agent checked them independently and confirmed them: `experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/a10/{base7B,L-conv,M-conv}__{Hpre,Hpost}.jsonl.gz` on skampere1. **Harness check: confirmed.**
 - **The harness version explains none of the gap.** The live effect is the **prompt format**: training template vs 0-shot raw vs 4-shot.
 - We found no Rylan-authored commit in the history reachable to us. Brando's harness commits (Nov 26 to Dec 5 2024, incl. "fixed the random comma") predate 157ba840.
 
@@ -97,12 +97,21 @@ python $X/scripts/analyze_a10.py $X/results/a10 ANALYSIS_A10
 
 Karpathy-style sanity checks: [docs/reproduction/SANITY_CHECKS.md](docs/reproduction/SANITY_CHECKS.md) (written by a separate worker; link placeholder until that file lands).
 
-## Status / pending (2026-12-05, 10:55 AM PT)
+## Status / pending (2026-12-05, 11:00 AM PT)
 
 - **A10** (Eric's pinned pipeline on merged models, plus pre/post-fix harness arms): running on skampere1 GPUs 3 to 7.
-  - P cells are being rescored cleanly (atomic writes) after the truncation incident.
-  - ck800 and converged 14B L in P come first. ETA about 1:00 PM PT.
-- **A11** (two-round rebuild: 41ab6b4 round 1, then 0a376c1 round 2 continuing the same adapter, then merge): training on GPU 2.
+  - P cells are being rescored cleanly (atomic writes) after the truncation incident. Interim P numbers are withdrawn.
+  - ck800 and converged 14B L in P run first. ETA about 1 to 2 PM PT.
+- **A11** (two-round rebuild: 41ab6b4 round 1, then 0a376c1 round 2 continuing the same adapter, then merge): round 1 training on GPU 2.
   - Scored in the training template, P and the 4-shot harness. ETA for results about 2 to 3 PM PT.
-- **A12** (prompt-prefix ablation on 7B L, 14B L and ck800: training template, P, P without the instruction prefix, training template without the prefix): preregistering. It runs right after A10.
-- **A13** (wide LR grid, 1e-6 to 1e-3, 7B L in Eric's config, trained to convergence, scored in all 3 prompts plus the probe): preregistering. It runs on GPUs as A10 frees them, with an overnight ETA.
+- **A12** (prompt-prefix ablation; [prereg 13bd4a7](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_12_prompt_prefix_ablation_05Dec2026.md)):
+  - Models: 7B L, 14B L and ck800, plus the bases.
+  - Prompts: training template, Eric's P prompt, P without the instruction prefix, and training template without the prefix. "Training template plus prefix" is the training template itself.
+  - Queued first on the dispatcher. It runs as soon as A10 frees GPUs.
+- **A13** (wide LR grid; [prereg 13bd4a7](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_13_wide_lr_grid_pa_curves_05Dec2026.md)):
+  - Setup: 7B L, LR 1e-6 to 1e-3, trained to convergence or divergence.
+  - Data: a seeded 10% PA validation slice (52 originals, never an eval problem). Train and val loss are logged each epoch.
+  - Knob check: effective batch {8, 32} x warmup {0, 50}, at the LR with the lowest val loss.
+  - Eric's config and standard LoRA are *reference/initial HPs, validated by PA curves*.
+  - Checkpoints are chosen by curves and the probe, never by Putnam score. Both the train-loss-converged and the val-loss-optimal checkpoint are scored, in all 3 prompts plus the probe.
+  - Compute: about 80 to 85 A100 GPU-h on idle GPUs. Curves land first. ETA for the full grid map: Sun Dec 6, about 8 AM to noon PT.

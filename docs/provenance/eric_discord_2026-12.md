@@ -27,4 +27,11 @@ hey brando, here's what i have:
 10:47 AM or huge learning rates don't matter either!
 10:48 AM I mean, sweeps can be done widely, just to be sure cuz it's hard to know what the exact epochs and learning rates should be...
 10:49 AM even if it's standard, we likely benefit from doing karpathy sanity checks on our experiments to be sure, especially cuz my defense is coming up and it has to be correct
+10:53 AM then send it to PA so it does the training properly, instead of trust previous HP set ups from unrelated experiments that aren;t about fine tuning on PA
+10:54 AM it doesn't need to sto borrowing them, they can be initial good ones or good references, but I prefer to do the karpahy style skill
 ```
+
+### Related artifact (not authored by this audit)
+
+- 10:56 AM PT, Dec 5 2026: Brando had GPT Codex build a defense backup slide on the PA fine-tuning experiment, in the deck https://docs.google.com/presentation/d/15acWF6e3MXNZskXCW49vFIrDur10-1E9upjWOHwoQtM (slide id `h6d29a99cf3c0a1b8_1_188`, where Sanmi's comment was). It was built from the 10:48 AM PT interim summary, so it predates the withdrawal of the interim arm-P numbers and any A10 rescore, A12 or A13 result. Fact-check it against REPRODUCTION.md before use. This audit does not edit the deck.
+
