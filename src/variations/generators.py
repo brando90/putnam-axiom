@@ -1,15 +1,24 @@
+"""Parameter generators for Putnam-AXIOM functional variations.
+
+Root-cause fix (12-05-2026, docs/lessons/variation_near_copies.md): every generator draws from an explicit `random.Random`
+instance (`rng`) and from sorted pools, so output is a pure function of the seed (no dependence on PYTHONHASHSEED / set order).
+`RandomVariable` never returns a letter listed in `exclude` (the caller passes every single-letter symbol of the original
+problem and solution, which includes the original letter itself) nor a letter already drawn for another parameter.
+"""
+import math
 import random
 import string
-import math
+
+
+def _rng(rng):
+    if rng is None:
+        raise ValueError("pass an explicit random.Random instance (rng=...); the global random module is not used")
+    return rng
 
 
 class Generator:
-    def sample(self, sampled_params=None):
-        """
-        Generate a sample from the distribution.
-        :param sampled_params: A dictionary of parameters that have already been sampled
-        :return: A sample from the distribution
-        """
+    def sample(self, sampled_params=None, rng=None, exclude=()):
+        """Draw one value. sampled_params: already-drawn params; rng: random.Random; exclude: values that must not be returned."""
         raise NotImplementedError
 
 
@@ -17,7 +26,7 @@ class Literal(Generator):
     def __init__(self, value):
         self.value = value
 
-    def sample(self, sampled_params=None):
+    def sample(self, sampled_params=None, rng=None, exclude=()):
         return self.value
 
 
@@ -26,8 +35,8 @@ class RandomInt(Generator):
         self.min = min
         self.max = max
 
-    def sample(self, sampled_params=None):
-        return random.randint(self.min, self.max)
+    def sample(self, sampled_params=None, rng=None, exclude=()):
+        return _rng(rng).randint(self.min, self.max)
 
 
 class RandomFloat(Generator):
@@ -35,8 +44,8 @@ class RandomFloat(Generator):
         self.min = min
         self.max = max
 
-    def sample(self, sampled_params=None):
-        return random.uniform(self.min, self.max)
+    def sample(self, sampled_params=None, rng=None, exclude=()):
+        return _rng(rng).uniform(self.min, self.max)
 
 
 class RandomPrime(Generator):
@@ -51,14 +60,15 @@ class RandomPrime(Generator):
             return False
         return all(n % i for i in range(3, int(math.sqrt(n)) + 1, 2))
 
-    def _sample(self, sampled_params=None):
-        while True:
-            num = random.randint(self.min, self.max)
-            if self.is_prime(num):
-                return num
+    def _sample(self, rng):
+        primes = [p for p in range(self.min, self.max + 1) if self.is_prime(p)]
+        if not primes:
+            raise ValueError(f"no prime in [{self.min}, {self.max}]")
+        return rng.choice(primes)
 
-    def sample(self, sampled_params=None):
-        return [self._sample(sampled_params) for _ in range(self.n)]
+    def sample(self, sampled_params=None, rng=None, exclude=()):
+        rng = _rng(rng)
+        return [self._sample(rng) for _ in range(self.n)]
 
 
 class RandomVariable(Generator):
@@ -71,11 +81,9 @@ class RandomVariable(Generator):
             characters = string.ascii_letters
         self.characters = characters
 
-    def sample(self, sampled_params=None):
-        # assumes that all characters in sampled_params that are found in self.characters are other sampled variables
-        remaining_characters = set(self.characters)
-        for v in sampled_params.values():
-            if v in remaining_characters:
-                remaining_characters.remove(v)
-
-        return random.choice(list(remaining_characters))
+    def sample(self, sampled_params=None, rng=None, exclude=()):
+        taken = set(exclude) | {v for v in (sampled_params or {}).values() if isinstance(v, str)}
+        pool = sorted(c for c in self.characters if c not in taken)
+        if not pool:
+            raise ValueError(f"RandomVariable: no letter left in {self.characters!r} after excluding {sorted(taken)}")
+        return _rng(rng).choice(pool)

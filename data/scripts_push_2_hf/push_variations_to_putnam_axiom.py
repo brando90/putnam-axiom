@@ -188,6 +188,12 @@ def main():
     print(f"Loading variations from {variations_path}...")
     variations_data = load_json_data(variations_path)
     print(f"Loaded {len(variations_data)} variation examples")
+
+    # Publish gate (docs/lessons/variation_near_copies.md): never push a set with near-copy variations to HF.
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "src"))
+    from variation_guard import require_clean
+    require_clean(variations_path, originals_path, override=_os.environ.get("ALLOW_NEAR_COPIES") == "1")
     
     # Load existing data from HF repository
     existing_data = load_existing_data(repo_id, token_path)

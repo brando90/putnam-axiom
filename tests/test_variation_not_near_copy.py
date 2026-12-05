@@ -42,8 +42,31 @@ def test_v5_passes_if_present():
         except ImportError:
             return
     v, o = _set("Putnam-AXIOM_Variations_v5")
-    bad = g.check(v, o)
+    al = g.load_allowlist(str(d / "renamed_allowlist.json"))
+    assert al is not None, "v5 must ship renamed_allowlist.json (explicit, documented rename-only split)"
+    bad = g.check(v, o, allow_rename_only=True, allowlist=al)
     assert not bad, bad[:5]
+    tagged = {(f"{r['year']}_{r['id']}", str(r["variation"])) for r in v if r.get("rename_only") is True}
+    assert tagged == al, "allowlist and rename_only tags must agree exactly"
+    assert g.require_clean(str(d / "test.json"), str(d / "original.json")) == []  # the eval/data-load hook auto-loads the allowlist
+
+def _row(p, sol="\\boxed{9}", **kw):
+    return dict(year="1", id="a", problem=p, solution=sol, type="variable", variation="1", **kw)
+
+LONG = "Let $x$ be a real number such that " + "the quantity is positive and bounded " * 12 + "Find the value of $x$."
+
+def test_identical_row_is_never_exempt():
+    o = [_row(LONG)]
+    v = [_row(LONG, rename_only=True)]
+    assert g.check(v, o, allow_rename_only=True, allowlist={("1_a", "1")})
+
+def test_rename_only_needs_tag_and_allowlist():
+    o = [_row(LONG)]
+    renamed = LONG.replace("$x$", "$y$")
+    assert not g.check([_row(renamed, rename_only=True)], o, allow_rename_only=True, allowlist={("1_a", "1")})
+    assert g.check([_row(renamed, rename_only=True)], o, allow_rename_only=True, allowlist=set())     # tagged, not listed
+    assert g.check([_row(renamed)], o, allow_rename_only=True, allowlist={("1_a", "1")})             # listed, not tagged
+    assert g.check([_row(renamed, rename_only=True)], o)                                               # default: no exemption
 
 if __name__ == "__main__":
     for n, f in list(globals().items()):

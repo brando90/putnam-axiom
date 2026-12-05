@@ -1,0 +1,16 @@
+# Pure-CPU unit tests: variation generators + near-copy guard (docs/lessons/variation_near_copies.md). No secrets, no GPU.
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"  # variation modules use PEP 701 f-strings (3.12+)
+      - run: pip install pytest numpy
+      - run: python -m pytest -q tests

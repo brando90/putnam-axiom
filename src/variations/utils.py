@@ -1,3 +1,4 @@
+import re
 import random
 import string
 import inspect
@@ -19,64 +20,73 @@ def replace_map(string: str, map: dict[str, str]) -> str:
     return string
 
 
-# def sample_variation(func, num_probs_per_seed_prob: int = 5):
-def sample_variation(func):
-    """
-    Decorator that takes in a function that generates a problem variation and samples from it using
-    func.param_variations
-    :param func: The function that generates the variation.
-    """
+MAX_RETRIES = 200
+_SYMBOL = re.compile(r"(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])")
 
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def used_symbols(text: str) -> set:
+    """Every standalone single letter in `text` (LaTeX command letters excluded). Conservative: also catches the article 'a'."""
+    return set(_SYMBOL.findall(text))
+
+
+def sample_variation(func):
+    """Return `sample(rng, **fixed)` for a @variation function.
+
+    Root-cause fix (12-05-2026): (1) letters are drawn excluding every single-letter symbol of the ORIGINAL problem and solution
+    (so the original letter can never come back and a new letter cannot collide with a fixed symbol, e.g. 1951_14's r);
+    (2) the rendered problem is compared with the original and re-drawn up to MAX_RETRIES times, then a RuntimeError is raised,
+    so a copy of the original is never emitted; (3) all randomness comes from the explicit `rng` (random.Random)."""
     assert hasattr(func, 'generators'), f'Function {func} does not have generators attribute'
 
-
-    # TODO: fix me Kai! :)
-    # TODO: this always generates the same question 
-    def wrapper(**kwargs) -> List[Dict]:
-        sampled_params = kwargs.copy()
-
+    def wrapper(rng=None, original=None, **kwargs) -> Dict:
+        if rng is None:
+            raise ValueError(f'{func.__name__}: pass rng=random.Random(seed); global random state is not used')
         assert func.generators is not None, (f'Function {func} does not have generators attribute. Did you '
                                              f'forget to set the generators parameter in the @variation decorator?')
+        refs = _reference_texts(func, original)
+        exclude = set().union(*(used_symbols(r['problem'] + ' ' + r['solution']) for r in refs))
+        for _attempt in range(MAX_RETRIES):
+            sampled_params = dict(kwargs)
+            for param in func.generators:
+                if param not in kwargs:
+                    sampled_params[param] = func.generators[param].sample(sampled_params=sampled_params, rng=rng, exclude=exclude)
+            assert set(sampled_params) == set(func.original_params), (
+                f'Generated params do not match original params: {list(sampled_params)} vs {list(func.original_params)}')
+            sample = func(**sampled_params)
+            if all(_norm(sample['problem']) != _norm(r['problem']) for r in refs):
+                return {'problem': sample['problem'], 'solution': sample['solution'], 'type': sample['type'], 'params': sampled_params,
+                        'rename_only': all(type(g).__name__ == 'RandomVariable' for g in func.generators.values())}
+        raise RuntimeError(f'{func.__name__}: every one of {MAX_RETRIES} draws reproduced the original problem text')
+    return wrapper
 
-        need_to_generate = func.generators.keys()
 
-        for param in need_to_generate:
-            # prioritize the given params over the generated ones
-            if param in kwargs:
-                sampled_params[param] = kwargs[param]
-            else:
-                sampled_params[param] = func.generators[param].sample(sampled_params=sampled_params)
+def _reference_texts(func, original):
+    """The original problem/solution to exclude symbols from and compare against: the published record (`original`, a dict with
+    problem/solution) and the function rendered at its original_params, when that renders. At least one is required."""
+    refs = [original] if original else []
+    try:
+        refs.append(func(**func.original_params))
+    except Exception:  # some functions take list-valued params (RandomPrime) and cannot render original_params as declared
+        pass
+    if not refs:
+        raise RuntimeError(f'{func.__name__}: original text unavailable (pass original=record); refusing to sample unchecked')
+    return refs
 
-        assert set(sampled_params.keys()) == set(func.original_params.keys()), \
-            (
-                f'Generated params do not match original params: '
-                f'{list(sampled_params.keys())} vs {list(func.original_params.keys())}'
-            )
 
-        # TODO: has to be tested
-        sample = func(**sampled_params)
-        try:
-            result = {
-                'problem': sample['problem'],
-                'solution': sample['solution'],
-                'type' : sample['type'],
-                'params': sampled_params
-            }
-        except:
-            print(sample)
-        return result
-        # TODO: fix me Kai! :)
-        # results: List[Dict] = []
-        # for _ in range(num_probs_per_seed_prob):
-        #     sample = func(**sampled_params)
-        #     result = {
-        #         'problem': sample['problem'],
-        #         'solution': sample['solution'],
-        #         'params': sampled_params
-        #     }
-        #     results.append(result)
-        # result = results
-        # return results
+def _checked_callable(func, gen):
+    def wrapper(rng=None, original=None, **kwargs):
+        if rng is None:
+            raise ValueError(f'{func.__name__}: pass rng=random.Random(seed)')
+        refs = _reference_texts(func, original)
+        for _ in range(MAX_RETRIES):
+            out = gen(rng=rng, **kwargs)
+            if all(_norm(out['problem']) != _norm(r['problem']) for r in refs):
+                return out
+        raise RuntimeError(f'{func.__name__}: every draw reproduced the original problem text')
     return wrapper
 
 
@@ -101,7 +111,7 @@ def variation(year: str, id: str,
 
         func.original_params = original_params
         if callable(generators):
-            func.sample = generators
+            func.sample = _checked_callable(func, generators)
         else:
             func.generators = generators
             func.sample = sample_variation(func)

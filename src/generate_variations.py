@@ -35,7 +35,7 @@ def load_generators(original_data_dir: Path):
         print(f'Loaded generators for Putnam {year}.')
 
 
-def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5):
+def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5, seed=42):
     try:
         original = ORIGINAL_DATASET[year + '_' + id_]
     except Exception as e:
@@ -49,7 +49,8 @@ def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5):
             # variation_save_dir = save_dir / f'variation_{i + 1}'
             # variation_save_dir.mkdir(parents=True, exist_ok=True)
 
-            variation = func.sample()
+            # deterministic per (seed, item, snapshot); str seeds use sha512, independent of PYTHONHASHSEED
+            variation = func.sample(rng=random.Random(f'{seed}|{year}_{id_}|{i + 1}'), original=original)
 
             problem = {
                 'year': year,
@@ -58,7 +59,8 @@ def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5):
                 'solution': variation['solution'],
                 'type': variation['type'],
                 'answer_type': original['answer_type'],
-                'variation': str(i + 1)
+                'variation': str(i + 1),
+                'rename_only': variation['rename_only']
             }
             problems.append(problem)
         
@@ -71,7 +73,8 @@ def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5):
         }
     
     except Exception as e:
-        print(f'Error while generating variation for {year}_{id_}: {e}.\nSkipping...\n')
+        # fail loudly: a silently skipped item would change the benchmark without anyone noticing
+        raise RuntimeError(f'Error while generating variation for {year}_{id_}: {e}') from e
     else:
         print(f'Variations generated for {year}_{id_}.')
     
@@ -83,7 +86,7 @@ def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5):
 #         orig_save.mkdir(parents=True, exist_ok=True)
 
 def generate(args):
-    random.seed(args.seed)
+    random.seed(args.seed)  # unused by generators now (explicit rng per item); kept for any legacy helper
     np.random.seed(args.seed)
 
     save_dir = Path(args.save_dir)
@@ -113,7 +116,7 @@ def generate(args):
         for year, ids in args.problem_keys.items():
             for id_ in ids:
                 func = PUTNAM_VARIATIONS[year][id_]
-                generate_variations(year, id_, func, save_dir, save_orig_dir, args.num_variations)
+                generate_variations(year, id_, func, save_dir, save_orig_dir, args.num_variations, args.seed)
     else:
 
         totCount = 0
@@ -121,13 +124,24 @@ def generate(args):
         # print(PUTNAM_VARIATIONS)
         for year, problems in PUTNAM_VARIATIONS.items():
             for id_, func in problems.items():
-                var = func.sample()
-                problems, original_problem = generate_variations(year, id_, func, save_dir, save_orig_dir, args.num_variations)
+                problems, original_problem = generate_variations(year, id_, func, save_dir, save_orig_dir, args.num_variations, args.seed)
                 if not problems: continue
                 totCount += 1
                 vars.extend(problems)
                 original.append(original_problem)
     print('TOTAL COUNT:',totCount)
+    # release gate: no identical rows ever; near-copies only for rows tagged rename_only (reported as their own split)
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import variation_guard
+    _bad = variation_guard.check(vars, original, allow_rename_only=True)
+    if _bad and getattr(args, 'allow_near_copies', False):
+        _line = f'OVERRIDE generate_variations --allow_near_copies: {len(_bad)} near-copy rows written to {save_dir} (draft only, not a release)\n'
+        _sys.stderr.write(_line)
+        with open(_os.environ.get('VARIATION_GUARD_LOG', 'variation_guard_overrides.log'), 'a') as _f:
+            _f.write(_line)
+    elif _bad:
+        raise SystemExit(f'variation_guard: {len(_bad)} rows fail, e.g. {_bad[:3]}; nothing written')
     with open(f'{save_dir}/test.json', 'w') as f:
         json.dump(vars, f, indent = 4)
     
@@ -143,6 +157,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate variations of problems.')
     parser.add_argument('--num_variations', type=int, default=5, help='Number of variations to generate.')
 
+    parser.add_argument('--allow_near_copies', action='store_true', help='write even if variation_guard fails (logged; drafts only)')
     parser.add_argument('--save_dir', type=str, default='putnam-axiom/data/Putnam-AXIOM_Variations_v4',
                         help='Directory to save variations.')
     parser.add_argument('--save_orig_dir', type=str, default='putnam-axiom/data/Putnam-AXIOM_Variations_v4',

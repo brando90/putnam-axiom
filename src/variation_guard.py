@@ -13,6 +13,10 @@ A row FAILS if
 
 CLI:   python3 src/variation_guard.py --variations data/Putnam-AXIOM_Variations_v5/test.json --originals data/Putnam-AXIOM_Variations_v5/original.json
        exit code 0 = pass, 1 = fail (rows listed), 2 = usage/data error.
+Rename-only split: a row may be >= threshold similar ONLY if it is tagged `"rename_only": true` AND (for a release set) listed in the
+explicit allowlist `renamed_allowlist.json` next to test.json (auto-loaded by require_clean; CLI --allowlist). Such rows are scored and
+reported as their own "renamed" split, never pooled with genuine variations. A row whose problem text is identical to the original
+(whitespace-normalized) ALWAYS fails; no tag, allowlist, or threshold can exempt it.
 Eval hook: `from variation_guard import require_clean; require_clean(path_to_test_json, path_to_original_json, override=args.allow_near_copies)`.
 An override is allowed only explicitly and is logged to stderr and to $VARIATION_GUARD_LOG (default ./variation_guard_overrides.log).
 """
@@ -34,8 +38,19 @@ def boxed_answer(sol):
     a = _ws(sol[i + 7:j - 1]).replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac").replace("\\left", "").replace("\\right", "")
     return re.sub(r"\s+", "", a)
 
-def check(variations, originals, threshold=0.95, answer_rule="near", answer_near=0.90, answer_types=("variable", "constant")):
-    """Return a list of failing rows (dicts). `variations`/`originals`: lists of dicts with year,id,problem,solution[,type,variation]."""
+def load_allowlist(path):
+    """Allowlist file: {"rows": [{"item": "1993_A1", "set": "3"}, ...], ...}. Returns a set of (item, set) or None if no file."""
+    if path is None or not os.path.exists(path):
+        return None
+    with open(path) as f:
+        d = json.load(f)
+    return {(str(x["item"]), str(x["set"])) for x in d["rows"]}
+
+def check(variations, originals, threshold=0.95, answer_rule="near", answer_near=0.90, answer_types=("variable", "constant"),
+          allow_rename_only=False, allowlist=None):
+    """Return a list of failing rows (dicts). `variations`/`originals`: lists of dicts with year,id,problem,solution[,type,variation].
+    allow_rename_only: exempt near-copy rows tagged rename_only=True; if `allowlist` (set of (item,set)) is given they must also be listed.
+    Identical rows are never exempt."""
     orig = {(str(o["year"]), str(o["id"])): o for o in originals}
     bad = []
     for r in variations:
@@ -52,6 +67,12 @@ def check(variations, originals, threshold=0.95, answer_rule="near", answer_near
         in_scope = r.get("type", "variable") in answer_types
         if same_ans and in_scope and ((answer_rule == "all") or (answer_rule == "near" and ratio >= answer_near)):
             reasons.append(f"same final answer and similarity {ratio:.3f} >= {answer_near if answer_rule == 'near' else 0}")
+        identical = _ws(o["problem"]) == _ws(r["problem"])
+        if identical:
+            reasons.insert(0, "IDENTICAL to the original problem (never exempt)")
+        item_set = (f"{key[0]}_{key[1]}", str(r.get("variation", "?")))
+        if reasons and not identical and allow_rename_only and r.get("rename_only") is True and (allowlist is None or item_set in allowlist):
+            reasons = []
         if reasons:
             bad.append(dict(item=f"{key[0]}_{key[1]}", set=str(r.get("variation", "?")), type=r.get("type"), ratio=round(ratio, 4), same_answer=same_ans, reasons=reasons))
     return bad
@@ -61,7 +82,12 @@ def _load(p):
         return json.load(f)
 
 def require_clean(variations_path, originals_path, override=False, **kw):
-    """Raise SystemExit(1) unless the set passes. With override=True: log loudly and continue."""
+    """Raise SystemExit(1) unless the set passes. With override=True: log loudly and continue.
+    If renamed_allowlist.json sits next to variations_path, tagged+listed rename-only rows are exempt (their own split)."""
+    if "allowlist" not in kw:
+        al = load_allowlist(os.path.join(os.path.dirname(os.path.abspath(variations_path)), "renamed_allowlist.json"))
+        if al is not None:
+            kw.update(allowlist=al, allow_rename_only=True)
     bad = check(_load(variations_path), _load(originals_path), **kw)
     if not bad:
         return []
@@ -81,9 +107,13 @@ def main(argv=None):
     ap.add_argument("--threshold", type=float, default=0.95); ap.add_argument("--answer-rule", choices=["off", "near", "all"], default="near")
     ap.add_argument("--answer-near", type=float, default=0.90); ap.add_argument("--answer-types", default="variable,constant")
     ap.add_argument("--json", action="store_true", help="print failing rows as JSON")
+    ap.add_argument("--allowlist", default="auto", help="renamed allowlist JSON; 'auto' = renamed_allowlist.json next to --variations; 'none' = no exemptions")
     a = ap.parse_args(argv)
     try:
-        bad = check(_load(a.variations), _load(a.originals), a.threshold, a.answer_rule, a.answer_near, tuple(a.answer_types.split(",")))
+        alp = os.path.join(os.path.dirname(os.path.abspath(a.variations)), "renamed_allowlist.json") if a.allowlist == "auto" else (None if a.allowlist == "none" else a.allowlist)
+        al = load_allowlist(alp)
+        bad = check(_load(a.variations), _load(a.originals), a.threshold, a.answer_rule, a.answer_near, tuple(a.answer_types.split(",")),
+                    allow_rename_only=al is not None, allowlist=al)
     except (OSError, KeyError, ValueError) as e:
         sys.stderr.write(f"error: {e}\n"); return 2
     if a.json:
