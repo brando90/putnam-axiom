@@ -12,15 +12,16 @@ def lastbox(s):
     for k in range(j, len(s)):
         dep += (s[k] == "{") - (s[k] == "}")
         if dep == 0: return s[j + 1:k].strip()
+def ans(r): return U.normalize_final_answer(U.remove_boxed(U.last_boxed_only_string(r["solution"])))
 orig = {r["id"]: r for r in eg.load_split(D / "original.json", None)}
 classes = {}; base0 = {}
-base0["original"] = sum(U.process_results({"answer": r["answer"]}, ["\\boxed{0}"])["exact_match"] for r in orig.values()) / len(orig) * 100
+base0["original"] = sum(U.process_results({"answer": ans(r)}, ["\\boxed{0}"])["exact_match"] for r in orig.values()) / len(orig) * 100
 for k in range(1, 6):
     vs = eg.load_split(D / "test.json", str(k)); cnt = {"near_copy": 0, "changed_answer": 0, "rest": 0}
-    base0[f"var{k}"] = sum(U.process_results({"answer": r["answer"]}, ["\\boxed{0}"])["exact_match"] for r in vs) / len(vs) * 100
+    base0[f"var{k}"] = sum(U.process_results({"answer": ans(r)}, ["\\boxed{0}"])["exact_match"] for r in vs) / len(vs) * 100
     for r in vs:
         o = orig[r["id"]]; ratio = difflib.SequenceMatcher(None, o["problem"], r["problem"]).ratio()
-        ca = (r.get("answer") or lastbox(r.get("solution", ""))) != (o.get("answer") or lastbox(o.get("solution", "")))
+        ca = ans(r) != ans(o)
         c = "near_copy" if ratio >= 0.95 else ("changed_answer" if ca else "rest")
         classes[f"{k}|{r['id']}"] = {"class": c, "ratio": round(ratio, 4), "answer_changed": bool(ca)}; cnt[c] += 1
     base0[f"var{k}_class_counts"] = cnt
