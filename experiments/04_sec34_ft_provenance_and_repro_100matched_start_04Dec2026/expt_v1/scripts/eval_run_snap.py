@@ -65,6 +65,9 @@ def main() -> None:
                    help="harness: 4-shot lm-eval prompt (PREREG). eric_train: Eric's Mar 31 2025 training template, zero-shot, "
                         "cut right after 'Solution:' (PREREG_AMENDMENT_04)")
     p.add_argument("--variation-snapshot", default="1", help="which of the 5 variation snapshots in test.json (AMENDMENT 06)")
+    p.add_argument("--decoding", choices=["sample", "greedy"], default="sample",
+                   help="sample: T 0.9 top-p 0.95 (PREREG). greedy: T 0, stop ['Problem:'] = lm-eval fork YAML (AMENDMENT 08)")
+    p.add_argument("--dtype", default="auto", help="vLLM dtype; AMENDMENT 08 uses float16 (Eric merged in fp16)")
     p.add_argument("--dry-run", action="store_true", help="build + check the 200 prompts, print one, no GPU")
     a = p.parse_args()
     utils = load_utils()
@@ -85,7 +88,7 @@ def main() -> None:
         print(json.dumps({"dry_run_ok": True, "prompt_format": a.prompt_format, "n": len(records), "example_prompt": records[0]["prompt"][-400:]}))
         return
     from vllm import LLM, SamplingParams
-    kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=0.85, max_model_len=8192)
+    kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=0.85, max_model_len=8192, dtype=a.dtype)
     lora_req = None
     if a.lora is not None:
         from vllm.lora.request import LoRARequest
@@ -93,10 +96,13 @@ def main() -> None:
         lora_req = LoRARequest(a.cell, 1, str(a.lora))
     llm = LLM(a.model, **kw)
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    summary = {"cell": a.cell, "prompt_format": a.prompt_format, "variation_snapshot": a.variation_snapshot, "model": a.model, "lora": str(a.lora) if a.lora else None, "seeds": {}}
+    summary = {"cell": a.cell, "prompt_format": a.prompt_format, "variation_snapshot": a.variation_snapshot, "model": a.model, "lora": str(a.lora) if a.lora else None, "decoding": a.decoding, "dtype": a.dtype, "seeds": {}}
     for seed in a.seeds:
         stop = ERIC_STOP if a.prompt_format == "eric_train" else "Problem:\n"
-        sp = SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop=stop, seed=seed)
+        if a.decoding == "greedy":
+            sp = SamplingParams(temperature=0.0, max_tokens=2048, stop=["Problem:"], seed=seed)
+        else:
+            sp = SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop=stop, seed=seed)
         outs = llm.generate([r["prompt"] for r in records], sp, lora_request=lora_req)
         path = a.out_dir / f"{a.cell}_seed{seed}.jsonl"
         counts = {"original": 0, "variation": 0}
