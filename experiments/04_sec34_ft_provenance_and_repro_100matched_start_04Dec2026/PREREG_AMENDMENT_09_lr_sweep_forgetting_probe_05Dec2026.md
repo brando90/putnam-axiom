@@ -1,4 +1,4 @@
-# PREREG AMENDMENT 09: LR sweep in Eric's schedule, MATH-500 forgetting probe, no-op control (12-05-2026, written ~09:05 PT)
+# PREREG AMENDMENT 09: LR sweep in Eric's schedule, MATH-500 forgetting probe, no-op control (12-05-2026, written ~08:55 PT)
 
 Grok Bot for Brando (approved by Brando 12-05-2026 via the parent agent). Drafted 12-04 ~22:35 PT, committed here BEFORE any A09 training
 or scoring. Nothing below has run when this commit lands.
