@@ -46,7 +46,8 @@ def test_v5_passes_if_present():
     assert al is not None, "v5 must ship renamed_allowlist.json (explicit, documented rename-only split)"
     bad = g.check(v, o, allow_rename_only=True, allowlist=al)
     assert not bad, bad[:5]
-    tagged = {(f"{r['year']}_{r['id']}", str(r["variation"])) for r in v if r.get("rename_only") is True}
+    tagged = {(f"{r['year']}_{r['id']}", str(r["variation"])) for r in v if r.get("near_copy_kind")}
+    assert all(r.get("split") == "renamed" for r in v if r.get("near_copy_kind")), "near-copy rows must be in their own split"
     assert tagged == al, "allowlist and rename_only tags must agree exactly"
     assert g.require_clean(str(d / "test.json"), str(d / "original.json")) == []  # the eval/data-load hook auto-loads the allowlist
 
@@ -67,6 +68,13 @@ def test_rename_only_needs_tag_and_allowlist():
     assert g.check([_row(renamed, rename_only=True)], o, allow_rename_only=True, allowlist=set())     # tagged, not listed
     assert g.check([_row(renamed)], o, allow_rename_only=True, allowlist={("1_a", "1")})             # listed, not tagged
     assert g.check([_row(renamed, rename_only=True)], o)                                               # default: no exemption
+
+def test_small_constant_change_exempt_only_if_answer_differs():
+    o = [_row(LONG)]
+    changed = LONG.replace("real number", "real numbers")
+    al = {("1_a", "1")}
+    assert not g.check([_row(changed, sol="\\boxed{8}", near_copy_kind="small_constant_change")], o, allow_rename_only=True, allowlist=al)
+    assert g.check([_row(changed, near_copy_kind="small_constant_change")], o, allow_rename_only=True, allowlist=al)  # same answer 9
 
 if __name__ == "__main__":
     for n, f in list(globals().items()):

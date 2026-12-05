@@ -13,7 +13,8 @@ A row FAILS if
 
 CLI:   python3 src/variation_guard.py --variations data/Putnam-AXIOM_Variations_v5/test.json --originals data/Putnam-AXIOM_Variations_v5/original.json
        exit code 0 = pass, 1 = fail (rows listed), 2 = usage/data error.
-Rename-only split: a row may be >= threshold similar ONLY if it is tagged `"rename_only": true` AND (for a release set) listed in the
+Rename-only split: a row may be >= threshold similar ONLY if it is tagged `"rename_only": true` (or `"near_copy_kind": "small_constant_change"`
+with a final answer that differs from the original's) AND (for a release set) listed in the
 explicit allowlist `renamed_allowlist.json` next to test.json (auto-loaded by require_clean; CLI --allowlist). Such rows are scored and
 reported as their own "renamed" split, never pooled with genuine variations. A row whose problem text is identical to the original
 (whitespace-normalized) ALWAYS fails; no tag, allowlist, or threshold can exempt it.
@@ -71,7 +72,9 @@ def check(variations, originals, threshold=0.95, answer_rule="near", answer_near
         if identical:
             reasons.insert(0, "IDENTICAL to the original problem (never exempt)")
         item_set = (f"{key[0]}_{key[1]}", str(r.get("variation", "?")))
-        if reasons and not identical and allow_rename_only and r.get("rename_only") is True and (allowlist is None or item_set in allowlist):
+        kind = r.get("near_copy_kind") or ("rename_only" if r.get("rename_only") is True else None)
+        exemptable = kind == "rename_only" or (kind == "small_constant_change" and not same_ans)
+        if reasons and not identical and allow_rename_only and exemptable and (allowlist is None or item_set in allowlist):
             reasons = []
         if reasons:
             bad.append(dict(item=f"{key[0]}_{key[1]}", set=str(r.get("variation", "?")), type=r.get("type"), ratio=round(ratio, 4), same_answer=same_ans, reasons=reasons))
