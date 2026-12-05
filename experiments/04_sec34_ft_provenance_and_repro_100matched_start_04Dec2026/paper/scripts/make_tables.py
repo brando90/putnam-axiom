@@ -206,20 +206,33 @@ out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
 (G / "tab_a10p.tex").write_text("% generated from A10_P_two_level_CIs_05Dec2026.md (commit e14e502)\n" + "\n".join(out) + "\n")
 
 # ---------------- A11 ----------------
-A11 = R / "A11_analysis.md"
-hdr, rows = table_after(A11, "| format | model | originals")
-out = [r"\begin{table}[t]", r"\caption{{\bf A11 two-round 7B rebuild} (round 1 from commit 41ab6b4, round 2 continuing the same adapter with the 0a376c1 recipe). Paired change versus base 7B on originals and on all variation items; two-level or problem-level intervals as in A11\_analysis.md (commit 56e0f93). The training-text cells are still pending (see \S\ref{sec:open}).}",
-       r"\label{tab:a11}", r"\centering\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-       r"\begin{tabular}{llcc}", r"\toprule", r"Prompt & Model & Originals $\Delta$ [95\%] & Variations $\Delta$ [95\%] \\", r"\midrule"]
-FMT = {"P": "Eric's 0-shot", "Hpre": "4-shot (Jan 2025 task)", "Hpost": "4-shot (post-fix task)", "training template": "training text"}
-for r in rows:
-    if r[1] == "base 7B": continue
-    if r[2].startswith("pending"):
-        out.append(f"{FMT[r[0]]} & {r[1]} & \\multicolumn{{2}}{{c}}{{pending}} \\\\"); continue
-    var = r[7].split(" / ")[0]
-    out.append(f"{FMT[r[0]]} & {r[1]} & {tx(r[5])} & {tx(var)} \\\\")
-out += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-(G / "tab_a11.tex").write_text("% generated from A11_analysis.md (commit 56e0f93)\n" + "\n".join(out) + "\n")
+A11F = R / "A11_FINAL_05Dec2026.md"
+a11_lines = A11F.read_text().split("\n")
+def a11_section(title):
+    out, on = [], False
+    for l in a11_lines:
+        if l.startswith("## "):
+            on = l.strip() == title
+            continue
+        if on and l.startswith("| A11 round"):
+            out.append([c.strip() for c in l.strip().strip("|").split("|")])
+    return out
+a11cx = re.compile(r"([\d.]+)% → ([\d.]+)% \(Δ ([+-][\d.]+) pts \[([+-][\d.]+), ([+-][\d.]+)\]\)")
+def a11cell(c):
+    m = a11cx.match(c); assert m, c
+    b0, f0, d, l, h = m.groups()
+    return (r"\begin{tabular}[c]{@{}c@{}}" + f"{b0}\\% \\ensuremath{{\\rightarrow}} {f0}\\%\\\\(\\ensuremath{{\\Delta}} {sgn(d)} [{sgn(l)}, {sgn(h)}])" + r"\end{tabular}")
+A11O = {r[0]: r for r in a11_section("## Originals")}
+A11V = {r[0]: r for r in a11_section("## Variations, all items")}
+out = [r"\begin{table*}[t]", r"\caption{{\bf A11 two-round 7B rebuild: base 7B versus fine-tuned, originals (O) and variations (V).} Each cell reads base \% $\rightarrow$ fine-tuned \% ($\Delta$ percentage points [95\% interval]). Round 1 (R1) follows the March 30 script (commit 41ab6b4), round 2 (R2) follows the March 31 additional-tuning script (0a376c1) as a second round; both train on all 522 originals, training seed 42, full-text loss, and stop after about 10 epochs at a training loss near 0.5. Prompts: P is Eric's 0-shot prompt; Hpre and Hpost are the 4-shot harness before and after the task-code fix; training text is the exact fine-tuning text. P, Hpre and Hpost use 3 seeds and a problem-resampling bootstrap (10,000 draws, seed 0); training text uses 5 per-request seeds and the two-level bootstrap. V pools the five variation sets, except Hpost, which scored variation set 1 only. Source: A11\_FINAL\_05Dec2026.md (commit 38abdc3).}",
+       r"\label{tab:a11}", r"\centering\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+       r"\begin{tabular}{lcccc}", r"\toprule", r"Prompt & R1, O & R1, V & R2, O & R2, V \\", r"\midrule"]
+for lab, idx in (("Eric's 0-shot (P)", 1), ("4-shot, Hpre", 2), ("4-shot, Hpost", 3), ("Training text", 4)):
+    cells = [a11cell(A11O["A11 round 1 versus base 7B"][idx]), a11cell(A11V["A11 round 1 versus base 7B"][idx]),
+             a11cell(A11O["A11 round 2 versus base 7B"][idx]), a11cell(A11V["A11 round 2 versus base 7B"][idx])]
+    out.append(lab + " & " + " & ".join(cells) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+(G / "tab_a11.tex").write_text("% generated from A11_FINAL_05Dec2026.md (commit 38abdc3)\n" + "\n".join(out) + "\n")
 
 # ---------------- 4-shot diagnosis ----------------
 DG = R / "HPOST_4SHOT_DROP_DIAGNOSIS_05Dec2026.md"
