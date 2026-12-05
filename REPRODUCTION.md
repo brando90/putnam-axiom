@@ -5,9 +5,9 @@
 
 ## Verdict
 
-**PARTLY:** at reasonable converged settings (LR 2e-4), fine-tuning on originals inflates originals (7B +40.7, 14B +45.3, Eric ck800 76) while variations stay flat in every prompt and size; but in our models the inflation appears only in the training-template prompt (none in Eric's recovered 0-shot pipeline — **pending clean rescore**, see below), and the published 80/33 is unreproducible and unrecoverable.
+**PARTLY:** at reasonable settings trained to the stop rule (LR 2e-4), fine-tuning on originals inflates originals (7B +40.7, 14B +45.3, Eric ck800 76) while variations do not inflate in every prompt and size; but in our models the inflation appears only in the training-template prompt (none in Eric's recovered 0-shot pipeline — **pending clean rescore**, see below), and the published 80/33 is unreproducible and unrecoverable.
 
-- **Confirmed:** in the training-template prompt, fine-tuning to convergence on the 522 originals inflates originals while variations stay flat (about 10), at 7B, 14B, and in Eric's recovered 14B checkpoint. Variations expose the memorization. This is the paper's qualitative claim.
+- **Confirmed:** in the training-template prompt, fine-tuning to the stop rule on the 522 originals inflates originals while variations do not inflate (about 10), at 7B, 14B, and in Eric's recovered 14B checkpoint. Variations expose the memorization. This is the paper's qualitative claim.
 - **Pending (P pipeline):** whether any of this inflation shows in Eric's exact recovered Apr 2025 eval pipeline (0-shot raw prompt, merged model). The first P-pipeline numbers were **withdrawn on 2026-12-05 10:48 PT** because some result files were truncated while being written ([commit 62f83da](https://github.com/brando90/putnam-axiom/commit/62f83da)). Clean, atomic reruns are in progress. No P numbers are quoted here until they finish.
 - **Not reproduced:** the published 7B numbers 23 to 80 (originals) and 12 to 33 (variations). The 80/33 checkpoint and its second-round training settings are **unrecoverable**: Eric says the folder was emptied around Aug 2025 ([primary source](docs/provenance/eric_discord_2026-12.md)).
 - **Baseline mismatch:** base 7B in Eric's recovered pipeline scores **15.4 (95% CI 12.2 to 18.6)** in his own 5-repeat rerun, vs **23** in the paper. Variations score 11.8 vs 12. About 76% of generations hit the 2048-token cap, and runs vary by up to 9 points.
@@ -22,10 +22,10 @@ All of our runs use 100 originals and their matched variations (Putnam-AXIOM_Var
 |---|---|---|---|---|
 | Paper 23 to 80 / 12 to 33 | lost merged 7B (`merged_FINAL_FT`) | Eric: 0-shot raw | Eric's Apr 1 2025 `lm_harness_eval.py` | unrecoverable |
 | Base 7B 15.4 (12.2 to 18.6) / 11.8 | base 7B | 0-shot raw | Eric's recovered pipeline, 5 repeats | Eric, `/lfs/skampere1/0/ericc27/repro_baseline_apr1/` |
-| 7B L converged: 15.7 to 56.3 on originals (+40.7 [32.3, 49.0]); variations 12.3 to 10.3 | our 7B LoRA, full-text loss, LR 2e-4, epoch 49 | training template (0a376c1 / Mar 31) | our `eval_run_snap.py`, adapter via vLLM | [RESULTS](https://github.com/brando90/putnam-axiom/blob/62f83da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md) |
-| 14B L converged: 14.0 to 59.3 (+45.3 [37.0, 53.7]); variations 8.7 to 10.3 | our 14B LoRA, LR 2e-4, epoch 23 | training template | same | same |
+| 7B L (stop rule): 15.7 to 56.3 on originals (+40.7 [32.3, 49.0]); variations 12.3 to 10.3 | our 7B LoRA, full-text loss, LR 2e-4, epoch 49 | training template (0a376c1 / Mar 31) | our `eval_run_snap.py`, adapter via vLLM | [RESULTS](https://github.com/brando90/putnam-axiom/blob/62f83da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md) |
+| 14B L (stop rule): 14.0 to 59.3 (+45.3 [37.0, 53.7]); variations 8.7 to 10.3 | our 14B LoRA, LR 2e-4, epoch 23 | training template | same | same |
 | Eric ck800: 14.0 to 76.3 (+62.3 [54.7, 69.7]); variations 8.7 to 10.3 | Eric's recovered 14B LoRA, step 800 | training template | same | same |
-| 7B L converged under the 4-shot harness: 21.7 to 11.0 / 17.3 to 10.0 | our 7B L | paper's 4-shot harness prompt | same | same |
+| 7B L (stop rule) under the 4-shot harness: 21.7 to 11.0 / 17.3 to 10.0 | our 7B L | paper's 4-shot harness prompt | same | same |
 | ck800 under the 4-shot harness: 26.0 to 10.3 / 22.3 to 11.0 | Eric ck800 | exact lm-eval fork render (A07) | same | same |
 | Any model under Eric's 0-shot pipeline (arm P) | all | 0-shot raw | A10 pinned copy (vLLM 0.6.6.post1, lm-eval 0.4.8, merged fp16) | **pending clean rescore** ([prereg A10](https://github.com/brando90/putnam-axiom/blob/3ef06a6/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_10_eric_pinned_pipeline_harness_diff_05Dec2026.md)) |
 
@@ -37,7 +37,7 @@ Brando and Rylan later fixed the harness, so we scored the same models with both
 
 - **Unchanged:** prompt text and 4 few-shot examples (rendered prompts byte-identical), stop sequence, last-`\boxed{}` extraction, `is_equiv`, `normalize_final_answer`. The fallback regex only gained a trailing comma.
 - **Changed:** the data source moved from local JSON to the HF dataset `Putnam-AXIOM/putnam-axiom-dataset-ICML-2025-522`, and variation selection went from random set 1 to 5 per run to fixed set 1.
-- **Empirically:** the outputs and scores are identical, a difference of exactly 0.0 on every cell (base 7B, 7B L converged, 7B M converged; 3 seeds; originals and variation set 1). These cells come from fully written files (gzip intact, row counts complete, written before the truncation incident). The PR #8 cloud agent checked them independently and confirmed them: `experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/a10/{base7B,L-conv,M-conv}__{Hpre,Hpost}.jsonl.gz` on skampere1. **Harness check: confirmed.**
+- **Empirically:** the outputs and scores are identical, a difference of exactly 0.0 on every cell (base 7B, 7B L (stop rule), 7B M (stop rule); 3 seeds; originals and variation set 1). These cells come from fully written files (gzip intact, row counts complete, written before the truncation incident). The PR #8 cloud agent checked them independently and confirmed them: `experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/a10/{base7B,L-conv,M-conv}__{Hpre,Hpost}.jsonl.gz` on skampere1. **Harness check: confirmed.**
 - **The harness version explains none of the gap.** The live effect is the **prompt format**: training template vs 0-shot raw vs 4-shot.
 - We found no Rylan-authored commit in the history reachable to us. Brando's harness commits (Nov 26 to Dec 5 2024, incl. "fixed the random comma") predate 157ba840.
 
@@ -216,7 +216,7 @@ This is the reconstruction used by our `harness` cells. The A10 `Hpre`/`Hpost` a
 
 ### 3. Real raw outputs on this problem (seed 0, T 0.9; long outputs cut at a marked ellipsis)
 
-Base = DeepSeek-R1-Distill-Qwen-7B. FT = our converged 7B LoRA "L" (LR 2e-4, full-text loss, 49 epochs). Source: `results/snap_eval_04Dec2026/{baseT,LC-convT,base,LC-conv}_seed0.jsonl` on PR #8. Extracted answer = contents of the last `\boxed{}`, the grader's rule.
+Base = DeepSeek-R1-Distill-Qwen-7B. FT = our 7B LoRA trained to the stop rule "L" (LR 2e-4, full-text loss, 49 epochs). Source: `results/snap_eval_04Dec2026/{baseT,LC-convT,base,LC-conv}_seed0.jsonl` on PR #8. Extracted answer = contents of the last `\boxed{}`, the grader's rule.
 
 **Training template, base.** Hits the 2048-token cap, no `\boxed{}`, wrong:
 ````text
@@ -366,7 +366,7 @@ CIs come from a paired bootstrap over the 100 problems (10,000 draws, seed 0), a
 ### 6. Likely examiner questions
 
 - **"Isn't the +40.7 just an artefact of evaluating in the training prompt?"**
-  - It is the honest test of memorization. If fine-tuning on the originals memorized them, it shows up when the model is cued the way it was trained, and variations stay flat (-2.0 [-6.7, +2.7]). So the gain is specific to the seen problems, not general skill.
+  - It is the honest test of memorization. If fine-tuning on the originals memorized them, it shows up when the model is cued the way it was trained, and variations do not inflate (-2.0 [-6.7, +2.7]). So the gain is specific to the seen problems, not general skill.
   - Whether it also shows up in Eric's 0-shot pipeline is pending the rescore. We report both.
 - **"Why does the fine-tuned model get *worse* in the 4-shot prompt?"**
   - It now writes short answers instead of long reasoning (evidence above).
@@ -402,7 +402,7 @@ Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill]
 
 - **A10** (Eric's pinned pipeline on merged models, plus pre/post-fix harness arms): running on skampere1 GPUs 3 to 7.
   - P cells are being rescored cleanly (atomic writes) after the truncation incident. Interim P numbers are withdrawn.
-  - ck800 and converged 14B L in P run first. ETA about 1 to 2 PM PT.
+  - ck800 and 14B L (trained to the stop rule) in P run first. ETA about 1 to 2 PM PT.
 - **A11** (two-round rebuild: 41ab6b4 round 1, then 0a376c1 round 2 continuing the same adapter, then merge): round 1 training on GPU 2.
   - Scored in the training template, P and the 4-shot harness. ETA for results about 2 to 3 PM PT.
 - **A12** (prompt-prefix ablation; [prereg 13bd4a7](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_12_prompt_prefix_ablation_05Dec2026.md)):
@@ -414,5 +414,5 @@ Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill]
   - Data: a seeded 10% PA validation slice (52 originals, never an eval problem). Train and val loss are logged each epoch.
   - Knob check: effective batch {8, 32} x warmup {0, 50}, at the LR with the lowest val loss.
   - Eric's config and standard LoRA are *reference/initial HPs, validated by PA curves*.
-  - Checkpoints are chosen by curves and the probe, never by Putnam score. Both the train-loss-converged and the val-loss-optimal checkpoint are scored, in all 3 prompts plus the probe.
+  - Checkpoints are chosen by curves and the probe, never by Putnam score. Both the train-loss stop-rule and the val-loss-optimal checkpoint are scored, in all 3 prompts plus the probe.
   - Compute: about 80 to 85 A100 GPU-h on idle GPUs. Curves land first. ETA for the full grid map: Sun Dec 6, about 8 AM to noon PT.

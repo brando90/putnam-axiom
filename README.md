@@ -124,7 +124,7 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 ## Appendix: Reproduction of the Sec 3.4 fine-tuning result (Dec 2026)
 
 **Current verdict (CONDITIONAL, as of 2026-12-05 11:00 AM PT; pending the clean rescore in Eric's recovered pipeline).**
-- Fine-tuning on the original problems inflates accuracy on originals while variations stay flat. In the training-format prompt, 7B goes +40.7 points and 14B +45.3 points; Eric's recovered checkpoint scores 76 on originals. That supports the paper's contamination conclusion.
+- Fine-tuning on the original problems inflates accuracy on originals while variations do not inflate. In the training-format prompt, 7B goes +40.7 points and 14B +45.3 points; Eric's recovered checkpoint scores 76 on originals. That supports the paper's contamination conclusion.
 - Whether the same inflation shows up in Eric's 0-shot evaluation pipeline is being re-scored now.
 - The published 80 / 33 numbers could not be reproduced exactly.
 
