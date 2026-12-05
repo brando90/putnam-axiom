@@ -33,6 +33,8 @@ hey brando, here's what i have:
 11:00 AM ps: can you add more details about the prompts at eval and their effect on training? I don't understand. This could be something I get asked in my defense by an examiner
 11:22 AM so the fine tuning should have had COT examples too it seems. Or something that avoid it not thinking COT anymore. No? So four worked examples also triggers memorization (hopefully). Are you checking this?
 11:23 AM like is PA doing that
+(time not recorded; relayed by AGI after the D3 finding) "that's annoying..." / "I hoped the variation were true variations in all of em"
+11:25 AM I think if there are 30 same ones, we should make them genuine variations and make sure we save this somewhere in the repo so we don't get this mistake and redo everything. Go! And making sure slides backup slides are still accurate.
 ```
 
 ### Related artifact (not authored by this audit)

@@ -1,0 +1,31 @@
+| repo Variations (v1, 53 items) | 265 | 0 | 0 | 5 | 2 | 122 | 66 |
+   identical by set: {}
+| repo Variations_v3 (71 items) | 355 | 0 | 15 | 46 | 0 | 153 | 108 |
+   identical by set: {}
+| repo Variations_v4 @HEAD (100 items) | 500 | 3 | 32 | 96 | 10 | 253 | 180 |
+   identical by set: {'2': ['1938_11'], '5': ['1939_6_i'], '1': ['1970_A6']}
+| Variations_v4 @a7b9966 (Jan 31 2025, 'fix boxing') | 500 | 1 | 37 | 103 | 6 | 251 | 178 |
+   identical by set: {'2': ['1965_A5']}
+| Variations_v4 @41ab6b4 (Mar 30 2025, regenerated) | 500 | 3 | 32 | 96 | 10 | 253 | 180 |
+   identical by set: {'2': ['1938_11'], '5': ['1939_6_i'], '1': ['1970_A6']}
+| HF Putnam-AXIOM/putnam-axiom-dataset-ICML-2025-522 split 'variations' | 500 | 3 | 32 | 96 | 10 | 253 | 180 |
+   identical by set: {'2': ['1938_11'], '5': ['1939_6_i'], '1': ['1970_A6']}
+| HF kaifronsdal/Putnam-AXIOM Putnam_AXIOM_Variations.json | 265 | 0 | 0 | 5 | 2 | 122 | 66 |
+   identical by set: {}
+v4 by type: {'variable': {'n': 315, 'answer_identical': 205, 'numbers_unchanged': 275, 'answer_and_numbers_unchanged': 175}, 'constant': {'n': 180, 'answer_identical': 45, 'numbers_unchanged': 2, 'answer_and_numbers_unchanged': 2}, 'significant': {'n': 5, 'answer_identical': 3, 'numbers_unchanged': 5, 'answer_and_numbers_unchanged': 3}}
+v4 constant-type rows with unchanged numbers and answer: [('4', '1947_10'), ('2', '1957_8')]
+v4 rows within 2 chars of original (not identical): 32 {'1938_11': 4, '1939_6_i': 4, '1940_4': 5, '1948_2': 1, '1955_1': 2, '1957_8': 1, '1965_A5': 5, '1970_A6': 4, '1972_B2': 5, '1975_B5': 1}
+v4 sol identical but problem differs: [('1', '1940_5'), ('2', '1940_5'), ('3', '1940_5'), ('4', '1940_5'), ('5', '1940_5'), ('1', '1951_14'), ('2', '1957_8'), ('3', '1968_A4'), ('4', '2013_B6'), ('3', '2023_B3')]
+history:
+| 4e0de2e | 380 | 2 | 1970_A6 (set 2), 1970_A6 (set 4) |
+| 1007e72 | 405 | 0 | none |
+| 331ae27 | 405 | 0 | none |
+| 07ff8d9 | 410 | 1 | 1965_A5 (set 4) |
+| 9f19634 | 435 | 1 | 1970_A6 (set 3) |
+| ec4db0e | 455 | 1 | 1967_B5 (set 1) |
+| e9216da | 475 | 0 | none |
+| a2c2487 | 475 | 0 | none |
+| ffec93c | 500 | 1 | 1965_A5 (set 2) |
+| a7b9966 | 500 | 1 | 1965_A5 (set 2) |
+| 41ab6b4 | 500 | 3 | 1938_11 (set 2), 1939_6_i (set 5), 1970_A6 (set 1) |
+rows whose problem text differs a7b9966 -> 41ab6b4: 445 of 500
