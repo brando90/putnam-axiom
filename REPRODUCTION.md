@@ -5,7 +5,7 @@
 
 ## Verdict
 
-**PARTLY (2026-12-05, 12:15 PM PT; interim).**
+**PARTLY (2026-12-05, 11:55 AM PT; interim).**
 - Fine-tuning on the originals to the stop rule inflates originals, while variations do not inflate, in every prompt and model size tested so far.
 - How large the inflation is depends strongly on the prompt:
   - **Training template** (the fine-tuning text): 7B +40.7, 14B +45.3. Eric's recovered checkpoint ck800 scores 76 on originals.
@@ -16,7 +16,7 @@
   - The prompt-prefix ablation (A12) and the wide learning-rate grid (A13).
 
 - **Confirmed:** in the training-template prompt, fine-tuning to the stop rule on the 522 originals inflates originals while variations do not inflate (about 10), at 7B, 14B, and in Eric's recovered 14B checkpoint. Variations expose the memorization. This is the paper's qualitative claim.
-- **Pending (P pipeline):** whether any of this inflation shows in Eric's exact recovered Apr 2025 eval pipeline (0-shot raw prompt, merged model). The first P-pipeline numbers were **withdrawn on 2026-12-05 10:48 PT** because some result files were truncated while being written ([commit 62f83da](https://github.com/brando90/putnam-axiom/commit/62f83da)). Clean, atomic reruns are in progress. No P numbers are quoted here until they finish.
+- **P pipeline (clean rescore, interim):** numbers above. They come from clean, atomic reruns. The first P numbers, withdrawn at 10:48 AM PT after file truncation ([62f83da](https://github.com/brando90/putnam-axiom/commit/62f83da)), are not used anywhere.
 - **Not reproduced:** the published 7B numbers 23 to 80 (originals) and 12 to 33 (variations). The 80/33 checkpoint and its second-round training settings are **unrecoverable**: Eric says the folder was emptied around Aug 2025 ([primary source](docs/provenance/eric_discord_2026-12.md)).
 - **Baseline mismatch:** base 7B in Eric's recovered pipeline scores **15.4 (95% CI 12.2 to 18.6)** in his own 5-repeat rerun, vs **23** in the paper. Variations score 11.8 vs 12. About 76% of generations hit the 2048-token cap, and runs vary by up to 9 points.
 

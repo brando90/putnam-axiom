@@ -123,7 +123,7 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 
 ## Appendix: Reproduction of the Sec 3.4 fine-tuning result (Dec 2026)
 
-**Current verdict (PARTLY, interim, 2026-12-05 12:15 PM PT).**
+**Current verdict (PARTLY, interim, 2026-12-05 11:55 AM PT).**
 - Fine-tuning on the original problems inflates accuracy on originals, while variations do not inflate. In the training-format prompt, 7B gains +40.7 points and 14B +45.3.
 - In Eric's recovered April 2025 evaluation pipeline the inflation is much smaller: 14B +15.7 [+9.0, +22.7], with no detectable gain at 7B and none for Eric's recovered checkpoint (ck800 +5.0 [-1.0, +11.0]).
 - The published 80 / 33 could not be reproduced.
