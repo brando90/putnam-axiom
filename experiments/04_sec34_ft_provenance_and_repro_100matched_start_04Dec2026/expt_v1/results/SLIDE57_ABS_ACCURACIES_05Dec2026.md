@@ -30,3 +30,13 @@ Base 7B, 7B L, and 7B M: `deepseek-ai/DeepSeek-R1-Distill-Qwen-7B`. Base 14B, 14
 - A10 P: `expt_v1/results/a10/{base7B-rs,L-conv-rs,base14B,L14-conv,ck800}__P.jsonl.gz`
 - A10 Hpost: `expt_v1/results/a10/{base7B,L-conv,base14B,L14-conv,ck800}__Hpost.jsonl.gz`
 - Script: this file was produced by `abs_acc.py` (committed beside the table).
+## Paired deltas (fine-tuned minus matched base)
+
+Added 2026-12-05, 2:30 PM PT from the same on-disk files (no new runs). Each cell is `base % → FT % (Δ pts [95% CI])`. The CI is a two-level paired bootstrap: problems are resampled together across the two models, eval seeds are resampled independently per model (10,000 draws, seed 0). This is the same method as A12 / A14. A10 Hpost and A10 P have 3 eval seeds, so the seed half of those intervals is coarser than the 5-seed A12 columns. A10 P averages five variation sets per problem; A12 and Hpost use variation set 1 only.
+
+| pair | training template (A12 eric_train; 5 seeds; set 1) | training template, no prefix (A12; 5 seeds; set 1) | Eric's 0-shot P (A12; 5 seeds; set 1) | Eric's 0-shot P (A10; 3 seeds; 5 sets) | 4-shot harness Hpost (A10; 3 seeds; set 1) |
+|---|---|---|---|---|---|
+| 7B L vs base 7B | O 14.8% → 54.4% (Δ +39.6 pts [+31.6, +47.8]);  V 13.8% → 11.0% (Δ -2.8 pts [-8.4, +2.4]) | O 5.2% → 9.6% (Δ +4.4 pts [-0.6, +9.6]);  V 4.6% → 6.2% (Δ +1.6 pts [-3.0, +6.4]) | O 13.0% → 13.8% (Δ +0.8 pts [-5.4, +7.2]);  V 11.0% → 10.8% (Δ -0.2 pts [-5.4, +5.0]) | O 14.7% → 11.3% (Δ -3.3 pts [-11.0, +4.0]);  V 13.3% → 12.5% (Δ -0.9 pts [-5.5, +3.7]) | O 17.7% → 8.0% (Δ -9.7 pts [-17.0, -2.3]);  V 15.7% → 11.3% (Δ -4.3 pts [-12.3, +3.3]) |
+| 14B L vs base 14B | O 13.6% → 57.4% (Δ +43.8 pts [+35.2, +52.6]);  V 12.2% → 11.0% (Δ -1.2 pts [-7.8, +5.4]) | O 10.8% → 13.4% (Δ +2.6 pts [-4.2, +9.2]);  V 8.0% → 9.4% (Δ +1.4 pts [-3.4, +6.0]) | O 10.0% → 23.4% (Δ +13.4 pts [+5.4, +21.4]);  V 9.8% → 11.0% (Δ +1.2 pts [-4.2, +6.8]) | O 9.3% → 25.0% (Δ +15.7 pts [+7.3, +24.0]);  V 8.7% → 9.3% (Δ +0.7 pts [-4.1, +5.1]) | O 23.7% → 13.7% (Δ -10.0 pts [-17.3, -2.7]);  V 21.0% → 11.7% (Δ -9.3 pts [-16.3, -2.7]) |
+| ck800 vs base 14B | O 13.6% → 75.4% (Δ +61.8 pts [+53.6, +69.6]);  V 12.2% → 11.8% (Δ -0.4 pts [-7.6, +6.4]) | O 10.8% → 11.0% (Δ +0.2 pts [-5.8, +6.4]);  V 8.0% → 7.6% (Δ -0.4 pts [-5.8, +5.0]) | O 10.0% → 14.8% (Δ +4.8 pts [-2.2, +11.8]);  V 9.8% → 8.0% (Δ -1.8 pts [-7.0, +3.8]) | O 9.3% → 14.3% (Δ +5.0 pts [-2.7, +12.3]);  V 8.7% → 8.8% (Δ +0.1 pts [-4.3, +4.3]) | O 23.7% → 12.3% (Δ -11.3 pts [-19.3, -3.7]);  V 21.0% → 9.0% (Δ -12.0 pts [-20.7, -3.3]) |
+
