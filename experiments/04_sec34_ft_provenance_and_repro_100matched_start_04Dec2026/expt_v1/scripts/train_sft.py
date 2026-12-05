@@ -41,7 +41,15 @@ CANDIDATES = {
     "B": {"mode": "lora", "epochs": 5, "lr": 2e-4, "warmup": 0, "lora_r": 8, "loss": "full_text"},
     "C": {"mode": "lora", "epochs": 10, "lr": 2e-4, "warmup": 0, "lora_r": 8, "loss": "full_text"},
     "D": {"mode": "full", "epochs": 20, "lr": 1e-5, "warmup": 50, "lora_r": None, "loss": "full_text"},
+    # PREREG_AMENDMENT_02 (12-04-2026): train to loss convergence. Same LoRA/lr/batch as L/M, cap 50 epochs,
+    # save every epoch, stop by the preregistered train-loss rule (ConvergenceStop below). Never by eval score.
+    "LC": {"mode": "lora", "epochs": 50, "lr": 2e-4, "warmup": 0, "lora_r": 8, "loss": "full_text", "stop_rule": True},
+    "MC": {"mode": "lora", "epochs": 50, "lr": 2e-4, "warmup": 0, "lora_r": 8, "loss": "prompt_masked", "stop_rule": True},
 }
+
+STOP_ABS = 0.03      # stop when epoch-mean train loss <= 0.03
+STOP_REL = 0.01      # or when relative improvement < 1% ...
+STOP_PATIENCE = 2    # ... for 2 consecutive epochs
 
 
 def parse_args() -> argparse.Namespace:
@@ -207,9 +215,9 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
         learning_rate=spec["lr"],
         warmup_steps=spec["warmup"],
         fp16=True,
-        logging_steps=10,
+        logging_steps=1 if spec.get("stop_rule") else 10,
         save_strategy="epoch",
-        save_total_limit=spec["epochs"],
+        save_total_limit=None if spec.get("stop_rule") else spec["epochs"],
         remove_unused_columns=False,
         report_to=[],
         seed=args.seed,
@@ -236,11 +244,49 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
 
     if spec["loss"] == "prompt_masked" and SOLUTION_MARK not in prompt({"problem": "p", "solution": "s"}):
         raise RuntimeError("prompt-masked loss requires a solution marker")
+    from transformers import TrainerCallback
+
+    class ConvergenceStop(TrainerCallback):
+        """Epoch-mean train loss rule from PREREG_AMENDMENT_02. Decision log: <output_dir>/stop_decision.json."""
+
+        def __init__(self):
+            self.step_losses, self.epoch_means, self.small_gains, self.decision = [], [], 0, None
+
+        def on_log(self, args, state, control, logs=None, **kw):
+            if logs and "loss" in logs:
+                self.step_losses.append(float(logs["loss"]))
+
+        def on_epoch_end(self, args, state, control, **kw):
+            mean = sum(self.step_losses) / max(1, len(self.step_losses))
+            self.step_losses = []
+            prev = self.epoch_means[-1] if self.epoch_means else None
+            self.epoch_means.append(mean)
+            rel = None if prev is None else (prev - mean) / prev
+            self.small_gains = self.small_gains + 1 if (rel is not None and rel < STOP_REL) else 0
+            ep = round(state.epoch)
+            reason = None
+            if mean <= STOP_ABS:
+                reason = f"epoch-mean loss {mean:.4f} <= {STOP_ABS}"
+            elif self.small_gains >= STOP_PATIENCE:
+                reason = f"relative improvement < {STOP_REL} for {STOP_PATIENCE} consecutive epochs"
+            rec = {"epoch": ep, "global_step": state.global_step, "epoch_mean_loss": mean, "rel_improvement": rel}
+            print(json.dumps({"convergence_check": rec, "stop": reason}), flush=True)
+            if reason:
+                self.decision = {"converged_epoch": ep, "global_step": state.global_step, "reason": reason}
+                control.should_training_stop = True
+                control.should_save = True
+            (args_out / "stop_decision.json").write_text(json.dumps({"epoch_means": self.epoch_means, "decision": self.decision,
+                "rule": {"abs": STOP_ABS, "rel": STOP_REL, "patience": STOP_PATIENCE, "cap_epochs": spec["epochs"]}}, indent=2) + "\n")
+            return control
+
+    args_out = args.output_dir
+    callbacks = [ConvergenceStop()] if spec.get("stop_rule") else []
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=tokenized["train"],
         data_collator=LossCollator(masked=spec["loss"] == "prompt_masked"),
+        callbacks=callbacks,
     )
     trainer.train()
     trainer.save_model(str(args.output_dir / "final"))

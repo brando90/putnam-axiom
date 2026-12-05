@@ -38,5 +38,17 @@ case $stage in
     CUDA_VISIBLE_DEVICES=$GPU_E python $EXP/expt_v1/scripts/eval_run_snap.py --cell E14-base --model $B14 --out-dir $EV
     CUDA_VISIBLE_DEVICES=$GPU_E python $EXP/expt_v1/scripts/eval_run_snap.py --cell E14-ck800 --model $B14 --lora $R/checkpoint-800 --out-dir $EV
     CUDA_VISIBLE_DEVICES=$GPU_E python $EXP/expt_v1/scripts/eval_run_snap.py --cell E14-ck700 --model $B14 --lora $R/checkpoint-700 --out-dir $EV ;;
+  train_LC|train_MC)   # PREREG_AMENDMENT_02: train to loss convergence (cap 50 epochs, save every epoch)
+    C=${stage#train_}
+    CUDA_VISIBLE_DEVICES=$GPU python $EXP/expt_v1/scripts/train_sft.py --candidate $C --run \
+      --historical-train-on-all-522 --train-file $W/putnam-axiom/data/Putnam_AXIOM_Original_v3.json \
+      --matched-originals $W/putnam-axiom/data/Putnam-AXIOM_Variations_v4/original.json --output-dir $RUNS/train_$C ;;
+  eval_LC|eval_MC)     # converged checkpoint (primary) + epoch 5 (secondary); fixed by the stop rule, not by score
+    C=${stage#eval_}; R=$RUNS/train_$C
+    CONV=$(python -c "import json;print(json.load(open('$R/stop_decision.json'))['decision']['converged_epoch'])" 2>/dev/null || echo cap)
+    E5=$(ckpt_for_epoch $R 5); echo "$C converged_epoch=$CONV ep5=$E5 final=$R/final" | tee $EV/${C}_checkpoints.txt
+    cp $R/stop_decision.json $EV/${C}_stop_decision.json 2>/dev/null
+    CUDA_VISIBLE_DEVICES=$GPU python $EXP/expt_v1/scripts/eval_run_snap.py --cell $C-conv --lora $R/final --out-dir $EV
+    CUDA_VISIBLE_DEVICES=$GPU python $EXP/expt_v1/scripts/eval_run_snap.py --cell $C-ep5 --lora $E5 --out-dir $EV ;;
 esac
 echo "STAGE_DONE $stage $(date)"

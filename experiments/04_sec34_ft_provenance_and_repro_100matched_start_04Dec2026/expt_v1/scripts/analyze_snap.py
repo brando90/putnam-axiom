@@ -31,6 +31,22 @@ def boot(fn, ids, draws=10000, seed=0):
     return {"point": point, "ci95": [lo, hi], "p_two_sided_boot_eq0": min(1.0, 2 * tail)}
 
 
+def mcnemar(a, b):
+    """Exact two-sided McNemar on paired 0/1 lists. Null: P(a=1,b=0) = P(a=0,b=1)."""
+    import math
+    n10 = sum(1 for x, y in zip(a, b) if x == 1 and y == 0)
+    n01 = sum(1 for x, y in zip(a, b) if x == 0 and y == 1)
+    n = n10 + n01
+    if n == 0:
+        return {"n10": 0, "n01": 0, "p_two_sided": 1.0}
+    k = min(n10, n01)
+    return {"n10": n10, "n01": n01, "p_two_sided": min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)}
+
+
+def maj(xs):
+    return int(sum(xs) * 2 > len(xs))
+
+
 def m(xs):
     return sum(xs) / len(xs)
 
@@ -39,7 +55,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", type=Path, required=True)
     ap.add_argument("--base", default="base")
-    ap.add_argument("--after", nargs="+", default=["L-ep5", "L-ep10", "M-ep10"])
+    ap.add_argument("--after", nargs="+", default=["LC-conv", "LC-ep5", "MC-conv", "MC-ep5"])
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     cells = {c: load(a.dir, c) for c in [a.base] + a.after if list(a.dir.glob(f"{c}_seed*.jsonl"))}
@@ -67,19 +83,23 @@ def main():
             oa, va = rep["cells"][c]["original"]["acc_mean_pct"], rep["cells"][c]["variation"]["acc_mean_pct"]
             approx = all(abs(x - PUB[k]) <= 8 for x, k in ((ob, "orig_before"), (vb, "var_before"), (oa, "orig_after"), (va, "var_after"))) and abs(g["point"] - 36) <= 10
             directional = (va - vb) > 0 and (oa - ob) > (va - vb) and g["point"] > 0
+            gains = {s_: boot(lambda sub, s_=s_: 100 * m([f[s_]["a"][i] - f[s_]["b"][i] for i in sub]), ids) for s_ in ("original", "variation")}
+            mc = {s_: mcnemar([maj(aper[s_][i]) for i in ids], [maj(bper[s_][i]) for i in ids]) for s_ in ("original", "variation")}
             rep["gaps"][c] = {"n_paired_ids": len(ids), "orig_gain_pp": oa - ob, "var_gain_pp": va - vb, "gap": g,
+                              "gain_bootstrap": gains, "mcnemar_after_vs_before_seed_majority": mc,
                               "criterion_approx_numerical": approx,
                               "criterion_directional": directional,
                               "directional_ci_supported": directional and g["ci95"][0] > 0}
+    mref = "MC-conv" if "MC-conv" in cells else "M-ep10"
     for c in [x for x in a.after if x.startswith("L") and x in cells]:
-        if "M-ep10" not in cells:
+        if mref not in cells:
             break
         out = {}
         for s in ("original", "variation"):
-            L, M = cells[c][0][s], cells["M-ep10"][0][s]
+            L, M = cells[c][0][s], cells[mref][0][s]
             ids = sorted(set(L) & set(M))
             out[s] = boot(lambda sub: 100 * m([m(L[i]) - m(M[i]) for i in sub]), ids)
-        mo = rep["cells"]["M-ep10"]["original"]["acc_mean_pct"]
+        mo = rep["cells"][mref]["original"]["acc_mean_pct"]
         lo = rep["cells"][c]["original"]["acc_mean_pct"]
         out["prereg_supported"] = out["original"]["ci95"][0] > 0 and mo <= 40 and lo >= 60
         out["prereg_partial"] = out["original"]["ci95"][0] > 0
