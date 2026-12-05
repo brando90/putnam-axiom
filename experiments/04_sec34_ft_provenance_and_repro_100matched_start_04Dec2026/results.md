@@ -2,7 +2,7 @@
 
 **Status:** The new 7B LoRA runs have stopped on the prespecified loss rule and have been scored. They do not reproduce 80/33 (12-04-2026).
 
-**Last updated:** 12-05-2026 (verdict commit 8286699)
+**Last updated:** 12-05-2026 (14B retrain in commit 520d4a6)
 
 Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol: [`PROTOCOL.md`](PROTOCOL.md). Figure: [`expt_v1/figures/published_sec34_accuracies.png`](expt_v1/figures/published_sec34_accuracies.png).
 
@@ -18,10 +18,12 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 | Checkpoint 700, training prompt | DONE | 74.3% [67.3, 81.0] originals (seeds 71, 75, 77) and 10.3% [6.3, 14.7] variations (seeds 11, 7, 13). Same pattern as checkpoint 800. `ANALYSIS_E14T.json`. |
 | Greedy, variation snapshots 2–5, one seed | DONE for the fine-tune | Checkpoint 800, seed 0: originals 7, 9, 8, 7 and variations 10, 8, 12, 9 on snapshots 2, 3, 4, 5. Untuned 14B seed 0 on snapshots 2–4: originals 33, 31, 30 and variations 27, 23, 24. Snapshot 5 of the untuned model is not in this commit. Not 80/33. |
 | 1.5B full-text LoRA, loss stop | DONE | Stopped at epoch 45 with loss stuck near 0.331. Training prompt: 7.7% [4.0, 11.7] originals (seeds 8, 11, 4) and 6.0% [3.0, 9.3] variations (seeds 7, 7, 4), from a base of 5.0% and 4.7%. Paper prompt: 3.7% and 4.0%, from 5.7% and 3.3%. Both gap intervals include 0. `ANALYSIS_SIZE_L15B_*.json`. |
+| New 14B full-text LoRA, loss stop | DONE | Stopped at epoch 23, loss 0.029. Training prompt: 59.3% [51.7, 66.7] originals (seeds 56, 61, 61) and 10.3% [6.0, 15.3] variations (seeds 8, 14, 9). Gain +45.3 and +1.7. Gap +43.7 [35.3, 52.0]. Paper prompt: 13.7% and 10.3%, down from 25.7% and 19.0%. Through epoch 10 the training prompt stays at 12.7–17.0% on originals. Not 80/33. `ANALYSIS_SIZE_L14B_*.json`. |
+| Checkpoint 700, greedy | DONE | 6.3% [2.7, 11.0] originals (seeds 5, 8, 6) and 12.7% [7.0, 19.0] variations (seeds 12, 12, 14). Gain −25.7 and −13.3. Gap −12.3 [−23.0, −2.0]. `ANALYSIS_A08_ck700.json`. |
 | 7B base, no fine-tune | DONE | Seeds 25/21/19 originals and 13/24/15 variations (means 21.7 and 17.3). Published table is 23 and 12. |
 | 7B LoRA to the loss stop | DONE | Full-text stopped at epoch 49. Training prompt: 56.3% [49.0, 63.7] originals, 10.3% [6.0, 15.3] variations. Paper prompt: 11.0% and 10.0%, down from 21.7% and 17.3%. Prompt-masked stopped at epoch 34 and reached 40.7% / 9.3% in the training prompt. `ANALYSIS_7B_train.json`, `ANALYSIS_7B_harness.json`. |
 | 14B checkpoint, variation snapshots 2–5 | DONE for the fine-tune | Training prompt: originals stay about 75–77%, variations about 9–12% on every snapshot. No snapshot reaches 33. Bases for snapshots 2–5 are incomplete. |
 
 Published counts, not re-measured: originals 23/100 before and 80/100 after; variations 12/100 before and 33/100 after. Gap = (80−23)−(33−12) = 36 percentage points. No interval: the per-item file was not recovered. Thinking effort for the 2025 model: unknown (no effort field in the scripts, the paper, or the rebuttal). Thinking effort for this audit: max, recorded model `claude-opus-5-5-max`.
 
-**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] Checkpoint 700 and the converged 1.5B LoRA also miss 80/33: checkpoint 700 is 9% and 8% in the historical harness and 74% and 10% in the training prompt, and the 1.5B model stays near 8% and 6%, so the slide stays in backup.
+**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] The new 14B full-text LoRA, stopped at epoch 23, scores 59% on originals and 10% on variations in the training prompt, and 14% and 10% in the paper prompt, so it is not the published 80/33 and the slide stays in backup.
