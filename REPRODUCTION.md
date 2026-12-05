@@ -55,6 +55,7 @@ Brando and Rylan later fixed the harness, so we scored the same models with both
 
 - Eric reports single runs of his pipeline varying by **up to 9 points**. The rebuttal's single-run numbers are therefore noisy.
 - Our 3-seed cells vary by about 3 to 8 points between seeds. All our claims use paired CIs over problems and seeds.
+- **Single training seed.** Every fine-tuning run used one training seed (42). Our CIs cover evaluation sampling seeds and problems, not training-seed variation. A training-seed interval is unavailable.
 
 ## Recipe provenance in git
 
@@ -95,7 +96,7 @@ python $X/scripts/analyze_a10.py $X/results/a10 ANALYSIS_A10
 
 ## Eval prompt formats and why they matter
 
-_Written for a thesis examiner. Status 2026-12-05 11:20 AM PT. Numbers marked "pending" are being re-scored._
+_Written for a thesis examiner. Status 2026-12-05 11:04 AM PT. Numbers marked "pending" are being re-scored._
 
 The same fine-tuned model can look strongly contaminated or not at all depending on how the question is put to it. Three prompt formats are in play:
 - **Training template**: the exact text the model was fine-tuned on, minus the solution.
@@ -383,6 +384,18 @@ Karpathy-style sanity checks: [docs/reproduction/SANITY_CHECKS.md](docs/reproduc
 
 
 Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill](https://github.com/brando90/agents-config/blob/main/skills/ml-training-recipe/SKILL.md), which follows Karpathy's [A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/). Each experiment directory keeps a `check-log.md` (from the skill's `assets/check-log.md`) recording every check as pass/fail/skip with evidence. Prior HPs (LR 2e-4, Eric's config) are starting points, validated through the skill.
+
+
+**Check-log status (ml-training-recipe; per-experiment `check-log.md`):**
+- **D3 leakage: FAIL found, then fixed (2026-12-05 11:08 AM PT).** Three items in the **published** variation dataset (`Putnam-AXIOM_Variations_v4/test.json`, also used by the paper's pipeline and the harness) are byte-identical to their own original problem, and those originals are in the fine-tuning data: set 1 `1970_A6`, set 2 `1938_11`, set 5 `1939_6_i`.
+  - For those slots a "variation" is a training item. That can only raise fine-tuned models' variation scores, so it works against the paper's conclusion, not for it.
+  - Disclosed deviation ([note](https://github.com/brando90/putnam-axiom/blob/c002405/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_NOTE_D3_variation_leak_exclusion_05Dec2026.md)): every variation number is reported both ways, all items (preregistered, primary) and leak-excluded.
+  - So far the leak-excluded numbers move by at most about 0.5 points, and no decision changes ([table](https://github.com/brando90/putnam-axiom/blob/ab234ac/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/D3_leak_both_ways_snap.md)). Example: 7B L training-template variations gain -2.0 [-6.7, +2.7] with all items, -2.4 [-7.1, +2.4] leak-excluded.
+  - The paper's published variation numbers were likely nudged up by the same 3 items, by well under a point.
+- **S5 (regularizers off):** reproduction arms keep LoRA dropout 0.1 because it is part of Eric's recipe under test. The skeleton checks (one-batch overfit, predictions across steps) run with dropout 0.
+- **O2 (constant learning rate):** A11 and A13 keep their preregistered decaying schedules (cosine / cosine_with_restarts). The learning rate actually used is read per step from `trainer_state.json`. The skeleton check runs at a constant rate.
+- **T2:** single training seed, labelled above under Run-to-run noise.
+- **Gate G1:** pending a short skeleton-check job (loss at init, same seed twice, one-batch overfit, batch dump, gradient dependency). The A13 sweep is held until it passes.
 
 ## Status / pending (2026-12-05, 11:00 AM PT)
 
