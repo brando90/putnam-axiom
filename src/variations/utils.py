@@ -56,7 +56,10 @@ def sample_variation(func):
                     sampled_params[param] = func.generators[param].sample(sampled_params=sampled_params, rng=rng, exclude=exclude)
             assert set(sampled_params) == set(func.original_params), (
                 f'Generated params do not match original params: {list(sampled_params)} vs {list(func.original_params)}')
-            sample = func(**sampled_params)
+            try:
+                sample = func(**sampled_params)
+            except (AssertionError, ValueError):  # e.g. 1955_1 asserts two drawn primes differ: re-draw, do not abort
+                continue
             if all(_norm(sample['problem']) != _norm(r['problem']) for r in refs):
                 return {'problem': sample['problem'], 'solution': sample['solution'], 'type': sample['type'], 'params': sampled_params,
                         'rename_only': all(type(g).__name__ == 'RandomVariable' for g in func.generators.values())}
@@ -75,19 +78,6 @@ def _reference_texts(func, original):
     if not refs:
         raise RuntimeError(f'{func.__name__}: original text unavailable (pass original=record); refusing to sample unchecked')
     return refs
-
-
-def _checked_callable(func, gen):
-    def wrapper(rng=None, original=None, **kwargs):
-        if rng is None:
-            raise ValueError(f'{func.__name__}: pass rng=random.Random(seed)')
-        refs = _reference_texts(func, original)
-        for _ in range(MAX_RETRIES):
-            out = gen(rng=rng, **kwargs)
-            if all(_norm(out['problem']) != _norm(r['problem']) for r in refs):
-                return out
-        raise RuntimeError(f'{func.__name__}: every draw reproduced the original problem text')
-    return wrapper
 
 
 def variation(year: str, id: str,
@@ -111,7 +101,8 @@ def variation(year: str, id: str,
 
         func.original_params = original_params
         if callable(generators):
-            func.sample = _checked_callable(func, generators)
+            raise TypeError(f'{year}_{id}: callable generators are not allowed; use a dict of generators.Generator objects '
+                            f'(only that path enforces symbol exclusion, the != original check and seeded rng)')
         else:
             func.generators = generators
             func.sample = sample_variation(func)

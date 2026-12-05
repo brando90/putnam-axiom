@@ -97,10 +97,45 @@ def test_generation_is_byte_identical_across_pythonhashseed(tmp_path):
     rows = json.loads(a)
     assert len(rows) == 500 and all("rename_only" in r for r in rows)
 
-def test_generator_release_gate_refuses_near_copies(tmp_path):
-    """Without the logged override, generate_variations refuses to write a set that fails variation_guard."""
+def _gate_rows(problem, rename_only):
+    o = [dict(year="1", id="a", problem=LONG, solution="\\boxed{9}", type="variable")]
+    v = [dict(year="1", id="a", problem=problem, solution="\\boxed{9}", type="variable", variation="1", rename_only=rename_only)]
+    return v, o
+
+LONG = "Let $x$ be a real number such that " + "the quantity is positive and bounded " * 12 + "Find the value of $x$."
+
+def test_release_gate_refuses_identical_and_non_rename_near_copies(tmp_path):
+    for prob, ro in [(LONG, True), (LONG.replace("$x$", "$y$"), False)]:
+        v, o = _gate_rows(prob, ro)
+        with pytest.raises(SystemExit):
+            gv.release_gate(v, o, tmp_path / "g")
+
+def test_release_gate_puts_rename_only_rows_in_their_own_split(tmp_path):
+    v, o = _gate_rows(LONG.replace("$x$", "$y$"), True)
+    assert gv.release_gate(v, o, tmp_path / "g") == []
+    assert v[0]["split"] == "renamed"
+    al = json.load(open(tmp_path / "g" / "renamed_allowlist.json"))["rows"]
+    assert al == [{"item": "1_a", "set": "1"}]
+
+def test_tags_alone_never_exempt():
+    import variation_guard
+    v, o = _gate_rows(LONG.replace("$x$", "$y$"), True)
+    with pytest.raises(ValueError):
+        variation_guard.check(v, o, allow_rename_only=True)
+
+def test_callable_generators_are_refused():
+    from variations.utils import variation
+    with pytest.raises(TypeError):
+        @variation(year="0000", id="T1", generators=lambda rng=None: {}, original_params={})
+        def f():
+            return {}
+
+def test_generator_release_gate_full_run(tmp_path):
+    """Full generate run without override: either it refuses (guard failures remain) or the written set passes require_clean."""
     r = subprocess.run([sys.executable, "generate_variations.py", "--save_dir", str(tmp_path / "g"), "--save_orig_dir",
                         str(tmp_path / "g" / "orig"), "--original_data_dir", str(ORIG)], cwd=SRC, capture_output=True, text=True)
     if r.returncode == 0:
-        return  # generators were all made genuine: gate passed, which is the goal
+        import variation_guard
+        assert variation_guard.require_clean(str(tmp_path / "g" / "test.json"), str(tmp_path / "g" / "original.json")) == []
+        return
     assert "variation_guard" in (r.stderr + r.stdout) and not (tmp_path / "g" / "test.json").exists()

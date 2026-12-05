@@ -51,7 +51,9 @@ def check(variations, originals, threshold=0.95, answer_rule="near", answer_near
           allow_rename_only=False, allowlist=None):
     """Return a list of failing rows (dicts). `variations`/`originals`: lists of dicts with year,id,problem,solution[,type,variation].
     allow_rename_only: exempt near-copy rows tagged rename_only=True; if `allowlist` (set of (item,set)) is given they must also be listed.
-    Identical rows are never exempt."""
+    Identical rows are never exempt. allow_rename_only requires an explicit allowlist (a set; may be empty)."""
+    if allow_rename_only and allowlist is None:
+        raise ValueError("allow_rename_only=True needs an explicit allowlist (renamed_allowlist.json); tags alone never exempt a row")
     orig = {(str(o["year"]), str(o["id"])): o for o in originals}
     bad = []
     for r in variations:

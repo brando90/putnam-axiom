@@ -85,6 +85,35 @@ def generate_variations(year, id_, func, save_dir, orig_dir, num_variations=5, s
 #         orig_save = save_dir / 'original'
 #         orig_save.mkdir(parents=True, exist_ok=True)
 
+def release_gate(vars, original, save_dir, allow_near_copies=False):
+    """Run variation_guard before anything is written. Rows from rename-only generators that fail the guard become the explicit
+    'renamed' split: tagged split='renamed' and listed in save_dir/renamed_allowlist.json (never pooled with genuine variations).
+    Any other failure (identical text, numeric near-copy, same-answer non-rename) refuses the write unless the logged override is given."""
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import variation_guard
+    raw = {(b['item'], b['set']) for b in variation_guard.check(vars, original)}
+    renamed = set()
+    for r in vars:
+        key = (f"{r['year']}_{r['id']}", str(r['variation']))
+        r['split'] = 'renamed' if (key in raw and r.get('rename_only') is True) else 'rest'
+        if r['split'] == 'renamed':
+            renamed.add(key)
+    bad = variation_guard.check(vars, original, allow_rename_only=True, allowlist=renamed)
+    if bad and not allow_near_copies:
+        raise SystemExit(f'variation_guard: {len(bad)} rows fail, e.g. {bad[:3]}; nothing written')
+    if bad:
+        line = f'OVERRIDE generate_variations --allow_near_copies: {len(bad)} near-copy rows written to {save_dir} (draft only, not a release)\n'
+        _sys.stderr.write(line)
+        with open(_os.environ.get('VARIATION_GUARD_LOG', 'variation_guard_overrides.log'), 'a') as f:
+            f.write(line)
+    Path(save_dir).mkdir(parents=True, exist_ok=True)
+    with open(f'{save_dir}/renamed_allowlist.json', 'w') as f:
+        json.dump(dict(description='rename-only rows that fail variation_guard; their own split, never pooled (docs/lessons/variation_near_copies.md)',
+                       rows=[dict(item=k[0], set=k[1]) for k in sorted(renamed)]), f, indent=1)
+    return bad
+
+
 def generate(args):
     random.seed(args.seed)  # unused by generators now (explicit rng per item); kept for any legacy helper
     np.random.seed(args.seed)
@@ -130,18 +159,7 @@ def generate(args):
                 vars.extend(problems)
                 original.append(original_problem)
     print('TOTAL COUNT:',totCount)
-    # release gate: no identical rows ever; near-copies only for rows tagged rename_only (reported as their own split)
-    import sys as _sys, os as _os
-    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    import variation_guard
-    _bad = variation_guard.check(vars, original, allow_rename_only=True)
-    if _bad and getattr(args, 'allow_near_copies', False):
-        _line = f'OVERRIDE generate_variations --allow_near_copies: {len(_bad)} near-copy rows written to {save_dir} (draft only, not a release)\n'
-        _sys.stderr.write(_line)
-        with open(_os.environ.get('VARIATION_GUARD_LOG', 'variation_guard_overrides.log'), 'a') as _f:
-            _f.write(_line)
-    elif _bad:
-        raise SystemExit(f'variation_guard: {len(_bad)} rows fail, e.g. {_bad[:3]}; nothing written')
+    release_gate(vars, original, save_dir, getattr(args, 'allow_near_copies', False))
     with open(f'{save_dir}/test.json', 'w') as f:
         json.dump(vars, f, indent = 4)
     
