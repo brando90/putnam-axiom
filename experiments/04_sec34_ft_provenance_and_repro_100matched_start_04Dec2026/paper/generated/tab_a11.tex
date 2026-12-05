@@ -1,0 +1,20 @@
+% generated from A11_analysis.md (commit 56e0f93)
+\begin{table}[t]
+\caption{{\bf A11 two-round 7B rebuild} (round 1 from commit 41ab6b4, round 2 continuing the same adapter with the 0a376c1 recipe). Paired change versus base 7B on originals and on all variation items; two-level or problem-level intervals as in A11\_analysis.md (commit 56e0f93). The training-text cells are still pending (see \S\ref{sec:open}).}
+\label{tab:a11}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}
+\toprule
+Prompt & Model & Originals $\Delta$ [95\%] & Variations $\Delta$ [95\%] \\
+\midrule
+Eric's 0-shot & A11-r2 & 5 & \ensuremath{-}1.4 [\ensuremath{-}5.5, +2.5] \\
+4-shot (Jan 2025 task) & A11-r1 & 1 & \ensuremath{-}8.0 [\ensuremath{-}11.7, \ensuremath{-}4.6] \\
+4-shot (Jan 2025 task) & A11-r2 & 1 & \ensuremath{-}7.4 [\ensuremath{-}11.4, \ensuremath{-}3.6] \\
+4-shot (post-fix task) & A11-r1 & 2 & \ensuremath{-}8.7 [\ensuremath{-}13.7, \ensuremath{-}4.0] \\
+4-shot (post-fix task) & A11-r2 & 1 & \ensuremath{-}8.7 [\ensuremath{-}13.7, \ensuremath{-}3.7] \\
+training text & A11-r1 & \multicolumn{2}{c}{pending} \\
+training text & A11-r2 & \multicolumn{2}{c}{pending} \\
+\bottomrule
+\end{tabular}
+\end{table}
