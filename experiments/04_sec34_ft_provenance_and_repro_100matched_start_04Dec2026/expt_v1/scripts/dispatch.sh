@@ -14,7 +14,7 @@ while true; do
     JOB=$(flock $Q.lock bash -c "head -n1 $Q; sed -i '1d' $Q")
     [ -z "$JOB" ] && continue
     N=${JOB%%|*}; C=${JOB#*|}; C=${C//\{GPU\}/$g}
-    tmux new-session -d -s "sec34-disp-$N-g$g" "$C >> $W/dispatch/$N.log 2>&1"
+    tmux new-session -d -s "sec34-disp-$N-g$g" "source $W/dispatch/job_env.sh 2>/dev/null || source $W/putnam-axiom/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/scripts/cluster_job_env.sh; $C >> $W/dispatch/$N.log 2>&1"
     echo "$(date '+%F %T') GPU$g START $N" >> $L; seen[$g]=0
   done
   if [ ! -s $Q ] && ! tmux ls 2>/dev/null | grep -q '^sec34-disp-'; then idle_since_empty=$((idle_since_empty+1)); else idle_since_empty=0; fi

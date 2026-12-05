@@ -5,7 +5,10 @@
 # the train-loss-converged epoch ("conv") and the val-loss-optimal epoch ("valopt").
 ARM=$1; G=$2; LR=$3; GA=$4; WU=$5; W=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026
 X=$W/putnam-axiom/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1; S=$X/scripts; M7=deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
-export TMPDIR=$W/tmp HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONNOUSERSITE=1 WANDB_DISABLED=true; unset PYTHONPATH
+
+# Keep temp and compile caches off the root disk (/tmp lives on /, which fills up).
+source "$W/dispatch/job_env.sh" 2>/dev/null || source "$(dirname "$0")/cluster_job_env.sh"
+export WANDB_DISABLED=true
 OUT=$W/runs/train_A13_$ARM; cd $W
 if [ ! -f $OUT/final/adapter_config.json ]; then
   CUDA_VISIBLE_DEVICES=$G $W/venv/bin/python $S/train_sft.py --candidate A13_lr1e-4 --lr-override $LR --warmup-override $WU --run --model $M7 \
