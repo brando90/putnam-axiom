@@ -123,11 +123,13 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 
 ## Appendix: Reproduction of the Sec 3.4 fine-tuning result (Dec 2026)
 
-**Current verdict (PARTLY, interim, 2026-12-05 11:55 AM PT).**
-- Fine-tuning on the original problems inflates accuracy on originals, while variations do not inflate. In the training-format prompt, 7B gains +40.7 points and 14B +45.3.
-- In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B, with a much smaller inflation: +15.7 [+7.3, +24.0] (CI resamples problems and eval seeds) while variations do not inflate (interim). 7B shows no effect there. Eric's recovered checkpoint, a 14B LoRA compared with base 14B, gains +5.0 [-2.3, +12.3] over base 14B.
+**Current verdict (PARTLY, A10 final, 2026-12-05, 1:30 PM PT).**
+- We withdraw the earlier wording that fine-tuning inflates originals in every prompt and model size. That is not true of the 4-shot harness, and it is not true of 7B in Eric's pipeline.
+- In the training-format prompt, 7B gains +40.7 points and 14B +45.3; variations do not inflate.
+- In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B only, with a much smaller inflation: +15.7 [+7.3, +24.0] (CI resamples problems and eval seeds) while variations do not inflate. 7B shows no effect there. Eric's recovered checkpoint, a 14B LoRA compared with base 14B, gains +5.0 [−2.3, +12.3] over base 14B (CI includes 0).
+- In the 4-shot harness the 14B gain is reversed: 14B L 13.7 vs base 14B 23.7, −10.0 [−16.0, −4.3]; ck800 −11.3 [−17.3, −5.7]. Variations also fall.
 - The published 80 / 33 could not be reproduced.
-- Pending: the eval-seeding rerun (A14), the prompt ablation (A12) and the learning-rate grid (A13).
+- Pending: the prompt ablation (A12, running), the 5-seed per-request-seed rerun (A14), and the learning-rate grid (A13, queued after G1 passed).
 
 **On Eric's original runs.** We trust Eric's original runs and treat his recovered April 2025 evaluation as the authoritative original pipeline. Not matching 80 / 33 does not reflect doubt about his work. The gap is best explained by (not proven to be) three things: the final checkpoint is gone, the second-round training settings can't be recovered, and single runs are noisy (Eric measured up to 9 points of run-to-run variation).
 
