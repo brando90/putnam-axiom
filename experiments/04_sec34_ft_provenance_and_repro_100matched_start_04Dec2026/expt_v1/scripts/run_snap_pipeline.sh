@@ -2,10 +2,10 @@
 # SNAP 12-04-2026 pipeline for PREREG_snap_run_04Dec2026.md. Usage: run_snap_pipeline.sh <stage>
 # stages: base_eval (GPU $GPU_BASE), train_L (GPU $GPU_L), train_M (GPU $GPU_M), eval_L, eval_M
 set -euo pipefail
-W=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026
+W=${W:-/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026}   # Sherlock: W=$SCRATCH/sec34_ft_recovery_04Dec2026
 EXP=$W/putnam-axiom/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026
-RUNS=$W/runs            # checkpoints (large, not committed)
-EV=$EXP/expt_v1/results/snap_eval_04Dec2026   # per-item graded generations (committed)
+RUNS=${RUNS:-$W/runs}            # checkpoints (large, not committed)
+EV=${EV:-$EXP/expt_v1/results/snap_eval_04Dec2026}   # per-item graded generations (committed)
 unset PYTHONPATH
 . $W/venv/bin/activate
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
