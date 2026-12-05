@@ -2,13 +2,94 @@
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/docs/reproduction/SLIDE57_FACTCHECK.md>
 
-**TLDR:** On the original problems, the 14B training-template gain is +45.3 [37.0, 53.7] and the 4-shot originals change is −12.0 [−19.0, −5.3]. Every variation number on slides 56 and 57 is Putnam-AXIOM Variations v4, set 1, three shared decoding seeds, and is marked **v4, to be replaced by v5**. Brando’s 11:25 AM PT decision is a new `Variations_v5` for the near-copies plus a rescore of the variation cells with at least five per-request seeds ([`VARIATION_LEAKAGE_AUDIT.md`](https://github.com/brando90/putnam-axiom/blob/6e01f79/docs/reproduction/VARIATION_LEAKAGE_AUDIT.md) §5b). That directory does not exist yet, and no v5 score is in the repo. The slide text below does not depend on the exact v4 variation values.
+**TLDR:** A10 is final. On original problems the 14B training-template gain stays +45.3. In Eric’s 0-shot pipeline the same LoRA is +15.7 [+7.3, +24.0] against base 14B, and that claim does not hold for 7B. In the lm-eval 4-shot harness the 14B change is −10.0 [−16.0, −4.3] (23.7% → 13.7%). That is a different 4-shot setup from the reconstruction’s 25.7% → 13.7%, −12.0. Slide 57 box 2 and the subtitle use the lm-eval number. Every variation figure remains v4, to be replaced by v5. The published 80/33 is unreproduced. Do not say the gain appears in every prompt and every size.
 
-**Last updated:** 12-05-2026. **Thinking effort:** `n/a (non-reasoning)`. The runs are vLLM temperature samples of `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B` (T 0.9, top-p 0.95, 2048 new tokens). `eval_run_snap.py` sets no reasoning-effort field. [`RESULTS_sec34_ft_recovery.md` L164](https://github.com/brando90/putnam-axiom/blob/7408cfd7f9db14efef6b5854834cf0bd930ccc45/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md#L164) records the same fact as “unknown (no effort field).”
+**Last updated:** 12-05-2026. **Thinking effort:** `n/a (non-reasoning)`. The runs are vLLM temperature samples (T 0.9, top-p 0.95, 2048 new tokens). A10’s sampler is the same settings ([amendment 10, L56](https://github.com/brando90/putnam-axiom/blob/3ef06a669edc5e9cce447d5975a463b7392a1dc7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_10_eric_pinned_pipeline_harness_diff_05Dec2026.md#L56)). No reasoning-effort field is set. [`RESULTS_sec34_ft_recovery.md` L164](https://github.com/brando90/putnam-axiom/blob/7408cfd7f9db14efef6b5854834cf0bd930ccc45/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/RESULTS_sec34_ft_recovery.md#L164) records the same fact as “unknown (no effort field).”
 
-**Checked:** `main` at [`43486e7`](https://github.com/brando90/putnam-axiom/commit/43486e7995888cac7849324f83890b307067ddb1) and PR #8 head [`5192c8d`](https://github.com/brando90/putnam-axiom/commit/5192c8d12ecb46dd06ff5d200d2335005e958dce) (12-05-2026 11:25 AM PT, amendment 14 only). Also the named D3 commits [`c002405`](https://github.com/brando90/putnam-axiom/commit/c0024058316dc9cd64da05ea5c526499475d8060) (prereg note, before any leak-excluded number), [`ab234ac`](https://github.com/brando90/putnam-axiom/commit/ab234ac) (both-ways table), and [`7f093f5`](https://github.com/brando90/putnam-axiom/commit/7f093f5) (`REPRODUCTION.md` disclosure). The experiment tree lives on the PR, not on `main`. No `expt_v1/results/a10/` score file is in `5192c8d`. A12 scores are not there either.
+**Checked:** `main` at [`dc7280f`](https://github.com/brando90/putnam-axiom/commit/dc7280f554e208331ea0d445bdfa5d9b4876be78) (verdict and README appendix). A10 final table [`37c15e7`](https://github.com/brando90/putnam-axiom/commit/37c15e77d82961df28a4537ed16b454e5f589515). Two-level pipeline-P intervals [`e14e502`](https://github.com/brando90/putnam-axiom/commit/e14e502c8c6e3978c9a6994305f77b0a436733ec). ck800 base-model evidence [`ae4759f`](https://github.com/brando90/putnam-axiom/commit/ae4759fd02f84fd0eb642514a269a24b9e2ef38a). Those three commits are on PR #8 (`origin/cursor/sec34-ft-recovery-a3fd`), not on `main`; `main` cites them. Earlier checks in this file (through `5192c8d`) still document the reconstruction cells. The sections below this header that still say pipeline P is “not in a result file,” and the old “Corrected slide 57” strings, are superseded by the A10 final update.
 
-Percentages below are the mean of three decoding seeds on 100 items (counts out of 300) unless a row says otherwise. A “point” is a percentage point. Intervals are the paired bootstrap in `analyze_snap.py`: resample the 100 problem ids, 10,000 draws, RNG seed 0, null = zero difference. That interval does not cover a second training seed, and the three decoding seeds share one noise stream. **Every variation figure in this file is v4, to be replaced by v5.** Original-problem figures are not.
+Percentages below are the mean of three decoding seeds on 100 items (counts out of 300) unless a row says otherwise. A “point” is a percentage point. Reconstruction intervals are the paired bootstrap in `analyze_snap.py`: resample the 100 problem ids, 10,000 draws, RNG seed 0, null = zero difference. That interval does not cover a second training seed, and those three decoding seeds share one noise stream. A10 arm P intervals cited as problems+seeds resample problems and eval seeds ([`e14e502`](https://github.com/brando90/putnam-axiom/blob/e14e502/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_two_level_CIs_05Dec2026.md)). A10 4-shot intervals are problems only. **Every variation figure in this file is v4, to be replaced by v5.** Original-problem figures are not.
+
+## A10 final update
+
+**Status of the table.** [A10_final_05Dec2026.md](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md) L235–L237: every listed cell is complete (last cell 12:59 PM PT, 12-05-2026). The earlier “not in a result file” wording in this fact-check is retired for these cells. What is still open, and what the word “interim” can still mean, is the pending work named on [`main` at `dc7280f`](https://github.com/brando90/putnam-axiom/blob/dc7280f/README.md#L132): the prefix ablation (A12), a 5-seed rerun (A14), and the learning-rate grid (A13). The two-level note says the seed half of a 3-seed interval is coarse ([L13](https://github.com/brando90/putnam-axiom/blob/e14e502/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_two_level_CIs_05Dec2026.md#L13)). The slide label is “one training seed, three eval seeds.” It does not say the A10 table itself is unfinished.
+
+**Verdict to match.** [`REPRODUCTION.md` L8–L16](https://github.com/brando90/putnam-axiom/blob/dc7280f/REPRODUCTION.md#L8) and the [README appendix L126–L131](https://github.com/brando90/putnam-axiom/blob/dc7280f/README.md#L126), both at `dc7280f`: **PARTLY**. The sentence that fine-tuning inflates originals in every prompt and every size is withdrawn. In Eric’s 0-shot pipeline the qualitative claim holds for 14B only. It does not hold for 7B there. It is reversed in the 4-shot harness. 80/33 is unreproduced. ck800 is a 14B adapter ([`CK800_BASE_MODEL_EVIDENCE.md` L3 and L13](https://github.com/brando90/putnam-axiom/blob/ae4759f/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/CK800_BASE_MODEL_EVIDENCE.md#L3): `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`, 48 layers, q_proj width 5120) and is compared with base 14B. Its pipeline-P gain includes 0.
+
+### The 4-shot question: two setups
+
+They are two different 4-shot setups. They are not one harness with a corrected base.
+
+| | Reconstruction, already on the slide | A10 lm-eval harness, the final 4-shot number |
+|---|---|---|
+| Driver | `eval_run_snap.py`, `prompt_format` `harness` ([`L14B-conv_summary.json` L3](https://github.com/brando90/putnam-axiom/blob/520d4a6445394fb9c275c6436da17ba24efa69da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/snap_eval_04Dec2026/L14B-conv_summary.json#L3)) | lm-eval 0.4.8. Hpost is the post-fix task `4137e44`, variation set 1. Hpre is the Jan 2025 task `157ba840` ([amendment 10, L55–L62](https://github.com/brando90/putnam-axiom/blob/3ef06a669edc5e9cce447d5975a463b7392a1dc7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_10_eric_pinned_pipeline_harness_diff_05Dec2026.md#L55)) |
+| 14B LoRA originals | seeds 12, 14, 15 → 13.7% (41/300) ([summary L11–L19](https://github.com/brando90/putnam-axiom/blob/520d4a6445394fb9c275c6436da17ba24efa69da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/snap_eval_04Dec2026/L14B-conv_summary.json#L11)) | seeds 14, 11, 16 → 13.7% (41/300) ([A10 final L55](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L55)) |
+| Base 14B originals | seeds 24, 24, 29 → 25.7% (77/300) ([`E14-base_summary.json` L6–L16](https://github.com/brando90/putnam-axiom/blob/520d4a6445394fb9c275c6436da17ba24efa69da/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/snap_eval_04Dec2026/E14-base_summary.json#L6)) | seeds 24, 24, 23 → 23.7% (71/300) ([A10 final L58](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L58)) |
+| Originals change | −12.0 [−19.0, −5.3], problem bootstrap, shared seed (`ANALYSIS_SIZE_L14B_harness.json`) | −10.0 [−16.0, −4.3], problem bootstrap ([A10 final L224](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L224)) |
+| Length | recorded earlier in this file as pooled median 345 for the reconstruction fine-tune | Hpost median 324 tokens, 0% capped; base median 896, 44% capped (A10 final L55 and L58) |
+| Seeds | one `SamplingParams.seed` for the whole batch | per-request seeds, `seed * 1000003 + request index`, three eval seeds (amendment 10, L56–L57). The published 4-shot interval still resamples problems only (A10 final L218) |
+
+The rounded 13.7% matches because both fine-tune cells have 41 correct answers out of 300. The per-seed counts differ, the bases differ by 6 answers (77 vs 71), and the token medians differ. Hpre originals are the same outputs as Hpost: the Hpre-minus-Hpost difference on 14B is 0.0 ([A10 final L103](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L103), and [`REPRODUCTION.md` L364](https://github.com/brando90/putnam-axiom/blob/dc7280f/REPRODUCTION.md#L364)). Hpre’s originals interval is −10.0 [−15.7, −4.3] ([A10 final L225](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L225)). Same point, a later bootstrap draw. The slide uses the Hpost interval, which is the one in [`REPRODUCTION.md` L15 and L361](https://github.com/brando90/putnam-axiom/blob/dc7280f/REPRODUCTION.md#L15).
+
+**Which number goes on slide 57 box 2 and the subtitle.** The lm-eval harness: base 23.7% → fine-tune 13.7%, −10.0 [−16.0, −4.3]. [`REPRODUCTION.md` L15](https://github.com/brando90/putnam-axiom/blob/dc7280f/REPRODUCTION.md#L15) and [README L130](https://github.com/brando90/putnam-axiom/blob/dc7280f/README.md#L130) define “the 4-shot harness” as this A10 cell. The box title has to change with the body. Leaving “our reconstruction” over that body would attach −10.0 to the 25.7% base. The reconstruction cell remains a correct description of `prompt_format=harness`. It is the backup number, not the number next to the verdict.
+
+**Pipeline P, for box 3.** The deck’s “+15.7 [9.0, 22.7]; shared-seed CI” is the problems-only row [A10 final L93](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L93): +15.7 [+9.0, +22.7]. It is not a shared-seed interval. A10 seeded each request (amendment 10, L56–L57). The interval the verdict uses resamples problems and eval seeds: 25.0 vs 9.3, +15.7 [+7.3, +24.0] ([two-level L8](https://github.com/brando90/putnam-axiom/blob/e14e502/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_two_level_CIs_05Dec2026.md#L8); [`REPRODUCTION.md` L14](https://github.com/brando90/putnam-axiom/blob/dc7280f/REPRODUCTION.md#L14)). Seeds: fine-tune 23, 26, 26; base 7, 12, 9 ([A10 final L54 and L57](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L54)). 7B L is −3.3 [−11.0, +4.0]; 7B M is +0.3 [−7.3, +8.0] (two-level L10–L11). ck800 vs base 14B is +5.0 [−2.3, +12.3] (two-level L7). The problems-only ck800 interval also includes 0: +5.0 [−0.7, +11.0] (A10 final L94). Variation changes in P are v4 and include 0 (+0.7 [−4.0, +5.1] for 14B L; +0.1 for ck800).
+
+**Training template, box 1.** A10 did not rescore it. 14.0% → 59.3%, +45.3 [+37.0, +53.7], stays. That cell still uses one shared seed. Variations on that cell are v4.
+
+### (1) Replacement strings for slide 57
+
+Paste these. Each body line is at most 75 characters. Two body lines per box. The box 2 title changes because the current title names the other setup.
+
+```
+Subtitle:
+14B originals: +45.3 train text, +15.7 Eric 0-shot, -10.0 four examples.
+
+Box 1 body:
+Originals 14.0% -> 59.3% (+45.3 points; shared seed)
+Variations (v4, pending v5): small rise; interval includes 0.
+
+Box 2 title:
+Four worked examples · lm-eval harness (A10)
+
+Box 2 body:
+Originals 23.7% -> 13.7% (-10.0 [-16.0, -4.3]; problems)
+Variations (v4, pending v5): they fall; they do not inflate.
+
+Box 3 body:
+14B L: 9.3% -> 25.0% (+15.7 [+7.3, +24.0]; problems+seeds)
+v4 variations: no inflation. 7B: no effect. ck800 +5.0 includes 0.
+
+Footer:
+12-05-2026. Box 1 shared seed. A10 boxes 2-3 final, 3 seeds. Not 80/33.
+```
+
+### (2) Slide 56 text that conflicts, and the replacement
+
+The deck text for slide 56 is still not in the repo. The conflicting sentences are the ones that give the reconstruction as the 4-shot result: 14B originals 25.7% → 13.7%, −12.0 [−19.0, −5.3], and 7B originals 21.7% → 11.0%, −10.7 [−16.7, −5.0], including item 2 of the slide-56 text earlier in this file. Those cells are still the reconstruction. They are not A10.
+
+Training-template lines do not conflict: 14B 14.0% → 59.3%, +45.3, and 7B 15.7% → 56.3%, +40.7 [32.3, 49.0]. Keep them, with “shared seed” and “stop rule,” and without “converged.”
+
+Replacement for the 4-shot lines:
+
+```
+Four examples, lm-eval (A10). 14B 23.7% -> 13.7%, -10.0 [-16.0, -4.3].
+7B L 17.7% -> 8.0%, -9.7 [-15.0, -4.7]. Problems only. Not 25.7 -> 13.7.
+```
+
+7B L in that harness is [A10 final L228](https://github.com/brando90/putnam-axiom/blob/37c15e7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_final_05Dec2026.md#L228): 8.0 / 17.7, −9.7 [−15.0, −4.7]. 7B M is −5.0 [−10.0, −0.0] (L230), so a bare “7B” interval should name L. The 7B L variation interval on Hpost set 1 includes 0 (−4.3 [−9.3, +0.7], same line). Do not say 7B variations fall with an interval that excludes 0. The 14B Hpost variation change does exclude 0 (−9.3 [−14.7, −4.3], L224) and is v4 set 1 (amendment 10, L61; the per-set column on L55 is `1:12` only).
+
+If the slide-56 footer says the 4-shot numbers used one shared seed, replace that footer clause with: “Train-text: shared seed. The 4-shot line is A10, per-request seeds, 3 eval seeds.”
+
+### (3) Speaker-notes “why” paragraph, one per case
+
+```
+Case 1, training template. Measured: on the original problems our 14B LoRA goes from 14.0% (seeds 27, 8, 7) to 59.3% (seeds 56, 61, 61), +45.3 [+37.0, +53.7]. That interval is a problem bootstrap with one shared decoding seed. No scored epoch through epoch 10 shows the jump. The jump is at the epoch-23 loss stop (epoch-mean loss 0.029, learning rate still about 1.1e-4). Epochs 11 through 22 were not scored. This is a stop rule, not a convergence result. Putnam 2020 A2, seed 0, is the training solution (886 tokens). Across the 300 original generations, 4.3% are at least 0.8 similar to the solution, and the other 95.7% still score 58%, so the gain is not “it only recites.” Variations on v4 do not inflate; those percentages are v4, to be replaced by v5. This is the prompt where the qualitative claim holds. It does not hold for 7B in Eric’s pipeline, and it reverses in the 4-shot harness.
+
+Case 2, four worked examples. Measured on the lm-eval harness, not on our reconstruction: the same 14B LoRA scores 13.7% (seeds 14, 11, 16) against base 14B at 23.7% (seeds 24, 24, 23), a drop of 10.0 points, problem-level interval [-16.0, -4.3]. Hpre originals are the same outputs (difference 0.0). Generations are shorter: median 324 tokens and none capped, against a base median of 896 and 44% capped. The reconstruction’s 25.7% to 13.7% (-12.0) is a different driver, a different base (seeds 24, 24, 29), and different per-seed counts (12, 14, 15). Harness version is not the cause. What remains a hypothesis is that the four examples block recall, and that the shorter answers are why the score falls. v4 variations on this 14B cell also fall; do not quote that percentage as the lasting number.
+
+Case 3, Eric’s 0-shot pipeline. Measured, A10 final: our 14B LoRA scores 25.0% (seeds 23, 26, 26) against base 14B at 9.3% (seeds 7, 12, 9). The interval that resamples problems and the three per-request eval seeds is +15.7 [+7.3, +24.0]. The narrower [+9.0, +22.7] resamples problems only and is not a shared-seed interval. v4 variations change by +0.7, and that interval includes 0, so originals inflate and variations do not. 7B shows no effect: L is -3.3 [-11.0, +4.0], M is +0.3 [-7.3, +8.0]. ck800 is a 14B adapter (48 layers, width 5120). Against base 14B it is +5.0 [-2.3, +12.3], which includes 0, so it does not carry the claim, and it is not compared with base 7B. The published 80/33 is a lost 7B checkpoint. Why this gain is smaller than the training-template gain is still a hypothesis about prompt spacing. A12 tests the prefix. It is not this result. One training seed. Three eval seeds. The seed half of the interval is coarse.
+```
 
 ## Every variation number is v4, to be replaced by v5
 
@@ -25,7 +106,7 @@ Brando, 11:25 AM PT, in [`docs/provenance/eric_discord_2026-12.md`](https://gith
 | 27.5, 9.8, 17.6, 13.7 | the 17 set-1 near-copies that keep the same answer, training template | v4, to be replaced by v5 |
 | about 10%, and the always-`\boxed{0}` floor of 9/100 and 10/100 | v4 fine-tuned variation rates and the v4 answer key | v4, to be replaced by v5 |
 | leak-excluded shifts of at most 0.5 on variation levels, and 0.1 on the 14B slide rates | same v4 rows, three identical items dropped | v4, to be replaced by v5 |
-| interim P variations 8.8 and 9.3, and base 7B variations 13.3 | reported 11:18 AM PT, not in a result file | v4, to be replaced by v5 |
+| P variations +0.7 (14B L, 9.3 vs 8.7) and +0.1 (ck800); Hpost set-1 variations 21.0 → 11.7 | A10 final, v4. See the A10 final update | v4, to be replaced by v5 |
 
 Original-problem figures are not in that table: 14B 14.0% → 59.3% and 25.7% → 13.7%, and 7B 15.7% → 56.3% and 21.7% → 11.0%, with their originals intervals. Those do not use the variation file.
 
@@ -73,7 +154,9 @@ Verdicts: **correct**, **wrong**, **imprecise** (true only after a qualifier the
 | 23 | S4/T2: one shared eval seed per run makes whole runs swing (base 7B training-template originals 14/23/10). Problem-only CIs are too narrow. Small effects are unreliable. The big gains +40.7, +45.3, and +62.3 hold. | correct | `eval_run_snap.py` passes one `SamplingParams.seed` to the whole batch. `baseT_summary.json` originals are 14, 23, 10. SANITY L109–L121: the same seed moves near-base cells together, and the problem bootstrap treats seeds as interchangeable. The three gains are the training-template originals gains for 7B L, our 14B LoRA, and ck800. Their lower endpoints are 32.3, 37.0, and 54.7. Worst seed against worst seed is still large (7B 54 vs 23, 14B 56 vs 27, ck800 75 vs 27). | Keep the three big gains, labeled “problem bootstrap, shared seed.” Do not put a seed-unresampled interval on the base or on +1.7. A seed-resampled interval does not exist yet. |
 | 24 | O2: the stop fired at a learning rate of about 6×10⁻⁸, nothing was scored between epochs 10 and 49, so say “trained to the stop rule,” not “converged.” | correct for the 7B L run; wrong if said of the 14B run on this slide | SANITY L139: 7B L stopped at epoch 49 by the “<1% improvement” rule at LR 6.2×10⁻⁸. 14B L stopped at epoch 23 because the epoch-mean loss reached 0.029, and the last logged LR in `c7_curves.json` (`train_LC_14B.lr_first_mid_last`) is about 1.07×10⁻⁴, not 6×10⁻⁸. Nothing was scored from epoch 11 through the stop (epoch 48 for 7B, epoch 22 for 14B). SANITY L170’s phrase “LR schedule nearly exhausted” fits the 7B stop and does not fit the 14B stop. | On this slide: “trained until the epoch-23 loss stop.” For the 7B comparison: “trained until the epoch-49 stop, when the learning rate was about 6×10⁻⁸.” Do not say “converged” for either. |
 
-## Interim pipeline P (not a scored gain)
+## Interim pipeline P (superseded)
+
+**Superseded by the A10 final update above.** The paragraph below is the 11:18 AM PT report as it stood before the files landed. Do not paste it. Base 14B in P is 9.3, and the gains are in the two-level table.
 
 Reported 12-05-2026 11:18 AM PT. No confidence interval. Not final. **Not in a result file** on `main` or PR #8 as of `5192c8d`. The 14B base in this prompt was still pending (about 40 minutes in that report). ck800 is a 14B LoRA, so the comparison base is that pending 14B run, not the 7B base. The report does not say whether these means are one variation set or all five. The withdrawn 14.7/13.3 cell was described as 3 seeds × 5 sets (`8a427aa^`, `RESULTS_sec34_ft_recovery.md` L16–L17 and L55).
 
@@ -103,6 +186,8 @@ The id `qaPutnamFineTuningDec5` is not in this repository. A search of the markd
 | S9 | The gaps (+42.7 and +43.7 in the training template; about −3.3 in the 4-shot prompt). | the originals half is stable; the gap uses v4 | 7B training gap +42.7 [33.7, 52.0]; 14B +43.7 [35.3, 52.0]; both 4-shot gaps have intervals that include 0. | Recompute every gap on v5. Until then, do not quote a gap as the defense number. |
 | S10 | Three decoding seeds. | correct for the files; not the v5 plan | Current jsonl uses seeds 0, 1, 2 with one shared seed per run. The v5 rescore asked of PA is at least five per-request seeds. Amendment 14 preregisters per-request seeds and is not scored. | Say “three shared seeds on v4.” The v5 variation rescore is a new measurement. |
 
+The 4-shot sentences in the block below (14B −12.0, 7B −10.7, “our reconstruction”) conflict with A10 final. Use the replacement in the A10 final update. The training-template sentences do not conflict.
+
 ### Slide 56 text that does not depend on the v4 variation values
 
 Title. Fine-tuning on the originals inflates original scores.
@@ -118,6 +203,8 @@ Takeaway. Originals inflate in the training template and fall with four examples
 Footer. Not “converged.” Not the published 80/33. Thinking effort: n/a (non-reasoning). Unreviewed rerun, 12-05-2026.
 
 ## Corrected slide 57
+
+**Superseded by the replacement strings in the A10 final update.** The block below still describes the reconstruction and calls pipeline P interim. Do not paste it onto the deck.
 
 Title. Does the fine-tuning gain depend on the prompt?
 
@@ -145,9 +232,11 @@ Footer. Training seed 0. Three shared decoding seeds on these files; the v5 vari
 
 5. **Why would fine-tuning make the 4-shot score worse, and did MATH-500 drop?** Both splits drop, and the gap CI includes 0 (−3.3 [−12.0, 5.3], p=0.46), so this is not “originals got worse and variations held.” Length does change in this format only: pooled median 2048 → 345 tokens, cap rate 52% → 2%. It does not change in the training template, where the median stays 2048 even among correct answers, so short answers do not explain the +45 pp. MATH-500 was not run on this 14B model. On the 7B learning-rate sweep the worst probe change is −2.0 [−7.5, 3.5]. Part of the 7B 4-shot drop is a stop-string miss (98/600 converged outputs run on into a few-shot problem); that rate was not computed for 14B with the same script.
 
-6. **Does pipeline P show that ck800 is back at the base level?** Not yet. ck800 is a 14B LoRA. The interim report gives it 14.3% originals (seeds 16, 13, 14) and 8.8% variations, with no CI, and the untuned 14B in that same prompt is still pending. Base 7B at 14.7% / 13.3% is a different model, and that pair is the withdrawn cell the repo still says not to use until a rescore file is committed. No gain, and no “back to base,” until the 14B base file exists.
+6. **Does pipeline P show that ck800 is back at the base level?** Superseded by the A10 final update. Base 14B in P is 9.3. ck800 is 14.3, +5.0 [−2.3, +12.3] against that base, and the interval includes 0. Our 14B LoRA is +15.7 [+7.3, +24.0]. Neither comparison uses base 7B.
 
 ## Speaker notes
+
+The three “why” paragraphs to paste are in the A10 final update. The case-3 row and the pipeline-P paragraph inside BACKUP DETAIL below are the pre-final report. Do not paste those.
 
 Checked 12-05-2026 against `main` at `6e01f79` and PR #8 at `5192c8d`. Thinking effort of every run below is `n/a (non-reasoning)`. The deck notes were not in the repo; this section checks the wording that was pasted into the fact-check request.
 
@@ -207,11 +296,11 @@ Hypotheses, not yet scored. Whether the instruction prefix is the retrieval cue.
 
 ## Not in the repo at this check
 
-- A10 clean-rescore files for pipeline P. The 11:18 AM PT means are recorded above as an interim report. `5192c8d` has no `results/a10/` scores. Base 14B in P is pending in that report.
+- The A10 score jsonl files themselves are on the cluster, not in git. The final table, the two-level intervals, and the ck800 evidence are in git at `37c15e7`, `e14e502`, and `ae4759f`. The “not in a result file” sentence earlier in this document is the pre-final state.
 - A12 prefix-ablation scores. The preregistration is in the PR; the results directory contains a check log and no scores.
 - A 14B MATH-500 probe.
 - `data/Putnam-AXIOM_Variations_v5/` and any v5 score. The decision is recorded; the files are not.
 - The deck text for slide 56, id `qaPutnamFineTuningDec5`. The claim table uses the analysis files the user named.
 - `stop_decision.json` for `train_LC_14B`. The epoch-23 loss 0.029 is in `c7_curves.json` (`train_LC_14B.epoch_means`) and in `SANITY_CHECKS.md` L132, taken from the trainer state. The 7B stop files are in the PR; the 14B stop file itself is not.
 
-**TLDR-end:** [putnam-axiom: slide 57 fact-check] Originals inflation in the training template stays; every variation number on slides 56 and 57 is v4, to be replaced by v5, so the spoken text does not use those percentages.
+**TLDR-end:** [putnam-axiom: slide 57 fact-check] A10 is final. Box 2 uses the lm-eval harness, 23.7% to 13.7%, −10.0, not the reconstruction’s 25.7% to 13.7%, −12.0. Pipeline P for 14B is +15.7 [+7.3, +24.0]. Variation numbers stay v4, to be replaced by v5.
