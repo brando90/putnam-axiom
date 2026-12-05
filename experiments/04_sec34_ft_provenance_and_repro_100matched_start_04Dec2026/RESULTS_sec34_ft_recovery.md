@@ -38,12 +38,17 @@ Decision rules as preregistered:
 2. "LR-driven forgetting": NOT SUPPORTED. LR 2e-4 at epoch 1 does not drop (+0.3), and no probe cell drops.
 3. "Target/format-driven" (all three LRs short-output and dropping by epoch 3): NOT SUPPORTED as written. LR 1e-5 is still in long-output mode at epoch 3 (median 2048).
 4. Verdict: MIXED.
-Reading: no arm shows general forgetting. The probe is flat or up in every cell, even 2e-4 at epoch 10. The harness drop appears only once
-the model has switched to the short human-solution style (median output under about 700 tokens). That switch depends on LR x steps: 2e-4 by
-epoch 3, 5e-5 by epoch 10 (median 281). At 1e-5 outputs only begin to shorten by epoch 10 (median 1016, truncation 43%), with no accuracy loss. So the drop is a dose-dependent style or format capture on the Putnam prompt, not
-lost capability, and not a "learning rate too big" artifact: at 1e-5 accuracy does not change, and there is no memorization either. One cell, 5e-5 at
-epoch 3, shows a small harness originals-only gain: +6.3 [0.3, 12.7], gap +9.0 [1.3, 17.0]. It is one of 18 tested cells and was not a
-preregistered hypothesis, so treat it as exploratory.
+Reading (revised after the Cursor QA pass, 12-05 ~10:50 PT):
+- No probe cell drops significantly. The lowest is 2e-4 at epoch 10: -2.0 [-7.5, 3.5]. So there is no evidence of general forgetting, though
+  a small loss cannot be ruled out.
+- Every significant harness drop sits in the fully short-output regime: medians 281 to 302 tokens, truncation 5% or less. That covers 2e-4 at
+  epochs 3 and 10, and 5e-5 at epoch 10. The one intermediate-length cell (5e-5 at epoch 3, median 687) instead rises.
+- Reaching that regime depends on LR x steps. At 1e-5 the outputs start to shorten by epoch 10 (median 1016, truncation 43%), with no
+  significant change in accuracy or memorization.
+- So the drop looks like a dose-dependent style or format capture on the Putnam prompt, not detectable capability loss, and not a "learning
+  rate too big" artifact.
+- The 5e-5 epoch-3 originals-only gain (+6.3 [0.3, 12.7], gap +9.0 [1.3, 17.0]) is one of 18 tested cells and was not a preregistered
+  hypothesis, so treat it as exploratory.
 
 **A10 interim (commit 3ef06a6, before any score).** Eric's exact pipeline, pinned. The prompts are byte-identical to the ones Eric logged
 (100/100). Merged fp16 models, 3 seeds; P uses all 5 variation sets. Full table: `expt_v1/results/a10/ANALYSIS_A10.md`. Rows so far, O / V (P):
