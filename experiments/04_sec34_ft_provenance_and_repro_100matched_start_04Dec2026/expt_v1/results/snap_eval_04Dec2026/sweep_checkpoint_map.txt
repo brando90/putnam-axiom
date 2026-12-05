@@ -15,3 +15,8 @@ MC-e10 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_MC/che
 L15B-e4 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC_15B/checkpoint-264
 L15B-e5 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC_15B/checkpoint-330
 L15B-e6 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC_15B/checkpoint-396
+L15B-e7 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC_15B/checkpoint-462
+LC-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC/checkpoint-198
+LC-e10 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC/checkpoint-660
+L15B-e8 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC_15B/checkpoint-528
+LC-e4 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC/checkpoint-264
