@@ -1,0 +1,104 @@
+{
+  "method": "Python ast.parse. Comments are not syntax, so a commented get_peft_model call counts as zero calls.",
+  "rows": [
+    {
+      "file": "ft_41ab6b4_2025-03-30.py",
+      "get_peft_model_calls": 1,
+      "peft_model_from_pretrained_calls": 0,
+      "from_pretrained_calls": 2,
+      "requires_grad_false_assignments": 0,
+      "trainer_train_calls": 1,
+      "training_arguments_constants": {
+        "output_dir": "./lora_finetuned_llama",
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "num_train_epochs": 10,
+        "learning_rate": 0.0002,
+        "fp16": true,
+        "save_steps": 100,
+        "save_total_limit": 2
+      },
+      "model_and_data_strings": [
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "putnam-axiom/data/Putnam_AXIOM_Original_v3.json"
+      ],
+      "execution_path": "lora-or-peft-load",
+      "parameters_that_receive_gradients": "LoRA adapter parameters on the modules named in the executed LoraConfig, plus any module the Trainer does not freeze. The base weights are frozen by peft when get_peft_model is called."
+    },
+    {
+      "file": "ft_e86c0f7_2025-03-30_emily.py",
+      "get_peft_model_calls": 1,
+      "peft_model_from_pretrained_calls": 0,
+      "from_pretrained_calls": 2,
+      "requires_grad_false_assignments": 0,
+      "trainer_train_calls": 1,
+      "training_arguments_constants": {
+        "output_dir": "./lora_finetuned_llama",
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "num_train_epochs": 10,
+        "learning_rate": 0.0002,
+        "fp16": true,
+        "save_steps": 100,
+        "save_total_limit": 2
+      },
+      "model_and_data_strings": [
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "putnam-axiom/data/Putnam_AXIOM_Original_v3.json"
+      ],
+      "execution_path": "lora-or-peft-load",
+      "parameters_that_receive_gradients": "LoRA adapter parameters on the modules named in the executed LoraConfig, plus any module the Trainer does not freeze. The base weights are frozen by peft when get_peft_model is called."
+    },
+    {
+      "file": "ft_0a376c1_2025-03-31.py",
+      "get_peft_model_calls": 0,
+      "peft_model_from_pretrained_calls": 0,
+      "from_pretrained_calls": 2,
+      "requires_grad_false_assignments": 0,
+      "trainer_train_calls": 1,
+      "training_arguments_constants": {
+        "output_dir": "./lora_finetuned_llama",
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "num_train_epochs": 10,
+        "learning_rate": 0.0002,
+        "warmup_steps": 50,
+        "fp16": true,
+        "save_steps": 100,
+        "save_total_limit": 2
+      },
+      "model_and_data_strings": [
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+        "putnam-axiom/data/Putnam_AXIOM_Original_v3.json"
+      ],
+      "execution_path": "full-parameter",
+      "parameters_that_receive_gradients": "Every parameter of the AutoModelForCausalLM passed to Trainer. Nothing in the executed AST sets requires_grad = False, and get_peft_model is not called."
+    },
+    {
+      "file": "ft_5d6c29f_2025-05-27.py",
+      "get_peft_model_calls": 0,
+      "peft_model_from_pretrained_calls": 0,
+      "from_pretrained_calls": 2,
+      "requires_grad_false_assignments": 0,
+      "trainer_train_calls": 1,
+      "training_arguments_constants": {
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "num_train_epochs": 20,
+        "learning_rate": 1e-05,
+        "warmup_steps": 50,
+        "fp16": true,
+        "save_steps": 100,
+        "save_total_limit": 2,
+        "deepspeed": "./putnam-axiom/src/ds_config.json"
+      },
+      "model_and_data_strings": [
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "putnam-axiom/data/Putnam_AXIOM_Original_v3.json",
+        "./putnam-axiom/src/ds_config.json"
+      ],
+      "execution_path": "full-parameter",
+      "parameters_that_receive_gradients": "Every parameter of the AutoModelForCausalLM passed to Trainer. Nothing in the executed AST sets requires_grad = False, and get_peft_model is not called."
+    }
+  ]
+}
