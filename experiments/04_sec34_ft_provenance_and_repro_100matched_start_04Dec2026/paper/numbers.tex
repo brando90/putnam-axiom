@@ -1,0 +1,29 @@
+% Hand-maintained placeholders for results that are still pending (as of the draft date in main.tex).
+% To fill one: replace the default \TBD{} with the number, copying it from the committed file named in the comment,
+% and delete the matching \OPEN item. Nothing here is a result yet.
+\newcommand{\TBD}{\textbf{[TBD]}}
+
+% --- A15 CoT-preserving fine-tune. Source when it lands: expt_v1/results/a15/ (a15_analyze.py output); prereg PREREG_AMENDMENT_15 (commit 90c23d7)
+\newcommand{\AfifteenVerdict}{\TBD}          % SUPPORTED, FALSIFIED or INCONCLUSIVE (rule in PREREG_AMENDMENT_15)
+\newcommand{\AfifteenCoverage}{\TBD}         % trace coverage gate: share of 522 and of the scored 100
+\newcommand{\AfifteenLTrainGain}{\TBD}       % arm L, training-template originals gain [95% interval]
+\newcommand{\AfifteenLFourShotGain}{\TBD}    % arm L, 4-shot originals (no-demo) gain [95% interval]
+\newcommand{\AfifteenLMedianTokens}{\TBD}    % arm L, median output tokens at 2048 and 8192
+
+% --- A13 wide learning-rate grid (7B L). Source when it lands: expt_v1/results/a13/
+\newcommand{\AthirteenBestLR}{\TBD}          % learning rate with lowest PA validation loss (curves only, never Putnam scores)
+\newcommand{\AthirteenOrigGainConv}{\TBD}    % originals gain at the stop-rule checkpoint of that arm
+\newcommand{\AthirteenVarGainConv}{\TBD}
+
+% --- A11 two-round 7B rebuild, training-template cells. Source: expt_v1/results/A11_analysis.md (rows marked pending)
+\newcommand{\AelevenTrainRoneGain}{\TBD}
+\newcommand{\AelevenTrainRtwoGain}{\TBD}
+
+% --- v5 variation rescore (sets 1 to 5). Source: PREREG_V5_RESCORE_05Dec2026.md on branch v5-release-05dec, results when scored
+\newcommand{\VfiveOrigVarGap}{\TBD}
+
+% --- Archive identifier, filled only after Brando confirms the deposit
+\newcommand{\SDRIdentifier}{\TBD}
+
+% --- Boxed marker for an open item. #1 = id (matches Section "Open items"), #2 = what is missing.
+\newcommand{\OPEN}[2]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{TODO #1.} #2}}\par\smallskip}

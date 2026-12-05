@@ -1,0 +1,269 @@
+%%%%%%%% Putnam-AXIOM Section 3.4 re-verification report, ICML 2026 style (preprint option) %%%%%%%%
+% Every number in this file is either (a) produced by scripts/make_tables.py from a committed result file
+% (generated/*.tex), or (b) quoted below with a source comment naming the committed file.
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2026}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{fvextra}
+\usepackage[capitalize,noabbrev]{cleveref}
+\input{numbers}
+\input{generated/numbers_generated}
+
+\newcommand{\RepoURL}{https://github.com/brando90/putnam-axiom}
+\newcommand{\ExpDir}{\path{experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026}}
+\fvset{fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=single,framesep=1.5mm}
+
+\icmltitlerunning{Re-verifying Putnam-AXIOM Fine-Tuning Contamination}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Re-verifying the Putnam-AXIOM \S3.4 Fine-Tuning Contamination Result:\\
+  A Preregistered Reproduction with Paired Two-Level Bootstrap Intervals}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Brando Miranda}{stanford}
+  \end{icmlauthorlist}
+  \icmlaffiliation{stanford}{Department of Computer Science, Stanford University, Stanford, USA}
+  \icmlcorrespondingauthor{Brando Miranda}{(contact address to be confirmed)}
+  \icmlkeywords{contamination, benchmarks, fine-tuning, LoRA, reproducibility, Putnam}
+
+  \vskip 0.3in
+  \printAffiliationsAndNotice{}
+]
+
+\begin{abstract}
+The ICML 2025 paper that introduced Putnam-AXIOM \citep{pmlr-v267-gulati25a} (arXiv:2508.08292 \citep{gulati2025putnamaxiomfunctionalstaticbenchmark}) reports, in \S3.4, that LoRA fine-tuning a model on the benchmark's original problems raised accuracy on those originals from 23\% to 80\% but on their functional variations only from 12\% to 33\%, which the paper reads as memorization. The \S3.4 result is a single prose claim with no table, and the checkpoint and exact configuration behind it could not be recovered, so a co-author asked whether it should be treated as unverified. We re-test the \emph{claim} (fine-tuning on the originals inflates accuracy on the originals but not on the variations) with preregistered fine-tunes of DeepSeek-R1-Distill-Qwen-7B and -14B on all 522 originals, a recovered 14B LoRA checkpoint from the original authors (ck800), four evaluation prompts (one run in two pipelines), and paired two-level bootstrap intervals that resample problems and evaluation seeds. The claim holds in part. Originals inflate strongly when the evaluation prompt matches the fine-tuning text (14B L: 13.6\% $\rightarrow$ 57.4\%, \DFourteenLTTO{} points; ck800: \ACkTTO{}, \DCkTTO{} points) and for the 14B fine-tune in the original authors' 0-shot pipeline (\DFourteenLPAO{} points), but not for 7B there, not when the instruction line is removed, and not under the 4-shot harness, where every fine-tune is \emph{worse} than its base. Variations never inflate: none of \NVarCells{} variation cells shows a significant gain. The published 80\%/33\% pair is not reproduced; the closest model, ck800, reaches \CkOrigTT{} on originals and \CkVarTT{} on variations. Results that are still running are marked as open items.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Putnam-AXIOM \citep{pmlr-v267-gulati25a,gulati2025putnamaxiomfunctionalstaticbenchmark} pairs 522 original Putnam competition problems with programmatically generated functional variations (changed constants and variables, new answers) so that memorization of the originals can be told apart from reasoning. Section 3.4 of the paper, ``Fine-Tuning Experiments with Variations'' (page 5 of the ICML proceedings version; the same section number and text in arXiv v2), is the paper's direct test of that idea. It states that the authors ``performed LoRA fine-tuning using the next-token prediction objective and trained until convergence,'' evaluated ``before and after fine-tuning on a 100-question subset of the Putnam-AXIOM Variations benchmark and its corresponding original problems,'' and report that ``[p]rior to fine-tuning, the model achieved 12\% accuracy on the variation set and 23\% on the originals. After fine-tuning, accuracy on the original questions rose sharply to 80\%, while accuracy on the variations increased only modestly to 33\%.'' The section does not name the model, give hyperparameters, or contain a table; the numbers 12, 23, 33 and 80 appear only in that paragraph. (The paper's Tables 1--6 report other experiments.)
+
+On 24 November 2026 Sanmi Koyejo, a co-author, flagged that the configuration behind these figures was unverified and that the corresponding defense slide should move to the backup section unless the run could be recovered (record: \texttt{RESULTS\_sec34\_ft\_recovery.md} in the experiment folder). The original authors' account, as recorded in the repository, is that the run was a LoRA fine-tune of DeepSeek-R1-Distill-Qwen-7B with full-text next-token loss, that the ``full-parameter'' wording in an earlier rebuttal was a typo, and that the final merged checkpoint and the settings of its second training round are no longer recoverable. This report documents what could be verified instead.
+
+\paragraph{The claim under test.} Fine-tuning a reasoning model on the originals inflates accuracy on the originals more than on the matched variations. We call this the \emph{inflation claim}. We do not claim to recover the 2025 checkpoint, and we say so wherever numbers are compared with the published ones.
+
+\paragraph{Contributions.}
+\begin{itemize}\itemsep0pt\topsep0pt
+\item Preregistered re-runs (amendments A01--A15 in the repository, each committed before the evaluations it governs) at two model sizes, with a prompt-masked contrast and a recovered 14B checkpoint (\S\ref{sec:setup}).
+\item A full specification of the evaluation prompts, with the exact bytes produced by the scripts used (Appendix~\ref{app:prompts}), because the result depends strongly on the prompt.
+\item Paired two-level bootstrap intervals over problems and evaluation seeds for every reported change (\S\ref{sec:stats}), and separate Originals and Variations tables (\S\ref{sec:results}).
+\item A verdict (\S\ref{sec:analysis}): the claim holds when the prompt matches the fine-tuning text, partly in the original authors' pipeline, and not under the 4-shot harness; the 80\%/33\% pair is not reproduced. A diagnosis of the 4-shot drop from saved generations (\S\ref{sec:fourshot}).
+\item A list of what is still running, with fill-in points in the source (\S\ref{sec:open}).
+\end{itemize}
+
+\section{Related Context}
+\label{sec:related}
+Putnam-AXIOM \citep{pmlr-v267-gulati25a} is the benchmark whose \S3.4 we re-test. Its design follows the contamination-resilient benchmark idea of functional variants: a variation keeps the problem's structure but changes its constants so that a memorized answer no longer applies. We fine-tune with LoRA \citep{hu2021loralowrankadaptationlarge} the distilled reasoning models released with DeepSeek-R1 \citep{deepseekai2026deepseekr1incentivizingreasoningcapability}, sample with vLLM \citep{kwon2023efficientmemorymanagementlarge}, and grade with the Putnam-AXIOM task of the EleutherAI Language Model Evaluation Harness. Intervals use the bootstrap \citep{efron1979bootstrap}.
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Models.} The base models are \path{deepseek-ai/DeepSeek-R1-Distill-Qwen-7B} (``7B'') and \path{deepseek-ai/DeepSeek-R1-Distill-Qwen-14B} (``14B''). Every fine-tuned model is compared only with the base it started from.
+
+\paragraph{L (full-text loss).} LoRA rank 8, $\alpha=32$, dropout 0.1, on \texttt{q\_proj} and \texttt{v\_proj}; learning rate $2\times10^{-4}$, linear decay without warmup over a 50-epoch cap; per-device batch 2 with 4 accumulation steps (effective batch 8); maximum length 2003 tokens; fp16. The training text is the instruction, the problem and the solution (Appendix~\ref{app:prompts}), with next-token loss on \emph{all} of it. Training data is \texttt{Putnam\_AXIOM\_Original\_v3.json}: \textbf{all 522 originals}, including the 100 evaluation originals (SHA-256 \texttt{b763cba9\ldots}); this is deliberate, because the test is whether fitting the originals inflates them. The L runs were \emph{not} trained on the 100-item evaluation slice alone. The padding token equals the end-of-sequence token and padded labels are $-100$, so the model never saw an end-of-sequence token after a solution. \textbf{Stop rule} (A02, fixed before training, train loss only): stop at the end of epoch $e$ if the epoch-mean training loss is $\leq 0.03$, or its relative improvement is below 1\% for 2 consecutive epochs; cap 50 epochs. 7B L stopped at epoch 49 (relative-improvement rule; step 3250; loss 0.035). 14B L stopped at epoch 23 (epoch-mean loss 0.0290; step 1518). No checkpoint, seed, prompt or grader was chosen by test score. (Sources: PREREG\_AMENDMENT\_02, SLIDE57\_ABS\_ACCURACIES, RESULTS\_sec34\_ft\_recovery.md.)
+\OPEN{T5}{Training seed. PREREG\_AMENDMENT\_02 and the \texttt{train\_sft.py} default give seed 0 for the L and M runs; \texttt{check-log.md} (T2) and REPRODUCTION.md say every run used seed 42 (seed 42 is documented for A09, A13 and for ck800). The run directories' \texttt{resolved\_config.json} (not in the repository) settle it. All runs used a single training seed.}
+
+\paragraph{M (prompt-masked loss).} The same recipe with labels before the solution marker set to $-100$, so loss is on the solution only (7B only; stopped at epoch 34, epoch-mean loss 0.0261). A mask bug in an early M launch (the tokenizer pads on the left, so the first version masked only padding) was found in review and fixed before any M result existed (PREREG\_AMENDMENT\_03).
+
+\paragraph{ck800.} Eric Chen's LoRA adapter at step 800 of his March 2025 run (files dated 2025-03-31), found on the SNAP cluster. Its \texttt{adapter\_config.json} names \path{deepseek-ai/DeepSeek-R1-Distill-Qwen-14B}; the adapter has 48 layers and \texttt{q\_proj} input width 5120, matching 14B (7B has 28 layers, hidden size 3584). LoRA $r=8$, $\alpha=32$, dropout 0.1, \texttt{q\_proj} and \texttt{v\_proj}; learning rate $2\times10^{-4}$, cosine with restarts, warmup 50, per-device batch 1 with 8 accumulation steps, 50 epochs (logged 49.98), global step 800, seed 42; the training log records loss only (1.313 at step 10, 0.0208 at step 800) and no accuracy. Adapter SHA-256 \texttt{b74ef7b2\ldots}. It is a different, 14B, one-round model trained with the same hyperparameters as the March recipe, so it is a recipe-level analogue of the published checkpoint, not that checkpoint, and it is always compared with base 14B. (Source: CK800\_BASE\_MODEL\_EVIDENCE.md, commit ae4759f.)
+
+\paragraph{Evaluation data.} The 100 matched originals are \texttt{Putnam-AXIOM\_Variations\_v4/original.json} (SHA-256 \texttt{71f5cb5e\ldots}); all 100 are verbatim inside the 522 training rows, with solutions. The variations are \texttt{test.json} of the same folder (SHA-256 \texttt{76c46b36\ldots}): five variation sets of 100. Unless stated, evaluation uses \textbf{variation set 1} (the set the May 2025 harness change pinned); the A10 arm-P column averages all five sets per problem. Three published variation items are byte-identical to their own original (set 1: \texttt{1970\_A6}; set 2: \texttt{1938\_11}; set 5: \texttt{1939\_6\_i}), a leak found in our own data check (D3); every variation number was also computed with those items excluded (changes at most 0.5 point, no decision changes; PREREG\_NOTE\_D3). Variation items are further classified by text similarity to their original: in set 1, 30 are near-copies (difflib ratio $\geq 0.95$), 34 have a changed answer, 36 are the rest (A12\_A14\_analysis.md). A corrected variation release (v5) is being rescored (\S\ref{sec:open}).
+
+\paragraph{Prompts.}\label{sec:prompts}
+The instruction line is the same in all prompts except the 4-shot harness: ``Given a mathematics question, compose a detailed solution\ldots{}'' (Appendix~\ref{app:prompts}). We use four prompts (Eric's 0-shot is run in two pipelines), summarized in plain language here; the exact bytes are in Appendix~\ref{app:prompts}.
+\begin{itemize}\itemsep0pt\topsep0pt
+\item \textbf{Training text}: the exact fine-tuning text cut off at ``Solution:'', so the fine-tuned model is asked to continue a sequence it was trained on. Stop strings: \texttt{"\textbackslash nProblem:"} and \texttt{"Given a mathematics question"}.
+\item \textbf{No prefix}: the same layout with the instruction line removed (``Problem: \ldots{} Solution:'').
+\item \textbf{Eric's 0-shot} (P): the April 2025 evaluation prompt recovered by Eric Chen. It is the same instruction but with no newline before ``Problem:'' and a different spacing; it was checked byte-for-byte against his 100 logged prompts. Stop string \texttt{"Problem:\textbackslash n"}. Run two ways: through adapter serving with 5 seeds (A12) and through his pinned pipeline (vLLM 0.6.6.post1, lm-eval 0.4.8) with 3 seeds and five variation sets (A10).
+\item \textbf{4-shot harness}: the paper's lm-eval task, a different instruction ending (``I hope it is correct. Here are some examples:'') and four worked solutions that each begin ``Let's think step by step.'' Stop string \texttt{"Problem:\textbackslash n"}. Hpost is the post-fix task code; Hpre the January 2025 task code. They render the same prompt and give identical outputs and scores (difference exactly 0.0 in every cell checked), so the harness fix explains none of the gap.
+\end{itemize}
+
+\paragraph{Decoding, grading, software, hardware.} Every evaluation samples with temperature 0.9, top-$p$ 0.95, at most 2048 new tokens (Eric's recovered sampler; A12/A14 and A10 follow it). Output is graded by the Putnam-AXIOM harness function \texttt{process\_results}: the last \verb|\boxed{}| (or \verb|\fbox|) in the output is extracted, falling back to a ``Final Answer: The final answer is \ldots{}'' pattern; the answer is normalized and compared with the gold answer by symbolic equality (sympy LaTeX parse, 5-second timeout). An output with no extractable answer scores 0, and every generation stays in the denominator. Software: adapter evaluations (training text, no prefix, A12) use vLLM 0.8.5 serving the LoRA adapter without merging; A10 arms (Eric's P, Hpre, Hpost) use the pinned environment vLLM 0.6.6.post1, lm-eval 0.4.8, transformers 4.52.3, torch 2.5.1+cu124, peft 0.14.0 on adapters merged in fp16. Training pins transformers 4.51.3 (\texttt{requirements-gpu.txt}); the training-environment package list was not committed (open item T9). Hardware: single GPUs on the Stanford SNAP \texttt{skampere1} node (the preregistrations budget A100-80GB GPU-hours; this is the planning assumption, not a hardware audit) and, for A15 only, an H200 on \texttt{skampere2}. \textbf{Per-request seeds (AMENDMENT 14).} Until A14, adapter evaluations passed one vLLM seed to every request, so every prompt in a run drew the same random stream and whole runs moved together (base 7B training-text originals per seed: 14, 23, 10). From A14 on, each request's seed is the first 8 hex digits of the SHA-256 of \texttt{"\{eval seed\}|\{split\}|\{item id\}|\{variation set\}"}; A10 already used per-request seeds (seed$\times$1000003 plus request index). All headline tables below use per-request seeds. Older shared-seed cells are cited only when labelled.
+
+\section{Statistics}
+\label{sec:stats}
+Accuracy is exact match in percent. For a fine-tuned model $F$ and its matched base $B$, the change is the mean accuracy of $F$ minus that of $B$, in percentage points (``pts''). The interval is a two-level paired bootstrap: in each of 10{,}000 draws the 100 problem slots are resampled with replacement \emph{jointly} for $F$ and $B$ (the pairing), the eval seeds of $F$ and of $B$ are each resampled with replacement \emph{independently}, and the statistic is the difference of the means over the resampled problems and seeds; the interval is the 2.5th and 97.5th percentiles (random generator seed 0). For the A10 arm-P columns, the per-problem value is first averaged over the five variation sets. Because 3 or 5 eval seeds are few, the seed half of the interval is coarse for the 3-seed columns. The intervals cover problem sampling and evaluation sampling only. \textbf{They do not cover training-seed variation}: every fine-tune used one training seed. A cell is called \emph{significant} when its interval excludes 0. Preregistered decision rules (R1--R6, C1--C3, A12-R1/R2) are stated in the amendments listed in Table~\ref{tab:prereg}. Some earlier tables use a problems-only bootstrap and are labelled so; they are not mixed with the two-level ones. Because the bootstrap draws come from one sequential random stream, the last digit of an interval can differ between scripts for the same cell (compare Table~\ref{tab:a12} with Tables~\ref{tab:orig}--\ref{tab:var}).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Absolute levels against the published numbers}
+Published (\S3.4): originals 23\% $\rightarrow$ 80\%, variations 12\% $\rightarrow$ 33\%. Our base 7B scores 14.8\% on originals and 13.8\% on variations in the training-text prompt and 13.0\% and 11.0\% in Eric's 0-shot prompt (Table~\ref{tab:abs}); Eric's own five-repeat rerun of the base 7B in his pipeline gives 15.4\% (95\% interval 12.2 to 18.6) on originals and 11.8\% on variations, against the paper's 23\% and 12\% (REPRODUCTION.md). So even the pre-fine-tuning number is lower than the published one. After fine-tuning, the closest model is ck800 in the training-text prompt: \CkOrigTT{} on originals (the published 80\% lies inside the interval) and \CkVarTT{} on variations (the published 33\% lies outside it). 7B L reaches 54.4\% [46.2, 62.6] on originals and 11.0\% [6.6, 16.0] on variations in that prompt; neither contains 80 or 33. Across every format, variation set and decoding setting we scored, no cell approaches 33\% on variations for a fine-tuned model. The published pair is therefore \emph{not reproduced as a pair}, and the checkpoint behind it is unrecoverable.
+
+\input{generated/tab_abs}
+
+\subsection{Originals and variations}
+Tables~\ref{tab:orig} and~\ref{tab:var} give the paired change for every model and prompt. Every abbreviation is defined in the captions.
+
+\input{generated/tab_orig_delta}
+\input{generated/tab_var_delta}
+
+Reading the tables:
+\begin{itemize}\itemsep0pt\topsep0pt
+\item \textbf{Training text.} All three fine-tuned models gain strongly on originals (\DSevenLTTO{}, \DFourteenLTTO{} and \DCkTTO{} points) while variations do not move significantly (\DSevenLTTV{}, \DFourteenLTTV{}, \DCkTTV{}).
+\item \textbf{No prefix.} Removing the instruction line collapses the gains: \DSevenLNPO{}, \DFourteenLNPO{}, \DCkNPO{} on originals, all with intervals that include 0; variations are similarly flat.
+\item \textbf{Eric's 0-shot.} Only 14B L gains significantly on originals: \DFourteenLPAO{} points with 5 seeds and \DFourteenLPBO{} with his 3-seed pinned pipeline and five variation sets; variations \DFourteenLPAV{} and \DFourteenLPBV{}. 7B L (\DSevenLPAO{}, \DSevenLPBO{}) and ck800 (\DCkPAO{}, \DCkPBO{}) show no significant gain.
+\item \textbf{4-shot harness.} Every fine-tuned model is significantly \emph{below} its base on originals (\DSevenLHO{}, \DFourteenLHO{}, \DCkHO{}); variations also fall, significantly for 14B L (\DFourteenLHV{}) and ck800 (\DCkHV{}).
+\item Across the \NOrigCells{} originals cells, \NOrigSigUp{} are significant gains (three in the training text, two for 14B L in Eric's 0-shot) and \NOrigSigDown{} significant losses (all 4-shot). Across the \NVarCells{} variations cells, \NVarSigUp{} are significant gains and \NVarSigDown{} significant losses (both 4-shot).
+\end{itemize}
+The always-\verb|\boxed{0}| output scores 9 on originals and 10 on variation set 1 (A12\_A14\_analysis.md), given for reference when reading low scores.
+
+\subsection{Eric's pinned pipeline, the prompt-masked contrast, and near-copies}
+Table~\ref{tab:a10p} gives arm P with five pooled variation sets and three seeds. 14B L: 9.3\% $\rightarrow$ 25.0\%, with variations flat (9.3\% versus 8.7\% for the base), and an originals-minus-variations gap of $+15.0$ [$+7.2$, $+23.1$]. 7B L shows no effect ($-3.3$ [$-11.0$, $+4.0$]); 7B M (prompt-masked) is $+0.3$ [$-7.3$, $+8.0$]. Variation items that are near-copies of their original do not gain either: the near-copy change has a negative point estimate in every row and every interval includes 0. In the older shared-seed training-text cells, M reaches 40.7\% on originals against 56.3\% for L (originals gain $+25.0$ [16.3, 33.7] versus $+40.7$ [32.3, 49.0]; problems-only intervals; RESULTS\_sec34\_ft\_recovery.md), so the full-text loss inflates more than the prompt-masked loss, but both are below 60.
+
+\input{generated/tab_a10p}
+
+\subsection{Prefix ablation and dose}
+Table~\ref{tab:a12} (appendix) shows the A12 ablation. The large training-text gain requires the instruction prefix (prefix-breaks-recall rule R1: yes for 7B L, 14B L and ck800), so what the fine-tune strengthens is recall of the exact fine-tuning text, not recall that survives a change of framing. Separately, a learning-rate sweep in Eric's schedule (A09; $10^{-5}$, $5\times10^{-5}$, $2\times10^{-4}$ for about 10 epochs, plus a learning-rate-0 no-op that equals the base everywhere) found no significant drop on a held-out MATH-500 200-problem probe (base 68.0\%; worst cell $-2.0$ [$-7.5$, $+3.5$]), and found the 4-shot drop only in the regime where outputs have become short (median 281 to 302 tokens against 2048 for the base), with the dose depending on learning rate times steps. The A09 preregistered verdict was MIXED.
+
+\subsection{Why the 4-shot harness lowers every fine-tune}
+\label{sec:fourshot}
+All three fine-tuned models score below their base under the 4-shot harness on both splits, by similar amounts (14B L: $-10.0$ on originals and $-9.3$ on variations). Because originals and variations fall together, the drop is not recall of memorized answers. We diagnosed it from the saved A10 Hpost generations, with no new GPU runs (Tables~\ref{tab:diag_o}, \ref{tab:diag_v}, \ref{tab:diag_pair}; HPOST\_4SHOT\_DROP\_DIAGNOSIS\_05Dec2026.md, commit 444479c).
+
+\textbf{Fine-tuned models write much shorter outputs and hit the cap far less often.} On originals the median output length falls from 2048 tokens (base 7B) and \DiagMedBaseFourteen{} tokens (base 14B) to \DiagMedSevenL{} (7B L), \DiagMedFourteenL{} (14B L) and \DiagMedCk{} (ck800). The share of generations that hit the 2048-token cap is \DiagCapBaseSeven{}\% and \DiagCapBaseFourteen{}\% for the bases and \DiagCapSevenL{}\%, \DiagCapFourteenL{}\% and \DiagCapCk{}\% for 7B L, 14B L and ck800. \textbf{They almost always box an answer.} Generations with no extractable box are \DiagNoBoxBaseSeven{}\% (base 7B) and \DiagNoBoxBaseFourteen{}\% (base 14B), against \DiagNoBoxSevenL{}\%, \DiagNoBoxFourteenL{}\% and \DiagNoBoxCk{}\%; 14B L boxed an answer on every original generation. \textbf{But the boxed answer is wrong more often.} The base models are penalized by truncation: base 14B has \DiagEMBaseFourteen{}\% exact match over all outputs, but \DiagParseBaseFourteen{}\% among generations that finished with a box. The fine-tuned models score \DiagParseSevenL{}\% (7B L) and \DiagParseFourteenL{}\% (14B L) on parseable outputs, so restricting to parseable answers \emph{widens} the gap. Where both a fine-tuned model and its base boxed an answer on the same problem and seed, the base is still more accurate (30.5\% versus 12.8\% for 7B L on 164 pairs; 31.1\% versus 15.4\% for 14B L on 228 pairs; 30.8\% versus 14.1\% for ck800 on 227 pairs; originals). When the base was right and the fine-tune wrong, the fine-tune had given a parseable but incorrect box in 37 of 40 cases (7B L), 45 of 45 (14B L) and 48 of 49 (ck800) on originals (Table~\ref{tab:diag_pair}). Two format tics exist but are small: 14B L sometimes pastes the harness closer, whose literal \verb|\boxed{answer}| then becomes the last box (13 of 300 original generations; even crediting every such item the 14B L originals score would reach at most 18.0\%, still below 23.7\%), and ck800 often repeats ``Let's think step by step'' after answering.
+
+\textbf{Interpretation.} These results support the hypothesis that fine-tuning on short human-written solutions shortened the model's reasoning on Putnam problems, and that the shorter reasoning is less accurate: the fine-tuned models write a brief, confident solution and box it, instead of the long reasoning traces that the base models produce (and often fail to finish within 2048 tokens). They do \emph{not} show a loss of general reasoning ability. The MATH-500 probe above showed no significant drop (worst cell $-2.0$ [$-7.5$, $+3.5$]; a small loss cannot be excluded), and in Eric's 0-shot prompt 14B L still gains on originals. The drop is a format-sensitive performance drop on this prompt, not a grading or truncation artifact. The causal test, whether a fine-tune that keeps long reasoning traces avoids the drop, is A15 (\S\ref{sec:open}).
+
+\input{generated/tab_diag_orig}
+\input{generated/tab_diag_var}
+\input{generated/tab_diag_pair}
+
+\subsection{Sanity checks}
+We followed a pre-training checklist (the ml-training-recipe skill; \texttt{check-log.md}). Checks that passed include: loss at initialization (1.566 nats, and the LoRA-wrapped model at initialization equals the base exactly); overfitting one batch of four rows (loss 1.416 $\rightarrow$ 0.010 in 400 steps, greedy decoding reproduces all four solutions for 64 of 64 tokens); same-seed reproducibility (per-step losses identical over 10 steps); a decoded training batch equal to the training text with all real tokens supervised and padding masked; no truncation (470 training rows at median 545 tokens, maximum 2035); a learning-rate-0 run that equals the base; hand-scoring four generations of Putnam 2020 A2 against the stored grades; and hand-checked extraction cases. One check initially failed: the gradient-dependency check (S14, ``loss of example 0 depends on no other example and no future token'') returned NaN gradients in fp16, both with a left-padded batch (attempt 1) and without padding (attempt 2). That is an fp16 backward-overflow property of the test, not a data-dependency fault: the same check in bfloat16 (attempt 3) gave gradient with respect to the other example exactly 0.0, with respect to future positions exactly 0.0, and finite nonzero with respect to past and present positions, with no NaN (\texttt{results/skeleton\_checks/s14\_retest.json}). The one real failure (D3, the three leaked variation items) was disclosed and handled as described in \S\ref{sec:setup}. A first set of arm-P numbers was withdrawn because a git-pull autostash rewrote result files that were still being written; all arm-P cells were rescored with atomic writes and only those are used.
+
+\section{Analysis and Verdict}
+\label{sec:analysis}
+\paragraph{Verdict: PARTLY.} (i) The inflation claim holds when the evaluation prompt matches the fine-tuning text: originals rise by 40 to 62 points for 7B L, 14B L and ck800, while variations do not rise. (ii) That inflation depends on the exact fine-tuning text: it shrinks to a few points, with intervals including 0, once the instruction line is removed. (iii) In the original authors' recovered 0-shot pipeline the claim holds for 14B L only (\DFourteenLPAO{} with 5 seeds; \DFourteenLPBO{} with 3 seeds and five variation sets); 7B shows no effect and ck800 does not differ significantly from base 14B. (iv) Under the paper's 4-shot harness every fine-tune lowers accuracy on both splits. (v) Variations never inflate: no cell of \NVarCells{} shows a significant gain. (vi) The published 80\%/33\% pair is not reproduced; the checkpoint and its second-round settings are unrecoverable; the base 7B in the original pipeline already scores below the published 23\%. We therefore retired the earlier phrasing that fine-tuning inflates originals ``in every prompt and every model size''. The safe statement is: \emph{fine-tuning on the originals inflates accuracy on the originals when the evaluation prompt matches the training text, and in no setting inflates accuracy on the variations.}
+
+\paragraph{Hypothesis under test: fine-tuning makes the model forget to reason in depth.} The data so far fit a narrower version of this idea: after fine-tuning on short solutions, outputs on Putnam prompts are several times shorter and the boxed answers are less accurate (\S\ref{sec:fourshot}); the effect is dose-dependent (learning rate times steps; A09) and appears at epoch 1 under the 4-shot prompt, before the training-text originals rise. It is a hypothesis, not a finding: general reasoning shows no significant loss on the MATH-500 probe, and nothing yet separates ``reasoning was shortened by the training targets'' from ``the model learned a prompt-specific habit.'' A15 (long-reasoning fine-tune with a permuted-completion control and a short-target control) is preregistered to test it (prereg commit 90c23d7); its decision rules are fixed in PREREG\_AMENDMENT\_15 before any score exists.
+\OPEN{T3}{A15 results (running; primary verdict expected evening of 5 December, all arms early 6 December 2026). Fill \texttt{\textbackslash AfifteenVerdict}, \texttt{\textbackslash AfifteenCoverage}, \texttt{\textbackslash AfifteenLTrainGain}, \texttt{\textbackslash AfifteenLFourShotGain}, \texttt{\textbackslash AfifteenLMedianTokens} in \texttt{numbers.tex} from \texttt{expt\_v1/results/a15/}. Current values: verdict \AfifteenVerdict{}; coverage \AfifteenCoverage{}; arm L training-text originals gain \AfifteenLTrainGain{}; arm L 4-shot originals gain \AfifteenLFourShotGain{}; arm L median tokens \AfifteenLMedianTokens{}.}
+
+\paragraph{A two-round 7B rebuild (A11).} A11 retrains 7B in two rounds following the March 30 script (commit 41ab6b4) and then the March 31 script (0a376c1) on the same adapter. In Eric's 0-shot and the two 4-shot arms it does not reproduce 80/33 and is not supported (Table~\ref{tab:a11}: round 1 $+1.3$ [$-3.7$, $+6.3$], round 2 $-1.0$ [$-6.7$, $+4.7$] in the 0-shot arm). \OPEN{T1}{A11 training-text cells (rows marked pending in Table~\ref{tab:a11}; base cells still scoring). Fill \texttt{\textbackslash AelevenTrainRoneGain} and \texttt{\textbackslash AelevenTrainRtwoGain} from \texttt{A11\_analysis.md}. Current: round 1 \AelevenTrainRoneGain{}; round 2 \AelevenTrainRtwoGain{}.}
+
+\input{generated/tab_a11}
+
+\paragraph{Wide learning-rate grid (A13).} A13 trains 7B L over learning rates $10^{-6}$ to $10^{-3}$ to convergence or divergence, with a seeded 10\% validation slice of 52 originals that is never an evaluation problem, logs train and validation loss each epoch, and scores a stop-rule checkpoint and a validation-optimal checkpoint in three prompts plus the probe; checkpoints are chosen by curves, never by Putnam score. \OPEN{T2}{A13 curves and the grid map (running; expected 6 December 2026, about 8 AM to noon PT). Fill \texttt{\textbackslash AthirteenBestLR}, \texttt{\textbackslash AthirteenOrigGainConv}, \texttt{\textbackslash AthirteenVarGainConv} from \texttt{expt\_v1/results/a13/}; add the loss-curve figure. Current: best learning rate \AthirteenBestLR{}; originals gain at the stop rule \AthirteenOrigGainConv{}; variations gain \AthirteenVarGainConv{}.}
+
+\paragraph{Variation release v5.} All variation numbers in this report use v4, whose near-copies and leaked items are described in \S\ref{sec:setup}.
+\OPEN{T4}{v5 rescore. Variations v5 rewrites 88 rows with verified new answers and tags 112 as renamed or still near-copy (reported separately, never pooled); the preregistered rescore of snapshots 2 to 5 (PREREG\_V5\_RESCORE\_05Dec2026.md, branch v5-release-05dec) awaits GPUs. Fill \texttt{\textbackslash VfiveOrigVarGap} and add a v5 Variations table. Current: \VfiveOrigVarGap{}.}
+
+\section{Limitations}
+\label{sec:limits}
+(1) \textbf{The published checkpoint is unrecoverable}, so we test the claim, not the 2025 run; the closest artifact, ck800, is a 14B one-round model. (2) \textbf{One training seed} per fine-tune; intervals do not cover training-seed variance. (3) \textbf{Small evaluation set}: 100 problems; intervals are wide (about $\pm 7$ points). (4) \textbf{Prompt dependence}: the conclusion changes with the prompt, so any single-prompt summary overstates generality; the exact bytes are in Appendix~\ref{app:prompts}. (5) \textbf{Variation quality (v4)}: 30 of the 100 set-1 variations are near-copies of their original and three are byte-identical; v5 is being rescored. (6) \textbf{Three-seed columns} (A10 arm P, 4-shot) have coarse seed resampling. (7) \textbf{Rank-8 LoRA on \texttt{q\_proj} and \texttt{v\_proj} only}; full fine-tuning was not run and would be expected to memorize at least as much. (8) \textbf{No human or blind rating of reasoning quality}; ``shallow'' above refers to output length and accuracy only. (9) \textbf{Sampling at temperature 0.9} follows the original pipeline; greedy decoding was run for one set of cells (A08) and does not change the conclusion for ck800. (10) The paper's \S3.4 does not name the model; the 7B identification comes from the original authors' account. (11) We could not independently verify the original authors' recollections; where their account matters we say so. (12) The environment package list for training was not committed (T9).
+
+\section{Reproduction}
+\label{sec:repro}
+All code, preregistrations and results are in the repository \texttt{brando90/putnam-axiom}, pull request 8 (branch \texttt{cursor/sec34-ft-recovery-a3fd}), folder \ExpDir{}. Key commits on that branch: 74354e2 (paired deltas and absolute accuracies for the headline tables), 37c15e7 (A10 final), e14e502 (A10 arm-P two-level intervals), 56e0f93 (A12 and A11 analyses), ae4759f (ck800 base-model evidence), 444479c (4-shot diagnosis), 90c23d7 (A15 preregistration). On \texttt{main}: \texttt{REPRODUCTION.md} and the README appendix (verdict commits 06954e0 and 67ba7c3). Cluster paths below are generic (\texttt{\$SNAP}).
+\begin{Verbatim}
+git clone https://github.com/brando90/putnam-axiom.git
+cd putnam-axiom && git checkout cursor/sec34-ft-recovery-a3fd
+X=experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1
+# train 7B L (LoRA r8/a32 q,v; lr 2e-4; full-text loss; stop rule)
+python $X/scripts/train_sft.py --candidate LC --run --historical-train-on-all-522 \
+  --train-file data/Putnam_AXIOM_Original_v3.json \
+  --matched-originals data/Putnam-AXIOM_Variations_v4/original.json --output-dir runs/train_LC
+# training-text evaluation with an adapter (per-request seeds, 5 seeds)
+python $X/scripts/eval_run_snap.py --cell <cell> --model deepseek-ai/DeepSeek-R1-Distill-Qwen-7B \
+  --lora <adapter_dir> --prompt-format eric_train --variation-snapshot 1 --out-dir $SNAP/results
+# Eric's pinned pipeline and the 4-shot harness (env: vllm==0.6.6.post1 lm-eval==0.4.8
+#   transformers==4.52.3 torch==2.5.1 peft==0.14.0)
+python $X/scripts/a10_merge.py --base deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --adapter <adapter_dir> --dst merged/<name>
+python $X/scripts/a10_pipeline.py --name <name> --model merged/<name> --out $X/results/a10 --arms P,Hpost,Hpre
+# analysis, tables, and this report
+python $X/scripts/abs_acc.py ; python $X/scripts/slide57_deltas.py   # edit the paths at the top for your host
+python paper/scripts/gen_prompt_listings.py ; python paper/scripts/make_tables.py
+cd paper && latexmk -pdf main.tex
+\end{Verbatim}
+The raw per-generation files (\texttt{results/a10}, \texttt{results/a12\_eval}) live on the SNAP cluster; the committed files are the summaries and analysis outputs. \OPEN{T6}{(a) The generation tables rest on \texttt{results/a10/*\_\_Hpost.jsonl.gz} and a script \texttt{hpost\_4shot\_drop\_diagnosis.py} that the diagnosis file names but that is not in the repository at commit 444479c; commit the script and the per-row summary. (b) Confirm that the prompt hash recorded in the Hpost rows equals the SHA-256 of the \texttt{harness\_exact} prompt in Appendix~\ref{app:prompts} (our rendering of what lm-eval builds, from the A07 code reading); the check log records that Hpre and Hpost render identically but not this comparison.}
+
+\section{Open Items}
+\label{sec:open}
+Table~\ref{tab:open} lists every placeholder in the source. Each is a boxed \texttt{TODO} in the text and, for numbers, a macro in \texttt{numbers.tex} that prints \TBD{} until filled.
+\begin{table}[t]
+\caption{Open items at the draft date (5 December 2026).}\label{tab:open}
+\centering\scriptsize
+\begin{tabular}{@{}lp{6.1cm}@{}}
+\toprule
+ID & Item \\ \midrule
+T1 & A11 training-text cells (running) \\
+T2 & A13 learning-rate curves and grid map (running) \\
+T3 & A15 CoT-preserving fine-tune: verdict and numbers (running) \\
+T4 & v5 variation rescore, sets 1 to 5 (waiting for GPUs) \\
+T5 & Training seed of the L and M runs (0 or 42; check \texttt{resolved\_config.json}) \\
+T6 & Commit the 4-shot diagnosis script; verify Hpost prompt hash \\
+T7 & Archive identifier (\SDRIdentifier{}), only after final sign-off \\
+T8 & Author list, affiliation, contact and acknowledgments to be confirmed by the author \\
+T9 & Training-environment package list (pip freeze) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Availability and Provenance}
+Code, data pointers, preregistrations and result summaries: \url{https://github.com/brando90/putnam-axiom} (pull request 8). Original paper: ICML 2025 proceedings (PMLR 267, pp.\ 20723--20747) \url{https://proceedings.mlr.press/v267/gulati25a.html}; arXiv \url{https://arxiv.org/abs/2508.08292}. Archive deposit: \SDRIdentifier{} (not yet deposited; to follow after the study is final and the author confirms). This report was drafted by an AI assistant (Grok Bot) for the author from the repository's committed files; all experiments were run and preregistered in the repository by the author's agents. \OPEN{T8}{Confirm author list, affiliation, correspondence address and acknowledgments (for example, credit to the original run's author for the recovered evaluation pipeline and checkpoint).}
+
+\bibliography{refs}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\section{Exact Prompts}
+\label{app:prompts}
+Each listing below is the byte-exact output of the prompt builder used in the experiments, produced by \texttt{paper/scripts/gen\_prompt\_listings.py} (it imports \texttt{train\_sft.prompt}, \texttt{eval\_run\_snap.eric\_train\_prompt}, \texttt{p\_raw\_prompt}, \texttt{train\_noprefix\_prompt}, \texttt{harness\_exact\_prompt} and \texttt{eval\_generate.build\_prompt}) for one real original, Putnam 2020 A2 (id \texttt{2020\_A2}, gold answer \texttt{4\^{}k}); in an evaluation the problem text is replaced by the problem being scored. Hashes and lengths are in \texttt{generated/prompt\_manifest.json}. Line wraps below are typesetting only; spaces at line ends are significant (the instruction line ends with a space before its newline).
+
+\subsection{Training text (what the L and M models were fine-tuned on)}
+Source: \texttt{train\_sft.prompt}. Loss on the full text for L; for M only the solution is supervised. Three newlines separate the instruction from ``Problem:'' (one ends the instruction line, two are the blank line).
+\VerbatimInput{generated/prompt_train_text_full.txt}
+
+\subsection{Evaluation prompt: training text (cut at ``Solution:'')}
+Source: \texttt{eric\_train\_prompt}. No trailing space after ``Solution:'' (in training the space was tokenized with the first solution word). Stop strings: \verb|"\nProblem:"| and \verb|"Given a mathematics question"|; 2048 new tokens.
+\VerbatimInput{generated/prompt_train_template.txt}
+
+\subsection{Evaluation prompt: no prefix}
+Source: \texttt{train\_noprefix\_prompt}; stops and length as above.
+\VerbatimInput{generated/prompt_train_noprefix.txt}
+
+\subsection{Eric's 0-shot prompt (P)}
+Source: \texttt{p\_raw\_prompt}; byte-checked against Eric Chen's 100 logged prompts (A10, A12). The description has no trailing newline, so ``Problem:'' follows ``\ldots$\backslash$boxed\{answer\}$\$$.'' directly. Stop string \verb|"Problem:\n"|; 2048 new tokens. (A12 also scored this prompt without the instruction line, \texttt{p\_noprefix\_prompt}, shown in the last listing of this subsection.)
+\VerbatimInput{generated/prompt_p_raw.txt}
+\VerbatimInput{generated/prompt_p_noprefix.txt}
+
+\subsection{4-shot harness prompt}
+Source: \texttt{harness\_exact\_prompt}, our rendering of what lm-eval 0.4.8 builds for the Putnam-AXIOM task with four few-shot samples (description, no separator, then for each shot the problem block, a space, the solution and a blank line; PREREG\_AMENDMENT\_07). The four demonstrations are \texttt{list\_fewshot\_samples()} of the harness task. Stop string \verb|"Problem:\n"|; 2048 new tokens. The earlier ``reconstruction'' (\texttt{eval\_generate.build\_prompt}, 4024 characters against 4022) differs only by a blank line after the description and a newline instead of a space before each solution; the headline 4-shot cells use lm-eval's own rendering (A10 Hpost). Note that the four demonstrations include three evaluation originals (\texttt{1965\_A1}, \texttt{1965\_A2}, \texttt{1965\_B1}); A15 excludes these from its 4-shot decisions. The literal two-character sequences ``$\backslash$n'' inside the second demonstration's problem text are in the source data.
+\VerbatimInput{generated/prompt_harness_exact.txt}
+
+\section{Additional Tables}
+\input{generated/tab_a12}
+\input{generated/tab_prereg}
+
+\section{Checkpoint and Run Identifiers}
+\begin{center}\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Name & What it is & Source \\ \midrule
+7B L & LoRA r8, full-text loss, 522 originals, epoch 49 (step 3250) & \texttt{runs/train\_LC} \\
+14B L & same recipe on the 14B base, epoch 23 (step 1518) & \texttt{runs/train\_LC\_14B} \\
+7B M & prompt-masked loss, epoch 34, loss 0.0261 & \texttt{runs/train\_MC} \\
+ck800 & Eric's 14B LoRA, step 800 of 800, adapter SHA-256 \texttt{b74ef7b2\ldots} & CK800\_BASE\_MODEL\_EVIDENCE.md \\
+A09 & learning-rate sweep $10^{-5}$, $5{\times}10^{-5}$, $2{\times}10^{-4}$, no-op, MATH-500 probe & PREREG\_AMENDMENT\_09 \\
+A10 & Eric's pinned pipeline and 4-shot harness on merged fp16 models & PREREG\_AMENDMENT\_10 \\
+A11 & two-round 7B rebuild & PREREG\_AMENDMENT\_11 \\
+A12 & prompt-prefix ablation, 5 seeds & PREREG\_AMENDMENT\_12 \\
+A13 & wide learning-rate grid and validation curves & PREREG\_AMENDMENT\_13 \\
+A14 & per-request seeds, two-level intervals, variation classes & PREREG\_AMENDMENT\_14 \\
+A15 & CoT-preserving fine-tune (requested as ``A14'') & PREREG\_AMENDMENT\_15 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
