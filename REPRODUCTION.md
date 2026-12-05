@@ -9,12 +9,12 @@
 - Fine-tuning on the originals to the stop rule inflates originals, while variations do not inflate, in every prompt and model size tested so far.
 - How large the inflation is depends strongly on the prompt:
   - **Training template** (the fine-tuning text): 7B +40.7, 14B +45.3. Eric's recovered checkpoint ck800 scores 76 on originals.
-  - **Eric's recovered 0-shot pipeline** ([P numbers](https://github.com/brando90/putnam-axiom/blob/7a50ee9/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_pairs_interim_05Dec2026.md)): 14B L +15.7 [+9.0, +22.7] on originals, with variations +0.7 [-3.6, +4.6]. 7B L shows no inflation: -3.3 [-9.0, +2.3]. Eric's own ck800 is +5.0 [-1.0, +11.0] over base 14B, at 14.3% on originals, far from the published 80.
-- **In Eric's pipeline the conclusion holds for 14B** (interim; CIs that also resample eval seeds are pending, A14). **7B shows no effect in P.**
+  - **Eric's recovered 0-shot pipeline** (clean rescore; CIs resample problems AND eval seeds, [table](https://github.com/brando90/putnam-axiom/blob/e14e502/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_two_level_CIs_05Dec2026.md)): 14B L +15.7 [+7.3, +24.0] on originals, variations +0.7 [-4.0, +5.1]; originals-minus-variations gap +15.0 [+7.2, +23.1]. 7B L shows no inflation: -3.3 [-11.0, +4.0]. Eric's recovered **14B** checkpoint ck800 ([base model evidence](https://github.com/brando90/putnam-axiom/blob/ae4759f/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/CK800_BASE_MODEL_EVIDENCE.md)) is compared with **base 14B (9.3)**: 14.3 vs 9.3, +5.0 [-2.3, +12.3], far from the published 80.
+- **In Eric's pipeline the conclusion holds for 14B** (interim; seed-resampled CIs above, 3 eval seeds). **7B shows no effect in P.**
 - ck800 is a **14B** LoRA: its `adapter_config.json` names `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`, and the adapter has 48 layers with q_proj input width 5120, matching 14B (7B has 28 layers, hidden size 3584). It is always compared with base 14B.
 - The published 80/33 is unreproducible and unrecoverable.
 - **Pending:**
-  - The training-template numbers come from evals that shared one sampling seed across prompts. A rerun with per-request seeds is pending (A14). The P numbers already used per-request seeds.
+  - The training-template numbers come from evals that shared one sampling seed across prompts. A rerun with per-request seeds is pending (A14). The P numbers already used per-request seeds. The P CIs shown use only 3 eval seeds, so the seed part of the interval is coarse.
   - The prompt-prefix ablation (A12) and the wide learning-rate grid (A13).
 
 - **Confirmed:** in the training-template prompt, fine-tuning to the stop rule on the 522 originals inflates originals while variations do not inflate (about 10), at 7B, 14B, and in Eric's recovered 14B checkpoint. Variations expose the memorization. This is the paper's qualitative claim.

@@ -125,7 +125,7 @@ The one exception is `src/eval.py` (lines 12 and 40: vLLM `LLM` and `SamplingPar
 
 **Current verdict (PARTLY, interim, 2026-12-05 11:55 AM PT).**
 - Fine-tuning on the original problems inflates accuracy on originals, while variations do not inflate. In the training-format prompt, 7B gains +40.7 points and 14B +45.3.
-- In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B, with a much smaller inflation: +15.7 [+9.0, +22.7] while variations do not inflate (interim; seed-resampling CIs pending). 7B shows no effect there. Eric's recovered checkpoint, a 14B LoRA compared with base 14B, gains +5.0 [-1.0, +11.0].
+- In Eric's recovered April 2025 evaluation pipeline the conclusion holds for 14B, with a much smaller inflation: +15.7 [+7.3, +24.0] (CI resamples problems and eval seeds) while variations do not inflate (interim). 7B shows no effect there. Eric's recovered checkpoint, a 14B LoRA compared with base 14B, gains +5.0 [-2.3, +12.3] over base 14B.
 - The published 80 / 33 could not be reproduced.
 - Pending: the eval-seeding rerun (A14), the prompt ablation (A12) and the learning-rate grid (A13).
 
