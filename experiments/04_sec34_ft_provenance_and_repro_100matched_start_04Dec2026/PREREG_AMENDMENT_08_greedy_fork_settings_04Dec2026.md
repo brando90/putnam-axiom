@@ -1,4 +1,4 @@
-# PREREG AMENDMENT 08: greedy decoding with the lm-eval fork's own settings, 14B base and ckpt-800 (12-04-2026, written ~19:45 PT)
+# PREREG AMENDMENT 08: greedy decoding with the lm-eval fork's own settings, 14B base and ckpt-800 (12-04-2026, written ~19:37 PT)
 
 Grok Bot for Brando. Written and pushed BEFORE any cell named here has run and before any AMENDMENT 07 result exists.
 Correction to AMENDMENT 07's header: it says "~19:50 PT", but it was committed at 19:29:20 PT (5e64326). The commit time is the one that counts.

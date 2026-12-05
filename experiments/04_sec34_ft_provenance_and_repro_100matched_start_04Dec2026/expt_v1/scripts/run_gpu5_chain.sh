@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# GPU 5 chain (12-04-2026 ~19:45 PT): the rest of AMENDMENT 06, then AMENDMENT 08 primary, AMENDMENT 07, AMENDMENT 08
+# GPU 5 chain (12-04-2026 ~19:38 PT): the rest of AMENDMENT 06, then AMENDMENT 08 primary, AMENDMENT 07, AMENDMENT 08
 # snapshots and secondary, then the L14B size sweep (AMENDMENT 05). Every cell is skipped if its summary already exists.
 set -uo pipefail
 W=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026
 X=$W/putnam-axiom/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1
 EV=$X/results/snap_eval_04Dec2026; R=$W/recovered/lora_finetuned_llama; B14=deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
 G=5
-# skampere1 / is 100% full (12-04 19:45 PT); keep temp files on /lfs
+# skampere1 / is 100% full (12-04 19:38 PT); keep temp files on /lfs
 export TMPDIR=$W/tmp; mkdir -p $TMPDIR
 GPU_E=$G bash $X/scripts/run_a06.sh >> $W/logs/a06.log 2>&1
 unset PYTHONPATH; . $W/venv/bin/activate; export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
