@@ -34,6 +34,16 @@ def eric_train_prompt(problem: str) -> str:
     return ERIC_INSTR + f"\n\nProblem: {problem}\n" + "Solution:"
 
 
+# PREREG_AMENDMENT_07: the context exactly as Eric's lm-eval fork (emxia18, d36eb095) renders it for generate_until with
+# num_fewshot=4: description, then NO separator, then for each shot doc_to_text + target_delimiter " " + solution +
+# fewshot_delimiter "\n\n", then doc_to_text (api/task.py fewshot_context; api/samplers.py get_context; defaults
+# target_delimiter=" ", fewshot_delimiter="\n\n"). eval_generate.build_prompt instead puts "\n\n" after the description
+# and "\n" between "Solution:" and each shot's solution.
+def harness_exact_prompt(problem: str, samples: list) -> str:
+    shots = "".join(eg.doc_to_text(s["problem"]) + " " + s["solution"] + "\n\n" for s in samples)
+    return eg.DESCRIPTION + shots + eg.doc_to_text(problem)
+
+
 def load_utils():
     path = REPO / "src" / "lm_evaluation_harness" / "tasks" / "putnam_axiom" / "utils.py"
     spec = importlib.util.spec_from_file_location("pa_utils", path)
@@ -51,7 +61,7 @@ def main() -> None:
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--originals", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/original.json")
     p.add_argument("--variations", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/test.json")
-    p.add_argument("--prompt-format", choices=["harness", "eric_train"], default="harness",
+    p.add_argument("--prompt-format", choices=["harness", "eric_train", "harness_exact"], default="harness",
                    help="harness: 4-shot lm-eval prompt (PREREG). eric_train: Eric's Mar 31 2025 training template, zero-shot, "
                         "cut right after 'Solution:' (PREREG_AMENDMENT_04)")
     p.add_argument("--variation-snapshot", default="1", help="which of the 5 variation snapshots in test.json (AMENDMENT 06)")
@@ -62,7 +72,12 @@ def main() -> None:
     records = []
     for split, rows in (("original", eg.load_split(a.originals, None)), ("variation", eg.load_split(a.variations, a.variation_snapshot))):
         for r in rows:
-            pr = eric_train_prompt(r["problem"]) if a.prompt_format == "eric_train" else eg.build_prompt(r["problem"], samples)
+            if a.prompt_format == "eric_train":
+                pr = eric_train_prompt(r["problem"])
+            elif a.prompt_format == "harness_exact":
+                pr = harness_exact_prompt(r["problem"], samples)
+            else:
+                pr = eg.build_prompt(r["problem"], samples)
             records.append({"split": split, "id": r["id"], "prompt": pr,
                             "answer": utils.normalize_final_answer(utils.remove_boxed(utils.last_boxed_only_string(r["solution"])))})
     assert len(records) == 200, len(records)
