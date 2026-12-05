@@ -408,6 +408,16 @@ Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill]
 - **T2:** single training seed, labelled above under Run-to-run noise.
 - **Gate G1:** pending a short skeleton-check job (loss at init, same seed twice, one-batch overfit, batch dump, gradient dependency). The A13 sweep is held until it passes.
 
+## Planned follow-up: A15 CoT-preserving fine-tune (requested as "A14")
+
+Requested by Brando 12-05-2026 11:22 PT. Renumbered A15 because AMENDMENT 14 (eval seeding) already exists on PR #8. Preregistered before any
+training or scoring: [PREREG_AMENDMENT_15](https://github.com/brando90/putnam-axiom/blob/cursor/sec34-ft-recovery-a3fd/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_15_cot_preserving_ft_05Dec2026.md) (PR #8, 90c23d7).
+Question: once the official answers are learned, does a model that keeps long outputs show them under the 4-shot prompt? Primary arm: the base
+model's own correct long reasoning traces (512-1800 tokens) as targets in Eric's training template; controls: the same traces permuted across
+problems, the short official solutions under the same recipe, and the official solutions under the 4-shot prompt. One training seed per arm;
+5 eval seeds; decisions on 4-shot originals exclude the three 1965 problems inside the demonstrations. Running on skampere2 GPU 5; results
+will land in `expt_v1/results/a15/`. Status: pending.
+
 ## Status / pending (2026-12-05, 11:00 AM PT)
 
 - **A10** (Eric's pinned pipeline on merged models, plus pre/post-fix harness arms): running on skampere1 GPUs 3 to 7.
