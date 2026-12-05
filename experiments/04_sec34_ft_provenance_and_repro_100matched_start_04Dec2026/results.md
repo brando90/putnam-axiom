@@ -2,7 +2,7 @@
 
 **Status:** The new 7B LoRA runs have stopped on the prespecified loss rule and have been scored. They do not reproduce 80/33 (12-04-2026).
 
-**Last updated:** 12-05-2026 (slide 57 absolute intervals in commit 7ea3d52)
+**Last updated:** 12-05-2026 (slide 57 paired deltas in commit 74354e2)
 
 Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol: [`PROTOCOL.md`](PROTOCOL.md). Figure: [`expt_v1/figures/published_sec34_accuracies.png`](expt_v1/figures/published_sec34_accuracies.png).
 
@@ -22,7 +22,7 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 | Checkpoint 700, greedy | DONE | 6.3% [2.7, 11.0] originals (seeds 5, 8, 6) and 12.7% [7.0, 19.0] variations (seeds 12, 12, 14). Gain −25.7 and −13.3. Gap −12.3 [−23.0, −2.0]. `ANALYSIS_A08_ck700.json`. |
 | 7B learning-rate sweep, Eric's schedule, through epoch 10 | DONE | Warmup 50, cosine, effective batch 32. No cell is near 80/33. Highest training-prompt originals: 20.3% at learning rate 5e-5, epoch 3. Highest paper-prompt originals: 28.0% [21.3, 35.0] in that same cell, variations 14.7%. The MATH-500 probe stays at 66–74% against a base of 68%. The no-op control passes. `ANALYSIS_A09_*.json`. |
 | Eric's April 1 pipeline, final | DONE | All cells complete. In the 0-shot pipeline the recovered 14B checkpoint is 14.3% originals (seeds 16, 13, 14) and 8.8% variations, versus an untuned 14B at 9.3% and 8.7%. The new 14B LoRA is 25.0% (seeds 23, 26, 26) and 9.3%. In the 4-shot harness the same recovered checkpoint falls to 12.3% and 9.0%, from an untuned 23.7% and 21.0% (gain −11.3 [−17.3, −5.7] and −12.0 [−18.3, −6.0]). The new 14B falls to 13.7% and 11.7%. Not 80/33. `A10_final_05Dec2026.md`. |
-| Prompt-prefix ablation, five seeds | DONE | With the training prefix, the recovered checkpoint is 75.4% [68.0, 82.2] originals (seeds 78, 78, 77, 71, 73) and 11.8% [6.4, 17.8] variations. The published 80 is inside the original interval. The published 33 is outside the variation interval. Without the prefix: 11.0% [6.2, 16.4] and 7.6% [3.8, 12.4]. `SLIDE57_ABS_ACCURACIES_05Dec2026.md`. |
+| Prompt-prefix ablation, five seeds | DONE | With the training prefix, the recovered checkpoint goes from 13.6% to 75.4% on originals, a paired change of +61.8 [+53.6, +69.6], and from 12.2% to 11.8% on variations, −0.4 [−7.6, +6.4]. The level is 75.4% [68.0, 82.2] and 11.8% [6.4, 17.8]. The published 80 is inside the original level. The published 33 is outside the variation level, and the variation change includes 0. In the 4-shot harness the paired change is −11.3 [−19.3, −3.7] and −12.0 [−20.7, −3.3]. `SLIDE57_ABS_ACCURACIES_05Dec2026.md`. |
 | Two-round 7B rebuild | DONE except the training-template comparison to the base | Round 1 is 16.0% originals and 12.1% variations in his pipeline, gain +1.3 [−3.7, +6.3]. Round 2 is 13.7% and 11.9%, gain −1.0 [−6.7, +4.7]. In the 4-shot harness both rounds fall below the untuned 7B. Round 2 minus round 1 includes 0. Not 80/33. `A11_analysis.md`. |
 | Harness version, pre-fix versus post-fix | KEPT | For the base 7B and both converged 7B LoRAs, the two harness versions differ by 0.0. Those files were complete and written before the interrupted save. Commit `ce600fe`. |
 | Three leaked variations dropped | DONE on existing scores | Sets 1, 2, and 5 each contain one variation whose text is the training problem (1970_A6, 1938_11, 1939_6_i). Dropping them changes variation accuracy by at most 0.5 points. The recovered 14B checkpoint stays at 9.6% on variations across five snapshots, and its gap stays +62. Originals are unchanged. Not 33. `expt_v1/results/D3_leak_both_ways_snap.md`. |
@@ -32,4 +32,4 @@ Report: [`RESULTS_sec34_ft_recovery.md`](RESULTS_sec34_ft_recovery.md). Protocol
 
 Published counts, not re-measured: originals 23/100 before and 80/100 after; variations 12/100 before and 33/100 after. Gap = (80−23)−(33−12) = 36 percentage points. No interval: the per-item file was not recovered. Thinking effort for the 2025 model: unknown (no effort field in the scripts, the paper, or the rebuttal). Thinking effort for this audit: max, recorded model `claude-opus-5-5-max`.
 
-**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] With the training prefix the recovered checkpoint is 75.4% [68.0, 82.2] on originals and 11.8% [6.4, 17.8] on variations, so 80 is inside one interval and 33 is outside the other, and the slide stays in backup.
+**TLDR-end:** [putnam-axiom: sec3.4 ft recovery] With the training prefix the recovered checkpoint rises by +61.8 [+53.6, +69.6] on originals and changes by −0.4 [−7.6, +6.4] on variations, so 80 is inside the original level and 33 is not a variation gain, and the slide stays in backup.
