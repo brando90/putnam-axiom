@@ -19,6 +19,21 @@ sys.path.insert(0, str(HERE))
 import eval_generate as eg  # noqa: E402
 
 
+# PREREG_AMENDMENT_04: generate_prompt() from Eric's Mar 31 2025 script (historical_snapshots/ft_0a376c1_2025-03-31.py,
+# few-shot block commented out there, so zero-shot), with the solution removed. The prompt ends at "Solution:" with no
+# trailing space, because in training the space was tokenized together with the first solution word (" The").
+ERIC_INSTR = ("Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. "
+              "Always give the final answer inside a \\boxed{answer}. Give your answer in the format: \n"
+              "Final Answer: The final answer is $\\boxed{answer}$.\n")
+# Training text ended "{solution}\n" followed by pad=eos tokens whose labels were -100, so the adapter never learned EOS;
+# stop where a new training example would begin.
+ERIC_STOP = ["\nProblem:", "Given a mathematics question"]
+
+
+def eric_train_prompt(problem: str) -> str:
+    return ERIC_INSTR + f"\n\nProblem: {problem}\n" + "Solution:"
+
+
 def load_utils():
     path = REPO / "src" / "lm_evaluation_harness" / "tasks" / "putnam_axiom" / "utils.py"
     spec = importlib.util.spec_from_file_location("pa_utils", path)
@@ -36,15 +51,23 @@ def main() -> None:
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--originals", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/original.json")
     p.add_argument("--variations", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/test.json")
+    p.add_argument("--prompt-format", choices=["harness", "eric_train"], default="harness",
+                   help="harness: 4-shot lm-eval prompt (PREREG). eric_train: Eric's Mar 31 2025 training template, zero-shot, "
+                        "cut right after 'Solution:' (PREREG_AMENDMENT_04)")
+    p.add_argument("--dry-run", action="store_true", help="build + check the 200 prompts, print one, no GPU")
     a = p.parse_args()
     utils = load_utils()
     samples = eg.load_fewshot()
     records = []
     for split, rows in (("original", eg.load_split(a.originals, None)), ("variation", eg.load_split(a.variations, "1"))):
         for r in rows:
-            records.append({"split": split, "id": r["id"], "prompt": eg.build_prompt(r["problem"], samples),
+            pr = eric_train_prompt(r["problem"]) if a.prompt_format == "eric_train" else eg.build_prompt(r["problem"], samples)
+            records.append({"split": split, "id": r["id"], "prompt": pr,
                             "answer": utils.normalize_final_answer(utils.remove_boxed(utils.last_boxed_only_string(r["solution"])))})
     assert len(records) == 200, len(records)
+    if a.dry_run:
+        print(json.dumps({"dry_run_ok": True, "prompt_format": a.prompt_format, "n": len(records), "example_prompt": records[0]["prompt"][-400:]}))
+        return
     from vllm import LLM, SamplingParams
     kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=0.85, max_model_len=8192)
     lora_req = None
@@ -54,9 +77,10 @@ def main() -> None:
         lora_req = LoRARequest(a.cell, 1, str(a.lora))
     llm = LLM(a.model, **kw)
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    summary = {"cell": a.cell, "model": a.model, "lora": str(a.lora) if a.lora else None, "seeds": {}}
+    summary = {"cell": a.cell, "prompt_format": a.prompt_format, "model": a.model, "lora": str(a.lora) if a.lora else None, "seeds": {}}
     for seed in a.seeds:
-        sp = SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop="Problem:\n", seed=seed)
+        stop = ERIC_STOP if a.prompt_format == "eric_train" else "Problem:\n"
+        sp = SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop=stop, seed=seed)
         outs = llm.generate([r["prompt"] for r in records], sp, lora_request=lora_req)
         path = a.out_dir / f"{a.cell}_seed{seed}.jsonl"
         counts = {"original": 0, "variation": 0}
