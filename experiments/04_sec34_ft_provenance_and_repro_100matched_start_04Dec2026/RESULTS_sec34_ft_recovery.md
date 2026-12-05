@@ -9,12 +9,11 @@
 **Priority question, answered separately.**
 - *Does the scientific conclusion hold?* Partly. Fine-tuning to convergence on the 522 originals does memorize them: big gain on originals,
   flat variations, at 7B and 14B (A04/A05/A06). Ours reaches 56 at 7B and 59 at 14B; Eric's ckpt-800 reaches 76. Variations stay at about 10,
-  so variations do expose the memorization. But this shows up ONLY when the eval prompt is the training template. Through Eric's exact
-  Apr 1 2025 eval pipeline (A10 arm P: 0-shot raw prompt, merged model, pinned vLLM 0.6.6 / lm-eval 0.4.8), our converged 7B L and M models
-  show no gain on originals: L -3.3 [-8.7, +2.3], M +0.3 [-5.7, +6.7]. Under the paper's 4-shot harness prompt, they lose accuracy on both splits.
+  so variations do expose the memorization. This inflation is confirmed in the training-template prompt. Whether it also appears in Eric's exact Apr 1 2025
+  eval pipeline (A10 arm P) is PENDING a clean rescore. The first P numbers were WITHDRAWN at 10:48 PT, because some A10 files were truncated
+  mid-write (commit 62f83da). Under the paper's 4-shot harness prompt, the models lose accuracy on both splits.
 - *Do 23 -> 80 and 12 -> 33 reproduce?* No. The 80/33 checkpoint and its second-round training settings are unrecoverable (Eric: folder emptied
-  around Aug 2025). Base 7B in Eric's pipeline gives 15.4 (CI 12.2 to 18.6) in his hands vs the paper's 23, and 14.7 / 13.3 in ours (A10 P,
-  3 seeds x 5 sets). Nothing we have scored reaches 33 on variations in any format.
+  around Aug 2025). Base 7B in Eric's pipeline gives 15.4 (CI 12.2 to 18.6) in his hands vs the paper's 23, and ours is pending the clean A10 rescore. Nothing we have scored reaches 33 on variations in any format.
 
 **A09 (LR sweep in Eric's schedule; commit bb65ad7; runner fix 3ef06a6).** 7B L, warmup 50, cosine, effective batch 32, seed 42, 160 steps.
 That is 17 steps per epoch, so "epoch 10" = checkpoint-160 = 9.41 epochs; epochs 1 and 3 are checkpoint-17 and checkpoint-51.
@@ -34,7 +33,7 @@ Probe = MATH-500 200, greedy, 4096 tokens; base 68.0.
 | 2e-4 | 3 | 11.0 / 6.3 | -10.7 [-16.7, -5.0] | -11.0 [-16.3, -6.0] | 282 | 10.0 / 12.7 | -5.7 [-10.7, -0.3] | 70.5 | +2.5 [-2.5, 7.5] |
 | 2e-4 | 10 | 8.3 / 7.3 | -13.3 [-19.7, -7.3] | -10.0 [-15.7, -4.7] | 302 | 11.0 / 11.0 | -4.7 [-10.3, 1.3] | 66.0 | -2.0 [-7.5, 3.5] |
 Decision rules as preregistered:
-1. No-op sanity: PASS. Every no-op CI includes 0: both formats, both splits, and the probe. In A10 arm P too: -1.3 [-5.3, 2.7] and +0.3 [-1.5, 2.1].
+1. No-op sanity: PASS. Every no-op CI includes 0: both formats, both splits, and the probe. (The A10 arm-P no-op check is pending the clean rescore.)
 2. "LR-driven forgetting": NOT SUPPORTED. LR 2e-4 at epoch 1 does not drop (+0.3), and no probe cell drops.
 3. "Target/format-driven" (all three LRs short-output and dropping by epoch 3): NOT SUPPORTED as written. LR 1e-5 is still in long-output mode at epoch 3 (median 2048).
 4. Verdict: MIXED.
@@ -51,11 +50,11 @@ Reading (revised after the Cursor QA pass, 12-05 ~10:50 PT):
   hypothesis, so treat it as exploratory.
 
 **A10 interim (commit 3ef06a6, before any score).** Eric's exact pipeline, pinned. The prompts are byte-identical to the ones Eric logged
-(100/100). Merged fp16 models, 3 seeds; P uses all 5 variation sets. Full table: `expt_v1/results/a10/ANALYSIS_A10.md`. Rows so far, O / V (P):
-base 7B 14.7 / 13.3, L converged 11.3 / 12.5, M converged 15.0 / 10.7, no-op 13.3 / 13.6, 2e-4 e1 13.3 / 12.9, 2e-4 e3 15.3 / 11.3.
-R2 (the conclusion in Eric's pipeline) is NOT SUPPORTED for every checkpoint so far.
+(100/100). Merged fp16 models, 3 seeds; P uses all 5 variation sets. Full table: `expt_v1/results/a10/ANALYSIS_A10.md`. ARM-P NUMBERS WITHDRAWN (10:48 PT, commit 62f83da): an autostash during a 10:37 git pull rewrote result files that were still being
+written. All P cells are being rescored with atomic writes (tmp file + rename); no P number is quoted until the rescore lands.
 R4 (harness version): pre-fix (157ba840) vs post-fix (4137e44) task code gives IDENTICAL outputs and scores, a difference of exactly 0.0 on
-every cell. The version change does not explain any of the gap. R5 (0-shot raw vs 4-shot) is the live format effect. The 14B, ck800, L epoch
+every cell. Checked at 10:49 PT: these cells (base 7B, L converged, M converged) come from files that pass gzip -t, have complete
+row counts (1800 / 600 / 1800) and were last written 09:36 to 10:10 PT, before the 10:37 incident. They are intact. The version change does not explain any of the gap. R5 (0-shot raw vs 4-shot) is the live format effect. The 14B, ck800, L epoch
 sweep and remaining A09 rows are still running (GPUs 3 to 7).
 
 **Harness diff, pre-fix vs post-fix (from code and confirmed empirically).** Prompt text, few-shot items, doc_to_text, stop sequence, last-\boxed
