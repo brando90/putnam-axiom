@@ -26,22 +26,22 @@ Probe = MATH-500 200, greedy, 4096 tokens; base 68.0.
 | LR 0 (no-op) | 1 | 23.7 / 15.7 | +2.0 [-3.0, 7.0] | -1.7 [-6.0, 2.3] | 2048 | 15.0 / 13.3 | -0.7 [-4.0, 2.7] | 67.5 | -0.5 [-4.5, 3.5] |
 | 1e-5 | 1 | 19.0 / 16.0 | -2.7 [-7.0, 1.7] | -1.3 [-5.7, 3.0] | 2048 | 17.7 / 12.7 | +2.0 [-2.3, 6.7] | 71.0 | +3.0 [-1.5, 7.5] |
 | 1e-5 | 3 | 23.7 / 16.0 | +2.0 [-2.7, 7.0] | -1.3 [-5.7, 3.3] | 2048 | 15.3 / 15.3 | -0.3 [-4.3, 4.0] | 71.0 | +3.0 [-1.5, 7.5] |
-| 1e-5 | 10 | 23.3 / 15.7 | +1.7 [-3.3, 7.0] | -1.7 [-6.7, 3.3] | 2048 | 19.0 / 14.7 | +3.3 [-2.3, 9.3] | 72.0 | +4.0 [0.0, 8.0] |
+| 1e-5 | 10 | 23.3 / 15.7 | +1.7 [-3.3, 7.0] | -1.7 [-6.7, 3.3] | 1016 | 19.0 / 14.7 | +3.3 [-2.3, 9.3] | 72.0 | +4.0 [0.0, 8.0] |
 | 5e-5 | 1 | 22.3 / 14.7 | +0.7 [-3.7, 5.3] | -2.7 [-6.3, 1.0] | 2048 | 16.7 / 15.0 | +1.0 [-3.3, 5.3] | 74.0 | +6.0 [1.5, 11.0] |
 | 5e-5 | 3 | 28.0 / 14.7 | +6.3 [0.3, 12.7] | -2.7 [-7.7, 2.0] | 687 | 20.3 / 18.7 | +4.7 [-0.3, 9.7] | 72.5 | +4.5 [-0.5, 9.5] |
-| 5e-5 | 10 | 11.3 / 6.0 | -10.3 [-16.0, -4.7] | -11.3 [-17.3, -5.3] | short | 14.7 / 10.3 | -1.0 [-6.3, 4.3] | 72.0 | +4.0 [-0.5, 8.5] |
+| 5e-5 | 10 | 11.3 / 6.0 | -10.3 [-16.0, -4.7] | -11.3 [-17.3, -5.3] | 281 | 14.7 / 10.3 | -1.0 [-6.3, 4.3] | 72.0 | +4.0 [-0.5, 8.5] |
 | 2e-4 | 1 | 22.0 / 15.0 | +0.3 [-3.7, 4.3] | -2.3 [-6.3, 1.3] | 2047 | 19.0 / 13.7 | +3.3 [-0.7, 7.7] | 70.0 | +2.0 [-2.5, 6.5] |
 | 2e-4 | 3 | 11.0 / 6.3 | -10.7 [-16.7, -5.0] | -11.0 [-16.3, -6.0] | 282 | 10.0 / 12.7 | -5.7 [-10.7, -0.3] | 70.5 | +2.5 [-2.5, 7.5] |
 | 2e-4 | 10 | 8.3 / 7.3 | -13.3 [-19.7, -7.3] | -10.0 [-15.7, -4.7] | 302 | 11.0 / 11.0 | -4.7 [-10.3, 1.3] | 66.0 | -2.0 [-7.5, 3.5] |
 Decision rules as preregistered:
 1. No-op sanity: PASS. Every no-op CI includes 0: both formats, both splits, and the probe. In A10 arm P too: -1.3 [-5.3, 2.7] and +0.3 [-1.5, 2.1].
 2. "LR-driven forgetting": NOT SUPPORTED. LR 2e-4 at epoch 1 does not drop (+0.3), and no probe cell drops.
-3. "Target/format-driven" (all three LRs short-output and dropping by epoch 3): NOT SUPPORTED as written. LR 1e-5 never leaves long-output mode.
+3. "Target/format-driven" (all three LRs short-output and dropping by epoch 3): NOT SUPPORTED as written. LR 1e-5 is still in long-output mode at epoch 3 (median 2048).
 4. Verdict: MIXED.
 Reading: no arm shows general forgetting. The probe is flat or up in every cell, even 2e-4 at epoch 10. The harness drop appears only once
 the model has switched to the short human-solution style (median output under about 700 tokens). That switch depends on LR x steps: 2e-4 by
-epoch 3, 5e-5 by epoch 10, and 1e-5 never within 160 steps. So the drop is a dose-dependent style or format capture on the Putnam prompt, not
-lost capability, and not a "learning rate too big" artifact: at 1e-5 nothing changes at all, including no memorization. One cell, 5e-5 at
+epoch 3, 5e-5 by epoch 10 (median 281). At 1e-5 outputs only begin to shorten by epoch 10 (median 1016, truncation 43%), with no accuracy loss. So the drop is a dose-dependent style or format capture on the Putnam prompt, not
+lost capability, and not a "learning rate too big" artifact: at 1e-5 accuracy does not change, and there is no memorization either. One cell, 5e-5 at
 epoch 3, shows a small harness originals-only gain: +6.3 [0.3, 12.7], gap +9.0 [1.3, 17.0]. It is one of 18 tested cells and was not a
 preregistered hypothesis, so treat it as exploratory.
 
