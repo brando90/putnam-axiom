@@ -346,6 +346,40 @@
           8.666666666666668
         ]
       }
+    },
+    "L15B-convT": {
+      "per_seed_counts": {
+        "0": {
+          "original": 8,
+          "variation": 7
+        },
+        "1": {
+          "original": 11,
+          "variation": 7
+        },
+        "2": {
+          "original": 4,
+          "variation": 4
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 3,
+        "acc_mean_pct": 7.666666666666664,
+        "ci95_pct": [
+          4.0,
+          11.66666666666667
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 3,
+        "acc_mean_pct": 5.999999999999999,
+        "ci95_pct": [
+          3.0,
+          9.333333333333332
+        ]
+      }
     }
   },
   "gaps": {
@@ -766,6 +800,53 @@
           "n10": 3,
           "n01": 2,
           "p_two_sided": 1.0
+        }
+      },
+      "criterion_approx_numerical": false,
+      "criterion_directional": true,
+      "directional_ci_supported": false
+    },
+    "L15B-convT": {
+      "n_paired_ids": 100,
+      "complete_100x3": true,
+      "orig_gain_pp": 2.666666666666665,
+      "var_gain_pp": 1.333333333333333,
+      "gap": {
+        "point": 1.333333333333333,
+        "ci95": [
+          -3.3333333333333335,
+          5.666666666666666
+        ],
+        "p_two_sided_boot_eq0": 0.5404
+      },
+      "gain_bootstrap": {
+        "original": {
+          "point": 2.6666666666666665,
+          "ci95": [
+            -1.6666666666666663,
+            6.666666666666667
+          ],
+          "p_two_sided_boot_eq0": 0.2122
+        },
+        "variation": {
+          "point": 1.3333333333333335,
+          "ci95": [
+            -1.6666666666666667,
+            4.333333333333333
+          ],
+          "p_two_sided_boot_eq0": 0.3972
+        }
+      },
+      "mcnemar_after_vs_before_seed_majority_within_split": {
+        "original": {
+          "n10": 4,
+          "n01": 2,
+          "p_two_sided": 0.6875
+        },
+        "variation": {
+          "n10": 4,
+          "n01": 2,
+          "p_two_sided": 0.6875
         }
       },
       "criterion_approx_numerical": false,

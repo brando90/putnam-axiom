@@ -4,6 +4,60 @@
 
 **TLDR:** Eric Chen said the rebuttal run was LoRA next-token training of the 7B model. A real LoRA checkpoint of his was then found on SNAP, but it is the 14B model, trained about 50 epochs to a loss of 0.021 on March 31, 2025, and its log has no accuracy. It is not yet the 80/33 run. The slide stays in backup.
 
+## Final verdict, SNAP runs (12-04-2026, as of ~22:40 PT; Grok Bot for Brando)
+
+This section replaces the older "Objective B: no 7B number" text further down, which predates the GPU runs. All runs use 100
+originals plus 100 matched variations (snapshot 1 unless stated), 3 seeds, T 0.9, top-p 0.95, max 2048 tokens, paired bootstrap over
+problem ids (10,000 draws), and exact McNemar. Every number comes from `expt_v1/results/snap_eval_04Dec2026/ANALYSIS_*.json`. Each
+evaluation was preregistered (amendments 01-08) before it ran. "harness" = the paper's 4-shot prompt. "train format" = Eric's March 31
+training template, cut at "Solution:".
+
+**Eric's recovered 14B LoRA (ckpt-800, 50 epochs, loss 0.021).** Originals / variations, then gains vs the 14B base in the same setting:
+| Setting | Base | ckpt-800 | Gain orig [CI] | Gain var [CI] | Gap [CI] |
+|---|---|---|---|---|---|
+| harness, our render (A01) | 25.7 / 19.0 | 11.3 / 12.7 | -14.3 [-21.3, -7.7] | -6.3 | -8.0 [-16.0, 0.3] |
+| harness, exact lm-eval-fork render, T 0.9 = Eric's driver (A07) | 26.0 / 22.3 | 10.3 / 11.0 | -15.7 [-21.0, -10.7] | -11.3 | -4.3 [-9.3, 0.7] |
+| exact fork render, greedy YAML settings (A08) | 32.0 / 26.0 | 7.0 / 13.7 | -25.0 [-33.7, -16.7] | -12.3 | -12.7 [-22.7, -3.0] |
+| train format (A04) | 14.0 / 8.7 | **76.3 / 10.3** | **+62.3 [54.7, 69.7]** | +1.7 [-3.0, 6.3] | **+60.7 [52.7, 68.3]** |
+| train format, snapshots 2-5 (A06) | 13.0-15.3 / 9.0-10.3 | 75.0-76.7 / 8.7-11.7 | +60.0 to +63.7 | -0.7 to +1.3 | +58.7 to +64.0 |
+
+ckpt-700 behaves the same as ckpt-800 (train format 74.3 / 10.3; A07 9.3 / 8.3). The mean over all 5 snapshots in train format is 10.1 on
+variations. Eric's driver (`src/lm_harness_eval.py` @0a376c1) overrides the fork YAML's greedy setting with T 0.9 / top-p 0.95 / 2048 tokens.
+
+**Independent 7B reproduction (LoRA r8/a32 on q,v, LR 2e-4, all 522 originals, trained to the preregistered stop rule).** L = full-text
+loss, stopped at epoch 49 (relative-improvement rule, loss 0.035). M = prompt-masked loss, stopped at epoch 34 (loss 0.026 <= 0.03).
+7B base: harness 21.7 / 17.3, train format 15.7 / 12.3.
+| Cell | harness orig / var | harness gap [CI] | train-format orig / var | train-format gain orig [CI] | train-format gap [CI] |
+|---|---|---|---|---|---|
+| L converged | 11.0 / 10.0 | -3.3 [-10.0, 3.3] | **56.3 / 10.3** | **+40.7 [32.3, 49.0]** | **+42.7 [33.7, 52.0]** |
+| M converged | 7.3 / 10.3 | -7.3 [-14.7, -0.3] | 40.7 / 9.3 | +25.0 [16.3, 33.7] | +28.0 [19.0, 37.3] |
+| L epoch 5 | 10.7 / 8.0 | -1.7 | 13.7 / 10.0 | -2.0 [-7.3, 3.3] | +0.3 |
+| M epoch 5 | 9.3 / 8.7 | -3.7 | 11.7 / 12.0 | -4.0 | -3.7 |
+Epoch sweep (A05; epochs 1-8 and 10, reported in full in `ANALYSIS_SWEEP_*`): every L and M epoch 1-10 in harness format is 8-13% on
+originals (gains -8 to -13, CIs exclude 0, gaps' CIs include 0). In train format every epoch 1-10 is 11.7-15.7% with gains whose CIs
+include 0. The memorization signal appears only at convergence. L minus M on originals: train format +15.7 [8.0, 23.7], harness
++3.7 [0.3, 7.3]. Both are PARTIAL under the preregistered rule (L 56.3 < 60, M 40.7 > 40).
+
+**Size sweep, 1.5B L** (stopped at epoch 45, the loss plateaued at 0.331 and never fit the data): base 5.7 / 3.3 (harness), 5.0 / 4.7 (train format).
+Converged: 3.7 / 4.0 harness, 7.7 / 6.0 train format. The only gap CI that excludes 0 across epochs 1-10 and conv is negative (harness epoch 6, -3.7). No memorization.
+The 14B L run is queued (ETA for convergence ~5-7 AM PT Dec 5, sweep evals ~9-11 AM).
+
+**Verdicts against the preregistered criteria.**
+- Primary (7B L converged vs base, harness): FAILED. Accuracy falls on both splits and the gap CI includes 0.
+- Train format (A05): approximate reproduction no (56.3 vs 80; 10.3 vs 33). Directional criterion: gap > 0 with CI lower bound > 0 and
+  original gain > variation gain hold, but the "variation accuracy rises" clause fails (-2.0), so it is not met as written.
+- Provenance (14B): 80 lies inside the ckpt-800 train-format originals CI. 33 lies outside every variation CI, in every format, every
+  snapshot, and both decoding settings. Not statistically compatible with the published pair. At most PARTIALLY VERIFIED.
+- L vs M: PARTIAL in both formats.
+
+**Interpretation.** Training to convergence on the 522 originals reproduces Eric's memorization pattern (large original-only gain,
+flat variations) at 7B and 14B, but only when the model is prompted with the exact training template. Under the paper's 4-shot
+prompt, fine-tuning lowers accuracy on both splits from epoch 1 onward. The output statistics point to format and style drift, not a
+broken model: median length goes from 2048 tokens (about half truncated) to about 270-450, and \boxed rate from 56% to 92-96%. The
+model swaps its long reasoning chain for the short human-solution style it was trained on. Our LR (2e-4) equals Eric's (warmup 50 and
+cosine in his run; no warmup, linear and batch 8 in ours). A preregistered LR sweep with a held-out forgetting probe and a no-op
+control is drafted (Amendment 09, not yet approved or run). The published 33% on variations is not reproduced by anything measured so far.
+
 ## Bottom line
 
 Objective A is partially verified. Eric's May 29 account and the March 30 script describe LoRA next-token training of the 7B model. Separately, on 12-04-2026 a LoRA adapter directory was found on SNAP under Eric's account (`ericc27`), and its `trainer_state.json` is now in this folder. That artifact is real and it is not yet the published run: the base model in `adapter_config.json` is `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`, training stopped at step 800 (epoch 49.98 of a 50-epoch, `max_steps=800` schedule), and the log records loss only (1.313 at step 10, 0.0208 at step 800), with `should_evaluate: false` and no accuracy. The 7B weights he described are still missing.
@@ -205,9 +259,9 @@ Access this audit could not use:
 - SSH to Stanford SNAP (the `skampere` machines) to search `ft_output/`, `checkpoint-300`, local `wandb/` directories, and Slurm logs from March through May 2025. This machine has no SSH key.
 - A GPU. `nvidia-smi` is absent. Four CPUs, about 15 GB of RAM.
 
-## Objective B
+## Objective B (pre-GPU record; superseded by the Final verdict section above)
 
-No 7B number was produced. What did run on 12-04-2026:
+At the time of this paragraph no 7B number had been produced. What did run on 12-04-2026:
 
 | Check | Result |
 |---|---|

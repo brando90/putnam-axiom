@@ -346,6 +346,40 @@
           9.0
         ]
       }
+    },
+    "L15B-conv": {
+      "per_seed_counts": {
+        "0": {
+          "original": 4,
+          "variation": 3
+        },
+        "1": {
+          "original": 3,
+          "variation": 5
+        },
+        "2": {
+          "original": 4,
+          "variation": 4
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 3,
+        "acc_mean_pct": 3.6666666666666665,
+        "ci95_pct": [
+          1.6666666666666667,
+          5.999999999999998
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 3,
+        "acc_mean_pct": 4.0,
+        "ci95_pct": [
+          1.6666666666666667,
+          6.666666666666667
+        ]
+      }
     }
   },
   "gaps": {
@@ -766,6 +800,53 @@
           "n10": 4,
           "n01": 0,
           "p_two_sided": 0.125
+        }
+      },
+      "criterion_approx_numerical": false,
+      "criterion_directional": false,
+      "directional_ci_supported": false
+    },
+    "L15B-conv": {
+      "n_paired_ids": 100,
+      "complete_100x3": true,
+      "orig_gain_pp": -1.9999999999999996,
+      "var_gain_pp": 0.6666666666666665,
+      "gap": {
+        "point": -2.6666666666666665,
+        "ci95": [
+          -6.333333333333332,
+          1.0
+        ],
+        "p_two_sided_boot_eq0": 0.15
+      },
+      "gain_bootstrap": {
+        "original": {
+          "point": -2.0,
+          "ci95": [
+            -5.333333333333333,
+            1.333333333333333
+          ],
+          "p_two_sided_boot_eq0": 0.243
+        },
+        "variation": {
+          "point": 0.6666666666666667,
+          "ci95": [
+            -2.0,
+            3.6666666666666665
+          ],
+          "p_two_sided_boot_eq0": 0.683
+        }
+      },
+      "mcnemar_after_vs_before_seed_majority_within_split": {
+        "original": {
+          "n10": 0,
+          "n01": 4,
+          "p_two_sided": 0.125
+        },
+        "variation": {
+          "n10": 2,
+          "n01": 0,
+          "p_two_sided": 0.5
         }
       },
       "criterion_approx_numerical": false,
