@@ -10,6 +10,8 @@
 - How large the inflation is depends strongly on the prompt:
   - **Training template** (the fine-tuning text): 7B +40.7, 14B +45.3. Eric's recovered checkpoint ck800 scores 76 on originals.
   - **Eric's recovered 0-shot pipeline** ([P numbers](https://github.com/brando90/putnam-axiom/blob/7a50ee9/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1/results/A10_P_pairs_interim_05Dec2026.md)): 14B L +15.7 [+9.0, +22.7] on originals, with variations +0.7 [-3.6, +4.6]. 7B L shows no inflation: -3.3 [-9.0, +2.3]. Eric's own ck800 is +5.0 [-1.0, +11.0] over base 14B, at 14.3% on originals, far from the published 80.
+- **In Eric's pipeline the conclusion holds for 14B** (interim; CIs that also resample eval seeds are pending, A14). **7B shows no effect in P.**
+- ck800 is a **14B** LoRA: its `adapter_config.json` names `deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`, and the adapter has 48 layers with q_proj input width 5120, matching 14B (7B has 28 layers, hidden size 3584). It is always compared with base 14B.
 - The published 80/33 is unreproducible and unrecoverable.
 - **Pending:**
   - The training-template numbers come from evals that shared one sampling seed across prompts. A rerun with per-request seeds is pending (A14). The P numbers already used per-request seeds.
@@ -410,7 +412,7 @@ Training procedure for A11 to A13 and all reruns: the [ml-training-recipe skill]
 
 - **A10** (Eric's pinned pipeline on merged models, plus pre/post-fix harness arms): running on skampere1 GPUs 3 to 7.
   - P cells are being rescored cleanly (atomic writes) after the truncation incident. Interim P numbers are withdrawn.
-  - ck800 and 14B L (trained to the stop rule) in P run first. ETA about 1 to 2 PM PT.
+  - ck800, 14B L, base 14B and the 7B L/M/base clean rescores in P are done (interim table linked in the verdict). Still running: A09 reruns and 7B L epochs 1 to 10. ETA about 1:15 PM PT.
 - **A11** (two-round rebuild: 41ab6b4 round 1, then 0a376c1 round 2 continuing the same adapter, then merge): round 1 training on GPU 2.
   - Scored in the training template, P and the 4-shot harness. ETA for results about 2 to 3 PM PT.
 - **A12** (prompt-prefix ablation; [prereg 13bd4a7](https://github.com/brando90/putnam-axiom/blob/13bd4a7/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/PREREG_AMENDMENT_12_prompt_prefix_ablation_05Dec2026.md)):
