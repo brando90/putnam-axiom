@@ -85,7 +85,10 @@ def main() -> None:
                    help="sample: T 0.9 top-p 0.95 (PREREG). greedy: T 0, stop ['Problem:'] = lm-eval fork YAML (AMENDMENT 08)")
     p.add_argument("--dtype", default="auto", help="vLLM dtype; AMENDMENT 08 uses float16 (Eric merged in fp16)")
     p.add_argument("--dry-run", action="store_true", help="build + check the 200 prompts, print one, no GPU")
+    p.add_argument("--allow-near-copies", action="store_true", help="run even if the variation set fails src/variation_guard.py (logged; needed for the known-bad v4)")
     a = p.parse_args()
+    sys.path.insert(0, str(REPO / "src")); import variation_guard  # docs/lessons/variation_near_copies.md
+    variation_guard.require_clean(a.variations, a.originals, override=a.allow_near_copies)
     utils = load_utils()
     samples = eg.load_fewshot()
     records = []
