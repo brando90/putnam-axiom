@@ -31,6 +31,8 @@ hey brando, here's what i have:
 10:54 AM it doesn't need to sto borrowing them, they can be initial good ones or good references, but I prefer to do the karpahy style skill
 10:59 AM great, make sure this is clearly in the PA repo and should we put this in the appendix of the readme.md? I think so, no? But we should def say we trust Eric's runs or something and a summary of Eric's exact msg or something
 11:00 AM ps: can you add more details about the prompts at eval and their effect on training? I don't understand. This could be something I get asked in my defense by an examiner
+11:22 AM so the fine tuning should have had COT examples too it seems. Or something that avoid it not thinking COT anymore. No? So four worked examples also triggers memorization (hopefully). Are you checking this?
+11:23 AM like is PA doing that
 ```
 
 ### Related artifact (not authored by this audit)
