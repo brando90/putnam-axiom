@@ -52,6 +52,8 @@ Checkpoint 800 versus the 14B base: original accuracy changed by −14.3 points 
 
 The untouched 7B, same script, scored 25, 21, and 19 on originals (mean 21.7) and 13, 24, and 15 on variations (mean 17.3). The published table is 23 and 12. That is close enough that the grader is not wildly off, and far from 80.
 
+The same 14B adapter was scored again in the March 31 training prompt, with the solution stripped off (`ANALYSIS_E14T.json`, commit `23fc1f6`, preregistered in amendment 04 before generation). Checkpoint 800: originals 76.3% [69.7, 82.3], seeds 75, 77, 77; variations 10.3% [6.3, 15.0], seeds 11, 9, 11. The published 80 sits inside the original interval. The published 33 does not sit inside the variation interval. Versus the 14B base in that same prompt (originals 14.0% [9.3, 19.0], seeds 27, 8, 7; variations 8.7% [5.0, 12.7]), the original gain is +62.3 points [54.7, 69.7] and the variation gain is +1.7 [−3.0, 6.3], p = 0.49 against no change. The gap is +60.7 [52.7, 68.3]. Exact McNemar on seed-majority originals: 77 gained, 1 lost. Variations: 6 gained, 4 lost, p = 0.75. The base in this prompt is unstable across seeds, so the size of the gain is less firm than the after-training level, which is stable. This is memorization of the training template. It is not a recovery of the published pair 80 and 33, and under the paper's 4-shot prompt the same weights score 11% and 13%.
+
 ## Discord, read 12-04-2026
 
 Source: a read-only browse of the STAIR Discord, channel `#putnam-axiom-koyejo`. No WandB link, checkpoint name, config file, or cluster name for the fine-tune is in that browse. Quotes below are the methodological sentences, not the whole thread.
