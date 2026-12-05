@@ -29,12 +29,16 @@ conv = dec["converged_epoch"] if dec else last
 ctag = "conv" if (dec and not dec["reason"].startswith("DIVERGED")) else ("div" if dec else "cap")
 valopt = min((k for k in ev if k in cks and ev[k] == ev[k]), key=lambda k: ev[k], default=None)
 pts = {k: "fixed" for k in (1, 3, 10, 20, 50) if k in cks}
+for k in range(10, 50, 5):  # PREREG_AMENDMENT_14 (d): intermediate checkpoints, training template set 1 only
+    if k in cks and k not in pts: pts[k] = "mid"
 if conv in cks: pts[conv] = (pts.get(conv, "") + "+" + ctag).strip("+")
 if valopt is not None: pts[valopt] = (pts.get(valopt, "") + "+valopt").strip("+")
 for k in sorted(pts): print(k, cks[k], pts[k])
 PY
 cat $OUT/a13_points.txt
 : > $W/dispatch/new_$ARM.txt
-while read k ck kind; do echo "a13s-$ARM-e$k|bash $S/run_a13_score.sh $ARM $k $ck {GPU}" >> $W/dispatch/new_$ARM.txt; done < $OUT/a13_points.txt
+while read k ck kind; do
+  case $kind in *conv*|*valopt*|*div*|*cap*) KD=full;; *fixed*) KD=fixed;; *) KD=mid;; esac
+  echo "a13s-$ARM-e$k|bash $S/run_a13_score.sh $ARM $k $ck {GPU} $KD" >> $W/dispatch/new_$ARM.txt; done < $OUT/a13_points.txt
 ( flock 9; cat $W/dispatch/new_$ARM.txt >> $W/dispatch/queue.txt ) 9>$W/dispatch/queue.txt.lock
 echo "ARM_DONE $ARM $(date)"

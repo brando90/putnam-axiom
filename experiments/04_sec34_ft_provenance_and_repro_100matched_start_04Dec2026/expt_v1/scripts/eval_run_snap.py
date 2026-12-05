@@ -72,7 +72,8 @@ def main() -> None:
     p.add_argument("--cell", required=True)
     p.add_argument("--model", default="deepseek-ai/DeepSeek-R1-Distill-Qwen-7B")
     p.add_argument("--lora", type=Path, default=None)
-    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])  # PREREG_AMENDMENT_14: >= 5 eval seeds
+    p.add_argument("--shared-seed", action="store_true", help="pre-A14 behaviour: one SamplingParams seed shared by every request (correlated noise)")
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--originals", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/original.json")
     p.add_argument("--variations", type=Path, default=REPO / "data/Putnam-AXIOM_Variations_v4/test.json")
@@ -117,13 +118,20 @@ def main() -> None:
         lora_req = LoRARequest(a.cell, 1, str(a.lora))
     llm = LLM(a.model, **kw)
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    summary = {"cell": a.cell, "prompt_format": a.prompt_format, "variation_snapshot": a.variation_snapshot, "model": a.model, "lora": str(a.lora) if a.lora else None, "decoding": a.decoding, "dtype": a.dtype, "seeds": {}}
+    summary = {"cell": a.cell, "seeding": "shared" if a.shared_seed else "per_request_A14", "prompt_format": a.prompt_format, "variation_snapshot": a.variation_snapshot, "model": a.model, "lora": str(a.lora) if a.lora else None, "decoding": a.decoding, "dtype": a.dtype, "seeds": {}}
     for seed in a.seeds:
         stop = ERIC_STOP if a.prompt_format in ("eric_train", "train_noprefix") else "Problem:\n"
         if a.decoding == "greedy":
             sp = SamplingParams(temperature=0.0, max_tokens=2048, stop=["Problem:"], seed=seed)
         else:
             sp = SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop=stop, seed=seed)
+        if a.decoding != "greedy" and not a.shared_seed:
+            # PREREG_AMENDMENT_14: vLLM 0.8.5 seeds a generator per request from SamplingParams.seed, so one shared seed gives every
+            # prompt the same random stream. Per-request seed = hash(eval seed, split, item id, variation snapshot).
+            import hashlib
+            def rseed(r):
+                return int(hashlib.sha256(f"{seed}|{r['split']}|{r['id']}|{a.variation_snapshot}".encode()).hexdigest()[:8], 16)
+            sp = [SamplingParams(temperature=0.9, top_p=0.95, max_tokens=2048, stop=stop, seed=rseed(r)) for r in records]
         outs = llm.generate([r["prompt"] for r in records], sp, lora_request=lora_req)
         path = a.out_dir / f"{a.cell}_seed{seed}.jsonl"
         counts = {"original": 0, "variation": 0}
