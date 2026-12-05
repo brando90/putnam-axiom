@@ -45,6 +45,12 @@ CANDIDATES = {
     # save every epoch, stop by the preregistered train-loss rule (ConvergenceStop below). Never by eval score.
     "LC": {"mode": "lora", "epochs": 50, "lr": 2e-4, "warmup": 0, "lora_r": 8, "loss": "full_text", "stop_rule": True},
     "MC": {"mode": "lora", "epochs": 50, "lr": 2e-4, "warmup": 0, "lora_r": 8, "loss": "prompt_masked", "stop_rule": True},
+    # PREREG_AMENDMENT_09 (12-05-2026): LR sweep in Eric's recovered schedule (warmup 50, cosine; run with
+    # --grad-accum 16 --seed 42 for effective batch 32), 10 fixed epochs, full-text loss. A09_lr0 = no-op control.
+    "A09_lr1e-5": {"mode": "lora", "epochs": 10, "lr": 1e-5, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
+    "A09_lr5e-5": {"mode": "lora", "epochs": 10, "lr": 5e-5, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
+    "A09_lr2e-4": {"mode": "lora", "epochs": 10, "lr": 2e-4, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
+    "A09_lr0": {"mode": "lora", "epochs": 1, "lr": 0.0, "warmup": 50, "lora_r": 8, "loss": "full_text", "sched": "cosine"},
 }
 
 STOP_ABS = 0.03      # stop when epoch-mean train loss <= 0.03
@@ -214,6 +220,7 @@ def run_training(args: argparse.Namespace, resolved: dict) -> None:
         max_steps=args.max_steps,
         learning_rate=spec["lr"],
         warmup_steps=spec["warmup"],
+        lr_scheduler_type=spec.get("sched", "linear"),
         fp16=True,
         logging_steps=1 if spec.get("stop_rule") else 10,
         save_strategy="epoch",
