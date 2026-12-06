@@ -7,6 +7,7 @@
 ARM=$1; K=$2; CK=$3; G=$4; KD=${5:-full}; W=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026
 X=$W/putnam-axiom/experiments/04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/expt_v1; S=$X/scripts; M7=deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
 EV=$X/results/a13_eval; PR=$X/results/a13_probe; OUT=$X/results/a13; mkdir -p $EV $PR $OUT $W/a13/merged
+source "$W/dispatch/job_env.sh" 2>/dev/null || source "$(dirname "$0")/cluster_job_env.sh"
 export TMPDIR=$W/tmp HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONNOUSERSITE=1; unset PYTHONPATH; cd $W
 N=A13-$ARM-e$K
 SETS="1 2 3 4 5"; [ $KD = mid ] && SETS="1"
