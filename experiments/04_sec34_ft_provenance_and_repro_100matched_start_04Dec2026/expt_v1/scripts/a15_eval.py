@@ -28,7 +28,8 @@ def main():
     items = [("original", r) for r in eg.load_split(C.MATCHED, None)] + [("variation", r) for r in eg.load_split(C.VARS, a.variation_snapshot)]
     assert len(items) == 200, len(items)
     from vllm import LLM, SamplingParams
-    kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=0.85, max_model_len=a.max_tokens + 2560)
+    kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=float(os.environ.get('A15_GPU_UTIL', '0.85')), max_model_len=a.max_tokens + 2560)
+    if os.environ.get('A15_MAX_BATCHED'): kw['max_num_batched_tokens'] = int(os.environ['A15_MAX_BATCHED'])  # scheduling only; shrinks the vLLM profiling peak on a shared GPU
     lreq = None
     if a.lora is not None:
         from vllm.lora.request import LoRARequest
