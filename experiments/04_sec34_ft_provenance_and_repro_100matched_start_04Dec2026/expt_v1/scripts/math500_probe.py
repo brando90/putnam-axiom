@@ -3,7 +3,7 @@
 zero-shot, the model's own chat template (R1 distill: generation prompt opens <think>), greedy, max 4096 tokens,
 graded with the same harness process_results. Never trained on."""
 from __future__ import annotations
-import argparse, json, statistics, sys
+import argparse, json, os, statistics, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -26,7 +26,8 @@ def main():
                                        tokenize=False, add_generation_prompt=True) for r in rows]
     # vLLM adds BOS itself; drop the template one so the prompt has exactly one BOS
     prompts = [q[len(tok.bos_token):] if tok.bos_token and q.startswith(tok.bos_token) else q for q in prompts]
-    kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=0.85, max_model_len=8192)
+    kw = dict(trust_remote_code=True, tensor_parallel_size=1, seed=0, gpu_memory_utilization=float(os.environ.get('A15_GPU_UTIL', '0.85')), max_model_len=8192)
+    if os.environ.get('A15_MAX_BATCHED'): kw['max_num_batched_tokens'] = int(os.environ['A15_MAX_BATCHED'])  # scheduling only; shrinks the vLLM profiling peak on a shared GPU
     lreq = None
     if a.lora is not None:
         from vllm.lora.request import LoRARequest
