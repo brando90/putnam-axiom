@@ -1,0 +1,19 @@
+% generated from HPOST_4SHOT_DROP_DIAGNOSIS_05Dec2026.md (commit 444479c)
+\begin{table}[t]
+\caption{{\bf Base correct, fine-tuned wrong (4-shot Hpost).} Counts of (problem, eval seed) pairs in which the matched base answered correctly and the fine-tuned model did not (Lost), split by how the answer was lost: boxed but wrong, no box because generation stopped (stop), or no box because the 2048-token cap was reached (cap). Each fine-tuned model is compared with its matched base. Source: HPOST\_4SHOT\_DROP\_DIAGNOSIS\_05Dec2026.md (commit 444479c).}
+\label{tab:diag_pair}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Comparison & Split & Lost & Boxed, wrong & No box, stop & No box, cap \\
+\midrule
+7B L vs. 7B & originals & 40 & 37 & 3 & 0 \\
+7B L vs. 7B & variations & 34 & 29 & 5 & 0 \\
+14B L vs. 14B & originals & 45 & 45 & 0 & 0 \\
+14B L vs. 14B & variations & 39 & 39 & 0 & 0 \\
+ck800 vs. 14B & originals & 49 & 48 & 0 & 1 \\
+ck800 vs. 14B & variations & 50 & 50 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+{
+  "cell": "LC-convT",
+  "prompt_format": "eric_train",
+  "variation_snapshot": "1",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "lora": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC/final",
+  "decoding": "sample",
+  "dtype": "auto",
+  "seeds": {
+    "0": {
+      "original": 59,
+      "variation": 13
+    },
+    "1": {
+      "original": 54,
+      "variation": 9
+    },
+    "2": {
+      "original": 56,
+      "variation": 9
+    }
+  }
+}

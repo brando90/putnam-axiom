@@ -1,0 +1,113 @@
+{
+  "published": {
+    "orig_before": 23,
+    "var_before": 12,
+    "orig_after": 80,
+    "var_after": 33,
+    "gap": 36
+  },
+  "cells": {
+    "E14G-base-v4": {
+      "per_seed_counts": {
+        "0": {
+          "original": 30,
+          "variation": 24
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 30.0,
+        "ci95_pct": [
+          21.0,
+          39.0
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 24.0,
+        "ci95_pct": [
+          16.0,
+          33.0
+        ]
+      }
+    },
+    "E14G-ck800-v4": {
+      "per_seed_counts": {
+        "0": {
+          "original": 8,
+          "variation": 12
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 8.0,
+        "ci95_pct": [
+          3.0,
+          14.000000000000002
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 12.0,
+        "ci95_pct": [
+          6.0,
+          19.0
+        ]
+      }
+    }
+  },
+  "gaps": {
+    "E14G-ck800-v4": {
+      "n_paired_ids": 100,
+      "complete_100x3": false,
+      "orig_gain_pp": -22.0,
+      "var_gain_pp": -12.0,
+      "gap": {
+        "point": -10.0,
+        "ci95": [
+          -21.0,
+          0.0
+        ],
+        "p_two_sided_boot_eq0": 0.0714
+      },
+      "gain_bootstrap": {
+        "original": {
+          "point": -22.0,
+          "ci95": [
+            -31.0,
+            -13.0
+          ],
+          "p_two_sided_boot_eq0": 0.0
+        },
+        "variation": {
+          "point": -12.0,
+          "ci95": [
+            -21.0,
+            -3.0
+          ],
+          "p_two_sided_boot_eq0": 0.0088
+        }
+      },
+      "mcnemar_after_vs_before_seed_majority_within_split": {
+        "original": {
+          "n10": 3,
+          "n01": 25,
+          "p_two_sided": 2.744048833847046e-05
+        },
+        "variation": {
+          "n10": 5,
+          "n01": 17,
+          "p_two_sided": 0.01690053939819336
+        }
+      },
+      "criterion_approx_numerical": false,
+      "criterion_directional": false,
+      "directional_ci_supported": false
+    }
+  },
+  "L_vs_M": {}
+}

@@ -1,0 +1,6 @@
+Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \boxed{answer}. Give your answer in the format: 
+Final Answer: The final answer is $\boxed{answer}$.
+
+
+Problem: Let $k$ be a nonnegative integer. Evaluate \[ \sum_{j=0}^k 2^{k-j} \binom{k+j}{j}. \]
+Solution: Let $S_k$ denote the given sum. Then, with the convention that ${n\choose{-1}} = 0$ for any $n\geq 0$, we have for $k\geq 1$, \begin{align*} S_k &= \sum_{j=0}^k 2^{k-j} \left[ {{k-1+j}\choose {j}} + {{k-1+j}\choose {j-1}} \right] \\ &= 2\sum_{j=0}^{k-1} 2^{k-1-j} {{k-1+j}\choose j}+{{2k-1}\choose k} + \sum_{j=1}^k 2^{k-j}{{k-1+j}\choose{j-1}} \\ &= 2S_{k-1} + {{2k-1}\choose{k}} + \sum_{j=0}^{k-1} 2^{k-j-1}{{k+j}\choose j} \\ &= 2S_{k-1}+S_k/2 \end{align*} and so $S_k = 4S_{k-1}$. Since $S_0 = 1$, it follows that $S_k = 4^k$ for all $k$. The answer is $\boxed{4^k}$.

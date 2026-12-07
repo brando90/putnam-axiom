@@ -1,0 +1,62 @@
+{
+  "grader": "src/lm_evaluation_harness/tasks/putnam_axiom/utils.py process_results, loaded at runtime",
+  "originals": {
+    "file": "src/model_output/baseline/finetuning_output_original.json",
+    "n": 100,
+    "missing_gold": 0,
+    "stored_correct": 34,
+    "regraded_correct": 34,
+    "labels_agree": 100
+  },
+  "variations_by_snapshot": {
+    "1": {
+      "file": "src/model_output/baseline/finetuning_output_variation.json",
+      "n": 100,
+      "missing_gold": 0,
+      "stored_correct": 17,
+      "regraded_correct": 21,
+      "labels_agree": 96
+    },
+    "2": {
+      "file": "src/model_output/baseline/finetuning_output_variation.json",
+      "n": 100,
+      "missing_gold": 0,
+      "stored_correct": 17,
+      "regraded_correct": 17,
+      "labels_agree": 100
+    },
+    "3": {
+      "file": "src/model_output/baseline/finetuning_output_variation.json",
+      "n": 100,
+      "missing_gold": 0,
+      "stored_correct": 17,
+      "regraded_correct": 17,
+      "labels_agree": 100
+    },
+    "4": {
+      "file": "src/model_output/baseline/finetuning_output_variation.json",
+      "n": 100,
+      "missing_gold": 0,
+      "stored_correct": 17,
+      "regraded_correct": 17,
+      "labels_agree": 100
+    },
+    "5": {
+      "file": "src/model_output/baseline/finetuning_output_variation.json",
+      "n": 100,
+      "missing_gold": 0,
+      "stored_correct": 17,
+      "regraded_correct": 17,
+      "labels_agree": 100
+    }
+  },
+  "variations_snapshot_1": {
+    "file": "src/model_output/baseline/finetuning_output_variation.json",
+    "n": 100,
+    "missing_gold": 0,
+    "stored_correct": 17,
+    "regraded_correct": 21,
+    "labels_agree": 96
+  },
+  "caveat": "These files are the March 31, 2025 Qwen-14B comparison outputs (34 and 17 stored correct). They are not the published 23/80/12/33 run. Variation agreement is computed against each of the five local snapshots because the file does not record which snapshot was graded."
+}
