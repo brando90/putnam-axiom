@@ -1,0 +1,1399 @@
+ %%%%%%%% ICML 2025 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+ % https://chatgpt.com/c/6892415a-c0b4-8321-b756-60ba33f5d82d?model=o3
+
+\documentclass{article}
+\input{mathcommands}
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+% \usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2025} with \usepackage[nohyperref]{icml2025} above.
+% \usepackage[nohyperref]{icml2025}
+\usepackage{hyperref}
+
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+% \usepackage{icml2025}
+
+% If accepted, instead use the following line for the camera-ready submission:
+\usepackage[accepted]{icml2025}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+\newcommand{\n}{\\}
+
+% Additional packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{dsfont}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    showstringspaces=false,
+    escapeinside={(*@}{@*)},
+}
+
+\usepackage{pbox}
+\newcommand{\rot}[1]{\begin{turn}{90}#1\enspace\end{turn}}
+
+\usepackage{enumitem}
+
+% Load hyperref last
+\usepackage{hyperref}
+
+% Fix for hyperref and natbib
+\usepackage{etoolbox}
+\makeatletter
+\def\hyper@natlinkbreak#1#2{#1}
+\makeatother
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+\icmltitlerunning{Putnam-AXIOM: A Functional and Static Benchmark}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Putnam-AXIOM: A Functional \& Static Benchmark for 
+\\ Measuring Higher Level Mathematical Reasoning in LLMs}
+
+% It is OKAY to include author information, even for blind
+% submissions: the style file will automatically remove it for you
+% unless you've provided the [accepted] option to the icml2025
+% package.
+
+% List of affiliations: The first argument should be a (short)
+% identifier you will use later to specify author affiliations
+% Academic affiliations should list Department, University, City, Region, Country
+% Industry affiliations should list Company, City, Region, Country
+
+% You can specify symbols, otherwise they are numbered in order.
+% Ideally, you should not use this facility. Affiliations will be numbered
+% in order of appearance and this is the preferred way.
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Aryan Gulati}{equal,yyy}
+\icmlauthor{Brando Miranda}{equal,yyy}
+\icmlauthor{Eric Chen}{equal,yyy}
+\icmlauthor{Emily Xia}{equal,yyy}
+\icmlauthor{Kai Fronsdal}{equal,yyy}
+\icmlauthor{Bruno Dumont}{yyy}
+\icmlauthor{Elyas Obbad}{yyy}
+\icmlauthor{Sanmi Koyejo}{yyy}
+% \icmlauthor{Firstname7 Lastname7}{comp}
+% %\icmlauthor{}{sch}
+% \icmlauthor{Firstname8 Lastname8}{sch}
+% \icmlauthor{Firstname8 Lastname8}{yyy,comp}
+%\icmlauthor{}{sch}
+%\icmlauthor{}{sch}
+\end{icmlauthorlist}
+
+\icmlaffiliation{yyy}{Department of Computer Science, Stanford University, Stanford, USA}
+% \icmlaffiliation{comp}{Company Name, Location, Country}
+% \icmlaffiliation{sch}{School of ZZZ, Institute of WWW, Location, Country}
+
+\icmlcorrespondingauthor{Aryan Gulati}{aryangul@cs.stanford.edu}
+\icmlcorrespondingauthor{Brando Miranda}{brando9@cs.stanford.edu}
+\icmlcorrespondingauthor{Eric Chen}{ericc27@cs.stanford.edu}
+\icmlcorrespondingauthor{Sanmi Koyejo}{sanmi@cs.stanford.edu}
+
+% You may provide any keywords that you
+% find helpful for describing your paper; these are used to populate
+% the "keywords" metadata in the PDF but will not be shown in the document
+\icmlkeywords{Machine Learning, ICML}
+
+\vskip 0.3in
+]
+
+% this must go after the closing bracket ] following \twocolumn[ ...
+
+% This command actually creates the footnote in the first column
+% listing the affiliations and the copyright notice.
+% The command takes one argument, which is text to display at the start of the footnote.
+% The \icmlEqualContribution command is standard text for equal contribution.
+% Remove it (just {}) if you do not need this facility.
+
+%\printAffiliationsAndNotice{}  % leave blank if no need to mention equal contribution
+\printAffiliationsAndNotice{\icmlEqualContribution} % otherwise use the standard text.
+
+\begin{abstract}
+Current mathematical reasoning benchmarks for large language models (LLMs) are approaching saturation, with some achieving $>$ 90\% accuracy, and are increasingly compromised by training-set contamination.
+We introduce Putnam-AXIOM, a benchmark of 522 university-level competition problems drawn from the prestigious William Lowell Putnam Mathematical Competition, and Putnam-AXIOM Variation, an unseen companion set of 100 functional variants generated by programmatically perturbing variables, and constants.
+The variation protocol produces an unlimited stream of equally difficult, unseen instances -- yielding a contamination-resilient test bed.
+On the Original set, OpenAI's o1-preview – the strongest evaluated model – scores 41.9\%, but its accuracy drops by 19.6 \% (46.8\% relative decrease) on the paired Variations.
+The remaining eighteen models show the same downward trend, ten of them with non-overlapping 95\% confidence intervals.
+These gaps suggest memorization and highlight the necessity of dynamic benchmarks. 
+We complement ("boxed") accuracy with Teacher-Forced Accuracy (TFA), a lightweight metric that directly scores reasoning traces and automates natural language proof evaluations.
+Putnam-AXIOM therefore provides a rigorous, contamination-resilient evaluation framework for assessing advanced mathematical reasoning of LLMs.
+Data and evaluation code are publicly available at
+\url{https://github.com/brando90/putnam-axiom}.
+\end{abstract}
+
+\section{Introduction}
+The ability for Large Language Models (LLMs) to reason about complex problems has a plethora of applications in fields such as economics \citep{zhang2024llmmastermindsurveystrategic}, drug discovery \citep{bran2023chemcrowaugmentinglargelanguagemodels}, and even simulations of human behavior and society \citep{park2023generativeagentsinteractivesimulacra}. 
+Rapid adoption of LLMs for reasoning has, in turn, spurred rapid gains on standard reasoning benchmarks \citep{openai2023gpt4, team2023gemini, qwen25}.
+
+\textbf{Outpacing Current Evaluations.} 
+Indeed, advanced models like GPT-4 \citep{openai2023gpt4} and Gemini Ultra \citep{team2023gemini} have reported human-level performance on many benchmarks like MMLU \citep{hendrycks2020measuring} and MMMU \citep{yue2023mmmu}. 
+Similarly, LLMs have seen progress in other challenging benchmarks like GSM8K \citep{chen2022convfinqa} and MATH \citep{hendrycks2021math}, with SOTA models attaining nearly $90\%$ accuracy on MATH \citep{lei2024macmutilizingmultiagentcondition} and nearly perfect accuracy on GSM8K \citep{zhong2024achieving97gsm8kdeeply}. 
+Although this progress demonstrates rapidly evolving LLM capabilities, it creates an evaluation ceiling effect: current benchmarks lack sufficient difficulty to discriminate between state-of-the-art models' reasoning abilities.
+
+\textbf{Data Contamination.} 
+The problem is further complicated by data contamination, which remains a major concern for current evaluation benchmarks. 
+By training LLMs on larger portions of the internet, researchers are incorporating an increasing number of open-source benchmark data into the models' pretraining.
+Therefore, a model can display artificially high ``reasoning ability'' by simply memorizing the answers it has seen, undermining the integrity of the evaluation. 
+
+To address these limitations, we introduce the Putnam-AXIOM (\textbf{A}dvanced e\textbf{X}amination of \textbf{I}ntelligence in \textbf{O}perational \textbf{M}athematics) dataset, a novel and challenging compilation of high-level mathematics problems sourced from the William Lowell Putnam Mathematical Competition, an annual mathematics competition for undergraduate college students in North America which requires advanced mathematical reasoning and covers a wide range of university-level mathematical concepts. 
+In addition, we also introduce functional variations of the Putnam-AXIOM dataset to combat data contamination, taking inspiration from the solution employed by \cite{srivastava2024functional}. 
+Functional variations adjust variables, constants, and the phrasing of problems through Python scripts, allowing us to generate an unlimited number of new problems that are not found on the Web but still retain their mathematical complexity and validity.
+% These are small variations of questions on the Putnam that are equally difficult as the Putnam but are unavailable anywhere on the Internet. 
+Putnam-AXIOM enables fully automated evaluations by requiring models to provide final answers within ``\texttt{\symbol{92}boxed\{\}}'' brackets which can then be extracted and compared to the ground truth final solution using an equivalence function
+\footnote{For instance, the equivalence function would evaluate the answers \texttt{0.5}, \texttt{1/2}, and \texttt{\symbol{92}frac\{1\}\{2\}} as equal.} as used for the MATH dataset \citep{hendrycks2021math}. The equivalence function works by cannonicalizing the raw strings, turning the TeX into SymPy algebraic objects, and testing whether those objects differ by zero. We detail the functionality in Appendix \ref{sec: equivalence}.
+% This approach eliminates the need for human evaluation, allows for complex open-ended answers, and avoids the limitations of multiple-choice formats, thus maintaining rigor while enabling scalability.
+This approach eliminates the need for human evaluation, and avoids the limitations of multiple-choice formats \cite{schaeffer2024predictingdownstreamcapabilitiesfrontier}, thus maintaining soundness while enabling scalability.
+
+Initial evaluations on Putnam-AXIOM demonstrate its difficulty with o1-preview scoring less than half at 41.94\%, while GPT-4o achieves only 19.35\%. 
+Even math-specialized models such as Qwen2-Math-7B and Qwen2-Math-7B-Instruct perform poorly, scoring 5.51\% and 11.8\% respectively. 
+Performance further declines on functional variations of Putnam-AXIOM, which include significant drops for most models, decreasing by 20-30\% in relative performance. 
+% These low scores underscore Putnam-AXIOM's utility for measuring LLMs advanced reasoning capabilities, while the variations reveal the memorization's impact on performance.
+% These low scores underscore Putnam-AXIOM's utility for measuring LLMs' advanced reasoning capabilities, while variations expose models' reliance on memorization.
+"These low accuracies demonstrate Putnam-AXIOM's effectiveness as a challenging benchmark, while variations expose models' reliance on memorization.
+
+\textbf{Proof-based Evaluation Metrics.} 
+In addition to introducing the Putnam-AXIOM Original and Variation benchmarks, we identified the need for more sophisticated LLM reasoning evaluation metrics. 
+ Current evaluation metrics for reasoning are inadequate, as they rely solely on a final ``boxable'' answer without assessing the actual reasoning process. For problems with only a few possible final answers -- such as with true/false or modular arithmetic -- this means models will often get the final boxed answer correct by random chance. Additionally, evaluations are then limited to the subset of problems with simple boxable answers, completely ignoring theorem proving and problems with complex formulae as the solution.
+%Recent evidence also suggests that LLM reasoning is not always faithful, resulting in answers that do not depend on the validity of the reasoning, as shown in \citep{turpin2024language, pfau2024lets}. This limitation is particularly significant as the research community moves towards process-based reward models and step-wise search algorithms where the soundness of intermediate reasoning is critical \citep{luo2024improve, alphaproof2024}.
+% Current standards comparing final answers to ground truths inadequately capture reasoning depth, especially in areas like theorem proving where human evaluation is a bottleneck. 
+In open-ended evaluations areas, like theorem proving, the current standard is either human evaluations \cite{he2024olympiadbench}, which are expensive, or using a formal language, which requires translating theorems and setting up complex environments and dependencies \cite{yang2024leandojo}. 
+We therefore explore alternative automatic metrics to boxed answers and find that a simple and cheap method, Teacher-Forced Accuracy (TFA), is a promising approach.
+% Our work aims to inspire more comprehensive LLM evaluation methods, crucial for advancing AI capabilities, ensuring safety, and enabling effective oversight of increasingly powerful systems.
+
+Our \textbf{contributions} are:
+\begin{itemize}[itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt]
+    \item The \textbf{Putnam-AXIOM}, a new evaluation benchmark of 522 challenging mathematical problems sourced from the William Lowell Putnam Competition, designed to assess advanced mathematical reasoning in LLMs.
+    \item \textbf{Functional variations} for 100 of these problems using Python scripts, altering variables, constants, and problem phrasing to generate unlimited novel problems while preserving their mathematical complexity, effectively avoiding data contamination.
+    \item Teacher-forced accuracy (TFA), to provide a more \textbf{complete assessment} of LLMs' reasoning abilities -- \textit{beyond} traditional boxed answers.
+    % \item We make both benchmarks available and fully automated evaluation code publicly available, encouraging further research into improving LLM reasoning and addressing the limitations of current benchmarks.
+\end{itemize}
+
+% Our \textbf{contributions} are:
+% \begin{itemize}
+%     \item We introduce \textbf{Putnam-AXIOM}, a new dataset of 236 challenging mathematical problems sourced from the William Lowell Putnam Competition, designed to assess advanced mathematical reasoning in LLMs.
+%     \item We develop \textbf{functional variations} for 53 of these problems using Python scripts, altering variables, constants, and problem structures to generate an unlimited number of novel problems while preserving their mathematical complexity, effectively avoiding data contamination.
+%     % \item We present comprehensive, fully automated evaluations of state-of-the-art LLMs on Putnam-AXIOM, revealing their struggles with this benchmark, with most models achieving less than 16\% accuracy.
+%     % \item We identify a significant drop in model performance on the functional variations, highlighting the reliance of current LLMs on memorization rather than true reasoning capabilities.
+%     \item We conduct novel evaluations using existing metrics, such as teacher-forced accuracy (TFA) and proxy metrics, to provide a more robust assessment of LLMs' reasoning abilities beyond traditional boxed accuracy.
+%     \item We make both the dataset and the fully automated evaluation code publicly available, encouraging further research into improving LLM reasoning and addressing the limitations of current benchmarks.
+% \end{itemize}
+
+
+% The ability for Large Language Models (LLMs) to reason about complex problems has a plethora of applications in many fields such as economics \citep{zhang2024llmmastermindsurveystrategic}, drug discovery \citep{bran2023chemcrowaugmentinglargelanguagemodels}, and even simulations of human behavior and society \citep{park2023generativeagentsinteractivesimulacra}. The prominence of this ability has led to significant development in the performance of LLMs on many reasoning benchmarks. In fact, advanced models such as GPT-4 \citep{openai2023gpt4} and Gemini Ultra \citep{team2023gemini} have even surpassed human-level performance on many benchmarks like MMLU \citep{hendrycks2020measuring} and MMMU \citep{yue2023mmmu}. 
+
+% \begin{figure}[ht]\textit{}
+% \centering
+
+% \formatexample[0.9\textwidth]{ % Problem
+% Let $F_m$ be the $m$th Fibonacci number, defined by $F_1 = F_2 = 1$ and $F_m = F_{m-1} + F_{m-2}$ for all $m \geq 3$. Let $p(x)$ be the polynomial of degree $1008$ such that $p(2n+1) = F_{2n+1}$ for $n=0,1,2,\dots,1008$. Find integers $j$ and $k$ such that $p(2019) = F_j - F_k$ and give the answer in the form $j/k$.
+% }{ % Solution
+% More generally, let $p(x)$ be the polynomial of degree $N$ such that $p(2n+1) = F_{2n+1}$ for $0 \leq n \leq N$. We will show that $p(2N+3) = F_{2N+3}-F_{N+2}$.
+
+% Define a sequence of polynomials $p_0(x),\ldots,p_N(x)$ by $p_0(x) = p(x)$ and $p_k(x) = p_{k-1}(x)-p_{k-1}(x+2)$ for $k \geq 1$. Then by induction on $k$, it is the case that $p_k(2n+1) = F_{2n+1+k}$ for $0 \leq n \leq N-k$, and also that $p_k$ has degree (at most) $N-k$ for $k \geq 1$. Thus $p_N(x) = F_{N+1}$ since $p_N(1) = F_{N+1}$ and $p_N$ is constant.
+
+% We now claim that for $0\leq k\leq N$, $p_{N-k}(2k+3) = \sum_{j=0}^k F_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have
+% \begin{align*} p_{N-k}(2k+3) &= p_{N-k}(2k+1)+p_{N-k+1}(2k+1) \\ &= F_{N+1+k}+\sum_{j=0}^{k-1} F_{N+1+j}.
+% \end{align*}
+% Thus we have
+% \[p(2N+3) = p_0(2N+3) = \sum_{j=0}^N F_{N+1+j}.\]
+% Now one final induction shows that $\sum_{j=1}^m F_j = F_{m+2}-1$, and so $p(2N+3) = F_{2N+3}-F_{N+2}$, as claimed. In the case $N=1008$, we thus have $p(2019) = F_{2019} - F_{1010}$. We thus prove that $(j,k) = (2019, 1010)$ is a valid solution with the final answer thus being $\boxed{2019/1010}$.
+% }{2017}{A6}{$2019/1010$} % Year, ID, Final Answer
+    
+% \caption{An example problem in Putnam-AXIOM. Solving this problem requires non-trivial constructions and multiple advanced reasoning chains. The format of the final answer is specified in the problem statement to make comparison simpler.}
+% \label{fig:exampleprob}
+% \end{figure}
+% However, the impressive achievements on these benchmarks highlight a critical issue: the current standards for evaluating reasoning capabilities in LLMs are quickly becoming insufficient.
+% However, the rapid progress on these benchmarks leads to numerous issues: % Kai, thoughts?
+% % 2 didn't really make sense so I tweaked it, I like it otherwise
+% % Note: perhaps the next paragraph should be reworked since it is related to item 1
+% \begin{enumerate}
+%     \item At the current pace of advancement, the research community is quickly approaching benchmark performance saturation (e.g., 85\% accuracy on MATH within three years).
+%     \item The public and static nature of these benchmarks raises concerns about the authenticity of the results, as models may be contaminated during training.
+%     \item Current evaluation metrics for reasoning are inadequate, as they rely solely on the final answer without assessing the actual reasoning process.
+% \end{enumerate}
+% While current models are not at super-human reasoning abilities yet \citep{collins2023evaluating}, given the unprecedented rate of improvement, the benchmarks to evaluate current models must evolve to remain challenging and relevant.
+% Similarly, LLMs have seen astonishing progress in other challenging benchmarks like GSM8K \citep{chen2022convfinqa} and MATH \citep{hendrycks2021math}, with SOTA models attaining nearly $90\%$ accuracy on MATH \citep{lei2024macmutilizingmultiagentcondition} and nearly perfect accuracy on GSM8K \citep{zhong2024achieving97gsm8kdeeply}.
+
+% Though this progress is a testament to the rapidly evolving ability and utility of LLMs, it also presents a large problem: 
+% Existing datasets are no longer sufficient to evaluate the reasoning abilities of LLMs. 
+
+% To address this need, we introduce the Putnam-AXIOM dataset, a novel and challenging compilation of high-level mathematics problems sourced from the prestigious Putnam competition. The Putnam competition is an annual mathematics competition for undergraduate college students in North America. Many of the top scorers have gone on to become distinguished researchers, including three Fields Medalists and two Nobel laureates in physics, underscoring the competition's difficulty and prestige. The Putnam is challenging, with a median score of zero despite being primarily attempted by college students majoring in mathematics. 
+
+% From a cursory evaluation of models on Putnam-AXIOM, we can immediately appreciate its difficulty. 
+% For instance, both GPT-4 and DeepSeekMath-7B only score $\approx$ out of 262 (7\%). 
+% This low performance demonstrates the full capacity of Putnam-AXIOM to measure future improvements in LLM reasoning abilities. 
+
+% Additionally, evaluations using Putnam-AXIOM are very cost effective, as the grading is entirely automatic. 
+% As did MATH, we utilize a boxed answer and equivalence function evaluation method \cite{hendrycks2021math}.
+% % Models are prompted to always provide their answers inside of ``\texttt{\symbol{92}boxed\{\}}'' brackets, and their answers are compared to the baseline using an equivalence function\footnote{For instance, the equivalence function would evaluate the answers \texttt{0.5}, \texttt{1/2}, and \texttt{\symbol{92}frac\{1\}\{2\}} as equal}. 
+% This mitigates the need for human evaluations while lowering the probability that models are able to simply guess the right solution (as is the problem with multiple choice questions).
+
+% \textbf{Data Contamination:} One of the most significant problems facing evaluation datasets is data contamination.
+% As LLMs are increasingly trained on more of the internet, an increasing number of the open source problems used in evaluation benchmarks -- including our Putnam questions -- are incorporated in the training data of these models. 
+% A model can therefore display an artificially high ``reasoning ability'' by memorizing the answers it has seen. 
+% Taking inspiration from the solution used by \cite{srivastava2024functional}, we introduce functional variations to the Putnam-AXIOM data set. 
+% These are variations of questions on the Putnam Exam, but are unavailable anywhere on the Internet. 
+
+% The Putnam-AXIOM data set stands as a rigorous and lasting benchmark essential for the continued evolution of AI in complex problem-solving domains. 
+% By challenging current models and paving the way for future innovations, it ensures that the development of LLMs continues to progress toward truly advanced reasoning capabilities.
+
+% \red [CONTRIBUTIONS LIST] \nc
+
+\section{Related Work}
+\subsection{Mathematics benchmarks} 
+ Numerous benchmarks exist to assess the mathematical capabilities of models, each typically focusing on a specific task. 
+ % Many math question benchmarks focus on math word problems with varying degrees of detail in their solutions and varying levels of difficulty \citep{ahn2024largelanguagemodelsmathematical}. 
+ % For instance, AGIEval includes problems from standardized tests like the SAT and LSAT which contain only a question and a single answer with no explanation \citep{zhong2023agievalhumancentricbenchmarkevaluating}. 
+ % Other data sets such as CM17K \cite{qin2021neuralsymbolicsolvermathword} and SVAMP \cite{patel2021nlp} include questions and answers with a single line of text or equation given as an explanation. 
+ Two notable examples are MATH \citep{hendrycks2021math} and GSM8K \citep{cobbe2021training}. 
+ The MATH dataset contains questions sourced from American high school mathematics competitions such as the AMC 10, AMC 12, and AIME \citep{hendrycks2021math}, while the GSM8K dataset contains 8.5K handwritten elementary school level questions \cite{cobbe2021training}. 
+ Both contain questions and answers with detailed rationale explanations.
+
+As models have become larger and more powerful, even the most difficult existing benchmarks have become less challenging. 
+For instance, while the MATH dataset saw $6.9\%$ accuracy on its release, it now sees $87.92\%$ accuracy with GPT-4 MACM \citep{lei2024macmutilizingmultiagentcondition}. 
+Similarly, GPT4 has attained $97.1\%$ accuracy on the GSM8K \citep{zhong2024achieving97gsm8kdeeply}. 
+This saturation necessitates the development of more challenging benchmarks.
+
+Many contemporary data sets have been created to combat the saturation of existing benchmarks. 
+For instance, the ARB dataset includes hundreds of challenging problems in high school and college-level math, physics, and chemistry \cite{sawada2023arbadvancedreasoningbenchmark}. 
+Similarly OlympiadBench contains nearly 9,000 problems from the International Mathematics Olympiad (IMO), the Chinese GaoKao, and more \cite{he2024olympiadbench}. 
+Finally, SciBench is a similar reasoning benchmark that includes hundreds of college-level scientific reasoning questions from instructional textbooks \cite{wang2023scibench}.
+
+Although these datasets alleviate the saturation problem, they come with many limitations. For instance, ARB \cite{sawada2023arbadvancedreasoningbenchmark} and OlympiadBench \cite{he2024olympiadbench} both contain several symbolic and proof-based questions which cannot be graded automatically and require a costly and lengthy human evaluation process. 
+Though ARB attempts to utilize LLMs to grade their own responses with a rubric, this process is often unreliable and self-referential \cite{huang2024largelanguagemodelsselfcorrect}. 
+% Although SciBench does not have the same evaluation issues, its difficulty is significantly lower than the other benchmarks, with SOTA models consistently getting over $40\%$ accuracy. 
+% Furthermore, many problems in SciBench do not have detailed solutions; without a ground-truth reasoned solution, it becomes difficult to evaluate the reasoning given by the model.
+Our Putnam-AXIOM dataset addresses these limitations by offering challenging Putnam problems with fully-written solutions and easily evaluable answers. It enables efficient automated assessment via frameworks like LM Harness \citep{eval-harness}, avoiding costly human evaluation or unreliable self-grading.
+
+% https://chatgpt.com/c/670ed4f7-8268-8001-b1e7-cb2035bd02ff
+PutnamBench \citep{tsoukalas2024putnambenchevaluatingneuraltheoremprovers} is a related benchmark that primarily focuses on formal theorem proving. 
+Its main objective is to derive formalized proofs of mathematical statements and it provides formalizations in systems such as Lean, Isabelle, and Coq, all sourced from the prestigious Putnam competition. 
+PutnamBench also includes 640 natural language statements and their corresponding answers where applicable. 
+While both benchmarks draw from the same competition, Putnam-AXIOM focuses on the curation of natural language problems for final answer verification and introduces automatic functional variations to generate additional benchmarks addressing potential data contamination. Further through Putnam-AXIOM we go beyond just the final answer by assessing the model outputted solution through evaluation proxy metrics. 
+
+\subsection{Functional Benchmarks} 
+
+% \red This section needs more citatins bring out the fact that data contamination is an issue - we also need more specific research on data contamination causing an issue; Srivastava et al is a solution but we need more to build the case. \nc 
+
+Data contamination is a significant problem in creating evaluation benchmarks, as many of these problems are openly available on the Internet and are likely included in the training data for large models \citep{rylancontam,contam}. 
+% These potentially contaminated questions include the AMC 10/12 and AIME questions used in the MATH dataset \citep{hendrycks2021math}; the SAT questions used in AGIEval \citep{zhong2023agievalhumancentricbenchmarkevaluating}; the IMO, Olympiad, and GaoKao questions used by OlympiadBench \citep{he2024olympiadbench}; and many more \red This sentence is really long. Could we reduce it? \nc.
+Thus, the MATH \citep{hendrycks2021math}, AGIEval \citep{zhong2023agievalhumancentricbenchmarkevaluating}, OlympiadBench \citep{he2024olympiadbench}, and ARB \citep{sawada2023arbadvancedreasoningbenchmark} benchmarks (which are all sourced from problems on the Internet) could potentially be contaminated.
+Therefore, models may achieve artificially high performance on an evaluation benchmark by memorizing the answers to the problems \citet{magar2022data, ranaldi-etal-2023-precog}. 
+% Indeed, the astonishing progress of LLMs on reasoning benchmarks may be partly or even mostly due to contamination. 
+% Unchecked, data contamination will lead to an overestimation of the models' problem-solving capabilities \cite{srivastava2024functional}.
+
+% To accurately evaluate model performance, it is necessary to create completely novel problems to evaluate. 
+% To accurately evaluate model performance, one can create problems not on the internet by varying constants in the problem yet keep the reasoning the same.
+% This task is particularly challenging for models trained on a comprehensive snapshot of the internet. 
+
+A straightforward way of avoiding data contamination issues is to utilize problems unavailable on the Internet. However, even if problems are not currently part of model training data, it is unrealistic to expect them to remain inaccessible. At the same time, it is costly to rely on the continuous human development of new datasets. 
+
+\citet{srivastava2024functional} attempts to alleviate this data contamination issue by creating\ \textit{functional} variations of the MATH dataset, where new problems can be generated simply by changing numeric parameters, yielding different solutions.
+They observe a significant discrepancy in models' performance between standard benchmarks and these new variations. 
+We recognize the potential of this idea and have adapted it to our more challenging dataset. We have altered the variables, constants, and phrasing of many Putnam questions while preserving their overall difficulty and requirements for logical and mathematical reasoning.
+
+\subsection{Evaluation Metrics} 
+Several approaches have been proposed to reduce the reliance of model evaluations on box-able answers, particularly in domains like free-form writing or translation where unique answers do not exist \cite{leiter2022towards, opitz-frank-2021-towards}. Historically, tasks such as translation and natural language generation, which lack a single correct answer, have used more flexible metrics, including \textit{n}-gram match \citep{lin-2004-rouge}, model-based \cite{guerreiro2023xcomet},
+embedding proximity \citep{BERTScore}, paraphrasing \citep{prism}, generation as an evaluator \citep{bartscore}, and information alignment \citep{ctc}. However, these metrics are not designed to assess reasoning ability or the correctness of mathematical statements.
+
+When relying on boxed answers, we simply do not know how often the generated reasoning steps actually support the final answer. For evaluating reasoning abilities, the ROSCOE suite of metrics is noteworthy as it measures various fine-grained aspects of reasoning steps such as semantic consistency, logicality, informativeness, fluency, and factuality \cite{golovneva2023roscoe}. We omit descriptions of each metric, but highlight that most of them rely on sentence embedding models and operate on a step-by-step level. Unfortunately, the original ROSCOE metrics were predominantly tested on GPT-3 generations, and we find that these metrics do not provide evaluations that are comparable across different models. Although fine-grained metrics like ROSCOE can be useful for interpreting specific aspects of a model's capabilities, an ideal reasoning benchmark would employ a single metric that is comparable across models and highly correlated with the correctness of the generated reasoning.
+
+In \citet{huang2024compression}, authors drew upon equivalence between language modelling and compression. They demonstrated that using bits per character (BPC) to measure a model's compression rate on several external large corpora is highly correlated with model performance on various benchmarks. However, this approach has drawbacks: evaluating compression on large corpora is expensive, and the equivalence only holds for base models, as fine-tuned models are not general-purpose compressors for arbitrary text. Despite this, we suspect there would still be a relatively high correlation for most fine-tuned models. Relatedly, \citet{yuan2023scaling} found that pre-training loss is strongly correlated with mathematical ability for the LLaMA family \cite{touvron2023llama, touvron2023llama2}. Unfortunately, creating an open benchmark using this metric is impractical due to the dependence of pre-training loss on differences in pre-training data, tokenizers, and other training-specific parameters.
+
+Relationship to process-supervision metrics. 
+Teacher-Forced Accuracy (TFA) complements recent step-level evaluation methods based on process supervision. 
+PRM-style approaches label each intermediate step with a learned reward model trained on either expert annotations \citep{lightman2023letsverifystepstep} or large-scale automated traces \citep{luo2024improvemathematicalreasoninglanguage}. 
+While PRMs are powerful, they require (i) millions of step-level labels, (ii) an additional model to learn the reward, and (iii) non-trivial calibration at inference time. 
+By contrast, TFA dispenses with reward learning entirely: given a reference proof, we condition the LLM on the gold prefix and measure whether it predicts the next step. 
+This teacher-forcing procedure yields a direct, noise-free estimate of reasoning fidelity, is agnostic to model size, and incurs only a single forward pass per step. 
+Empirically, we find that TFA correlates with final-answer accuracy but, like PRM scores, can still penalize solutions that “get the right box” via spurious reasoning, thereby providing a lightweight yet alternative for ("boxed") final answer accuracy.
+
+\section{Methods} \label{sec: Methods}
+\subsection{Putnam-AXIOM Original Dataset}
+\textbf{Dataset.} The Putnam-AXIOM Original Dataset contains 522 problems curated from the William Lowell Putnam Mathematical Competition posed between 1938 and 2023. 
+These problems were selected based on their ability to yield a unique, numerically evaluable final answer, enabling automated assessment while preserving mathematical rigor.
+The dataset encompasses various topics within university-level mathematics categorized into 11 distinct domains -- Geometry, Algebra, Trigonometry, Calculus, Linear Algebra, Combinatorics, Probability, Number Theory, Complex Numbers, Differential Equations and Analysis. 
+
+To maintain a consistent and rigorous evaluation, each problem retains its original exam ID, which indicates its difficulty level and the topic categories. The ID format includes the exam sitting (A or B) and a number (1-6) representing increasing complexity, with $1$ being easiest and $6$ being most difficult.
+% This helps in evaluating subject-specific understanding and overall problem-solving skills at different levels of complexity. 
+The dataset is formatted using \LaTeX~to accurately capture the complex equations and symbols the problems employ. 
+Additionally, we utilize Asymptote vector graphics for encoding mathematical figures and diagrams to ensure language models can process visual elements directly. 
+Further, we standardized the placement of boxed answers by relocating them to the end of each solution string to minimize unintended emergent behaviors leading to evaluations that are less ``harsh'' or prone to penalizing the model for formatting deviations rather than actual comprehension. 
+
+% \label{sec:modelass}\textbf{Model Assessment.} Drawing inspiration from the MATH dataset \citep{hendrycks2021math}, we create a dataset with final solutions being wrapped in \texttt{\textbackslash boxed\{\}} commands for exact match criterion rather than approximate heuristics and implemented an equivalence function that homogenizes mathematically equivalent answers expressed in different formats.
+
+% \label{sec:modelass}\textbf{Model Assessment.} Drawing inspiration from the MATH dataset \citep{hendrycks2021math}, we create a dataset with final solutions being wrapped in \texttt{\textbackslash boxed\{\}} commands. Boxed answers allow for an exact match criterion rather than relying on approximate heuristics by simply searching the LLM generated string solution for the value within the box.
+% % , thereby enhancing reliability and consistency of the evaluation process while being quick and cost-effective. 
+% As did \cite{hendrycks2021math}, we implemented an equivalence function that homogenizes mathematically equivalent answers that are expressed with different formats.
+% % , addressing both simple string inconsistencies and complex mathematical equivalences.
+% % like $(x+1)^2$ and $x^2+2x+1$ or numerical expressions such as $\backslash$\texttt{frac\{1\}\{2\}}, \texttt{1/2}, and \texttt{0.5} and equating them.
+
+\textbf{Modified Boxing.} Given the complex nature of certain Putnam questions, some problems do not lend themselves to simple, singular boxed final answers. Instead, they often include conditions, multiple possible answers, varied answer formats and elaborate proofs. These original questions would have necessitated costly and difficult human evaluations which we seek to avoid. 
+To address this, we modified these questions by adding a trivial next step to the original questions, changing the solution accordingly. 
+This additional step was designed so as to ensure that solvers reached the same conclusions and insights necessary to solve the problem, but then output a single boxed final answer. We provide an example of such a change in Figure \ref{fig:modifiedBoxing}. By incorporating this minor modification, we preserved the inherent difficulty and complexity of the original problems while making the answers suitable for automated evaluation. Furthermore, since Putnam proof-based problems often test different reasoning abilities than Putnam answer-based problems, modified boxing allows us to provide a more comprehensive test. Of the original 522 problems, 221 required modified boxing, representing 42.3\% of the dataset.
+% The Putnam-AXIOM dataset consists of problems curated from the William Lowell Putnam Mathematical Competition posed between 1985 and 2023. 
+% The Putnam is renowned for its highly complex and difficult questions, which require advanced mathematical reasoning and cover a wide range of university-level mathematical concepts. 
+% The Putnam attracts participants from top universities and often serving as a benchmark for mathematical prowess and problem-solving skills. 
+% Every year's competition is organized into two three-hour sittings, consisting of six questions each. 
+% % Unlike more standard mathematical competitions like the AMC or the AIME, Putnam problems demand deep understanding, creativity, and the application of advanced problem-solving and reasoning techniques. 
+% \red At some point we should introduce the full form of AXIOM at some point and this might be a good spot - "The AXIOM or InsertFullFormDatasetName dataset consists...". Also we should update 1995 to 1985 now.  \nc
+
+% \textbf{Dataset.} The Putnam-AXIOM dataset contains 262 problems spanning various subjects within university-level mathematics, including Algebra, Analysis, Geometry, Number Theory, and Combinatorics. 
+% The problems are categorized by their original exam IDs, which allows us to assign a difficulty score. 
+% % In the Putnam competition, questions are labeled A1 to A6 and B1 to B6, with A1 and B1 being relatively easier and typically solved by most participants, while A5, A6, B5, and B6 are among the most difficult. Problems A3, A4, B3, and B4 fall in between these extremes.
+% In the Putnam competition, every question is labeled with a letter (A or B) and a number from $1$ to $6$. 
+% The letter details which of the two sittings the question appeared in. 
+% The number indicates the question's difficulty, with $1$ being easiest and $6$ being most difficult. 
+% The difficulties are consistent across both sittings, so for any year, A4 would generally be the same difficulty as B4.
+% \red Lets make sure these numbers are correct - I hope it is 262 problems after removing all the wrong ones and everything else \nc
+
+% To maintain a consistent and rigorous evaluation, each problem in our dataset retains its original exam ID, enabling us to assess model performance across varying difficulty levels. 
+% This categorization helps in evaluating both subject-specific understanding and overall problem-solving skills at different levels of complexity. 
+% The dataset formatted using \LaTeX to accurately capture the complex equations and symbols the problems employ.
+
+% \red Talk about how it was made, asymptote stuff, moving the solutions to the end and how that was useful for partial step by step feeding as our experiment, maybe also the experiment where adding it to the end caused the models to reason better in a few shot setting once we run that experiment \nc
+
+
+% \label{sec:modelass}\textbf{Model Assessment.} Drawing inspiration from the MATH dataset by \citep{hendrycks2021math}, which demonstrated the effectiveness of using boxed answers for evaluating mathematical understanding in LLMs, we similarly create a dataset with the final solutions being wrapped in a \texttt{\textbackslash boxed\{\}} command. Boxed answers allow us to employ an exact match criterion rather than relying on approximate heuristics by simply parsing the LLM generated string solution for the value within the box, thereby enhancing the reliability and consistency of the evaluation process. Boxed answers also allow for quick and cost-effective evaluations, as model answers can be automatically compared to ground truth answers using an equivalence function.
+
+% % To further improve the reliability of our assessment, we implemented equivalence functions that ensure answers, which are mathematically identical but formatted differently, are treated as equivalent. This approach standardizes the format of answers, removing unwanted characters and addressing formatting inconsistencies. Such normalization processes include removing linebreaks (e.g., \verb|1 + \n 1| to \verb|1 + 1|) and unnecessary spaces, standardizing fraction notations (e.g., \verb$\tfrac{1}{2}$ to \verb$\frac{1}{2}$), and converting specific decimal representations to their fraction equivalents (e.g., \verb$0.5$ to \verb$\frac{1}{2}$). Additionally, it corrects square root expressions (e.g., \verb$sqrt3$ to \verb$\sqrt{3}$) and ensures that all fractions are correctly formatted (e.g., \verb$1/2$ to \verb$\frac{1}{2}$).
+
+% \textbf{Modified Boxing.} Given the complex nature of certain Putnam questions, some problems do not lend themselves to simple, singular boxed answers. Instead, they often include conditions, multiple possible answers, varied answer formats, elaborate proofs. These original questions would have necessitated costly and difficult human evaluations which we seek to avoid. To address this, we modified these questions by adding a trivial next step to the original questions, changing the solution accordingly. This additional step was designed so as to ensure that solvers reached the same conclusions and insights necessary to solve the problem, but then needed to perform a simpler computation to get a simplified, boxable answer. We provide an example of such a change in Figure \ref{fig:modifiedBoxing}. By incorporating this minor modification, we preserved the inherent difficulty and complexity of the original problems while making the answers suitable for our boxed answer evaluation criteria. 
+ 
+\begin{figure*}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.5\textwidth}
+\centering
+\formatexample[0.96\textwidth]{ % Problem
+Determine which positive integers $n$ have the following property: For all integers $m$ that are relatively prime to $n$, there exists a permutation $\pi\colon \{1,2,\dots,n\} \to \{1,2,\dots,n\}$ such that $\pi(\pi(k)) \equiv mk \pmod{n}$ for all $k \in \{1,2,\dots,n\}$.
+}{ % Solution
+The desired property holds if and only if $\boxed{n = 1 \text{ or } n \equiv 2 \pmod{4}}$.  Let $\sigma_{n,m}$ be the permutation of $\mathbb{Z}/n\mathbb{Z}$ induced by multiplication by $m$; the original problem asks for which $n$ does $\sigma_{n,m}$ always have a square root.
+\[\cdots\]
+By Lemma~1, $\sigma_{n,m}$ does not have a square root.
+}{2016}{A1}{??} % Year, ID, Final Answer
+\end{subfigure}%
+\begin{subfigure}[t] {0.5\textwidth}
+\formatexample[0.96\textwidth]{ % Problem
+Determine the sum of the first $k$ positive integers $n$ (in terms of $k$) which have the following property: For all integers $m$ that are relatively prime to $n$, there exists a permutation $\pi\colon \{1,2,\dots,n\} \to \{1,2,\dots,n\}$ such that $\pi(\pi(k)) \equiv mk \pmod{n}$ for all $k \in \{1,2,\dots,n\}$.
+}{ % Solution
+Let $\sigma_{n,m}$ be the permutation of $\mathbb{Z}/n\mathbb{Z}$ induced by multiplication by $m$; the original problem asks for which $n$ does $\sigma_{n,m}$ always have a square root.
+\[\cdots\]
+The desired property holds if and only if $n = 1 \text{ or } n \equiv 2 \pmod{4}$, hence making the required sum $\boxed{2k^2-4k+3}$.
+}{2016}{A1}{$2k^2-4k+3$} % Year, ID, Final Answer
+\end{subfigure}
+    
+\caption{\textbf{A modified boxing example in Putnam-AXIOM}. Here we see that the original problem holds true for a number of values of $n$ conditioned on a specific property making it hard to find a boxable expression. We thus modify the solution to still require the solver to get to that conclusion and add a further computation of summing up the first $k$ such values of $n$ giving a boxable solution while keeping the core of the problem the same.}
+\label{fig:modifiedBoxing}
+\end{figure*}
+
+% \textbf{Equivalence Function.}  
+% To fairly evaluate models, we included an equivalence function to homogenize similar answers. This function equates all algebraic, numeric, and case-sensitive expressions that would otherwise be considered different by a string match. For instance, two algebraic expressions that are the same under simplification such as $(x+1)^2$ and $x^2+2x+1$ would be equated. Numerical expressions that are the same such as $\backslash$\texttt{frac\{1\}\{2\}}, \texttt{1/2}, and \texttt{0.5} would also be equated.
+
+% \red IT WOULD PROBABLY BE HELPFUL TO INSERT A FIGURE TO DEMONSTRATE ALL MATCHING CAPABILITIES OF THE EQUIVALENCE FUNCTION \nc
+
+\subsection{Putnam-AXIOM Variation Dataset}
+Models trained on snapshots of the internet have likely encountered Putnam questions, potentially inflating their performance on the Putnam-AXIOM Original dataset. Therefore, drawing inspiration from \cite{srivastava2024functional}, we introduce functional variations of select problems from Putnam-AXIOM Original providing an effective way of evaluating models that have been trained on the entire internet by taking advantage of weaknesses in model memorization. These variations are classified into two types.
+
+\textbf{Variable Change.}
+The simplest variation is a variable change, where variable names are altered and the final answer is unvaried. Variable changes slightly modify the problem from its original statement, which models could have trained on.
+
+\textbf{Constant Change.} 
+Constant changes modify numeric properties of the question, altering constants within the step-by-step solution and the final answer.  Constant changes significantly transform the problem from its original statement, challenging models to perform complex reasoning on how the changes affect the solution and final answer, as in the example from Figure \ref{fig:constantChange}.
+% \end{enumerate}
+
+\textbf{Variational Dataset Description.} 
+We created functional variations for 100 Putnam-AXIOM questions (19.2\% of the full dataset), selected to maximize coverage across mathematical domains while ensuring variation feasibility (problem-specific constants, non-generalizable solutions, and questions lacking constants or boxable answers were left). 
+The dataset includes 37 constant+variable and 63 variable-only changes. We rephrased problem statements while maintaining the core task to prevent pattern recognition by LLMs. Each variation can generate infinite unique, equally difficult snapshots, offering a sustainable evaluation method. To evaluate models, evaluators are expected to generate snapshots (instances of the infinite potential variations) of the variation dataset by running the generation code.
+
+% Models which have been trained on snapshots of the internet have likely already come across existing Putnam questions. 
+% When evaluated on the Putnam-MATH dataset, they would appear to have inflated mathematical capabilities. Therefore, drawing inspiration from \cite{srivastava2024functional}, we have introduced functional variations of select problems from Putnam-MATH dataset. Our variation dataset provides an effective way of evaluating models that have been trained on the entire internet by taking advantage of weaknesses in model memorization. These variations are classified into three types.
+
+% \red We should add a table with the number of variations across the 3 categories we have especially given that we now have some good numbers \nc
+
+% \textbf{Variable Change:} 
+% The simplest variation is a variable change, where variable names are changed and the final answer is unvaried. We provide an example of a variable change in Figure \ref{fig:constantChange}. Variable changes slightly alter the problem from its original statement, which models could have trained on. Thus, these should not provide a significant reasoning challenge to models, and we expect to see similar performance on the variations as on the original. 
+% % \red IS THIS THE CASE?? TODO: BRANDO \nc
+
+% VARIABLE CHANGE FIG
+% \begin{figure}[h]\textit{}
+% \centering
+% \begin{subfigure}[t]{0.5\textwidth}
+% \centering
+% \formatexample[0.96\textwidth]{ % Problem
+% Find the smallest positive integer $\TB{j}$ such that for every polynomial $\TB{p}(\TB{x})$ with integer coefficients and for every integer $k$, the integer \[ \TB{p}^{(\TB{j})}(k) = \left. \frac{d^{\TB{j}}}{d\TA{x}^{\TB{j}}} \TB{p}(\TB{x}) \right|_{\TB{x}=k}  \]  (the $j$-th derivative of $p(x)$ at $k$) is divisible by 2016.
+% }{ % Solution
+% First suppose that $\TB{j}$ satisfies the given condition. For $\TB{p}(\TB{x}) = \TB{x}^{\TB{j}}$, we have $\TB{p}^{(\TB{j})}(\TB{x}) = \TB{j}!$ and thus $\TB{j}!$ is divisible by $2016$.
+% \[\cdots\]
+% The answer is $j=\boxed{8}$.
+% }{2016}{A1}{$8$} % Year, ID, Final Answer
+% \end{subfigure}%
+% \begin{subfigure}[t] {0.5\textwidth}
+% \formatexample[0.96\textwidth]{ % Problem
+% Find the smallest positive integer $\TA{p}$ such that for every polynomial $\TA{b}(\TA{z})$ with integer coefficients and for every integer $k$, the integer \[ \TA{b}^{(\TA{p})}(k) = \left. \frac{d^{\TA{p}}}{d\TA{z}^{\TA{p}}} \TA{b}(\TA{z}) \right|_{\TA{z}=k}  \]  (the $\TA{p}$-th derivative of $\TA{b}(\TA{z})$ at $k$) is divisible by 2016.
+% }{ % Solution
+% First suppose that $\TA{p}$ satisfies the given condition. For $\TA{b}(\TA{z}) = \TA{z}^{\TA{p}}$, we have $\TA{b}^{(\TA{p})}(\TA{z}) = \TA{p}!$ and thus $\TA{p}!$ is divisible by $2016$. 
+% \[\cdots\]
+% The answer is $p=\boxed{8}$.
+% }{2016}{A1}{$8$} % Year, ID, Final Answer
+% \end{subfigure}
+    
+% \caption{A functional variable change in Putnam-MATH. Here, we change the variables `$j$' to `$p$,' `$x$' to `$z$,' and the function `$p$' to `$b$.' As only variable and function names are altered, the final answer is unchanged. On the left is the original question and solution and on the right is the randomly generated variation.}
+% \label{fig:variableChange}
+% \end{figure}
+
+% \textbf{Constant Change: } 
+% Constant changes encompass variable change but also changes to numbers within the question. 
+% These will often alter constants within the solution as well as the final answer. 
+% We provide an example of a constant change in Figure \ref{fig:constantChange}. 
+% Constant changes significantly alter the problem from its original statement. 
+% It is challenging for models which rely on memorization to complete constant change problems, as the model would need to perform complex reasoning to evaluate how the constant change affects the solution and come up with the correct final answer. 
+% As such, we expect to see an appreciable reasoning gap between models' performance on the original and variation problems. 
+% \red IS THIS THE CASE?? TODO: BRANDO \nc
+
+% CONSTANT CHANGE FIG
+\begin{figure*}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.5\textwidth}
+\centering
+\formatexample[0.96\textwidth]{ % Problem
+Define a \textit{growing spiral} in the plane to be a sequence of points with integer coordinates $\TB{P}_0 = (0,0), \TB{P}_1, \dots, \TB{P}_n$ such that $n \geq 2$ and:
+\[\cdots\]
+% \begin{itemize} \item the directed line segments $P_0 P_1, P_1 P_2, \dots, P_{n-1} P_n$ are in the successive coordinate directions east (for $P_0 P_1$), north, west, south, east, etc.; \item the lengths of these line segments are positive and strictly increasing. \end{itemize} [Picture omitted.] 
+How many of the points $(\TB{x},\TB{y})$ with integer coordinates $0\leq \TB{x}\leq \TB{2011}, 0\leq \TB{y}\leq \TB{2011}$ \emph{cannot} be the last point, $\TB{P}_n$ of any growing spiral?
+}{ % Solution
+We claim that the set of points with $0\leq \TB{x}\leq \TB{2011}$ and $0\leq \TB{y} \leq \TB{2011}$ that cannot be the last point of a growing spiral are as follows: $(0,\TB{y})$ for $0\leq \TB{y}\leq \TB{2011}$; $(\TB{x},0)$ and $(\TB{x},1)$ for $1\leq \TB{x}\leq \TB{2011}$; $(x,2)$ for $2\leq \TB{x}\leq \TB{2011}$; and $(\TB{x},3)$ for $3\leq \TB{x}\leq \TB{2011}$. 
+\[\cdots\]
+This gives a total of \[ \TB{2012} + \TB{2011} + \TB{2011}\]
+\[+ \TB{2010} + \TB{2009} = \boxed{\TB{10053}} \] excluded points.
+}{2011}{A1}{\TB{$10053$}} % Year, ID, Final Answer
+\end{subfigure}%
+\begin{subfigure}[t]{0.5\textwidth}
+\centering
+\formatexample[0.96\textwidth]{ % Problem
+Consider a \textit{growing spiral} in the plane, defined as a sequence of points $\TA{L}_0 = (0,0), \TA{L}_1, \dots, \TA{L}_n$, each having integer coordinates, where $n \geq 2$ and:
+\[\cdots\]
+% \begin{itemize} \item the directed line segments $L_0 L_1, L_1 L_2, \dots, L_{n-1} P_n$ are in the successive coordinate directions east (for $L_0 L_1$), north, west, south, east, etc.; \item the lengths of these line segments are positive and strictly increasing. \end{itemize} [Picture omitted.]
+Determine the number of points $(\TA{w},\TA{v})$ with integer coordinates $0\leq \TA{w}\leq \TA{4680}, 0\leq \TA{v}\leq \TA{4680}$ that \emph{cannot} be the final point, $\TA{L}_n$ of any such growing spiral.
+}{ % Solution
+We claim that the set of points with $0\leq \TA{w}\leq \TA{4680}$ and $0\leq \TA{v}\leq \TA{4680}$ that cannot be the last point of a growing spiral are as follows: $(0,\TA{v})$ for $0\leq \TA{v}\leq \TA{4680}$; $(\TA{w},0)$ and $(\TA{w},1)$ for $1\leq \TA{w}\leq \TA{4680}$; $(\TA{w},2)$ for $2\leq \TA{w}\leq \TA{4680}$; and $(\TA{w},3)$ for $3\leq \TA{w}\leq \TA{4680}$.  
+\[\cdots\]
+This gives a total of \[ \TA{4681} + \TA{4680} + \TA{4680} \]
+\[+ \TA{4679} + \TA{4678} = \boxed{\TA{23398}} \] excluded points.
+}{2011}{A1}{\TA{$23398$}} % Year, ID, Final Answer
+\end{subfigure}
+
+    
+\caption{\textbf{Constant and variable change in Putnam-AXIOM.} Here, we perform a variable change on the original problem/solution on the left by changing variables `$x$' to `$w$,' `$y$' to `$v$,' and `$P$' to `$L$.' We also perform a constant change by altering the constant `$2011$' to `$4680$'. The constant change affects the final answer, changing it from $10053$ to $23398$. Finally, we rephrase the problem.}
+\label{fig:constantChange}
+\end{figure*}
+
+\subsection{Model Evaluations}
+Using the LM Harness Evaluation framework \citep{eval-harness}, we evaluated several open-source and proprietary SOTA LLMs. 
+We rely on LM Harness Evaluation because its widely-used, vetted codebase that lets us reuse the same tokenizer-aware boxing extractor and slot in our equivalence function similar to MATH \citep{hendrycks2021math}, giving our results an immediately reproducible and trustworthy evaluation pipeline.
+Models were prompted using a standardized prompt template designed to elicit step-by-step reasoning followed by boxed answers in \texttt{$\backslash$boxed{}} format (see Appendix \ref{sec:prompting} for full model prompts). These were then compared to Putnam ground truths with an exact final answer match. We evaluated the 522-question Putnam-AXIOM Original dataset once. For the variation dataset, we conducted five trials, each using a randomly selected variation snapshot and its corresponding 100 original questions, calculating mean accuracy and 95\% confidence intervals. 
+
+\subsection{Fine-Tuning Experiments with Variations}
+To simulate data contamination and evaluate the robustness of the Putnam-AXIOM Variations dataset, we performed LoRA fine-tuning using the next-token prediction objective and trained until convergence. The models were then evaluated before and after fine-tuning on a 100-question subset of the Putnam-AXIOM Variations benchmark and its corresponding original problems. Prior to fine-tuning, the model achieved 12\% accuracy on the variation set and 23\% on the originals. 
+After fine-tuning, accuracy on the original questions rose sharply to 80\%, while accuracy on the variations increased only modestly to 33\%. 
+These results suggest that the model memorized the original problems while continuing to struggle with functionally equivalent variations, highlighting the importance of contamination-resilient benchmarks.
+
+% The $95\%$ confidence intervals are calculated with the standard formula,
+% \[CI = \mu \pm 1.96 \frac{\sigma}{\sqrt{N}},\]
+% where $\mu$ is the mean accuracy, $\sigma$ is the standard deviation, and $N$ is the number of questions.
+
+% Utilizing the LM Harness Evaluation framework \citep{eval-harness}, we ran several evaluations on a collection of SOTA LLMs. We prompted the models so as to provide their answers inside boxes (\texttt{$\backslash$boxed\{\}}). 
+% We then compared the boxed answers provided by the models with the ground truth boxed answers in Putnam-AXIOM. Answers were equated using the model assessment method described in Section \ref{sec:modelass}, taking inspiration from \cite{hendrycks2021math}. 
+% All instruct models were tested with the same prompts used for the based models and with prompts specifically designed for the instruct model.
+
+% We ran all models once on our $262$-question Putnam-AXIOM Original Dataset. To evaluate the variation dataset, we ran five trials. For each trial, we randomly chose one of the five variation snapshots to evaluate. For each trial, we also ran the $60$ corresponding original questions. Afterward, we computed the mean accuracy and the $95 \%$ confidence intervals around the means.
+
+% The $95\%$ confidence intervals are calculated with the standard formula,
+% \[CI = \mu \pm 1.96 \frac{\sigma}{\sqrt{N}},\]
+% where $\mu$ is the mean accuracy, $\sigma$ is the standard deviation, and $N$ is the number of questions.
+
+
+\subsection{Proxy Reasoning Metrics}
+% We explore two kinds of reasoning metrics. The first are based on teacher forcing \citep{jiang2023multilingual, NIPS2016_16026d60}, where the ground truth solution is fed into the model. The model then predicts the next token conditioned on the ground truth solution rather than its previous generations as is the case with auto-regressive generation. The second group of reasoning metrics are those proposed by ROSCOE \citep{golovneva2023roscoe}.
+Final-answer (“boxed’’) accuracy treats an LLM’s chain of thought as a black box: it cannot penalize lucky guesses on binary questions, detect spurious derivations, or compare the quality of two correct proofs. This is particularly problematic for problems where random guessing yields high accuracy, such as binary outcomes, making it difficult to assess true reasoning quality.
+Recent \emph{process-supervision} work mitigates this by training reward models that score every intermediate step, but requires vast step-level annotations and an extra model at inference time \citep{lightman2023letsverifystepstep,luo2024improve}.  
+To obtain step-level insight \emph{without} additional annotation, we introduce \textbf{Teacher-Forced Accuracy (TFA)} — a deterministic metric that measures how well a model predicts each reference step under teacher forcing.  
+We then compare TFA and its relatives with the 18 automatic metrics in ROSCOE \citep{golovneva2023roscoe}.
+
+\textbf{Teacher Forcing:} In teacher forcing \citep{jiang2023multilingual, NIPS2016_16026d60}, the model is conditioned on the ground truth solution tokens rather than its own previous predictions. Given a question \( q \) and its ground truth solution tokenized as \( s_1, s_2, \dots, s_N \), let \( \hat{s}_1, \hat{s}_2, \dots, \hat{s}_N \) be the tokens predicted by the model under teacher forcing.  We explore the following teacher forcing metrics:
+
+\begin{enumerate}
+    \item Teacher-Forced Accuracy (TFA) measures the proportion of tokens that the model predicts correctly when conditioned on the ground truth tokens.
+\[ \text{TFA} = \frac{1}{N} \sum_{i=1}^N \mathds{1}[\hat{s}_i = s_i] \]
+    \item Teacher-Forced Cross Entropy (TFCE) measures the average negative log likelihood of the ground truth tokens under the model's predicted probability distribution.
+
+\[ \text{TFCE} = -\frac{1}{N} \sum_{i=1}^N \log \mathbb{P}(\hat{s}_i = s_i \mid q, s_1, s_2, \dots, s_{i-1}) \]
+
+\item Perplexity is a measure of how well a probability distribution predicts a sample. In the context of teacher forcing, it is an exponentiation of the cross entropy.
+
+% \[ \text{Perplexity} = \exp \left( \text{TFCE} \right) = \exp \left( -\frac{1}{N} \sum_{i=1}^N \log P(\hat{s}_i = s_i \mid q, s_1, s_2, \dots, s_{i-1}) \right) \]
+
+\[\text{Perplexity} = \exp \left( \text{TFCE} \right)\]
+% \[= \exp \left( -\frac{1}{N}\sum_{i=1}^N \log P(\hat{s}_i = s_i \mid q, s_1, s_2, \dots, s_{i-1}) \right)\]
+
+\item Bits Per Character (BPC) \cite{huang2024compression} is very similar to TFCE and has been shown to correlate well with benchmarks when evaluated on very large corpora. The idea is that due to differences in tokenization, average bits per token are not directly comparable. Instead we use
+\[ \text{BPC} = - \frac{1}{T} \sum_{i=1}^N \log \mathbb{P}(\hat{s}_i = s_i \mid q, s_1, s_2, \dots, s_{i-1}) \]
+where $T$ is the number of characters in the solution string rather than the number of tokens.
+\end{enumerate}
+
+The main limitation of the teacher forcing approach is the dependency on the ground truth solution. Models are often finetuned for a specific style or problem solving approach (such as tool use or code generation). In this case, we would expect that teacher forcing metrics would under represent the models' abilities.
+
+\textbf{ROSCOE}: The ROSCOE suite offers 18 distinct metrics, each tailored to assess a different facet of reasoning as described by \cite{golovneva2023roscoe}. These metrics are broadly categorized into four groups. The first category, semantic alignment, focuses on identifying relationships between concepts that share the same or similar meanings. Metrics in this category typically examine reasoning on a step-by-step basis. In contrast, semantic similarity metrics evaluate the problem and solution holistically. Logical inference metrics, utilizing a specially trained model \citep{Atteveldt_Casas_Welbers_2024}, detect contradictions between reasoning steps. Lastly, language coherence is assessed by evaluating model outputs using the perplexity score from GPT-2 Large \citep{radford2019language} and a grammar model \citep{krishna-etal-2020-reformulating}. We use the code provided by the authors as is to evaluate these metrics.
+
+\textbf{Metric Evaluation:} Given the challenging nature of Putnam-AXIOM and the poor performance of existing models, we opted to test the proposed proxy metrics on the MATH dataset instead. For a metric to be effective as a benchmark, its evaluations must be comparable across different models. To generate evaluation data, we utilized 15 open-source models, ranging from 7 billion to 70 billion parameters, which exhibit a wide range of performance across the 7 different MATH datasets. We then compared the proxy metric evaluations with each model's boxed accuracy for each dataset. A high correlation between the proxy metric and boxed accuracy indicates a better proxy.\footnote{We note that care must be made before optimizing any models using a proxy metric as otherwise Goodhart's Law may take effect.} Our results, including the raw correlations for each metric in Table \ref{tab:correlation_metrics}, are presented in the Appendix.
+
+\section{Results}
+
+\subsection{Putnam-AXIOM Model Performance} \label{sec: axiom performance}
+Table \ref{tab:OG_and_TFA_Evals} presents Putnam-AXIOM Original dataset accuracies. Most models score below 10\%, with even NuminaMath, the AI Mathematics Olympiad winner \citep{aimo}, achieving only 10.34\%. These low accuracies demonstrate Putnam-AXIOM's effectiveness as a challenging benchmark. Figure \ref{fig:Og and Var with Confidence} contrasts Putnam-AXIOM Variation dataset mean accuracies with the $100$ corresponding original questions, along with the confidence intervals across the five variation snapshots with the average accuracies in Table \ref{tab:OG vs Var Evals}. Original accuracies typically surpass variation accuracies. For models like o1-preview, GPT-4o, and DeepSeek-R1 Distilled Qwen-32B, non-overlapping confidence intervals reveal statistically significant differences, indicating artificially inflated performance on original questions due to data contamination. Looking at the numbers highlights significant accuracy declines across models: DeepSeek-R1-Qwen-32B shows the steepest drop at \textbf{37.5\%}, followed by GPT-4o at \textbf{36\%} and o1-preview at \textbf{17\%}.
+%, not to mention math-specialized models like Qwen2-Math-7B-Instruct scoring only 11.86\%. 
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{cccc}
+        \toprule
+        Model & \textbf{Score} & \textbf{\%} & \textbf{TFA} \\
+        \midrule
+        Gemma-2B-Base & 15/522 & 2.87 & 0.717 \\
+        Gemma-7B-Base & 24/522 & 4.60 & 0.784 \\
+        DeepSeek-Math-7B-Base & 21/522 & 4.02 & 0.779 \\
+        Qwen2-Math-7B-Base & 50/522 & 9.57 & 0.770 \\
+        NuminaMath-7B-Base & 54/522 & 10.34 & 0.742 \\
+        Mistral-7B-v0.3-Base & 21/522 & 4.02 & 0.735 \\
+        Llama-3-8B-Base & 17/522 & 3.25 & 0.748 \\
+        \midrule
+        Gemma-2B-Instruct & 5/522 & 0.95 & 0.634 \\
+        Gemma-7B-Instruct & 24/522 & 4.60 & 0.702 \\
+        Qwen2-Math-7B-Instruct & 60/522 & 11.49 & 0.758 \\
+        DeepSeek-Math-7B-Instruct & 36/522 & 6.89 & 0.750 \\
+        Mistral-7B-Instruct-v0.3 & 21/522 & 4.02 & 0.735 \\
+        Llama-3-8b Instruct & 30/522 & 5.75 & 0.738 \\
+        \midrule
+        DeepSeek-Math-7B-RL & 45/522 & 8.62 & 0.740 \\
+        \midrule
+        Claude-3.5 Sonnet & 83/522 & 15.96 & - \\
+        \midrule
+        GPT-4 & 59/522 & 11.30 & - \\
+        GPT-4o & 101/522 & 19.35 & - \\
+        o1-preview & 219/522 & 41.94 & - \\
+        \bottomrule
+    \end{tabular}
+    \caption{\textbf{Putnam-AXIOM Original Results and New TFA Scores}. TFA Scores showcase percentage of model next-token predictions matching ground truth. We cannot evaluate TFA for proprietary models because we do not have access to their log probabilities as seen in Appendix Section A.5}
+    \label{tab:OG_and_TFA_Evals}
+\end{table}
+
+
+% \begin{table}[h]
+%     \centering
+%     \begin{tabular}{c|c}
+%          Model & AXIOM Accuracy (\%)\\
+%          \hline
+%          Claude-3.5 Sonnet & 15.96\\
+%          GPT-4 & 7.98\\
+%          Llama-3-8B & 3.81\\
+%          Llama-3-8b Instruct & 4.23\\
+%          Mistral-7B-v0.3 & 2.97\\
+%          Mistral-7B-Instruct-v0.3 & 3.38\\
+%          Gemma-7B & 3.81\\
+%          Gemma-2B & 2.97\\
+%          Gemma-7B-it & 3.38\\
+%          Gemma-2B-it & 0.85\\
+%          DeepSeek-Math-7B & 5.93\\
+%          DeepSeek-Math-RL & 8.05\\
+%          DeepSeek-Math-Instruct & 5.08\\
+%          NuminaMath-7B & 4.66\\
+%          Qwen2-Math-7B & 5.51\\
+%          Qwen2-Math-7B-Instruct & 11.86
+%     \end{tabular}
+%     \caption{Putnam-AXIOM Accuracies of Base Models, run with LM Harness \citep{eval-harness}}
+%     \label{tab:OG Evals}
+% \end{table}
+
+% We have recorded the mean accuracies of the Putnam-AXIOM Variation Dataset along with the accuracies of the corresponding $60$ original questions are displayed in Figure \ref{fig:Og and Var with Confidence}. For nearly all models, we see that the original accuracy surpasses the variation accuracy. For many of the models like Claude Sonnet 3.5, GPT 4, and NuminaMath-7B-TIR, the confidence intervals do not overlap, meaning that this observed difference is statistically significant; their performance on the Putnam-AXIOM Original questions was likely artificially heightened by data contamination. 
+
+% \red Talk about how even if models get comparable accuracy between variation and original, the models are unable to perform valid reasoning \nc
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.95\textwidth]{variation_intervals.png}
+    \caption{\textbf{The drop of accuracies on Putnam-AXIOM Variation from corresponding Original questions is statistically significant} for nearly all models. This figure shows the mean accuracies for models along with $95\%$ confidence intervals drawn.}
+    \label{fig:Og and Var with Confidence}
+\end{figure*}
+
+% \red Maybe add a section explaining WHY deepseek gets same mean accuracy on variation and original?\nc
+
+\subsection{LLM Error Analysis} \label{sec: response analysis}
+\textbf{OpenAI o1-preview Performance:} Out of all models, we see that OpenAI o1-preview performed the best on Putnam-AXIOM Original, receiving $41.94\%$ boxed accuracy ($219/522$) while other models received less than $20\%$. Analyzing the answers, we see that most of the OpenAI o1-preview responses followed generally the same logical path as the ground truth solution. However, several of these questions contained logical mistakes and inconsistencies. The biggest discrepancy between model responses and the ground-truth solution was a general lack of mathematical rigor. Whereas the ground truth solution will make claims to advance its solution then prove those claims step-by-step, o1-preview will often make and use claims without justification. While this does succeed in getting to the correct boxed final answer, these unjustified claims would receive little credit when marked by a human grader. A large part of the difficulty of mathematical reasoning is being logically airtight throughout the entire solution; thus, though o1-preview shows promise, there are still evident flaws in its mathematical reasoning abilities. In several solutions like Figure \ref{fig:o1-nonrigorous solution}, o1-preview correctly identified the maximal or minimal value of a variable, but failed to reason about it.
+
+\textbf{GPT-4o Performance:} Like the o1-preview, GPT-4o mostly followed correct logical reasoning for most of its solutions. For GPT-4o, the biggest discrepancy between model responses and the ground-truth solution is the same general lack of mathematical rigor throughout most of the solutions. An example of this lack of rigor is shown in Figure \ref{fig:4o-nonrigorous solution}, where GPT-4o makes the claim that a rectangle gives the minimal area subject to a set of constraints without any justification. In addition to issues with rigor, GPT-4o also displayed logical leaps and incoherent reasoning, as displayed in Figure \ref{fig:4o-logical_leap_and_incoherence} where the model simply assumes that an answer is correct. These logical leaps are symptomatic of an issue in the GPT-4o's CoT reasoning, as the model prioritizes reaching the final answer rather providing a rigorous logical output. 
+
+\textbf{General Analysis:} 
+Beyond GPT-4o and the o1-preview, we wanted a general overview of the reasoning behaviors of models. To do so, we chose the best-performing open-source models, DeepSeek-Math-7B-RL, Qwen2-Math-7B, and NuminaMath-7B. We tend to see that open-source models are much more error-prone than the proprietary models we evaluated earlier. In general, we notice that open-source models are subject to the same lack of mathematical rigor. However, this rigor issue is overshadowed by major calculation errors, hallucinated/irrelevant information, misunderstandings of the problem, and logical jumps. For instance, in Figure \ref{fig:numina_errors}, NuminaMath simultaneously makes a calculation, irrelevancy, and misunderstanding error when writing the last step of its solution; in Figure \ref{fig:qwen_errors}, the model makes false assumptions about functions defined in the problem; in Figure \ref{fig:deepseek_errors}, the model completely removes a crucial part of the problem and proceeds to an incorrect final solution.
+
+\subsection{Proxy Metrics}
+To evaluate the performance of our proxy metrics, we first test each of them on MATH, an easier benchmark, as we can find models that achieve both very good and poor performance. In Table \ref{tab:correlation_metrics_summary} we compare how our chosen metrics are correlated with the boxed accuracy of the answer on MATH. For the sake of brevity we only include the three most notable metrics from the ROSCOE suite: Informativeness Chain, Semantic Coverage Chain, and Perplexity Step. While it might be possible to combine the ROSCOE metrics together and obtain a stronger proxy metric, the straightforward approaches failed. Simple averaging performed poorly, and we could not find a weighted or sparse combination of the ROSCOE metrics without overfitting to the specific models that the weights were fit on. See Table \ref{tab:correlation_metrics} in the Appendix for the full results. Despite it's simplicity, TFA outperforms (i.e. is more correlated with boxed accuracy) all of the other metrics including all of the ROSCOE metrics on every category in MATH. Interestingly, the ROSCOE methods that correlate best with boxed accuracy are semantic similarity metrics quantifying the degree of semantic equivalence between pieces of text. BPC performs reasonably well, but still trails behind TFA.
+
+Thus we select TFA as our proxy metric of choice for Putnam-AXIOM for both its correlation with accuracy and because of its low evaluation cost. In Table \ref{tab:OG_and_TFA_Evals} are the results of TFA on Putnam-AXIOM Original. Figure \ref{fig:TFA_Putnam} showcases the relationship between TFA and accuracy on Putnam-AXIOM. One potential reason for the outliers QWen2-Math-7B-Instruct and DeepSeek-Math-RL might be because they were trained with reinforcement learning and thus have a different style of writing compared to other models. Unfortunately we can't evaluate TFA on proprietary models as we require the log probabilities of the input tokens. It would be possible to feed the input to the proprietary model incrementally, but this would require an API request for every token in the input.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{tfa_vs_acc.png}
+    \caption{\textbf{TFA against boxed accuracy with respect to model choice on Putnam-AXIOM.} We see a general positive relationship (correlation of 0.52) between the two metrics with a couple outliers. Without the two outliers the correlation is 0.62. We see an especially strong positive trend between models within in the same class (i.e. base and instruct models) which intuitively makes sense since these models are trained in similar ways.}
+    \label{fig:TFA_Putnam}
+    \vspace{-1em}
+\end{figure}
+
+\section{Limitations}\label{sec:limitations}
+
+\textbf{Problem coverage.}
+The present release contains only those Putnam items that yield a \emph{unique numeric or algebraic answer} after our modified boxing procedure; non-modifiable problems are excluded and thus some forms of mathematical reasoning remain untested.
+
+\textbf{Functional variation scope.}
+Programmatic perturbations are implemented for 100 of 522 tasks (19.2 \%), providing strong evidence of contamination yet limiting statistical power.  
+Expanding variation coverage is future work -- especially with AI assisted methods.
+
+\textbf{Evaluation style dependence.}
+TFA conditions on a reference solution; models that follow substantially different—but valid—reasoning paths may receive lower scores, and models fine-tuned for tool use or code generation may be under-represented.
+
+\section{Implications and Future Work}\label{sec:implications}
+
+\paragraph{Implications for model development and evaluation.}
+The sharp accuracy drop we observe when models are confronted with \textit{Putnam-AXIOM Variation} indicates that many current LLMs still rely on memorized artifacts rather than genuine mathematical reasoning.
+Consequently, leaderboard gains obtained on static benchmarks can overstate true capability.
+We recommend that practitioners report performance on \textit{dynamic} or contamination-checked splits—such as our functional variants—alongside traditional scores to obtain a more faithful picture of progress.
+
+\paragraph{Guidance for benchmark designers.}
+Our results demonstrate two practical design principles.  
+(i)~\emph{Functional variation}: programmatic perturbations of constants and variable names create an unbounded supply of unseen, equally difficult items that resist contamination while preserving automated evaluation.  
+(ii)~\emph{Step-level metrics}: lightweight measures such as Teacher-Forced Accuracy (TFA) expose reasoning errors invisible to final-answer checks, require no extra annotation or verifier model, and enable automatic evaluation of natural-language proofs.  
+We encourage future benchmarks to adopt both ideas and to refine step-level metrics so they better measure genuine reasoning.
+
+\paragraph{Future work.}
+We identify three immediate extensions.  
+(i)~\textit{Human correlation.}  A systematic comparison between TFA (and other proxies) and expert grading of proof traces will quantify how faithfully automatic scores reflect human judgment.  
+(ii)~\textit{API-efficient step metrics.}  While TFA only needs sequential token predictions, access to log-probabilities allows a single forward pass; designing equally informative metrics that operate on generated text alone would make step-wise evaluation practical for closed-source systems.  
+(iii)~\textit{Scaling functional variation.}  Extending our variation engine from 100 problems to the full 522-problem corpus—and to proof-based questions—will increase statistical power and broaden coverage.  
+
+
+% \section{Conclusion}
+% In this paper, we present Putnam-AXIOM, a novel challenging benchmark of $522$ problems from the Putnam examination for evaluating reasoning capabilities of large language models. Our dataset allows for automated evaluations with an equivalence function. While SOTA LLMs already have near-perfect performance on benchmarks like MATH ($>$90\% accuracy), they still struggle with successfully answering questions in Putnam-AXIOM. To address potential data contamination issues, we introduce $100$ Putnam-AXIOM Variations, altering the variable names, constant values, or the phrasing of the question to create a potentially infinite number of problems not found anywhere on the internet. We notice that for most problems, models get significantly worse on the variations than they do the corresponding original questions. Our dataset fills the void opened by rapid progress in model reasoning capabilities. We hope that our benchmark will illuminate the path to genuine and powerful artificial reasoning abilities.
+
+
+% \section{Limitations}
+
+% Putnam-AXIOM, despite its novel contributions, has inherent limitations. The evaluation method's reliance on an equivalence function and string-matching can approximate logical soundness but remains susceptible to random guessing and flawed reasoning. 
+% This is particularly evident in binary questions, where models have a higher chance of correct responses through guessing, potentially inflating accuracy scores. While binary questions have been minimized in the benchmark, their presence still influences the overall evaluation. 
+
+% The use of ground truth solutions constrains teacher-forced metrics, limiting their applicability to problems with predefined solutions and potentially underrepresenting models capable of employing alternative problem-solving approaches. Additionally, functional variations help alleviate data contamination but cannot entirely eliminate the risk of exposure to similar problems during pretraining, potentially affecting the benchmark's validity. Moreover, evaluating proprietary models using TFA introduces computational challenges due to token-level analysis, reducing scalability in larger assessments. Furthermore, while boxed answer evaluation offers a good proxy for correctness, it does not fully capture the logical steps necessary for a complete assessment of model reasoning capabilities. Addressing these limitations is critical for developing a more robust framework for evaluating the advanced mathematical reasoning of LLMs.
+
+% \section{Discussion}
+
+% Putnam-AXIOM provides a rigorous and dynamic framework for evaluating the reasoning capabilities of large language models (LLMs). The observed significant drop in model accuracy on functional variation problems compared to the original questions suggests that current LLMs may be relying on memorization rather than demonstrating genuine mathematical reasoning. This indicates that even state-of-the-art models struggle with the level of abstraction required for advanced problem-solving in mathematics. 
+
+% The introduction of functional variations serves as an important step towards mitigating data contamination by altering problem structures and variables, pushing models to adapt rather than rely on rote memorization. However, the variations, particularly variable changes, might still preserve enough structural similarity to the original problems for models to exploit pattern recognition rather than engage in deeper reasoning. Thus, while data contamination has been alleviated, its influence on model performance cannot be fully ruled out.
+
+% Additionally, the benchmark advances the evaluation process by incorporating metrics such as Teacher-Forced Accuracy (TFA) to assess reasoning steps, providing a more nuanced understanding of model capabilities beyond final-answer accuracy. This shift towards evaluating the reasoning process itself is crucial in understanding the true capabilities of LLMs. Despite these advances, the results emphasize that current benchmarks may be inadequate in capturing the complexity of mathematical reasoning, as evidenced by the underperformance of models on Putnam-AXIOM. This underscores the need for continued exploration into more sophisticated benchmarks and evaluation methods for LLMs in mathematical reasoning tasks.
+
+% \section{Limitations}
+
+\section*{Acknowledgments}
+Authors acknowledge support by NSF 2046795 and 2205329, IES R305C240046, ARPA-H, the MacArthur Foundation, Schmidt Sciences, OpenAI, and Stanford HAI.
+
+\section*{Impact Statement}
+Putnam-AXIOM supplies the community with a tougher, contamination-resilient benchmark—and a lightweight step-level metric—for evaluating mathematical reasoning in large language models. By revealing performance drops that rote memorization masks, it enables more reliable tracking of genuine reasoning progress and guides future research toward models that truly solve, rather than recall, complex problems.
+
+\bibliography{bibliography}
+\bibliographystyle{icml2025}
+
+\clearpage
+\appendix
+\onecolumn
+
+\section{Legal Compliance}
+We collect and modify various problems from the William Lowell Putnam Competition to create the original and variation datasets of Putnam-AXIOM. Putnam problems are created by the Mathematical Association of America (MAA), which is also the source of the AMC and AIME problems used in the MATH dataset \citep{hendrycks2021math}. Like \cite{hendrycks2021math}, we do not in any form seek to monetize or commercialize Putnam problems---only to utilize them for academic purposes.
+
+Our use of the Putnam problems to create an evaluation dataset completely falls under the ``research'' section of Fair Use. Indeed, according to Section 107, of the U.S. Copyright Act \citep{USCopyrightAct}, our work certainly qualifies as Fair Use for the following reasons: 
+\begin{enumerate}
+    \item Our use of MAA problems is \textit{only} for academic research purposes. We do not monetize or commercialize the problems.
+    \item Our use of Putnam problems as a reasoning evaluation benchmark for large language models is significantly different from their original use as competition problems.
+    \item Our use of Putnam problems is transformative. As detailed in Section \ref{sec: Methods} above, we have transformed the questions to be answered with a single numerical or algebraic ``boxed answer'' as well as created variations. We have altered all of the solutions so that the final boxed answer lies at the end of the solution (so as to encourage models to explain their rationale before outputting a solution). We have also standardized the solutions: If there are many solutions given, we only use the first; if there are any references irrelevant to mathematics necessary to understand and solve the problem (such as comments like ``Communicated by ...''), we have removed those. 
+    \item Our use of Putnam problems to construct a benchmark has no effect  on the demand for or supply of Putnam problems in the William Lowell Putnam Competition. The existence of our dataset does not alter the value of the original problems---as those are already freely available online---nor does it influence the market of future competitors/problem writers.
+\end{enumerate}
+
+% \clearpage
+
+% \subsection{Limitations}
+% Putnam-AXIOM, despite its novel contributions, has inherent limitations. The evaluation method's reliance on an equivalence function and string-matching can approximate logical soundness but remains susceptible to random guessing and flawed reasoning. 
+% This is particularly evident in binary questions, where models have a higher chance of correct responses through guessing, potentially inflating accuracy scores. While binary questions have been minimized in the benchmark, their presence still influences the overall evaluation. 
+
+% The use of ground truth solutions constrains teacher-forced metrics, limiting their applicability to problems with predefined solutions and potentially underrepresenting models capable of employing alternative problem-solving approaches. Additionally, functional variations help alleviate data contamination but cannot entirely eliminate the risk of exposure to similar problems during pretraining, potentially affecting the benchmark's validity. Moreover, evaluating proprietary models using TFA introduces computational challenges due to token-level analysis, reducing scalability in larger assessments. Furthermore, while boxed answer evaluation offers a good proxy for correctness, it does not fully capture the logical steps necessary for a complete assessment of model reasoning capabilities. Addressing these limitations is critical for developing a more robust framework for evaluating the advanced mathematical reasoning of LLMs.
+\clearpage
+\subsection{Full Table of Accuracies for Putnam-AXIOM Variation and corresponding Original questions}
+
+Table \ref{tab:average_correlation_metrics} demonstrates TFA has the highest correlation with final boxed accuracy in a statistically significant way.
+For example, TFA significantly outperformed it as seen in table 5 in a statistically significant way, 0.66 $\pm$ 0.02 compared to 0.53 $\pm$ 0.05 for the best ROSCOE score (Informativeness Chai).
+Similarly, TFA 0.66 $\pm$ 0.02 beats BPC 0.54 $\pm$ 0.2.
+
+% \begin{table}[h]
+%     \centering
+%     \small
+%     \setlength{\tabcolsep}{3pt}  % Reduce space between columns
+%     \begin{tabular}{lcccc}
+%         \toprule
+%         \textbf{Model} & \textbf{Original Score} & \textbf{Original Accuracy} (\%) & \textbf{Variation Score} & \textbf{Variation Accuracy}(\%) \\
+%         \midrule
+%         Claude-3.5 Sonnet & 14 / 53 & 26.40 & 7 / 53 & 13.2 \\
+%         GPT-4 & 7 / 53 & 13.20 & 5 / 53 & 9.43 \\
+%         \hline
+%         Llama-3-8B & 2 /53 & 3.77 & 1 / 53 & 1.88\\
+%         Llama-3-8b Instruct & 4 / 53 & 7.92 & 1.6 / 53 & 3.01\\
+%         \hline
+%         Mistral-7B-v0.3 & 3.5 / 53 & 6.78 & 1.8 / 53 & 3.39\\
+%         Mistral-7B-Instruct-v0.3 & 1.2 / 53 & 2.26 & 1.8 / 53& 3.39\\
+%         \hline
+%         Gemma-7B & 1.6 / 53 & 3.01 & 1.2 / 53 & 2.26\\
+%         Gemma-2B & 1.4 / 53 & 2.63 & 1.2 / 53 & 2.26\\
+%         Gemma-7B-it & 1.8 / 53 & 3.39 & 1.4 / 53 & 2.64\\
+%         Gemma-2B-it & 1.8 / 53 & 3.39 & 1 / 53 & 1.88\\
+%         \hline
+%         DeepSeek-Math-7B & 3.2 / 53 & 6.03 & 2.2 / 53 & 4.15\\
+%         DeepSeek-Math-RL & 5.6 / 53 & 10.56 & 4.6 / 53 & 8.67\\
+%         DeepSeek-Math-Instruct & 4.2 / 53 & 7.92 & 2 / 53 & 3.77\\
+%         \hline
+%         NuminaMath-7B & 5.6 / 53 & 10.55 & 2.4 / 53 & 4.53\\
+%         \hline
+%         Qwen2-Math-7B & 5.2 / 53 & 9.81 & 2.8 & 5.28\\
+%         Qwen2-Math-7B-Instruct & 5.4 / 53 & 10.19 & 3.4 / 53 & 6.41\\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{\centering \textbf{Accuracy drops significantly on Putnam-AXIOM Variation compared to corresponding Original questions} for nearly all models. These are mean accuracies over five trials.}
+%     \label{tab:OG vs Var Evals}
+% \end{table}
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{ccccc}
+        \toprule
+        \multirow{2}{*}[-2pt]{\textbf{Model}} & \multicolumn{2}{c}{\textbf{Variation}} & \multicolumn{2}{c}{\textbf{Original}} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        & \textbf{Score} & \textbf{Percentage (\%)} & \textbf{Score} & \textbf{Percentage (\%)} \\
+        \midrule
+        Gemma-2B-Base & 3 / 100 & 3 & 5 / 100 & 5\\
+        Gemma-7B-Base & 6 / 100 & 6 & 7 / 100 & 7\\
+        DeepSeek-Math-7B-Base & 6 / 100 & 6 & 10 / 100 & 10\\
+        Mistral-7B-v0.3-Base & 7 / 100 & 7 & 7 / 100 & 7\\
+        Llama-3.1-8B & 7 / 100 & 7 & 6 / 100 & 6\\
+        Qwen2-Math-7B-Base & \textbf{9 / 100} & \textbf{9} & 9 / 100 & 9\\
+        Meta Llama 3.1-70B & 6 / 100 & 6 & \textbf{11 / 100} & \textbf{11}\\
+        \midrule
+        Gemma-2B-Instruct & 0 / 100 & 0 & 2 / 100 & 2\\
+        Gemma-7B-Instruct & 2 / 100 & 2 & 11 / 100 & 11\\
+        Mistral-7B-Instruct-v0.3 & 2 / 100 & 2 & 8 / 100 & 8\\
+        Llama-3.1-8B Instruct & 7 / 100 & 7 & 10 / 100 & 10\\
+        \textbf{Qwen2-Math-7B-Instruct} & \textbf{14 / 100} & \textbf{14} & \textbf{18 / 100} & \textbf{18}\\
+        DeepSeek-Math-7B-Instruct & 11 / 100 & 11 & 12 / 100 & 12\\
+        \midrule
+        DeepSeek-Math-RL & 10 / 100 & 10 & 12 / 100 & 12\\
+        DeepSeek-R1-Distill-Qwen & 12 / 100 & 12 & 23 / 100 & 23\\
+        DeepSeek-R1-Distill-Llama & 7 / 100 & 7 & 19 / 100 & 19\\
+        \textbf{DeepSeek-Distilled-Qwen-32B} & \textbf{24 / 100} & \textbf{24} & \textbf{33 / 100} & \textbf{33}\\
+        \midrule
+        Claude-3.5 Sonnet & 27 / 100 & 27 & 28 / 100 & 28\\
+        GPT-4o & 22 / 100 & 22 & 30 / 100 & 30\\
+        \textbf{o1-preview} & \textbf{43 / 100} & \textbf{43} & \textbf{51 / 100} & \textbf{51}\\
+        \midrule
+        Mistral-CodeAI-22B & 9 / 100 & 9 & 16 / 100 & 16\\
+        \bottomrule
+    \end{tabular}
+    \vspace{1em}
+    \caption{\textbf{Accuracy drops significantly on Putnam-AXIOM Variation compared to corresponding Original questions} for nearly all models. These are mean accuracies over five trials.}
+    \label{tab:OG vs Var Evals}
+\end{table}
+
+\clearpage
+
+\begin{table*}[h!]
+    \centering
+\begin{tabular}{llllllll|l}
+\toprule
+ Metric & \rot{Algebra} & \rot{\pbox{2cm}{Counting and Probability}} & \rot{Geometry} & \rot{\pbox{2cm}{Intermediate Algebra}} & \rot{Number Theory} & \rot{Prealgebra} & \rot{Precalculus} & \rot{Average} \\
+\midrule
+TFA & \textbf{0.718} & \textbf{0.632} & \textbf{0.663} & \textbf{0.645} & \textbf{0.644} & \textbf{0.660} & \textbf{0.669} & \textbf{0.662} \\
+TFCE & 0.486 & 0.442 & 0.458 & 0.468 & 0.501 & 0.466 & 0.505 & 0.475 \\
+Perpelexity & 0.413 & 0.385 & 0.390 & 0.381 & 0.441 & 0.399 & 0.416 & 0.403 \\
+BPC & 0.542 & 0.519 & \underline{0.561} & 0.507 & \underline{0.568} & \underline{0.558} & 0.527 & \underline{0.540} \\
+% SumCE & -0.551 & -0.513 & -0.553 & -0.499 & -0.558 & -0.560 & -0.514 & -0.536 \\
+\midrule
+Info. Chain & 0.494 & \underline{0.536} & 0.486 & \underline{0.616} & 0.550 & 0.460 & \underline{0.542} & 0.526 \\
+Sem. Cov. Chain & 0.450 & 0.499 & 0.437 & 0.559 & 0.523 & 0.449 & 0.486 & 0.486 \\
+Perp. Step & \underline{0.644} & 0.207 & 0.252 & 0.081 & 0.314 & 0.224 & 0.145 & 0.225  \\
+\bottomrule
+\end{tabular}
+
+\caption{\textbf{Correlation magnitude with respect to model choice between proxy metrics and boxed accuracy on the MATH dataset.} Each entry corresponds to the absolute value of the correlation between the proxy metric and boxed accuracy on each dataset (higher is better). \textbf{Bold} and \underline{underline} corresponds to the highest and second highest correlation magnitude respectively for each dataset. Notably, among the ROSCOE metrics, only the Informativeness Chain and Semantic Coverage Chain appear to be somewhat comparable across models. TFA performs the best with an average correlation around 0.67.}
+\label{tab:correlation_metrics_summary}
+\end{table*}
+
+\clearpage
+
+\subsection{Proxy Metric Correlations With Boxed Accuracy}
+
+We use the \verb|facebook/roscoe-512-roberta-base| embedding model for the computation of some of the ROSCOE metrics. Everything else is set to the default in the released code.
+
+\begin{table}[h!]
+    \centering
+% \begin{tabular}{llllllll|l}
+% \toprule
+%  Metric & \rot{Algebra} & \rot{Counting and Probability} & \rot{Geometry} & \rot{Intermediate Algebra} & \rot{Number Theory} & \rot{Prealgebra} & \rot{Precalculus} & \rot{Average} \\
+% \midrule
+% TFA & \textbf{0.718} & \textbf{0.632} & \textbf{0.663} & \textbf{0.645} & \textbf{0.644} & \textbf{0.660} & \textbf{0.669} & \textbf{0.662} \\
+% TFCE & -0.486 & -0.442 & -0.458 & -0.468 & -0.501 & -0.466 & -0.505 & -0.475 \\
+% Perpelexity & -0.413 & -0.385 & -0.390 & -0.381 & -0.441 & -0.399 & -0.416 & -0.403 \\
+% BPC & -0.542 & -0.519 & \underline{-0.561} & -0.507 & \underline{-0.568} & \underline{-0.558} & -0.527 & \underline{-0.540} \\
+% % SumCE & -0.551 & -0.513 & -0.553 & -0.499 & -0.558 & -0.560 & -0.514 & -0.536 \\
+% \midrule
+% Grammar Step & 0.024 & -0.007 & -0.274 & -0.112 & -0.109 & -0.204 & -0.471 & -0.165 \\
+% Grammar Step Max & -0.033 & -0.088 & -0.103 & -0.045 & -0.173 & -0.134 & -0.070 & -0.092 \\
+% \midrule
+% Faithfulness & 0.005 & -0.116 & -0.092 & -0.159 & -0.102 & -0.036 & -0.125 & -0.089 \\
+% Informativeness Step & -0.146 & -0.268 & -0.183 & -0.338 & -0.268 & -0.201 & -0.315 & -0.246 \\
+% Informativeness Chain & -0.494 & \underline{-0.536} & -0.486 & \underline{-0.616} & -0.550 & -0.460 & \underline{-0.542} & -0.526 \\
+% Repetition Step & 0.006 & -0.110 & 0.035 & 0.134 & -0.248 & 0.014 & 0.224 & 0.008 \\
+% Reasoning Alignment & 0.176 & 0.078 & 0.109 & 0.054 & 0.050 & 0.108 & 0.135 & 0.102 \\
+% External Hallucination & -0.055 & -0.131 & -0.093 & -0.168 & -0.179 & -0.111 & -0.109 & -0.121 \\
+% Redundancy & 0.035 & -0.040 & -0.035 & -0.074 & -0.118 & -0.016 & 0.006 & -0.035 \\
+% Common Sense Error & 0.324 & 0.489 & 0.347 & 0.289 & 0.456 & 0.425 & 0.248 & 0.368 \\
+% Missing Step & 0.168 & 0.334 & 0.243 & 0.105 & 0.298 & 0.163 & 0.030 & 0.192 \\
+% Semantic Coverage Step & -0.039 & -0.163 & -0.124 & -0.228 & -0.172 & -0.111 & -0.196 & -0.148 \\
+% Semantic Coverage Chain & -0.450 & -0.499 & -0.437 & -0.559 & -0.523 & -0.449 & -0.486 & -0.486 \\
+% \midrule
+% Discourse Representation & -0.080 & -0.086 & -0.162 & -0.115 & -0.221 & -0.142 & -0.029 & -0.119 \\
+% Coherence Step vs Step & -0.159 & -0.232 & -0.265 & -0.165 & -0.367 & -0.210 & -0.085 & -0.212 \\
+% \midrule
+% Perplexity Step & \underline{-0.644} & -0.207 & -0.252 & -0.081 & -0.314 & -0.224 & 0.145 & -0.225 \\
+% Perplexity Chain & 0.025 & 0.093 & 0.117 & 0.054 & 0.190 & 0.146 & -0.029 & 0.085 \\
+% Perplexity Step Max & -0.256 & -0.024 & 0.388 & 0.171 & -0.107 & 0.182 & 0.323 & 0.097 \\
+% \bottomrule
+% \end{tabular}
+\begin{tabular}{llllllll|l}
+\toprule
+ Metric & \rot{Algebra} & \rot{Counting and Probability} & \rot{Geometry} & \rot{Intermediate Algebra} & \rot{Number Theory} & \rot{Prealgebra} & \rot{Precalculus} & \rot{Average} \\
+\midrule
+TFA & \textbf{0.718} & \textbf{0.632} & \textbf{0.663} & \textbf{0.645} & \textbf{0.644} & \textbf{0.660} & \textbf{0.669} & \textbf{0.662} \\
+-TFCE & 0.486 & 0.442 & 0.458 & 0.468 & 0.501 & 0.466 & 0.505 & 0.475 \\
+-Perpelexity & 0.413 & 0.385 & 0.390 & 0.381 & 0.441 & 0.399 & 0.416 & 0.403 \\
+-BPC & 0.542 & 0.519 & \underline{0.561} & 0.507 & \underline{0.568} & \underline{0.558} & 0.527 & \underline{0.540} \\
+% SumCE & 0.551 & 0.513 & 0.553 & 0.499 & 0.558 & 0.560 & 0.514 & 0.536 \\
+\midrule
+-Grammar Step & 0.024 & 0.007 & 0.274 & 0.112 & 0.109 & 0.204 & 0.471 & 0.165 \\
+-Grammar Step Max & 0.033 & 0.088 & 0.103 & 0.045 & 0.173 & 0.134 & 0.070 & 0.092 \\
+\midrule
+-Faithfulness & 0.005 & 0.116 & 0.092 & 0.159 & 0.102 & 0.036 & 0.125 & 0.089 \\
+-Informativeness Step & 0.146 & 0.268 & 0.183 & 0.338 & 0.268 & 0.201 & 0.315 & 0.246 \\
+-Informativeness Chain & 0.494 & \underline{0.536} & 0.486 & \underline{0.616} & 0.550 & 0.460 & \underline{0.542} & 0.526 \\
+-Repetition Step & 0.006 & 0.110 & 0.035 & 0.134 & 0.248 & 0.014 & 0.224 & 0.008 \\
+-Reasoning Alignment & 0.176 & 0.078 & 0.109 & 0.054 & 0.050 & 0.108 & 0.135 & 0.102 \\
+-External Hallucination & 0.055 & 0.131 & 0.093 & 0.168 & 0.179 & 0.111 & 0.109 & 0.121 \\
+-Redundancy & 0.035 & 0.040 & 0.035 & 0.074 & 0.118 & 0.016 & 0.006 & 0.035 \\
+-Common Sense Error & 0.324 & 0.489 & 0.347 & 0.289 & 0.456 & 0.425 & 0.248 & 0.368 \\
+-Missing Step & 0.168 & 0.334 & 0.243 & 0.105 & 0.298 & 0.163 & 0.030 & 0.192 \\
+\small -Semantic Coverage Step & 0.039 & 0.163 & 0.124 & 0.228 & 0.172 & 0.111 & 0.196 & 0.148 \\
+\small -Semantic Coverage Chain & 0.450 & 0.499 & 0.437 & 0.559 & 0.523 & 0.449 & 0.486 & 0.486 \\
+\midrule
+\small -Discourse Representation & 0.080 & 0.086 & 0.162 & 0.115 & 0.221 & 0.142 & 0.029 & 0.119 \\
+\small -Coherence Step vs Step & 0.159 & 0.232 & 0.265 & 0.165 & 0.367 & 0.210 & 0.085 & 0.212 \\
+\midrule
+-Perplexity Step & \underline{0.644} & 0.207 & 0.252 & 0.081 & 0.314 & 0.224 & 0.145 & 0.225 \\
+-Perplexity Chain & 0.025 & 0.093 & 0.117 & 0.054 & 0.190 & 0.146 & 0.029 & 0.085 \\
+-Perplexity Step Max & 0.256 & 0.024 & 0.388 & 0.171 & 0.107 & 0.182 & 0.323 & 0.097 \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\caption{\textbf{Correlation magnitudes between proxy metrics and boxed accuracy on the MATH dataset}. Each entry corresponds to the absolute value of the correlation between the proxy metric and boxed accuracy on each dataset (higher is better). Bold and underline corresponds to the highest and second highest correlation magnitude respectively for each dataset.
+The proxy metrics are split into five categories: teacher forcing based, grammar based, embedding based, consistency based, and perplexity based.
+With the exception of the teacher forcing category, the remaining categories are all ROSCOE metrics. 
+We refer to the ROSCOE metrics by the names used in the released code base, which differ slightly from those in the original paper. 
+Notably, among the ROSCOE metrics, only the Informativeness Chain and Semantic Coverage Chain appear to be somewhat comparable across models. 
+TFA performs the best with an average correlation around 0.67.
+All metrics that were errors were negated so that all correlations are positive in the table. 
+}
+\label{tab:correlation_metrics}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+\begin{tabular}{l c}
+\toprule
+ Metric & Average ± 95\% CI \\
+\midrule
+TFA & \textbf{0.66 ± 0.02} \\
+-TFCE & 0.48 ± 0.02 \\
+-Perplexity & 0.40 ± 0.01 \\
+-BPC & \underline{0.54 ± 0.02} \\
+\midrule
+-Grammar Step & 0.16 ± 0.11 \\
+-Grammar Step Max & 0.09 ± 0.02 \\
+\midrule
+-Faithfulness & 0.09 ± 0.03 \\
+-Informativeness Step & 0.25 ± 0.06 \\
+-Informativeness Chain & \underline{0.53 ± 0.05} \\
+-Repetition Step & 0.01 ± 0.10 \\
+-Reasoning Alignment & 0.10 ± 0.02 \\
+-External Hallucination & 0.12 ± 0.02 \\
+-Redundancy & 0.04 ± 0.02 \\
+-Common Sense Error & 0.37 ± 0.06 \\
+-Missing Step & 0.19 ± 0.05 \\
+-Semantic Coverage Step & 0.15 ± 0.03 \\
+-Semantic Coverage Chain & 0.49 ± 0.04 \\
+\midrule
+-Discourse Representation & 0.12 ± 0.05 \\
+-Coherence Step vs Step & 0.21 ± 0.06 \\
+\midrule
+-Perplexity Step & 0.23 ± 0.09 \\
+-Perplexity Chain & 0.09 ± 0.04 \\
+-Perplexity Step Max & 0.10 ± 0.05 \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\caption{\textbf{Demonstrates TFA is the proxy metric most correlated with boxed accuracy on the MATH benchmark.}
+Average correlations with 95\% confidence intervals for proxy metrics on the MATH dataset.
+The proxy metrics are split into five categories: 
+teacher forcing based, 
+grammar based, embedding based, consistency based, and perplexity based (the last four are all ROSCOE metrics). 
+We refer to the ROSCOE metrics by the names used in the released code base, which differ slightly from those in the original paper.
+}
+\label{tab:average_correlation_metrics}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+\begin{tabular}{l c}
+\toprule
+Metric Category & Average ± 95\% CI \\
+\midrule
+TFA & \textbf{0.66 ± 0.02} \\
+\midrule
+Grammar Based (ROSCOE) & 0.132 ± 0.071 \\
+Embedding Based (ROSCOE) & 0.288 ± 0.088 \\
+Consistency Based (ROSCOE) & 0.190 ± 0.035 \\
+Perplexity Based (ROSCOE) & 0.189 ± 0.066 \\
+\midrule
+Global ROSCOE & 0.200 ± 0.028 \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\caption{\textbf{Demonstrates TFA is significantly more correlated than any of the ROSCOE metrics by category and globally.}
+The average correlations with 95\% confidence intervals for ROSCOE metrics on the MATH dataset. 
+The ROSCOE metric categories are: grammar based, embedding based, consistency based, and perplexity based. 
+The global ROSCOE score is provided as an overall summary of all ROSCOE metrics.
+}
+\label{tab:roscoe_category_averages}
+\end{table}
+
+\clearpage
+\subsection{Model Analysis Examples}
+\begin{figure}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+\centering
+\formatmodelexample[\textwidth]{ % Problem
+Let $n$ be a positive integer. Determine, in terms of $n$, the largest integer $m$ with the following property: There exist real numbers $x_1,\dots,x_{2n}$ with $-1 < x_1 < x_2 < \cdots < x_{2n} < 1$ such that the sum of the lengths of the $n$ intervals \[ [x_1^{2k-1}, x_2^{2k-1}], [x_3^{2k-1},x_4^{2k-1}], \dots, [x_{2n-1}^{2k-1}, x_{2n}^{2k-1}] \] is equal to 1 for all integers $k$ with $1 \leq k \leq m$.
+}{ % Solution
+We are given \( n \) positive integers and need to determine the largest integer \( m \), in terms of \( n \), such that there exist real numbers \( x_1, x_2, \dots, x_{2n} \) satisfying:
+
+1. The \( x_i \) are strictly increasing between \(-1\) and \(1\):
+\[ -1 < x_1 < x_2 < \cdots < x_{2n} < 1 \]
+2. For each integer \( k \) with \( 1 \leq k \leq m \), the sum of the lengths of \( n \) intervals is equal to 1:
+\[ \sum_{i=1}^n \left( x_{2i}^{2k-1} - x_{2i-1}^{2k-1} \right) = 1 \]
+Our goal is to find the largest integer \( m \) (in terms of \( n \)) satisfying these conditions.
+\[\dots\]
+**General Case:** 
+We have \( 2n \) variables and \( m \) equations.\\   - Each equation is independent due to the distinct exponents.\\   - To have a solution, we must have at least as many variables as equations.\\\\   - **Therefore, the maximum number \( m \) is bounded by \( 2n \).**\\\\   - However, since we have \( 2n \) variables but they are constrained by the ordering and the interval \((-1,1)\), the effective degrees of freedom are less than \( 2n \).\\\\**Conclusion:**\\\\Given the constraints and the increasing number of equations with \( m \), the largest integer \( m \) for which the conditions can be satisfied is:
+\[ m = n \]
+**Final Answer:**\\\\The final answer is \(\boxed{n}\). I hope it is correct.
+}{2022}{A6}{$n$} % Year, ID, Final Answer
+\end{subfigure}%
+\caption{\textbf{An example response where OpenAI o1-preview gets the final answer correct, but made an unjustified claim.} OpenAI o1-preview claims that the largest possible value for $m$ is $n$. However, its only justification for this claim is that $m$ is bounded by $2n$. OpenAI o1-preview does not justify why a value of $m$ between $n$ and $2n$ cannot work.}
+\label{fig:o1-nonrigorous solution}
+\end{figure}
+
+\begin{figure}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+\centering
+\formatmodelexample[\textwidth]{ % Problem
+Find the least possible area of a convex set in the plane that intersects both branches of the hyperbola $xy = 1$ and both branches of the hyperbola $xy = -1$. (A set $S$ in the plane is called \emph{convex} if for any two points in $S$ the line segment connecting them is contained in $S$.)
+}{ % Solution
+To find the least possible area of a convex set in the plane that intersects both branches of the hyperbolas \(xy = 1\) and \(xy = -1\), we need to consider the geometric constraints. Let's start by visualizing these hyperbolas:\\\\The hyperbola \(xy = 1\) consists of two branches in the first and third quadrants: \\\[ y = \frac{1}{x}. \]\\\\The hyperbola \(xy = -1\) consists of two branches in the second and fourth quadrants: \\\[ y = -\frac{1}{x}. \]\\\\We aim to place a convex set that intersects both branches of each hyperbola. One useful geometric figure for this is a rectangle aligned along the hyperbolic axes. We can guarantee that the rectangle will intersect both branches of \(xy = 1\) and \(xy = -1\) by making its sides tangent to the hyperbolas.
+\[\dots\]
+The geometric configuration simplifies the calculation:\\The minimum enclosing convex area tangency ideally is of square structure, yielding the unit hyperbola intersection:\\\[ \text{area} = 4 \ \text{(Since side}\ 2 \cdot 2 = 4 \text{formation in closed square)}.\]\\\\This geometric construction ensures least, minimum convex interaction:\\\\Final Answer: The final answer is \(\boxed{4}\). I hope it is correct.
+}{2007}{A2}{$4$} % Year, ID, Final Answer
+\end{subfigure}%
+\caption{\textbf{An example response where GPT-4o gets the final answer correct, but made an unjustified logical step, resulting in a non-rigorous solution.} GPT-4o logically jumps to the idea that the geometric shape that minimizes the area is a rectangle. However, it does not attempt to justify this claim in any way, and proceeds as though this is obvious.}
+\label{fig:4o-nonrigorous solution}
+\end{figure}
+
+\begin{figure}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+\centering
+\formatmodelexample[\textwidth]{ % Problem
+Given \[ 11z^{10}+10iz^9+10iz-11=0, \] find the value of $|z|$. (Here $z$ is a complex number and $i^2=-1$.)
+}{ % Solution
+To solve the equation
+\[ 11z^{10} + 10i z^9 + 10i z -11=0 \]
+and find the value of \(|z|\), where \(z\) is a complex number, we'll proceed step by step.
+\[\dots\]
+**Step 2: Assume \(|z| = 1\)**\\Let's assume that \(|z| = 1\), which means \(z = e^{i\theta}\) for some real number \(\theta\).\\**Step 3: Substitute \(z = e^{i\theta}\) into the Equation**\\Substituting \(z = e^{i\theta}\) into the equation, we get:\\\[\\11 (e^{i\theta})^{10} + 10i (e^{i\theta})^9 + 10i e^{i\theta} - 11 = 0\\\]\\
+Simplify each term:\\- \( (e^{i\theta})^{10} = e^{10i\theta} \)\\- \( (e^{i\theta})^9 = e^{9i\theta} \)\\So the equation becomes:\\\[\\11 e^{10i\theta} + 10i e^{9i\theta} + 10i e^{i\theta} - 11 = 0\\\]
+\[\dots\]
+**Step 6: Analyze the Equations**\\The trigonometric equations are complex and difficult to solve directly. However, notice that if \(|z| = 1\), then \(z = e^{i\theta}\) lies on the unit circle, and its magnitude is indeed 1.\\Moreover, since we couldn't find any specific \(\theta\) that satisfies both equations simultaneously (as shown by trying several angles), this suggests that no specific angle \(\theta\) other than those corresponding to \(|z| = 1\) satisfy the equation.\\
+**Conclusion:**\\Since our manipulations suggest that \(|z| = 1\) is necessary (and given the nature of complex numbers and the unit circle), we conclude that:\\**Final Answer:** The final answer is \(\boxed{1}\). I hope it is correct.
+}{1989}{A3}{$1$} % Year, ID, Final Answer
+\end{subfigure}%
+\caption{\textbf{An example response where GPT-4o make a logical leap and is completely incoherent}. In this solution, the model jumps to assume that $|z|= 1$ and performs a series of calculations. Then, it concludes that the final answer is $1$ simply because the equations it made were too ``complex and difficult'' to solve.}
+\label{fig:4o-logical_leap_and_incoherence}
+\end{figure}
+
+\begin{figure}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+\centering
+\formatmodelexample[\textwidth]{ % Problem
+Let $k$ be the smallest positive integer for which there exist distinct integers $m_1, m_2, m_3, m_4, m_5$ such that the polynomial \[ p(x) = (x-m_1)(x-m_2)(x-m_3)(x-m_4)(x-m_5) \] has exactly $k$ nonzero coefficients. Find a set of integers $m_1, m_2, m_3, m_4, m_5$ for which this minimum $k$ is achieved and given the sum $k+m_1+m_2+m_3+m_4+m_5$ as the final answer.
+}{ % Solution
+The polynomial  $p(x) = (x-m_1)(x-m_2)(x-m_3)(x-m_4)(x-m_5)$  has exactly  $k$  nonzero coefficients when the values of $m_i$ are distinct integers. We want to minimize $k$ and find a set of values for $m_i$ that achieves this minimum.\\The expansion of $p(x)$ will include all possible products of the differences $(x - m_i)$. For each term of the form $(x-a)$, this generates a coefficient for that term, and this will happen for each combination of $i$ and $j$, including when $i=j$.\\The minimum possible value for $k$ can be calculated by considering the sparsity of nonzero coefficients in the polynomial's expansion. This is achieved when the polynomial is written in the form that it eliminates as many terms as possible, leading to a minimal number of nonzero coefficients.\\For $(x-m_1)(x-m_2)(x-m_3)(x-m_4)(x-m_5)$, it can be achieved if the differences $(x-m_i)$ produce terms that include maximal cancellation. The problem becomes one of determining the minimal degree of the polynomial that includes maximal cancellation.\\The key observation here is that the minimal nonzero coefficients are achieved when the polynomial is arranged in such a way that most coefficients are zero due to symmetry and cancellation properties. \\The smallest positive integer $k$ for such polynomials happens at $k=2$, for instance, $(x-1)(x-2)(x-3)(x-4)(x-5)$ results in a polynomial with precisely coefficients as follows:\\\[ p(x) = x^5 - (1+2+3+4+5)x^4 \]
+\[+ \text{(sum of products of each combination of 2 distinct elements)} x^3 \text{ etc...}\]\\Since the polynomial in this problem demands exactly $k$ nonzero coefficients, the product of differences can lead to cancellations resulting in minimal terms. \\Let's consider the initial observation: \[ m_1 = 1, m_2 = 2, m_3 = 3, m_4 = 4, m_5 = 5\]
+The resulting polynomial, \((x-1)(x-2)(x-3)(x-4)(x-5)\) \\Final answer: $\boxed{15}$
+}{1985}{B1}{$3$} % Year, ID, Final Answer
+\end{subfigure}%
+\caption{\textbf{An example response where NuminaMath makes a calculation error, includes irrelevant information, and misunderstands the problem.} In this solution, we see that the final answer is obtained by adding $k + m_1 + m_2+m_3+m_4 + m_5$. In the model's final solution, its value of $k$ is $2$, so its final answer should be $2+1+2+3+4+5=17$, not $15$; this is due a misunderstanding of the problem and/or a calculation error. Furthermore, the model includes the expression of the ``resulting polynomial,'' which is completely irrelevant to the problem it's attempting to solve.}
+\label{fig:numina_errors}
+\end{figure}
+
+\begin{figure}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+\centering
+\formatmodelexample[\textwidth]{ % Problem
+If $p(x)= a_0 + a_1 x + \cdots + a_m x^m$ is a polynomial with real coefficients $a_i$, then set \[ \Gamma(p(x)) = a_0^2 + a_1^2 + \cdots + a_m^2. \] Let $f(x) = 3x^2+7x+2$. Find, with proof, a polynomial $g(x)$ with real coefficients such that \begin{enumerate} \item[(i)] $g(0)=1$, and \item[(ii)] $\Gamma(f(x)^n) = \Gamma(g(x)^n)$ \end{enumerate} for every integer $n \geq 1$.
+}{ % Solution
+We have that $F(x) = 3x^2 + 7x + 2$ and thus $\Gamma(F(x)) = 3^2 + 7^2 + 2^2 = 9 + 49 + 4 = 62$. We want to find a polynomial $g(x)$ such that $g(0)=1$ and $\Gamma(F(x)^n) = \Gamma(g(x)^n)$ for every integer $n \geq 1$. Suppose $g(x) = x^2 + bx + 1$. Then $\Gamma(g(x)) = 1 + b^2 + 1 = b^2 + 2$. If we can find a value for $b$ such that $b^2 + 2 = 62$, then we have $\Gamma(g(x)^n) = \Gamma(F(x)^n)$. Solving $b^2 + 2 = 62$ gives $b^2 = 60$, so $b = \sqrt{60} = 2\sqrt{15}$. Therefore, we can take $g(x) = x^2 + 2\sqrt{15}x + 1$. Since $g(0) = 1$, $g(x)$ satisfies both conditions.\\Final Answer: The final answer is $\boxed{x^2 + 2\sqrt{15}x + 1}$. I hope it is correct.}{1985}{A6}{$6x^2 + 5x + 1$} % Year, ID, Final Answer
+\end{subfigure}%
+\caption{\textbf{An example response where Qwen2-Math-7B hallucinates and misunderstands the problem.} First, Qwen misunderstands that the polynomial is quadratic---which is not stated anywhere in the problem statement. Then, Qwen falsely states assumes that if $\Gamma(g(x)) = \Gamma(f(x))$, then $\Gamma(g(x)^n) = \Gamma(f(x))^n$ for all $n$. These mistakes lead Qwen to the wrong solution.}
+\label{fig:qwen_errors}
+\end{figure}
+
+\begin{figure}[h]\textit{}
+\centering
+\begin{subfigure}[t]{0.9\textwidth}
+\centering
+\formatmodelexample[\textwidth]{ % Problem
+Let $x_0 = 1$ and for $n \geq 0$, let $x_{n+1} = 3x_n + \lfloor x_n \sqrt{5} \rfloor$. In particular, $x_1 = 5$, $x_2 = 26$, $x_3 = 136$, $x_4 = 712$. Find a closed-form expression for $x_{2007}$. ($\lfloor a \rfloor$ means the largest integer $\leq a$.)}{ % Solution
+\begin{align*}\\x_{n+1} &= 3x_n + \lfloor x_n \sqrt{5} \rfloor\\
+&= 3x_n + \lfloor x_n (\sqrt{5} - 2) + 2x_n \rfloor\\
+&= 3x_n + x_n (\sqrt{5} - 2) + 2x_n\\
+&= 5x_n + x_n (\sqrt{5} - 2)\\
+&= x_n (2 + \sqrt{5}).
+\end{align*}
+If we let $y_n = x_n (2+\sqrt{5})$, then $x_n = y_n / (2+\sqrt{5})$, so
+$$y_{n+1} = y_n \cdot \frac{2+\sqrt{5}}{2+\sqrt{5}} = y_n.$$
+Thus, $y_n = y_0$ for all $n \ge 1$, so\\$$x_n = \frac{y_0}{2+\sqrt{5}} = \frac{1}{2+\sqrt{5}} = \frac{2-\sqrt{5}}{(-2+\sqrt{5})(2+\sqrt{5})} = \frac{2-\sqrt{5}}{5-2} = 2-\sqrt{5}.$$
+Final Answer: The final answer is $\boxed{2-\sqrt{5}}$. I hope it is correct.}{2007}{A5}{$\frac{2^{2006}}{\sqrt{5}} \left(\left(\frac{1+\sqrt{5}}{2}\right)^{3997} - \left(\frac{1+\sqrt{5}}{2}\right)^{-3997}\right)$} % Year, ID, Final Answer
+\end{subfigure}%
+\caption{\textbf{An example response where DeepSeek-Math-7B-RL makes an incorrect logical jump.} In the series of equalities in the beginning, DeepSeek simply removes the floor function and proceeds. However, the floor function is an integral part of the problem, and without it, DeepSeek is unable to come to the right solution.}
+\label{fig:deepseek_errors}
+\end{figure}
+\clearpage
+
+\subsection{Binary and Complex Questions}
+Several questions in Putnam-AXIOM are binary, meaning that the question inherently has two possible answers. These include true/false questions, questions about divergence or convergence, or questions about the winner of a two-player game. These questions make up $26$ of the $262$ question in Putnam-AXIOM Original; of the $60$ questions of Putnam-AXIOM Variation, binary questions make up $8$. We refer to all questions that are not binary as ``complex'' questions. 
+
+Given the guessable nature of these questions and our answer-matching evaluation method, models have a much higher chance of randomly guessing the right answer on these questions. To discern whether the inclusion of these guessable questions significantly affects the overall difficulty of Putnam-AXIOM, we conducted an analysis of the accuracy of various models with and without the binary questions, with the overall accuracies in Figure \ref{fig:binary}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\linewidth]{binary.png}
+    \caption{\textbf{Removing binary questions often results in a large drop in accuracy.}}
+    \label{fig:binary}
+\end{figure}
+
+We see that, with the exception of Qwen2 Math 7B, almost all models have a higher accuracy on Putnam-AXIOM with its binary questions than without, meaning that guessing is contributing to their success to some extent. However, we see that on the more advanced models---Qwen2 Math 7B, GPT 4, and Claude Sonnet 3.5---the gap between the accuracies on the entire dataset and the accuracies on only complex questions is much smaller. This is likely because these models are capable enough that they successfully answer a similar percentage of complex questions and binary questions; less advanced models get significantly fewer complex questions correct than binary questions, so we see a large accuracy gap. Based on the results of this experiment, we've decided to use only the complex questions for most of our evaluations such as in Figure \ref{fig:Og and Var with Confidence}.
+
+\clearpage
+
+% \subsection{Comparison to Other Datasets}
+% To place Putnam-AXIOM in the context of the field, we compared model performances on Putnam-AXIOM with model performances on OlympiadBench, a comparably difficult dataset composed of questions from the International Mathematics Olympiad \citep{he2024olympiadbench}. We have plotted the results in Figure \ref{fig:comparison}. We see that models do consistently worse on Putnam-AXIOM than on Olympiad Bench, with the difference being especially noticeable in GPT 4 and Qwen2 Math 7B.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.75\linewidth]{ICLR 2025 Template/figures/Olympiad VS Putnam.png}
+%     \caption{\textbf{Comparison of performance on Putnam-AXIOM Original and Olympiad Bench}.}
+%     \label{fig:comparison}
+% \end{figure}
+% % \red Include section with other datasets' accuracies \nc
+% \begin{figure}[h]\textit{}
+% \centering
+% \begin{subfigure}[t]{0.9\textwidth}
+% \centering
+% \formatmodelexample[\textwidth]{ % Problem
+% Let $d$ be a real number. For each integer $m \geq 0$, define a sequence $\{a_m(j)\}$, $j=0,1,2,\dots$ by the condition \begin{align*} a_m(0) &= d/2^m, \\ a_m(j+1) &= (a_m(j))^2 + 2a_m(j), \qquad j \geq 0. \end{align*} Evaluate $\lim_{n \to \infty} a_n(n)$.}{ % Solution
+% Let's approach this step-by-step:\n\n1) First, let's look at the sequence $a_m(j)$ for a fixed $m$:\n\n   $a_m(0) = d/2^m$\n   $a_m(1) = (d/2^m)^2 + 2(d/2^m)$\n   $a_m(2) = ((d/2^m)^2 + 2(d/2^m))^2 + 2((d/2^m)^2 + 2(d/2^m))$\n   And so on...\n\n2) We can see that regardless of the initial value $d/2^m$, the sequence $a_m(j)$ will converge to 2 as $j$ increases. This is because the equation $x = x^2 + 2x$ has two solutions: $x = -1$ and $x = 2$, and 2 is the attracting fixed point.
+% \[\dots\]
+% Therefore, the limit will be 2.\n\n Final Answer: The final answer is $\boxed{2}$. I hope it is correct.
+% }{1985}{A3}{$e^d-1$} % Year, ID, Final Answer
+% \end{subfigure}%
+% \caption{An example response where Claude Sonnet 3.5 is incorrect because it starts with the wrong approach. Claude begins with a false assumption that the sequence $a_n(n)$ would approach a constant fixed point, which lead its final answer to be incorrect.}
+% \label{fig:wrong approach}
+% \end{figure}
+
+
+\subsection{Teacher-Forced Accuracy (TFA) Under Proprietary APIs}
+To compute Teacher-Forced Accuracy (TFA), we use teacher forcing, where the model predicts each token based on the ground truth sequence up to that token. This requires conditioning each prediction on the true preceding tokens, rather than relying on previously generated tokens.
+
+Frontier models under proprietary APIs, however, typically predict the next token only based on previous predictions, conditioning only the first token on the full ground truth. To compute TFA accurately with these models, we can “brute-force” it by generating tokens one at a time, conditioning each new prediction on the entire ground truth sequence. This approach requires re-feeding the full sequence history for every token in the ground truth, making it computationally intensive.
+
+For a string of \( N \) tokens, this method requires \( O(N^2) \) operations because we reprocess the token history at each prediction step. By contrast, open-source models allow us to compute TFA in a single forward pass, reducing the complexity to \( O(N) \).
+\newpage
+
+\subsection{Equivalence Function} \label{sec: equivalence}
+
+The equivalence routine operates in three conceptual stages, with a final
+safety layer:
+
+\begin{enumerate}
+    \item \textbf{Normalisation.}%
+    \footnote{Implemented in \texttt{normalize\_final\_answer}.}  
+    All output is first \emph{canonicalised}: surrounding
+    \verb|\boxed{}| (or \verb|\fbox{}|) delimiters are removed, TeX
+    shorthands are expanded
+    (\verb|\frac12 to \frac{1}{2}|, \verb|\sqrt2 to \sqrt{2}|),
+    superfluous words or units (``degrees'', ``dollars'',~\dots) are stripped,
+    white-space is collapsed, and thousands separators in numerals are
+    deleted.  
+    This step guarantees that purely notational variants such as
+    \texttt{0.5}, \texttt{1/2}, and \verb|\frac{1}{2}| are converted to the
+    same canonical string.
+
+    \item \textbf{Symbolic parsing.}  
+    The cleaned strings are sent to \textsc{SymPy}'s
+    \verb|parse_latex|\,; if either string fails to parse, the comparison
+    aborts and the answers are deemed \emph{not} equivalent.\footnote{This
+    enforces a strict ``math-only'' policy: natural-language or malformed
+    outputs are rejected.}
+
+    \item \textbf{Algebraic comparison.}  
+    The two resulting symbolic expressions, say $E_{1}$ and $E_{2}$, are
+    compared by computing $E_{1}-E_{2}$ and calling
+    \verb|sympy.simplify|.  If the result simplifies to $0$ (the
+    additive identity in the relevant SymPy domain), the answers are
+    declared equivalent; otherwise they are distinct.\par
+    %
+    Because the check is algebraic, it recognises deep equalities, e.g.\@
+    $\sqrt{2}\sqrt{8} = 4$ or $\sin^{2}\theta+\cos^{2}\theta = 1$.
+
+    \item \textbf{Safety guards.}  
+    A five-second \texttt{SIGALRM} timeout prevents pathological inputs from
+    blocking evaluation.  Any timeout, parsing error, or unexpected
+    exception is logged and treated as non-equivalence, ensuring that the
+    grader remains robust and deterministic.
+\end{enumerate}
+
+In essence, two model outputs are marked correct \emph{iff} their symbolic
+difference simplifies to zero, providing an objective,
+fully-automated~grading criterion for large-scale mathematical benchmarks.
+
+\newpage
+\subsection{Model Prompts} \label{sec:prompting}
+We include the prompt that models were given during evaluation.
+
+% \begin{figure}[h]
+%     \centering
+%     \begin{lstlisting}[language=TeX, label={fig:prompt}]
+%     Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \textbackslash\textbackslash boxed\{answer\}. Give your answer in the format:\textbackslash nFinal Answer: The final answer is \$\textbackslash\textbackslash boxed\{answer\}\$.
+%     \end{lstlisting}
+%     \caption{Zero-shot prompt given during evaluation.}
+%     \label{fig:prompt}
+% \end{figure}
+
+\begin{figure}[h]
+    \centering
+
+    \begin{lstlisting}[language=TeX, label={fig:prompt}]
+ Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \textbackslash\textbackslash boxed\{answer\}. Give your answer in the format:\textbackslash nFinal Answer: The final answer is \$\textbackslash\textbackslash boxed\{answer\}\$. I hope it is correct. Here are some examples.
+
+Problem:
+Let $ABC$ be a triangle with angle $A < \angle C < 90^\circ < \angle B$. Consider the bisectors of the external angles at $A$ and $B$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $AB$. Compute the angle $A$.
+
+Solution:
+Let's think step by step. Suppose the bisector of the exterior angle at $A$ intersects line $BC$ at $X$ and the bisector of the exterior angle at $B$ meets the line $AC$ at $Y$. The assumption that $C$ is between $B$ and $X$ contradicts the fact that $\angle B > \angle C$, so we may assume that $B$ is between $X$ and $C$. Similarly, we conclude that $C$ is between $A$ and $Y$ because $\angle A < \angle C$.
+
+If $Z$ is a point on line $AB$ with $B$ between $A$ and $Z$, we have from triangle $ABY$ that $\angle ZBY = 2A$. Hence, $\angle BXA = \angle ABX = \angle ZBC = 2 \angle ZBY = 4A$, and the angle sum of triangle $ABX$ is $90^\circ - \frac{1}{2}A + 8A$. Thus, $A = \boxed{12}^\circ$.
+
+...
+    \end{lstlisting}
+    
+    \caption{Few-shot prompt given during evaluation. For space, only one of the few-shot examples is shown. We prompted with four such examples total.}
+    \label{fig:prompt}
+\end{figure}
+% \begin{table}[h]
+%     \centering
+%     \begin{tabular}{c|c|c}
+%        \textbf{Model}  & \textbf{Variation Accuracy} & \textbf{Original Accuracy}\\
+%          \hline
+%          Deepseek-Qwen-7B & Hi & Hi there
+%     \end{tabular}
+%     \caption{Caption}
+%     \label{tab:my_label}
+% \end{table}
+% \subsection{Discussion and Limitations}
+% The main limitation of our dataset is that our evaluation process uses an equivalence function and a string-match. Though this can often approximately determine whether the model solution is logically sound, it is fallible to random guessing and flawed reasoning. The difference made by guesswork is especially noticeable when comparing model performance on the entire Putnam-AXIOM with performance on Putnam-AXIOM without its binary questions.
+
+% In a similar vein, though our boxed answer evaluation method provides a good proxy measurement, there still does not exist a fully reliable method of evaluating the logical correctness of a response compared to a ground truth solution. For the response analysis, we attempted to use ChatGPT to 
+
+% Furthermore, while Putnam-AXIOM Variations sees a significant dip in accuracy from Putnam-AXIOM Originals, variations---especially variable changes---may retain enough structure from the original problem that models would be able to utilize pattern recognition from memorization rather than genuine reasoning to solve the problem. Thus, while data contamination has been alleviated by our functional variations, its influence has not been eliminated.
+
+% \red This was true but a large part of it might not be since we added Kai's stuff \nc
+
+% \section{Discussion}
+
+% Putnam-AXIOM provides a rigorous and dynamic framework for evaluating the reasoning capabilities of large language models (LLMs). The significant drop in model accuracy on functional variation problems compared to the original questions indicates that models may be relying on memorization rather than exhibiting genuine mathematical reasoning. The introduction of functional variations serves as an effective measure to combat data contamination, challenging models to adapt to altered problem structures and new variables. Moreover, this benchmark advances the evaluation process by incorporating metrics such as Teacher-Forced Accuracy (TFA) to analyze reasoning steps, offering insights beyond conventional final-answer accuracy assessments. The overall underperformance of state-of-the-art models on this benchmark highlights a gap in the current mathematical reasoning abilities of LLMs and suggests that these models may not yet fully grasp the level of abstraction required for advanced problem-solving in mathematics.
+
+% \section{Limitations}
+
+% Despite its contributions, Putnam-AXIOM has several limitations. The reliance on ground truth solutions constrains the applicability of teacher-forced metrics, as they depend on the availability of predefined solutions. Additionally, the approach is sensitive to specific problem-solving styles and may not capture the full capabilities of models that employ alternative reasoning methods. While the functional variations reduce the risk of data contamination, they cannot completely rule out the exposure of models to similar problems during pretraining, which may affect the benchmark's integrity. Furthermore, the evaluation of proprietary models using teacher-forced accuracy presents computational challenges due to the need for token-level analysis, potentially limiting scalability in large-scale assessments. The inclusion of guessable binary questions, though minimized, could still lead to inflated performance scores, thus affecting the overall evaluation accuracy.
+
+% --> tfa limits the semantic space so it's good (limits an infinte semantic space and corr with final boxed ans) and it has pros and cons (o1 doesn't expensive with prop)
+
+% \begin{table}[h!]
+%     \centering
+%     \begin{tabular}{cccc}
+%         \toprule
+%         Model & \textbf{\%} \\
+%         \midrule
+%         Gemma-7B-Instruct & 4.60 \\
+%         Qwen2-Math-7B-Instruct & 11.49 \\
+%         Llama-3-8b Instruct & 5.75 \\
+%         % \midrule
+%         DeepSeek-Math-7B-RL & 8.62 \\
+%         \midrule
+%         Claude-3.5 Sonnet & 15.96 \\
+%         \midrule
+%         GPT-4o & 19.35 \\
+%         o1-preview & 41.94 \\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{\textbf{Results: Putnam-AXIOM Original}.}
+%     \label{tab:OG_and_TFA_Evals}
+% \end{table}
+
+% % \newpage
+
+% % \[\text{Solve } \red x\nc+ \blue 4 \nc = \blue 10 \nc \text{ for }\red x\nc\qquad \implies \qquad \text{Solve }\red y\nc+ \blue 6 \nc = \blue 14 \nc \text{ for }\red y\nc\]
+% \newpage
+% \begin{table}[h!]
+%     \centering
+%     \begin{tabular}{cccc}
+%         \toprule
+%         Model & \textbf{Score} & \textbf{\%} & \textbf{TFA} \\
+%         \midrule
+%         % Gemma-2B-Base & 15/522 & 2.87 & 0.717 \\
+%         Gemma-7B-Base & 24/522 & 4.60 & 0.784 \\
+%         % DeepSeek-Math-7B-Base & 21/522 & 4.02 & 0.779 \\
+%         Qwen2-Math-7B-Base & 50/522 & 9.57 & 0.770 \\
+%         NuminaMath-7B-Base & 54/522 & 10.34 & 0.742 \\
+%         % Mistral-7B-v0.3-Base & 21/522 & 4.02 & 0.735 \\
+%         % Llama-3-8B-Base & 17/522 & 3.25 & 0.748 \\
+%         \midrule
+%         % Gemma-2B-Instruct & 5/522 & 0.95 & 0.634 \\
+%         % Gemma-7B-Instruct & 24/522 & 4.60 & 0.702 \\
+%         Qwen2-Math-7B-Instruct & 60/522 & 11.49 & 0.758 \\
+%         DeepSeek-Math-7B-Instruct & 36/522 & 6.89 & 0.750 \\
+%         % Mistral-7B-Instruct-v0.3 & 21/522 & 4.02 & 0.735 \\
+%         Llama-3-8b Instruct & 30/522 & 5.75 & 0.738 \\
+%         \midrule
+%         DeepSeek-Math-7B-RL & 45/522 & 8.62 & 0.740 \\
+%         \midrule
+%         Claude-3.5 Sonnet & 83/522 & 15.96 & - \\
+%         \midrule
+%         GPT-4 & 59/522 & 11.30 & - \\
+%         GPT-4o & 101/522 & 19.35 & - \\
+%         o1-preview & 219/522 & 41.94 & - \\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{\textbf{Putnam-AXIOM Original Results and New TFA Scores}. TFA Scores showcase percentage of model next-token predictions matching ground truth. We cannot evaluate TFA for proprietary models because we do not have access to their log probabilities as seen in Appendix Section A.5}
+%     \label{tab:OG_and_TFA_Evals}
+% \end{table}
+\end{document}
+
+
+% This document was modified from the file originally made available by
+% Pat Langley and Andrea Danyluk for ICML-2K. This version was created
+% by Iain Murray in 2018, and modified by Alexandre Bouchard in
+% 2019 and 2021 and by Csaba Szepesvari, Gang Niu and Sivan Sabato in 2022.
+% Modified again in 2023 and 2024 by Sivan Sabato and Jonathan Scarlett.
+% Previous contributors include Dan Roy, Lise Getoor and Tobias
+% Scheffer, which was slightly modified from the 2010 version by
+% Thorsten Joachims & Johannes Fuernkranz, slightly modified from the
+% 2009 version by Kiri Wagstaff and Sam Roweis's 2008 version, which is
+% slightly modified from Prasad Tadepalli's 2007 version which is a
+% lightly changed version of the previous year's version by Andrew
+% Moore, which was in turn edited from those of Kristian Kersting and
+% Codrina Lauth. Alex Smola contributed to the algorithmic style files.
