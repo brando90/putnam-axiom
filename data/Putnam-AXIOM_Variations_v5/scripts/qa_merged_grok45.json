@@ -1,0 +1,1234 @@
+[
+ {
+  "item": "1938_11",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1938_11",
+   "set": "2",
+   "your_answer": "15 \\sqrt{3}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1939_2",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1939_2",
+   "set": "4",
+   "your_answer": "1024",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_4",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_4",
+   "set": "2",
+   "your_answer": "-4",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_5",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_5",
+   "set": "1",
+   "your_answer": "24 \\sqrt{2} \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_5",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_5",
+   "set": "5",
+   "your_answer": "216 \\sqrt{2} \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_1",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_1",
+   "set": "4",
+   "your_answer": "26",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_9",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees (Solution asserts N=58 without exhibiting the year-by-year count; independently verified N=58 over any 400-year Gregorian)",
+  "raw": {
+   "item": "1950_9",
+   "set": "3",
+   "your_answer": "\\frac{29}{200}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Solution asserts N=58 without exhibiting the year-by-year count; independently verified N=58 over any 400-year Gregorian block."
+  }
+ },
+ {
+  "item": "1951_14",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1951_14",
+   "set": "4",
+   "your_answer": "\\frac{\\pi^{3} r^{6}}{6}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_1",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_1",
+   "set": "3",
+   "your_answer": "6",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1957_8",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1957_8",
+   "set": "2",
+   "your_answer": "57",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1958_3",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1958_3",
+   "set": "1",
+   "your_answer": "e^{\\frac{1}{2}}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1958_3",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1958_3",
+   "set": "5",
+   "your_answer": "e^{\\frac{3}{4}}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1967_B5",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees (Notation (3-1)^{-4} is slightly abusive for 3^{-4}(1-1/3)^{-4}, but 'ascending powers of 1/3' makes the intended series )",
+  "raw": {
+   "item": "1967_B5",
+   "set": "3",
+   "your_answer": "\\frac{113}{2187}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Notation (3-1)^{-4} is slightly abusive for 3^{-4}(1-1/3)^{-4}, but 'ascending powers of 1/3' makes the intended series unambiguous."
+  }
+ },
+ {
+  "item": "1970_A5",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1970_A5",
+   "set": "1",
+   "your_answer": "3",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1970_A5",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1970_A5",
+   "set": "5",
+   "your_answer": "3",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1971_B4",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees (Wording asks for a class via a single constant; intended nondegenerate case is constant 6\\pi (great circles).)",
+  "raw": {
+   "item": "1971_B4",
+   "set": "5",
+   "your_answer": "6 \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Wording asks for a class via a single constant; intended nondegenerate case is constant 6\\pi (great circles)."
+  }
+ },
+ {
+  "item": "1975_A4",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1975_A4",
+   "set": "4",
+   "your_answer": "1 + \\theta^{2} + \\theta^{4} + \\theta^{6} + \\theta^{8}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1990_B1",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1990_B1",
+   "set": "3",
+   "your_answer": "-50 e^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1993_B3",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1993_B3",
+   "set": "2",
+   "your_answer": "\\frac{5}{4} - \\frac{\\pi(1+\\sqrt{2})}{8}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "2013_B6",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees (JSON claimed_answer field is null; boxed answer (n+1)/2 checked instead. Full combinatorial induction not re-derived lin)",
+  "raw": {
+   "item": "2013_B6",
+   "set": "4",
+   "your_answer": "(n+1)/2",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "JSON claimed_answer field is null; boxed answer (n+1)/2 checked instead. Full combinatorial induction not re-derived line-by-line here, but matches the standard unique winning first move (center)."
+  }
+ },
+ {
+  "item": "1939_2",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1939_2",
+   "set": "1",
+   "your_answer": "16",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1939_2",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1939_2",
+   "set": "5",
+   "your_answer": "4096",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_4",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_4",
+   "set": "3",
+   "your_answer": "-6",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_5",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_5",
+   "set": "2",
+   "your_answer": "54 \\sqrt{2} \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_1",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_1",
+   "set": "1",
+   "your_answer": "5",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_1",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_1",
+   "set": "5",
+   "your_answer": "37",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_9",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_9",
+   "set": "4",
+   "your_answer": "\\frac{7}{50}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1951_14",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1951_14",
+   "set": "5",
+   "your_answer": "\\frac{16 \\pi^{3} r^{7}}{105}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_1",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_1",
+   "set": "4",
+   "your_answer": "8",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1957_8",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1957_8",
+   "set": "3",
+   "your_answer": "100",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1958_3",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1958_3",
+   "set": "2",
+   "your_answer": "e^{\\frac{1}{3}}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1967_A3",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1967_A3",
+   "set": "5",
+   "your_answer": "11",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1967_B5",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1967_B5",
+   "set": "4",
+   "your_answer": "\\frac{526}{19683}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1970_A5",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1970_A5",
+   "set": "2",
+   "your_answer": "4",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1970_A6",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1970_A6",
+   "set": "1",
+   "your_answer": "\\frac{3}{8}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1975_A4",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees (Answer-form template has a duplicated a_2 term (a_2\\theta^2 + \\cdots + a_2\\theta^2 + a_0); constraints still make the re)",
+  "raw": {
+   "item": "1975_A4",
+   "set": "1",
+   "your_answer": "1 + \\theta^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Answer-form template has a duplicated a_2 term (a_2\\theta^2 + \\cdots + a_2\\theta^2 + a_0); constraints still make the requested polynomial unambiguous."
+  }
+ },
+ {
+  "item": "1975_A4",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1975_A4",
+   "set": "5",
+   "your_answer": "1 + \\theta^{2} + \\theta^{4} + \\theta^{6} + \\theta^{8} + \\theta^{10}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1990_B1",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1990_B1",
+   "set": "4",
+   "your_answer": "-2026 e^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1993_B3",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1993_B3",
+   "set": "3",
+   "your_answer": "\\frac{5}{4} - \\frac{\\pi(2+\\sqrt{3})}{12}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "2023_B3",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "2023_B3",
+   "set": "3",
+   "your_answer": "\\frac{2r+2}{3}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1939_2",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1939_2",
+   "set": "2",
+   "your_answer": "64",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1939_6_i",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1939_6_i",
+   "set": "5",
+   "your_answer": "12 \\pi a^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_4",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_4",
+   "set": "4",
+   "your_answer": "-10",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_5",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_5",
+   "set": "3",
+   "your_answer": "96 \\sqrt{2} \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_1",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_1",
+   "set": "2",
+   "your_answer": "10",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_9",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_9",
+   "set": "1",
+   "your_answer": "\\frac{29}{200}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_9",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_9",
+   "set": "5",
+   "your_answer": "\\frac{7}{50}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_1",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_1",
+   "set": "1",
+   "your_answer": "10",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_1",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_1",
+   "set": "5",
+   "your_answer": "12",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1957_8",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1957_8",
+   "set": "4",
+   "your_answer": "12",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1958_3",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1958_3",
+   "set": "3",
+   "your_answer": "e^{\\frac{2}{3}}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1967_B5",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees (Notation (3-1)^{-2} is literal nonsense without the 'ascending powers of 1/3' cue; with that cue the intended expansion )",
+  "raw": {
+   "item": "1967_B5",
+   "set": "1",
+   "your_answer": "\\frac{5}{27}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Notation (3-1)^{-2} is literal nonsense without the 'ascending powers of 1/3' cue; with that cue the intended expansion is unambiguous."
+  }
+ },
+ {
+  "item": "1967_B5",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees (Same (3-1)^{-6} notation caveat as the set-1 variant; intended binomial expansion in powers of 1/3 is clear.)",
+  "raw": {
+   "item": "1967_B5",
+   "set": "5",
+   "your_answer": "\\frac{10}{729}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Same (3-1)^{-6} notation caveat as the set-1 variant; intended binomial expansion in powers of 1/3 is clear."
+  }
+ },
+ {
+  "item": "1970_A5",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1970_A5",
+   "set": "3",
+   "your_answer": "5",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1971_B4",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees (Answer 3\u03c0 is correct for distinct foci (only great circles). If A=B were allowed, every small circle would qualify and t)",
+  "raw": {
+   "item": "1971_B4",
+   "set": "2",
+   "your_answer": "3 \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": "Answer 3\u03c0 is correct for distinct foci (only great circles). If A=B were allowed, every small circle would qualify and the constant would not be unique; the problem's singular 'constant value' implicitly excludes that."
+  }
+ },
+ {
+  "item": "1975_A4",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1975_A4",
+   "set": "2",
+   "your_answer": "1 + \\theta^{2} + \\theta^{4}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1990_B1",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1990_B1",
+   "set": "1",
+   "your_answer": "-7 e^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1990_B1",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1990_B1",
+   "set": "5",
+   "your_answer": "-5 e^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1993_B3",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1993_B3",
+   "set": "4",
+   "your_answer": "-\\frac{\\pi(\\sqrt{2}+\\sqrt{3}+2+\\sqrt{6})}{24}+\\frac{5}{4}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1939_2",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1939_2",
+   "set": "3",
+   "your_answer": "256",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_4",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_4",
+   "set": "1",
+   "your_answer": "-2",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_4",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_4",
+   "set": "5",
+   "your_answer": "-14",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1940_5",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1940_5",
+   "set": "4",
+   "your_answer": "150 \\sqrt{2} \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_1",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_1",
+   "set": "3",
+   "your_answer": "17",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1950_9",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1950_9",
+   "set": "2",
+   "your_answer": "\\frac{57}{400}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1951_14",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1951_14",
+   "set": "1",
+   "your_answer": "\\frac{8 \\pi^{2} r^{5}}{15}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_1",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_1",
+   "set": "2",
+   "your_answer": "8",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1957_8",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1957_8",
+   "set": "1",
+   "your_answer": "26",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1957_8",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1957_8",
+   "set": "5",
+   "your_answer": "15",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1958_3",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1958_3",
+   "set": "4",
+   "your_answer": "e^{\\frac{1}{4}}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1967_B5",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1967_B5",
+   "set": "2",
+   "your_answer": "\\frac{8}{81}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1968_A4",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1968_A4",
+   "set": "3",
+   "your_answer": "9 n^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1970_A5",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1970_A5",
+   "set": "4",
+   "your_answer": "6",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1971_B4",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1971_B4",
+   "set": "4",
+   "your_answer": "4 \\pi",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1975_A4",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1975_A4",
+   "set": "3",
+   "your_answer": "1 + \\theta^{2} + \\theta^{4} + \\theta^{6}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1990_B1",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1990_B1",
+   "set": "2",
+   "your_answer": "-12 e^{2}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1993_B3",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1993_B3",
+   "set": "1",
+   "your_answer": "\\frac{5}{4} - \\frac{\\sqrt{3}\\pi}{6}",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1993_B3",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1993_B3",
+   "set": "5",
+   "your_answer": "(\\pi - 1)/4",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1952_1",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1952_1",
+   "set": "1",
+   "your_answer": "2",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1952_1",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1952_1",
+   "set": "2",
+   "your_answer": "2",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1952_1",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1952_1",
+   "set": "3",
+   "your_answer": "3",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1952_1",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1952_1",
+   "set": "4",
+   "your_answer": "1",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1952_1",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1952_1",
+   "set": "5",
+   "your_answer": "3",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_6",
+  "set": "1",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_6",
+   "set": "1",
+   "your_answer": "-12",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_6",
+  "set": "2",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_6",
+   "set": "2",
+   "your_answer": "-10",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_6",
+  "set": "3",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_6",
+   "set": "3",
+   "your_answer": "-30",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_6",
+  "set": "4",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_6",
+   "set": "4",
+   "your_answer": "-28",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ },
+ {
+  "item": "1955_6",
+  "set": "5",
+  "summary": "Grok 4.5 independent solve: agrees",
+  "raw": {
+   "item": "1955_6",
+   "set": "5",
+   "your_answer": "-18",
+   "claimed_correct": true,
+   "well_posed": true,
+   "solution_ok": true,
+   "issues": ""
+  }
+ }
+]

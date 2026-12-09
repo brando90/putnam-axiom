@@ -1,0 +1,17 @@
+base commit under test: 94653b2 (v5-release-05dec head) plus this change
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/pa-variation-audit/v5env/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/pa-variation-audit/putnam-axiom
+collecting ... collected 8 items
+
+tests/test_family_bootstrap.py::test_rewritten_is_24_families_with_15x5_2x3_7x1 PASSED [ 12%]
+tests/test_family_bootstrap.py::test_rewritten_plus_rest_is_83_families_388_rows PASSED [ 25%]
+tests/test_family_bootstrap.py::test_renamed_is_its_own_split_and_disjoint PASSED [ 37%]
+tests/test_family_bootstrap.py::test_family_draw_keeps_whole_families PASSED [ 50%]
+tests/test_family_bootstrap.py::test_vectorised_estimator_equals_explicit_row_expansion PASSED [ 62%]
+tests/test_family_bootstrap.py::test_draws_are_shared_across_arms_prompts_and_versions PASSED [ 75%]
+tests/test_family_bootstrap.py::test_real_v5_outcomes_cover_the_whole_family_structure PASSED [ 87%]
+tests/test_family_bootstrap.py::test_snapshot_subset_frame_is_the_scored_families_and_matches_brute_force PASSED [100%]
+
+============================== 8 passed in 0.79s ===============================
