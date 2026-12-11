@@ -1,0 +1,23 @@
+snap1 variation rows: text changed 32 key changed 19 orig(100) text changed 11 key changed 7 clean pairs 67 {'key_only_var': 8, 'untouched_var': 59}
+astra6 clean n=67 drop legacy 10.4 -> new 1.5 | excluded n=33 drop legacy 12.1 -> new 6.1
+astra62 clean n=67 drop legacy 9.0 -> new 0.0 | excluded n=33 drop legacy 12.1 -> new 6.1
+fable52max clean n=67 drop legacy 10.6 -> new 0.0 | excluded n=33 drop legacy 18.2 -> new -3.0
+gem38flash clean n=67 drop legacy 12.1 -> new 3.0 | excluded n=33 drop legacy 18.2 -> new 6.1
+gpt4o clean n=67 drop legacy -3.0 -> new -6.0 | excluded n=33 drop legacy 15.2 -> new 9.1
+gpt55 clean n=67 drop legacy 9.0 -> new 1.5 | excluded n=33 drop legacy 15.2 -> new 6.1
+opus55 clean n=67 drop legacy 7.5 -> new -1.5 | excluded n=33 drop legacy 15.2 -> new 9.1
+qwen2math7b clean n=67 drop legacy 3.0 -> new 3.0 | excluded n=33 drop legacy 15.2 -> new 9.1
+sonnet55 clean n=67 drop legacy 9.0 -> new 1.5 | excluded n=33 drop legacy 12.1 -> new 0.0
+--- decomposition on the 68 clean pairs: legacy -> v2 grader (old keys) -> v2 grader + corrected keys
+astra6 10.4 -> 11.9 -> 1.5
+astra62 9.0 -> 10.4 -> 0.0
+fable52max 10.6 -> 10.6 -> 0.0
+gem38flash 12.1 -> 13.6 -> 3.0
+gpt4o -3.0 -> -3.0 -> -6.0
+gpt55 9.0 -> 10.4 -> 1.5
+opus55 7.5 -> 9.0 -> -1.5
+qwen2math7b 3.0 -> 4.5 -> 3.0
+sonnet55 9.0 -> 11.9 -> 1.5
+key-only var rows (group idx): [12, 29, 39, 46, 52, 55, 60, 62]
+astra62 [(12, 0, 1), (29, 0, 1), (39, 0, 1), (46, 0, 0), (52, 0, 1), (55, 0, 1), (60, 0, 1), (62, 0, 1)]
+opus55 [(12, 0, 1), (29, 0, 1), (39, 0, 1), (46, 0, 0), (52, 0, 1), (55, 0, 1), (60, 0, 1), (62, 0, 1)]

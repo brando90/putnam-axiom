@@ -1,0 +1,9 @@
+[
+ {
+  "id": "2018_B6",
+  "field": "problem",
+  "find": "Find the resulting upper bound $2^{3860}c^{2018}$ on the cardinality of $S$.",
+  "replace": "Find $c$.",
+  "why": "key was changed to c by the second adjudicator while the first adjudicator had rewritten the question to ask for the bound; made consistent (answer c = 1009/1024)"
+ }
+]

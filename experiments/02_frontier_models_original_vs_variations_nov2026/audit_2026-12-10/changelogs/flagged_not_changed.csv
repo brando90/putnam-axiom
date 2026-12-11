@@ -1,0 +1,2 @@
+row,year,problem_id,lanes,issues,decision
+445,2021,A3,Gemini 4 Neon xhigh (Antigravity),"Uses undeclared coordinate variable 'e' in a^2 + c^2 + e^2 = D, colliding with Euler's constant e.","left unchanged (adjudicator: ok, or no defect confirmed by sympy / hand check)"
