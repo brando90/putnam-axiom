@@ -168,12 +168,12 @@ def remove_boxed(s: str) -> str:
         left = "\\boxed "
         assert s[: len(left)] == left
         return s[len(left) :]
-
+    if s.startswith("\\fbox{"):
+        assert s[-1] == "}"
+        return s[len("\\fbox{") : -1]
     left = "\\boxed{"
-
     assert s[: len(left)] == left
     assert s[-1] == "}"
-
     return s[len(left) : -1]
 
 
@@ -389,11 +389,13 @@ def normalize_final_answer(final_answer: str) -> str:
 
     # Normalize shorthand TeX:  \fracab -> \frac{a}{b},  \fracabc -> \frac{a}{b}c,  \sqrta -> \sqrt{a},  \sqrtab -> \sqrt{a}b
     final_answer = re.sub(r"(frac)([^{])(.)", "frac{\\2}{\\3}", final_answer)
-    final_answer = re.sub(r"(sqrt)([^{])", "sqrt{\\2}", final_answer)
+    # \sqrt[3]a -> \sqrt[3]{a}; skip indexed roots [n] in \sqrta -> \sqrt{a} (#4037)
+    final_answer = re.sub(r"(sqrt)(\[[^\]]*\])(\w)", "\\1\\2{\\3}", final_answer)
+    final_answer = re.sub(r"(sqrt)(?!\[)([^{])", "sqrt{\\2}", final_answer)
     final_answer = final_answer.replace("$", "")
 
-    # Normalize 100,000 -> 100000
-    if final_answer.replace(",", "").isdigit():
+    # Strip commas only when they are true thousands separators, never bare digit tuples like "0,1" (#4039)
+    if re.fullmatch(r"-?\d{1,3}(,\d{3})+", final_answer):
         final_answer = final_answer.replace(",", "")
 
     return final_answer

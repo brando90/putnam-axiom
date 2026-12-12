@@ -19,6 +19,12 @@ except ModuleNotFoundError:
 please install sympy via pip install lm-eval[math] or pip install -e .[math]",
     )
 
+try:
+    from math_verify import parse as _math_verify_parse, verify as _math_verify_verify
+except ModuleNotFoundError:
+    _math_verify_parse = None
+    _math_verify_verify = None
+
 # taken from
 # https://github.com/wellecks/lm-evaluation-harness/blob/master/lm_eval/tasks/minerva_math.py
 def doc_to_text(doc: dict) -> str:
@@ -64,24 +70,100 @@ def list_fewshot_samples() -> list[dict]:
         }
     ]
 
+def strip_thinking_trace(text: str) -> str:
+    """Strip `<think>...</think>` reasoning traces before answer extraction.
+
+    - Explicit `<think>` with matching `</think>`: keep only text after the last `</think>`.
+    - Explicit `<think>` without closing `</think>` (truncated mid-thought): return `""` so
+      unfinished scratchpad text is never scored as a final answer.
+    - Closing `</think>` with no `<think>` in `text` (chat template opened `<think>` in the
+      prompt, or raw 4-shot completion emitted a stray `</think>` after boxing an answer):
+      prefer text after the last `</think>` whenever it contains a boxed or template answer
+      (or when pre-`</think>` has no boxed answer); otherwise keep pre-`</think>` so raw
+      4-shot completions followed by post-`</think>` stutter remain intact.
+    """
+    if not text:
+        return ""
+    open_idx = text.find("<think>")
+    close_idx = text.rfind("</think>")
+    if open_idx != -1:
+        if close_idx == -1 or close_idx < open_idx:
+            return ""
+        return text[close_idx + len("</think>") :]
+    if close_idx != -1:
+        after = text[close_idx + len("</think>") :]
+        if (
+            last_boxed_only_string(after) is not None
+            or get_unnormalized_answer(after) != "[invalidanswer]"
+        ):
+            return after
+        before = text[:close_idx]
+        if last_boxed_only_string(before) is not None:
+            return before
+        return after
+    return text
+
+
+def score_math_verify(solution: str, candidate: str) -> int:
+    """Score `candidate` against `solution` with `math_verify` using Rylan Schaeffer & Brando Miranda's fix.
+
+    1. Keeps `\\boxed{...}` intact on the gold solution (`EleutherAI/lm-evaluation-harness#3210`, `#3259`),
+       avoiding `math_verify.parse()` returning `[]` on unboxed LaTeX such as `\\dfrac{9}{7}`.
+    2. Strips `<think>...</think>` traces and requires `\\boxed{...}` (or the explicit `Final Answer:`
+       template) in the candidate before calling `math_verify.parse()`, eliminating bare-number false
+       positives on truncated/unboxed reasoning traces (`KoyejoLab-Test-Set-Contam-Generative-Evals` `db75c5f2`).
+    """
+    if _math_verify_parse is None or _math_verify_verify is None:
+        raise ModuleNotFoundError(
+            "`math_verify` is required for Putnam-AXIOM math_verify scoring. "
+            "Please install via `pip install lm-eval[math]` or `pip install math-verify[antlr4_11_0]`."
+        )
+    cleaned = strip_thinking_trace(candidate)
+    cand_boxed = last_boxed_only_string(cleaned)
+    if cand_boxed is not None:
+        try:
+            target_str = f"\\boxed{{{remove_boxed(cand_boxed)}}}"
+        except AssertionError:
+            return 0
+    else:
+        unnorm = get_unnormalized_answer(cleaned)
+        if unnorm == "[invalidanswer]" or not unnorm.strip():
+            return 0
+        target_str = f"\\boxed{{{unnorm}}}"
+
+    gold_boxed = last_boxed_only_string(solution)
+    gold_parsed = []
+    if gold_boxed is not None:
+        try:
+            gold_parsed = _math_verify_parse(f"\\boxed{{{remove_boxed(gold_boxed)}}}")
+        except Exception:
+            gold_parsed = []
+    if not gold_parsed:
+        gold_parsed = _math_verify_parse(solution)
+
+    try:
+        target_parsed = _math_verify_parse(target_str)
+        return 1 if bool(_math_verify_verify(gold=gold_parsed, target=target_parsed)) else 0
+    except Exception:
+        return 0
+
+
 def process_results(doc: dict, results: List[str]) -> Dict[str, int]:
     candidates = results[0]
-    
+    cleaned = strip_thinking_trace(candidates)
+
     try:
-        answer = ground_truth_boxed_answer(candidates)
-    except:
-        answer = get_generated_answer(candidates)
+        answer = ground_truth_boxed_answer(cleaned)
+    except Exception:
+        answer = get_generated_answer(cleaned)
 
-    if is_equiv(answer, doc["answer"]):
-        retval = 1
-    else:
-        retval = 0
+    retval = 1 if is_equiv(answer, doc["answer"]) else 0
+    mathval = score_math_verify(doc["solution"], candidates)
 
-    results = {
+    return {
         "exact_match": retval,
+        "math_verify": mathval,
     }
-
-    return results
 
 def ground_truth_boxed_answer(solution: str) -> str:
     return normalize_final_answer(remove_boxed(last_boxed_only_string(solution)))
@@ -127,12 +209,12 @@ def remove_boxed(s: str) -> str:
         left = "\\boxed "
         assert s[: len(left)] == left
         return s[len(left) :]
-
+    if s.startswith("\\fbox{"):
+        assert s[-1] == "}"
+        return s[len("\\fbox{") : -1]
     left = "\\boxed{"
-
     assert s[: len(left)] == left
     assert s[-1] == "}"
-
     return s[len(left) : -1]
 
 
@@ -497,11 +579,13 @@ def normalize_final_answer(final_answer: str) -> str:
 
     # Normalize shorthand TeX:  \fracab -> \frac{a}{b},  \fracabc -> \frac{a}{b}c,  \sqrta -> \sqrt{a},  \sqrtab -> \sqrt{a}b
     final_answer = re.sub(r"(frac)([^{])(.)", "frac{\\2}{\\3}", final_answer)
-    final_answer = re.sub(r"(sqrt)([^{])", "sqrt{\\2}", final_answer)
+    # \sqrt[3]a -> \sqrt[3]{a}; skip indexed roots [n] in \sqrta -> \sqrt{a} (#4037)
+    final_answer = re.sub(r"(sqrt)(\[[^\]]*\])(\w)", "\\1\\2{\\3}", final_answer)
+    final_answer = re.sub(r"(sqrt)(?!\[)([^{])", "sqrt{\\2}", final_answer)
     final_answer = final_answer.replace("$", "")
 
-    # Normalize 100,000 -> 100000
-    if final_answer.replace(",", "").isdigit():
+    # Strip commas only when they are true thousands separators, never bare digit tuples like "0,1" (#4039)
+    if re.fullmatch(r"-?\d{1,3}(,\d{3})+", final_answer):
         final_answer = final_answer.replace(",", "")
 
     return final_answer

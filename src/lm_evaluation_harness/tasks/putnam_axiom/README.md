@@ -46,8 +46,21 @@ If other tasks on this dataset are already supported:
 * [x] Have you provided a short sentence in a README on what each new variant adds / evaluates?
 * [x] Have you noted which, if any, published evaluation setups are matched by this variant?
 
+### Reasoning models
+
+For long chain-of-thought reasoning models (such as DeepSeek-R1 or Qwen3), pass `think_end_token` and raise `max_gen_toks` as needed:
+
+```bash
+lm_eval --model vllm \
+  --model_args pretrained=<model>,enable_thinking=True,think_end_token="</think>" \
+  --include_path src/lm_evaluation_harness/tasks \
+  --tasks putnam_axiom_original \
+  --gen_kwargs max_gen_toks=32768
+```
+
 ### Changelog
 
+* **version 2.0 (12-12-2026):** Added the `math_verify` metric using Rylan Schaeffer and Brando Miranda's unstripped-`\boxed{}` gold and boxed-target fix (`EleutherAI/lm-evaluation-harness#3210`, `#3259`; `RylanSchaeffer/KoyejoLab-Test-Set-Contam-Generative-Evals` `db75c5f2`), set `max_gen_toks: 2048` so `lm-evaluation-harness` does not fall back to its `256`-token default, added `<think>...</think>` reasoning-trace stripping in `process_results`, fixed `\fbox{...}` unwrapping in `remove_boxed`, and synced upstream normalizer fixes (`#4037`, `#4039`).
 * Initial implementation for Putnam-AXIOM benchmark suite
 * Added variation tasks for robustness testing and contamination evaluation
 
