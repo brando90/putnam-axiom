@@ -1,0 +1,178 @@
+{
+  "inputs": {
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:data/Putnam-AXIOM_Variations_v4/original.json": "71f5cb5e29d1d8c92e8400ac1a31b64c52a2db486cc7bb2fe92dcb4c77805ef1",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:data/Putnam-AXIOM_Variations_v4/test.json": "76c46b3626a8e8c4f09ad3431dc3add7a1e4a4a467064226ebfc0fe957dae96f",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:data/Putnam_AXIOM_Original_v3.json": "b763cba941864a53557d603634dd519f2f9edb9eda342fe9cf4826b67da3d00b",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/code/pax_utils.py": "239bf91b64a59ff98b4fbede819822773b9d394786eea93c56cb64f845a0d568",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/models.json": "9a9a4abe37e814da292d7822253f2abd7f6fb00ceb76538f904c2ac8ff4700ba",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/astra6.jsonl.gz": "7664511646e98778510c9f4fb65609576225da55d2110a1000e6d79f2c95d2f4",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/astra62.jsonl.gz": "1b7b2eaed7a520ca6b6aa61d7aab56bba831f52c3a7db10f54d1bc212dda8829",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/fable52max.jsonl.gz": "bf66e55eecf5fb4e318881b8d14e11a61df57772b507274163c079de1abc20cd",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/gem38flash.jsonl.gz": "57be74660037afa60d9791c60dbce1555f7f27655fbfcc4c6c11cc3b4145ec52",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/gpt4o.jsonl.gz": "b2aeea3504fdd1b506b35749b64265a1e8745923ccab637ff542ce20b70f40e8",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/gpt55.jsonl.gz": "116b07544f91ff34c6f722b73b0b95860dff814256661ce7dadf1587333c724e",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/opus55.jsonl.gz": "b0f443d25b52d7e50fb053cd7efeb193767b4098dd50433687b356457fa283fa",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/qwen2math7b.jsonl.gz": "ab69f1f75175391cc7a997c506099139742064050d0a17bcf106af514db95308",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/raw_outputs/sonnet55.jsonl.gz": "6bf698edb0fa1bad9f5668dda7d28ce7936663bee021c9a5c7508e92fafff52a",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_astra6.json.gz": "8fde15476939c8384a1e8369133f97956084bea12105c52c6c10da8a42e7e9fb",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_astra62.json.gz": "b190ae8db77f039568ed2f60ca07ab920e10cbb1cdd0aac4130646adcc2444b5",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_fable52max.json.gz": "c72d6e62a6da0fe68b9c8896814b91d32a9b83832a158d449a0f02087ff0bd1e",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_gem38flash.json.gz": "390de016351324ae6eff953771dd4b5687b9ae59eec79e32a4e74d0210873d0e",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_gpt4o.json.gz": "748d5317ca002b757427e0f949b378f7b5b7b2e2a987ca6a3f7a3df70d36e201",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_gpt55.json.gz": "75d1c03d5835eedad5d1a0e92c111fa7add6270756cc9fd8471fb331d697c464",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_opus55.json.gz": "7e3911db2328fda04404dc192b9b08d188d35353d5caff3bf8b745a659bac39e",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_qwen2math7b.json.gz": "9fbebd5adf713624ed3eba8ea5477932488940a00885a9a48ba8b4d993ddc6dd",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/scored/scored_sonnet55.json.gz": "7fd9a28b07f955f6aacf37e51cd1f81dc01f8a81502bd507c602bc311ccd66e2",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/02_frontier_models_original_vs_variations_nov2026/data/tasks.jsonl.gz": "6aeab1547d33bb6054c4fc0c8ce4084c06dce50a15663c0b618d5c196cf6f956",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/matched100_problem_ids.json": "373810d1a5db39252a730eb5fb0c909ad899e26ed3d95b350c1bdfc43831e229",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/raw_outputs/deepseekv41flash.jsonl.gz": "ebc371d4177cad1b8de86f9ccd588e36d1f2b45e4f26f1434e714425847d5cc7",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/raw_outputs/gemini4_argon_high.jsonl.gz": "bc97a8f6a79039b427eb09b4654b5be50bfb4af274ccd9a51e57214fe2c45b72",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/raw_outputs/gemini4_carbon_high.jsonl.gz": "e609cf7097617684bddc89d68230240514de8dd49d0580624309e9c72a4af8d0",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/raw_outputs/gemini4_neon_xhigh.jsonl.gz": "116e151f011f1afb13fe7b9ab3bcc353e0d08faf8353e21f7f2675a4ab60532a",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/raw_outputs/glm53.jsonl.gz": "44225b20a69a01efdb3006fce86fb19c777a90910f4eb2f49080a9163030410b",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/data/raw_outputs/kimik3.jsonl.gz": "9c205757193ec5650e53ac6d4bba6d1daf1c349c1fa274e24e34bd847c1235e7",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/results/scored_deepseekv41flash.json.gz": "d59e3353e49073e81e2e584885993a1bbe63d0e1a8e0981f1155fb8be7a11697",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/results/scored_gemini4_argon_high.json.gz": "d9455c5a4944e6642e224257a41d5cf63c026004900b4bec54c007fd46115ceb",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/results/scored_gemini4_carbon_high.json.gz": "8607a03d241a86f1979d231ce71d06f9055ade1d05ff2ea46b9820e84c6a2871",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/results/scored_gemini4_neon_xhigh.json.gz": "732919a8e08373c5114837a2b840e58665366b3921bd4af977e3c8a78f9ba668",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/results/scored_glm53.json.gz": "d1e08a2c511b1a4890d188cedcfd37c8ad9091c1d4872b413cf533c7f37d6f36",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/expt_v1/results/scored_kimik3.json.gz": "dafddaf7241ed1eb2afe9abb8234655c103fbc336cbef88ed9a4397c40981264",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:src/lm_evaluation_harness/tasks/putnam_axiom/utils.py": "239bf91b64a59ff98b4fbede819822773b9d394786eea93c56cb64f845a0d568",
+    "6fba777002c1fbe6c73cfb90025a235b539fe649:src/variation_guard.py": "bf5a5362dd6cb8bfa89ea4a29aa4a1e062379761e9bc2ed5be811fdb1d7225d8",
+    "71862a1c8bfc6e8678da60946f84d6d408c2919d:experiments/02_frontier_models_original_vs_variations_nov2026/code/pax_utils.py": "fa39a3c9311887aebcf33810e763982febc32a30af9c2e981f98c3340d7dd99f",
+    "71862a1c8bfc6e8678da60946f84d6d408c2919d:src/lm_evaluation_harness/tasks/putnam_axiom/utils.py": "fa39a3c9311887aebcf33810e763982febc32a30af9c2e981f98c3340d7dd99f",
+    "89dacaf89da1a234b508ab2ffa5ba519979d6598:data/Putnam-AXIOM_Variations_v4/test.json": "4b040886a72ab9aacdabd408c89aa00cfd3f55f702009f054850e85a7d4bcb3a",
+    "89dacaf89da1a234b508ab2ffa5ba519979d6598:data/Putnam-AXIOM_Variations_v4_1_corrected/variations_full.json": "a70cd23b1d3bf5688a81d856f4dca415c9a05e4a757bf2918001c260460f9e59",
+    "89dacaf89da1a234b508ab2ffa5ba519979d6598:data/Putnam_AXIOM_Original_v3.json": "dc13d8320a7735ae3206dd37c5301ffbaf6828fbeb070de0936d344804c90acd",
+    "89dacaf89da1a234b508ab2ffa5ba519979d6598:experiments/02_frontier_models_original_vs_variations_nov2026/audit_2026-12-10/changelogs/changed_rows.json": "db574d2204cf5ce7a2860793d042e7ee802d4f4bde616fca84c40fb82a7cba08",
+    "89dacaf89da1a234b508ab2ffa5ba519979d6598:experiments/02_frontier_models_original_vs_variations_nov2026/audit_2026-12-10/changelogs/flagged_not_changed.csv": "d1e099ba3a95b68251b3f14c5e5b67d28d2ca8e4f1638c43b4b11f674019b145",
+    "89dacaf89da1a234b508ab2ffa5ba519979d6598:src/lm_evaluation_harness/tasks/putnam_axiom/utils.py": "fa39a3c9311887aebcf33810e763982febc32a30af9c2e981f98c3340d7dd99f"
+  },
+  "models": {
+    "astra6": {
+      "calls": 1022,
+      "harness": "none (plain call, no tools)",
+      "model": "gpt-6-astra",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "max"
+    },
+    "astra62": {
+      "calls": 1022,
+      "harness": "none (plain call, no tools)",
+      "model": "gpt-6.2-astra",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "max"
+    },
+    "deepseekv41flash": {
+      "calls": 200,
+      "harness": "STAIR chat",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "ok": 200,
+      "slots": 200,
+      "thinking_effort": "default"
+    },
+    "fable52max": {
+      "calls": 200,
+      "harness": "none (Claude Code 2.1.330 print mode, safe-mode, tools off, one turn)",
+      "model": "claude-fable-5-2",
+      "ok": 200,
+      "slots": 200,
+      "thinking_effort": "max"
+    },
+    "gem38flash": {
+      "calls": 200,
+      "harness": "none (plain call, no tools)",
+      "model": "gemini-3.8-flash",
+      "ok": 200,
+      "slots": 200,
+      "thinking_effort": "high"
+    },
+    "gemini4_argon_high": {
+      "calls": 200,
+      "harness": "agy 1.5.15",
+      "model": "gemini-4-argon-high",
+      "ok": 197,
+      "slots": 200,
+      "thinking_effort": "high"
+    },
+    "gemini4_carbon_high": {
+      "calls": 200,
+      "harness": "agy 1.5.15",
+      "model": "gemini-4-carbon-high",
+      "ok": 189,
+      "slots": 200,
+      "thinking_effort": "high"
+    },
+    "gemini4_neon_xhigh": {
+      "calls": 200,
+      "harness": "agy 1.5.15",
+      "model": "gemini-4-neon-xhigh",
+      "ok": 191,
+      "slots": 200,
+      "thinking_effort": "xhigh"
+    },
+    "glm53": {
+      "calls": 200,
+      "harness": "STAIR chat",
+      "model": "GLM 5.3",
+      "ok": 200,
+      "slots": 200,
+      "thinking_effort": "default"
+    },
+    "gpt4o": {
+      "calls": 1022,
+      "harness": "none (plain call, no tools)",
+      "model": "gpt-4o",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "n/a"
+    },
+    "gpt55": {
+      "calls": 1022,
+      "harness": "none (plain call, no tools)",
+      "model": "gpt-5.5",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "high"
+    },
+    "kimik3": {
+      "calls": 200,
+      "harness": "STAIR chat",
+      "model": "Kimi K3",
+      "ok": 200,
+      "slots": 200,
+      "thinking_effort": "default"
+    },
+    "opus55": {
+      "calls": 1024,
+      "harness": "none (Claude Code 2.1.329 print mode, tools off, one turn)",
+      "model": "claude-opus-5-5",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "default"
+    },
+    "qwen2math7b": {
+      "calls": 1022,
+      "harness": "none (HF transformers, greedy, plain few-shot completion prompt, 1024 new tokens)",
+      "model": "Qwen/Qwen2-Math-7B-Instruct",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "n/a"
+    },
+    "sonnet55": {
+      "calls": 1022,
+      "harness": "none (Claude Code 2.1.278 print mode, tools off, one turn)",
+      "model": "claude-sonnet-5-5",
+      "ok": 1022,
+      "slots": 1022,
+      "thinking_effort": "default"
+    }
+  },
+  "packages": {
+    "antlr4-python3-runtime": "4.11.0",
+    "sympy": "1.14.0"
+  },
+  "python": "3.11.6"
+}

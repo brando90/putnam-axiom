@@ -1,0 +1,5 @@
+# Additional parser controls • 12-11-2026
+
+As of 12-11-2026. While the original replay was scoring the first two models, direct negative controls showed that the candidate accepted arithmetic contradictions ending in the correct right-hand side, malformed trailing operators, different equations and an unparenthesized list as a scalar. This prompted an exploratory candidate patch. It applies a whole-expression parse, strips only an assignment to a single variable, function, text label or ratio of variables, and restricts numeric comma removal to thousands separators. The separate bracket-versus-interval ambiguity requires a task-level answer type.
+
+Before applying this patch, evaluate the same archived first-variation and original outputs with the proposed patch against archived keys and proposed key edits on byte-identical questions. Count flips relative to the unpatched candidate and inspect them. The sensitivity analysis cannot establish semantic correctness of the patched grader. Keep each result in a separate file. No published grade changes.
