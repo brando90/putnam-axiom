@@ -1,0 +1,22 @@
+[
+ {
+  "decoded_head": "<\uff5cbegin\u2581of\u2581sentence\uff5c>Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \\boxed{answer}. Give your answer in the format: \nFinal Answer: The final answer is $\\boxed{answer}$.\n\n\nProblem: A solid is bounded by two bases in the horizontal planes $z = h/2$ and $z = -h/2$, and by such a surface that the area of every ",
+  "decoded_tail": "V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}h(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.\n",
+  "n_real": 581,
+  "n_supervised": 581,
+  "pad_masked": true,
+  "eos_inside_real": 0,
+  "padding_side": "left",
+  "decoded_equals_text": true
+ },
+ {
+  "decoded_head": "<\uff5cbegin\u2581of\u2581sentence\uff5c>Given a mathematics question, compose a detailed solution. Simplify your answer as much as possible. Always give the final answer inside a \\boxed{answer}. Give your answer in the format: \nFinal Answer: The final answer is $\\boxed{answer}$.\n\n\nProblem: A can buoy is to be made of three pieces, namely, a cylinder and two equal cones, the altitude of each cone being equal to the a",
+  "decoded_tail": " corresponding value of $h$ is found from $(3)$ to be $h_0 = \\frac{2}{5}\\sqrt{5} r_0$. The shape of the buoy is completely determined by the ratio \\[ \\frac{h_0}{r_0} = \\boxed{\\frac{2}{5}\\sqrt{5}}. \\]\n",
+  "n_real": 679,
+  "n_supervised": 679,
+  "pad_masked": true,
+  "eos_inside_real": 0,
+  "padding_side": "left",
+  "decoded_equals_text": true
+ }
+]

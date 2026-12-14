@@ -1,0 +1,8 @@
+{
+  "cell": "A09-base",
+  "lora": null,
+  "acc_pct": 68.0,
+  "median_tokens": 2174.5,
+  "trunc_pct": 27.0,
+  "boxed_pct": 75.0
+}

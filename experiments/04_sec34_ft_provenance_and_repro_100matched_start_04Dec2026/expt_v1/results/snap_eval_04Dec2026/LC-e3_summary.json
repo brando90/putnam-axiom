@@ -1,0 +1,23 @@
+{
+  "cell": "LC-e3",
+  "prompt_format": "harness",
+  "variation_snapshot": "1",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "lora": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC/checkpoint-198",
+  "decoding": "sample",
+  "dtype": "auto",
+  "seeds": {
+    "0": {
+      "original": 7,
+      "variation": 4
+    },
+    "1": {
+      "original": 12,
+      "variation": 10
+    },
+    "2": {
+      "original": 6,
+      "variation": 7
+    }
+  }
+}

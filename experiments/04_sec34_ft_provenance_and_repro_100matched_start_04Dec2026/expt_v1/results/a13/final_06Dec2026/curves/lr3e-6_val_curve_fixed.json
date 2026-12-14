@@ -1,0 +1,11 @@
+{
+ "epoch_eval_loss": {
+  "1": 1.3196051120758057,
+  "2": 1.318917155265808,
+  "3": 1.316838026046753,
+  "4": 1.3135384321212769,
+  "5": 1.3095933198928833
+ },
+ "steps_per_epoch": 14,
+ "note": "recomputed from trainer_state log_history, step/steps_per_epoch"
+}

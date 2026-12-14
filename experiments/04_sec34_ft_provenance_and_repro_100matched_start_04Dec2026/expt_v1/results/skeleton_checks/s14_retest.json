@@ -1,0 +1,8 @@
+{
+ "t": 50,
+ "grad_other_example": 0.0,
+ "grad_future_positions": 0.0,
+ "grad_past_or_present": 342377664.0,
+ "any_nan": false,
+ "pass": true
+}

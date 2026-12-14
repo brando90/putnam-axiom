@@ -1,0 +1,23 @@
+{
+  "cell": "E14T-base-v5",
+  "prompt_format": "eric_train",
+  "variation_snapshot": "5",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "lora": null,
+  "decoding": "sample",
+  "dtype": "auto",
+  "seeds": {
+    "0": {
+      "original": 25,
+      "variation": 19
+    },
+    "1": {
+      "original": 7,
+      "variation": 8
+    },
+    "2": {
+      "original": 8,
+      "variation": 3
+    }
+  }
+}

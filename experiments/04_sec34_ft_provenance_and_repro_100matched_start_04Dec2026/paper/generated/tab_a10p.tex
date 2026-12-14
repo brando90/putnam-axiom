@@ -1,0 +1,17 @@
+% generated from A10_P_two_level_CIs_05Dec2026.md (commit e14e502)
+\begin{table*}[t]
+\caption{{\bf A10 arm P (Eric's pinned 0-shot pipeline), three eval seeds, originals and five pooled variation sets} (two-level paired bootstrap). Cells read \emph{base \% $\rightarrow$ fine-tuned \% ($\Delta$ pts [95\% interval])}. ``Gap'' is the originals change minus the variations change. ``Near-copy'' variations are those whose text is $\geq 0.95$ similar to the original (difflib ratio). Source: A10\_P\_two\_level\_CIs\_05Dec2026.md (commit e14e502).}
+\label{tab:a10p}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Comparison & Originals & Variations (all) & Variations (near-copy) & Gap \\
+\midrule
+14B L vs base 14B & \begin{tabular}[c]{@{}c@{}}9.3\% \ensuremath{\rightarrow} 25.0\%\\(\ensuremath{\Delta} +15.7 [+7.3, +24.0])\end{tabular} & \begin{tabular}[c]{@{}c@{}}8.7\% \ensuremath{\rightarrow} 9.3\%\\(\ensuremath{\Delta} +0.7 [\ensuremath{-}4.0, +5.1])\end{tabular} & \ensuremath{\Delta}\,\ensuremath{-}7.0 [\ensuremath{-}16.8, +1.8] & \ensuremath{\Delta}\,+15.0 [+7.2, +23.1] \\
+ck800 vs base 7B (not the matched base; shown for completeness) & \begin{tabular}[c]{@{}c@{}}14.7\% \ensuremath{\rightarrow} 14.3\%\\(\ensuremath{\Delta} \ensuremath{-}0.3 [\ensuremath{-}8.0, +7.0])\end{tabular} & \begin{tabular}[c]{@{}c@{}}13.3\% \ensuremath{\rightarrow} 8.8\%\\(\ensuremath{\Delta} \ensuremath{-}4.5 [\ensuremath{-}8.7, \ensuremath{-}0.9])\end{tabular} & \ensuremath{\Delta}\,\ensuremath{-}6.1 [\ensuremath{-}14.6, +0.9] & \ensuremath{\Delta}\,+4.2 [\ensuremath{-}3.2, +11.9] \\
+7B L vs base 7B & \begin{tabular}[c]{@{}c@{}}14.7\% \ensuremath{\rightarrow} 11.3\%\\(\ensuremath{\Delta} \ensuremath{-}3.3 [\ensuremath{-}11.0, +4.0])\end{tabular} & \begin{tabular}[c]{@{}c@{}}13.3\% \ensuremath{\rightarrow} 12.5\%\\(\ensuremath{\Delta} \ensuremath{-}0.9 [\ensuremath{-}5.6, +3.7])\end{tabular} & \ensuremath{\Delta}\,\ensuremath{-}5.0 [\ensuremath{-}13.7, +3.3] & \ensuremath{\Delta}\,\ensuremath{-}2.5 [\ensuremath{-}9.5, +4.7] \\
+7B M (prompt-masked) vs base 7B & \begin{tabular}[c]{@{}c@{}}14.7\% \ensuremath{\rightarrow} 15.0\%\\(\ensuremath{\Delta} +0.3 [\ensuremath{-}7.3, +8.0])\end{tabular} & \begin{tabular}[c]{@{}c@{}}13.3\% \ensuremath{\rightarrow} 10.7\%\\(\ensuremath{\Delta} \ensuremath{-}2.7 [\ensuremath{-}7.3, +1.7])\end{tabular} & \ensuremath{\Delta}\,\ensuremath{-}7.5 [\ensuremath{-}16.3, +0.2] & \ensuremath{\Delta}\,+3.0 [\ensuremath{-}4.0, +10.5] \\
+\bottomrule
+\end{tabular}
+\end{table*}

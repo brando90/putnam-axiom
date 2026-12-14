@@ -1,0 +1,427 @@
+{
+ "best_arm": "lr1e-3",
+ "arms": {
+  "lr1e-6": {
+   "steps_per_epoch": 14,
+   "conv": 5,
+   "reason": "relative improvement < 0.01 for 2 consecutive epochs",
+   "diverged": false,
+   "n_ckpt": 5,
+   "n_val": 5,
+   "val_min": 1.3172491788864136,
+   "valopt_any": 5,
+   "valopt_saved": 5,
+   "val_final": 1.3172491788864136,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-6/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-6/checkpoint-42",
+     "fixed"
+    ],
+    "5": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-6/checkpoint-70",
+     "conv+valopt"
+    ]
+   }
+  },
+  "lr3e-6": {
+   "steps_per_epoch": 14,
+   "conv": 5,
+   "reason": "relative improvement < 0.01 for 2 consecutive epochs",
+   "diverged": false,
+   "n_ckpt": 5,
+   "n_val": 5,
+   "val_min": 1.3095933198928833,
+   "valopt_any": 5,
+   "valopt_saved": 5,
+   "val_final": 1.3095933198928833,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-6/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-6/checkpoint-42",
+     "fixed"
+    ],
+    "5": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-6/checkpoint-70",
+     "conv+valopt"
+    ]
+   }
+  },
+  "lr1e-5": {
+   "steps_per_epoch": 14,
+   "conv": 25,
+   "reason": "relative improvement < 0.01 for 2 consecutive epochs",
+   "diverged": false,
+   "n_ckpt": 25,
+   "n_val": 25,
+   "val_min": 0.835647702217102,
+   "valopt_any": 25,
+   "valopt_saved": 25,
+   "val_final": 0.835647702217102,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-5/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-5/checkpoint-42",
+     "fixed"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-5/checkpoint-140",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-5/checkpoint-210",
+     "mid"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-5/checkpoint-280",
+     "fixed"
+    ],
+    "25": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-5/checkpoint-350",
+     "mid+conv+valopt"
+    ]
+   }
+  },
+  "lr3e-5": {
+   "steps_per_epoch": 14,
+   "conv": 16,
+   "reason": "relative improvement < 0.01 for 2 consecutive epochs",
+   "diverged": false,
+   "n_ckpt": 16,
+   "n_val": 16,
+   "val_min": 0.7886344194412231,
+   "valopt_any": 16,
+   "valopt_saved": 16,
+   "val_final": 0.7886344194412231,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-5/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-5/checkpoint-42",
+     "fixed"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-5/checkpoint-140",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-5/checkpoint-210",
+     "mid"
+    ],
+    "16": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-5/checkpoint-224",
+     "conv+valopt"
+    ]
+   }
+  },
+  "lr1e-4": {
+   "steps_per_epoch": 14,
+   "conv": 40,
+   "reason": "relative improvement < 0.01 for 2 consecutive epochs",
+   "diverged": false,
+   "n_ckpt": 40,
+   "n_val": 40,
+   "val_min": 0.7356828451156616,
+   "valopt_any": 15,
+   "valopt_saved": 15,
+   "val_final": 0.843375563621521,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-42",
+     "fixed"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-140",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-210",
+     "mid+valopt"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-280",
+     "fixed"
+    ],
+    "25": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-350",
+     "mid"
+    ],
+    "30": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-420",
+     "mid"
+    ],
+    "35": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-490",
+     "mid"
+    ],
+    "40": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-4/checkpoint-560",
+     "mid+conv"
+    ]
+   }
+  },
+  "lr3e-4": {
+   "steps_per_epoch": 14,
+   "conv": 50,
+   "reason": "relative improvement < 0.01 for 2 consecutive epochs",
+   "diverged": false,
+   "n_ckpt": 50,
+   "n_val": 50,
+   "val_min": 0.734883725643158,
+   "valopt_any": 7,
+   "valopt_saved": 7,
+   "val_final": 1.624196171760559,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-42",
+     "fixed"
+    ],
+    "7": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-98",
+     "valopt"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-140",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-210",
+     "mid"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-280",
+     "fixed"
+    ],
+    "25": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-350",
+     "mid"
+    ],
+    "30": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-420",
+     "mid"
+    ],
+    "35": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-490",
+     "mid"
+    ],
+    "40": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-560",
+     "mid"
+    ],
+    "45": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-630",
+     "mid"
+    ],
+    "50": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-700",
+     "fixed+cap"
+    ]
+   }
+  },
+  "lr1e-3": {
+   "steps_per_epoch": 14,
+   "conv": 29,
+   "reason": "epoch-mean loss 0.0291 <= 0.03",
+   "diverged": false,
+   "n_ckpt": 29,
+   "n_val": 29,
+   "val_min": 0.7330867052078247,
+   "valopt_any": 6,
+   "valopt_saved": 6,
+   "val_final": 1.981048822402954,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-42",
+     "fixed"
+    ],
+    "6": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-84",
+     "valopt"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-140",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-210",
+     "mid"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-280",
+     "fixed"
+    ],
+    "25": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-350",
+     "mid"
+    ],
+    "29": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3/checkpoint-406",
+     "conv"
+    ]
+   }
+  },
+  "lr1e-3-b8w50": {
+   "steps_per_epoch": 58,
+   "conv": 24,
+   "reason": "epoch-mean loss 0.0276 <= 0.03",
+   "diverged": false,
+   "n_ckpt": 24,
+   "n_val": 24,
+   "val_min": 0.7068380117416382,
+   "valopt_any": 2,
+   "valopt_saved": 2,
+   "val_final": 1.9557894468307495,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-58",
+     "fixed"
+    ],
+    "2": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-116",
+     "valopt"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-174",
+     "fixed"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-580",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-870",
+     "mid"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-1160",
+     "fixed"
+    ],
+    "24": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-1392",
+     "conv"
+    ]
+   }
+  },
+  "lr1e-3-b32w0": {
+   "steps_per_epoch": 14,
+   "conv": 27,
+   "reason": "epoch-mean loss 0.0282 <= 0.03",
+   "diverged": false,
+   "n_ckpt": 27,
+   "n_val": 27,
+   "val_min": 0.7295365929603577,
+   "valopt_any": 4,
+   "valopt_saved": 4,
+   "val_final": 2.005390167236328,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-14",
+     "fixed"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-42",
+     "fixed"
+    ],
+    "4": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-56",
+     "valopt"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-140",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-210",
+     "mid"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-280",
+     "fixed"
+    ],
+    "25": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-350",
+     "mid"
+    ],
+    "27": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b32w0/checkpoint-378",
+     "conv"
+    ]
+   }
+  },
+  "lr1e-3-b8w0": {
+   "steps_per_epoch": 58,
+   "conv": 24,
+   "reason": "epoch-mean loss 0.0276 <= 0.03",
+   "diverged": false,
+   "n_ckpt": 24,
+   "n_val": 24,
+   "val_min": 0.7074354887008667,
+   "valopt_any": 2,
+   "valopt_saved": 2,
+   "val_final": 1.9457951784133911,
+   "offgrid": 0,
+   "points": {
+    "1": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-58",
+     "fixed"
+    ],
+    "2": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-116",
+     "valopt"
+    ],
+    "3": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-174",
+     "fixed"
+    ],
+    "10": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-580",
+     "fixed"
+    ],
+    "15": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-870",
+     "mid"
+    ],
+    "20": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-1160",
+     "fixed"
+    ],
+    "24": [
+     "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w0/checkpoint-1392",
+     "conv"
+    ]
+   }
+  }
+ }
+}

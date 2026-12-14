@@ -1,0 +1,11 @@
+# Packages for a GPU host. Not installed on the 12-04-2026 audit machine (no GPU).
+# Record `pip freeze` next to the run. Do not add a provider API key to this file.
+torch
+transformers==4.51.3
+peft
+datasets
+accelerate
+deepspeed
+vllm
+sympy
+antlr4-python3-runtime==4.11.1

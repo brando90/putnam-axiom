@@ -1,0 +1,12 @@
+1 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-14 fixed
+3 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-42 fixed
+7 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-98 valopt
+10 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-140 fixed
+15 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-210 mid
+20 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-280 fixed
+25 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-350 mid
+30 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-420 mid
+35 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-490 mid
+40 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-560 mid
+45 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-630 mid
+50 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr3e-4/checkpoint-700 fixed+cap

@@ -1,0 +1,183 @@
+{
+ "expect": {
+  "S7": "LoRA-wrapped model at init (B=0) gives the same loss as the base model (|diff| < 1e-3); mean token loss on PA training text between 0.3 and 2.0 nats (pretrained math LM on competition solutions).",
+  "S12_L4": "Decoded input equals the training text (BOS + text); supervised label positions = all real tokens; pad (=eos) positions are -100.",
+  "S14": "d(loss of example 0, position t)/d(input embeddings) is exactly 0 for example 1 and for positions > t; nonzero for some position <= t of example 0.",
+  "S4": "Two runs from the same LoRA init, same seed, same data order, 10 steps: per-step losses agree to < 1e-3 absolute.",
+  "S10": "On one batch of 4 training rows, dropout 0, constant LR 5e-4, <= 400 full-batch steps: loss < 0.05, and greedy decoding from each prompt reproduces the first 64 solution tokens exactly for all 4 rows.",
+  "S13": "Greedy continuation of row 0 moves from the base model's own style toward the label as steps increase (token-match count non-decreasing at the saved frames, reaching 64/64).",
+  "O2": "The optimizer's LR equals 5e-4 at every S10 step (no schedule)."
+ },
+ "t0": "2026-12-05 12:50:31",
+ "S7": {
+  "base_loss": 1.5661285371066416,
+  "lora_init_loss": 1.5661285371066416,
+  "diff": 0.0,
+  "n_rows": 16,
+  "pass": true
+ },
+ "D2_lengths": {
+  "n": 470,
+  "median": 545,
+  "max": 2035,
+  "n_over_2048": 0,
+  "longest_ids": [
+   "2022_B6",
+   "2023_B4",
+   "2006_A6",
+   "2015_B6",
+   "2020_A6"
+  ]
+ },
+ "S12_L4": {
+  "rows": [
+   {
+    "n_real": 581,
+    "n_supervised": 581,
+    "pad_masked": true,
+    "eos_inside_real": 0,
+    "padding_side": "left"
+   },
+   {
+    "n_real": 679,
+    "n_supervised": 679,
+    "pad_masked": true,
+    "eos_inside_real": 0,
+    "padding_side": "left"
+   }
+  ],
+  "pass": true
+ },
+ "S14": {
+  "t": 35,
+  "grad_other_example": 0.0,
+  "grad_future_positions": NaN,
+  "grad_past_or_present": NaN,
+  "pass": false
+ },
+ "S4": {
+  "run1": [
+   1.6864805221557617,
+   1.7761403322219849,
+   1.6091660261154175,
+   1.147382378578186,
+   1.4457138776779175,
+   1.5024734735488892,
+   1.47567880153656,
+   1.6000523567199707,
+   2.021585464477539,
+   1.2212687730789185
+  ],
+  "run2": [
+   1.6864805221557617,
+   1.7761403322219849,
+   1.6091660261154175,
+   1.147382378578186,
+   1.4457138776779175,
+   1.5024734735488892,
+   1.47567880153656,
+   1.6000523567199707,
+   2.021585464477539,
+   1.2212687730789185
+  ],
+  "max_abs_diff": 0.0,
+  "pass": true,
+  "note": "manual loop, fixed order; HF Trainer data shuffling is seeded by --seed 42 in train_sft"
+ },
+ "S10": {
+  "loss_first": 1.4158177375793457,
+  "loss_last": 0.010072167031466961,
+  "loss_min": 0.0024878468830138445,
+  "loss_every_25": [
+   1.4158177375793457,
+   0.10178397595882416,
+   0.05370975285768509,
+   0.04281827062368393,
+   0.006649832706898451,
+   0.005889703519642353,
+   0.0062129613943398,
+   0.005818180274218321,
+   0.005580750759691,
+   0.005942328367382288,
+   0.00903033185750246,
+   0.005883217789232731,
+   0.0057688322849571705,
+   0.005707893520593643,
+   0.0065513658337295055,
+   0.0053128390572965145
+  ],
+  "greedy_final": [
+   {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\"
+   },
+   {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ denote the value of the integral. The substitution $9 - x = y + 3$ gives \\[ I = \\int_2^4 \\frac{\\sqrt{\\ln(y+3)}\\,dy}{\\sqrt{\\ln(y+3)}+\\sqrt{\\ln(9-y)}}"
+   },
+   {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " \\[ \\sum_{n=0}^N \\frac{x^{2^n}}{1 - x^{2^{n+1}}} = \\sum_{n=0}^N \\left( \\frac{1}{1 - x^{2^n}} - \\frac{1}{1 - x^{"
+   },
+   {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let \\( S(n) \\) denote the \\( n \\)-th partial sum of the given series. Then \\[ S(n) = \\sum_{k=1}^n \\left[ \\frac{3^k}{3^k - 2^k} - \\frac{3^{k+"
+   }
+  ],
+  "pass": true
+ },
+ "S13": {
+  "frames": {
+   "0": {
+    "match_prefix_tokens": 1,
+    "of": 64,
+    "text": " Let me think about how to approach this integral. It's from 0 to \u03c0/2, and the integrand is 1 over 1 plus tangent x raised to the power of \u221a2. Hmm, integrating functions with tangent can be tricky, es"
+   },
+   "25": {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\"
+   },
+   "50": {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\"
+   },
+   "100": {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\"
+   },
+   "200": {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\"
+   },
+   "400": {
+    "match_prefix_tokens": 64,
+    "of": 64,
+    "text": " Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\"
+   }
+  },
+  "match_seq": [
+   1,
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "pass": true
+ },
+ "O2": {
+  "lr_min": 0.0005,
+  "lr_max": 0.0005,
+  "pass": true
+ },
+ "t1": "2026-12-05 12:52:25",
+ "all_pass": false
+}

@@ -1,0 +1,21 @@
+{
+  "cell": "LC-e2T",
+  "prompt_format": "eric_train",
+  "variation_snapshot": "1",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "lora": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC/checkpoint-132",
+  "seeds": {
+    "0": {
+      "original": 13,
+      "variation": 14
+    },
+    "1": {
+      "original": 20,
+      "variation": 13
+    },
+    "2": {
+      "original": 8,
+      "variation": 15
+    }
+  }
+}

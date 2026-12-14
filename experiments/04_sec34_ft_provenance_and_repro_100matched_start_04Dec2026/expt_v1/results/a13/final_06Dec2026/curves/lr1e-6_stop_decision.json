@@ -1,0 +1,20 @@
+{
+  "epoch_means": [
+    1.2889357142857143,
+    1.3942428571428571,
+    1.376057142857143,
+    1.3907071428571431,
+    1.3894785714285713
+  ],
+  "decision": {
+    "converged_epoch": 5,
+    "global_step": 70,
+    "reason": "relative improvement < 0.01 for 2 consecutive epochs"
+  },
+  "rule": {
+    "abs": 0.03,
+    "rel": 0.01,
+    "patience": 2,
+    "cap_epochs": 50
+  }
+}

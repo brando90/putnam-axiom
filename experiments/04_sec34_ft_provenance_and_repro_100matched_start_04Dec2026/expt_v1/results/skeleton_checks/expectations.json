@@ -1,0 +1,9 @@
+{
+ "S7": "LoRA-wrapped model at init (B=0) gives the same loss as the base model (|diff| < 1e-3); mean token loss on PA training text between 0.3 and 2.0 nats (pretrained math LM on competition solutions).",
+ "S12_L4": "Decoded input equals the training text (BOS + text); supervised label positions = all real tokens; pad (=eos) positions are -100.",
+ "S14": "d(loss of example 0, position t)/d(input embeddings) is exactly 0 for example 1 and for positions > t; nonzero for some position <= t of example 0.",
+ "S4": "Two runs from the same LoRA init, same seed, same data order, 10 steps: per-step losses agree to < 1e-3 absolute.",
+ "S10": "On one batch of 4 training rows, dropout 0, constant LR 5e-4, <= 400 full-batch steps: loss < 0.05, and greedy decoding from each prompt reproduces the first 64 solution tokens exactly for all 4 rows.",
+ "S13": "Greedy continuation of row 0 moves from the base model's own style toward the label as steps increase (token-match count non-decreasing at the saved frames, reaching 64/64).",
+ "O2": "The optimizer's LR equals 5e-4 at every S10 step (no schedule)."
+}

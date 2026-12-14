@@ -1,0 +1,59 @@
+{
+ "var_sig_up": [],
+ "var_sig_down": [
+  [
+   "14B L vs base 14B",
+   "H",
+   "V"
+  ],
+  [
+   "ck800 vs base 14B",
+   "H",
+   "V"
+  ]
+ ],
+ "orig_sig_up": [
+  [
+   "7B L vs base 7B",
+   "TT",
+   "O"
+  ],
+  [
+   "14B L vs base 14B",
+   "TT",
+   "O"
+  ],
+  [
+   "14B L vs base 14B",
+   "P12",
+   "O"
+  ],
+  [
+   "14B L vs base 14B",
+   "P10",
+   "O"
+  ],
+  [
+   "ck800 vs base 14B",
+   "TT",
+   "O"
+  ]
+ ],
+ "orig_sig_down": [
+  [
+   "7B L vs base 7B",
+   "H",
+   "O"
+  ],
+  [
+   "14B L vs base 14B",
+   "H",
+   "O"
+  ],
+  [
+   "ck800 vs base 14B",
+   "H",
+   "O"
+  ]
+ ]
+}

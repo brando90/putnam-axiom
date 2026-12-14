@@ -1,0 +1,7 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.44s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:02,  2.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:06<00:00,  1.56s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:06<00:00,  1.65s/it]
+{"adapter": "checkpoint-800", "template": "0a376c1_zero_shot_Problem", "mean_loss": 0.02007697790440072}
+{"adapter": "checkpoint-800", "template": "e86c0f7_fewshot_Question", "mean_loss": 0.82965270426995}
+{"adapter": "checkpoint-800", "template": "e86c0f7_fewshot_Problem", "mean_loss": 0.8391969436886667}
+{"adapter": "base", "template": "0a376c1_zero_shot_Problem", "mean_loss": 1.362362341976714}
+{"adapter": "base", "template": "e86c0f7_fewshot_Question", "mean_loss": 1.141437449788682}

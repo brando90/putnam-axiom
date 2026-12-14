@@ -1,0 +1,23 @@
+{
+  "cell": "E14T-ck800-v3",
+  "prompt_format": "eric_train",
+  "variation_snapshot": "3",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "lora": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/recovered/lora_finetuned_llama/checkpoint-800",
+  "decoding": "sample",
+  "dtype": "auto",
+  "seeds": {
+    "0": {
+      "original": 73,
+      "variation": 10
+    },
+    "1": {
+      "original": 73,
+      "variation": 9
+    },
+    "2": {
+      "original": 79,
+      "variation": 9
+    }
+  }
+}

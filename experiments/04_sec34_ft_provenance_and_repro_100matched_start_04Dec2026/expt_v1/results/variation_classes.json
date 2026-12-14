@@ -1,0 +1,2537 @@
+{
+ "classes": {
+  "1|1938_1": {
+   "class": "near_copy",
+   "ratio": 0.9889,
+   "answer_changed": true
+  },
+  "1|1938_11": {
+   "class": "near_copy",
+   "ratio": 0.9911,
+   "answer_changed": true
+  },
+  "1|1939_2": {
+   "class": "near_copy",
+   "ratio": 0.9615,
+   "answer_changed": false
+  },
+  "1|1939_5": {
+   "class": "changed_answer",
+   "ratio": 0.8941,
+   "answer_changed": true
+  },
+  "1|1939_6_i": {
+   "class": "near_copy",
+   "ratio": 0.9904,
+   "answer_changed": true
+  },
+  "1|1940_4": {
+   "class": "near_copy",
+   "ratio": 0.9868,
+   "answer_changed": false
+  },
+  "1|1940_5": {
+   "class": "near_copy",
+   "ratio": 0.9759,
+   "answer_changed": false
+  },
+  "1|1942_2": {
+   "class": "near_copy",
+   "ratio": 0.9636,
+   "answer_changed": true
+  },
+  "1|1946_1": {
+   "class": "changed_answer",
+   "ratio": 0.8622,
+   "answer_changed": true
+  },
+  "1|1946_5": {
+   "class": "changed_answer",
+   "ratio": 0.875,
+   "answer_changed": true
+  },
+  "1|1947_2": {
+   "class": "near_copy",
+   "ratio": 0.9744,
+   "answer_changed": true
+  },
+  "1|1947_10": {
+   "class": "rest",
+   "ratio": 0.4846,
+   "answer_changed": false
+  },
+  "1|1947_11": {
+   "class": "rest",
+   "ratio": 0.9259,
+   "answer_changed": false
+  },
+  "1|1948_2": {
+   "class": "changed_answer",
+   "ratio": 0.9469,
+   "answer_changed": true
+  },
+  "1|1948_11": {
+   "class": "rest",
+   "ratio": 0.9448,
+   "answer_changed": false
+  },
+  "1|1950_1": {
+   "class": "near_copy",
+   "ratio": 0.9568,
+   "answer_changed": false
+  },
+  "1|1950_9": {
+   "class": "near_copy",
+   "ratio": 0.9783,
+   "answer_changed": false
+  },
+  "1|1951_14": {
+   "class": "near_copy",
+   "ratio": 0.9697,
+   "answer_changed": false
+  },
+  "1|1952_1": {
+   "class": "near_copy",
+   "ratio": 0.962,
+   "answer_changed": false
+  },
+  "1|1955_1": {
+   "class": "near_copy",
+   "ratio": 0.9872,
+   "answer_changed": false
+  },
+  "1|1955_6": {
+   "class": "near_copy",
+   "ratio": 0.9539,
+   "answer_changed": false
+  },
+  "1|1957_5": {
+   "class": "near_copy",
+   "ratio": 0.9723,
+   "answer_changed": true
+  },
+  "1|1957_8": {
+   "class": "near_copy",
+   "ratio": 0.9657,
+   "answer_changed": false
+  },
+  "1|1958_3": {
+   "class": "near_copy",
+   "ratio": 0.9688,
+   "answer_changed": false
+  },
+  "1|1965_A1": {
+   "class": "rest",
+   "ratio": 0.9273,
+   "answer_changed": false
+  },
+  "1|1965_A2": {
+   "class": "changed_answer",
+   "ratio": 0.9349,
+   "answer_changed": true
+  },
+  "1|1965_A5": {
+   "class": "near_copy",
+   "ratio": 0.9949,
+   "answer_changed": true
+  },
+  "1|1965_B1": {
+   "class": "rest",
+   "ratio": 0.9412,
+   "answer_changed": false
+  },
+  "1|1966_A2": {
+   "class": "rest",
+   "ratio": 0.9212,
+   "answer_changed": false
+  },
+  "1|1966_B1": {
+   "class": "near_copy",
+   "ratio": 0.9728,
+   "answer_changed": true
+  },
+  "1|1967_A3": {
+   "class": "rest",
+   "ratio": 0.193,
+   "answer_changed": false
+  },
+  "1|1967_B5": {
+   "class": "near_copy",
+   "ratio": 0.9732,
+   "answer_changed": false
+  },
+  "1|1968_A4": {
+   "class": "near_copy",
+   "ratio": 0.9518,
+   "answer_changed": true
+  },
+  "1|1968_B1": {
+   "class": "changed_answer",
+   "ratio": 0.4483,
+   "answer_changed": true
+  },
+  "1|1968_B5": {
+   "class": "near_copy",
+   "ratio": 0.9866,
+   "answer_changed": true
+  },
+  "1|1969_A2": {
+   "class": "near_copy",
+   "ratio": 0.9613,
+   "answer_changed": true
+  },
+  "1|1969_B3": {
+   "class": "rest",
+   "ratio": 0.9169,
+   "answer_changed": false
+  },
+  "1|1969_B5": {
+   "class": "rest",
+   "ratio": 0.777,
+   "answer_changed": false
+  },
+  "1|1970_A4": {
+   "class": "rest",
+   "ratio": 0.9136,
+   "answer_changed": false
+  },
+  "1|1970_A5": {
+   "class": "near_copy",
+   "ratio": 0.9545,
+   "answer_changed": false
+  },
+  "1|1970_A6": {
+   "class": "near_copy",
+   "ratio": 1.0,
+   "answer_changed": false
+  },
+  "1|1971_A5": {
+   "class": "rest",
+   "ratio": 0.9395,
+   "answer_changed": false
+  },
+  "1|1971_B4": {
+   "class": "rest",
+   "ratio": 0.5989,
+   "answer_changed": false
+  },
+  "1|1972_B2": {
+   "class": "near_copy",
+   "ratio": 0.9955,
+   "answer_changed": true
+  },
+  "1|1972_B3": {
+   "class": "rest",
+   "ratio": 0.9267,
+   "answer_changed": false
+  },
+  "1|1973_A1": {
+   "class": "rest",
+   "ratio": 0.7761,
+   "answer_changed": false
+  },
+  "1|1975_A4": {
+   "class": "near_copy",
+   "ratio": 0.9871,
+   "answer_changed": false
+  },
+  "1|1975_B5": {
+   "class": "near_copy",
+   "ratio": 0.9839,
+   "answer_changed": true
+  },
+  "1|1976_A4": {
+   "class": "changed_answer",
+   "ratio": 0.0298,
+   "answer_changed": true
+  },
+  "1|1985_B5": {
+   "class": "changed_answer",
+   "ratio": 0.4521,
+   "answer_changed": true
+  },
+  "1|1986_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4416,
+   "answer_changed": true
+  },
+  "1|1988_B3": {
+   "class": "changed_answer",
+   "ratio": 0.7718,
+   "answer_changed": true
+  },
+  "1|1989_A1": {
+   "class": "rest",
+   "ratio": 0.7174,
+   "answer_changed": false
+  },
+  "1|1990_B1": {
+   "class": "near_copy",
+   "ratio": 0.9713,
+   "answer_changed": false
+  },
+  "1|1992_A2": {
+   "class": "changed_answer",
+   "ratio": 0.3659,
+   "answer_changed": true
+  },
+  "1|1993_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3654,
+   "answer_changed": true
+  },
+  "1|1993_B1": {
+   "class": "changed_answer",
+   "ratio": 0.6425,
+   "answer_changed": true
+  },
+  "1|1993_B2": {
+   "class": "rest",
+   "ratio": 0.4351,
+   "answer_changed": false
+  },
+  "1|1993_B3": {
+   "class": "near_copy",
+   "ratio": 0.9579,
+   "answer_changed": false
+  },
+  "1|1994_A2": {
+   "class": "changed_answer",
+   "ratio": 0.2947,
+   "answer_changed": true
+  },
+  "1|1998_A1": {
+   "class": "changed_answer",
+   "ratio": 0.6364,
+   "answer_changed": true
+  },
+  "1|1998_B5": {
+   "class": "changed_answer",
+   "ratio": 0.7405,
+   "answer_changed": true
+  },
+  "1|2001_A4": {
+   "class": "changed_answer",
+   "ratio": 0.1098,
+   "answer_changed": true
+  },
+  "1|2002_B1": {
+   "class": "changed_answer",
+   "ratio": 0.1512,
+   "answer_changed": true
+  },
+  "1|2006_B4": {
+   "class": "rest",
+   "ratio": 0.4182,
+   "answer_changed": false
+  },
+  "1|2011_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4873,
+   "answer_changed": true
+  },
+  "1|2013_B1": {
+   "class": "rest",
+   "ratio": 0.7612,
+   "answer_changed": false
+  },
+  "1|2013_B6": {
+   "class": "rest",
+   "ratio": 0.1642,
+   "answer_changed": false
+  },
+  "1|2014_A2": {
+   "class": "changed_answer",
+   "ratio": 0.7246,
+   "answer_changed": true
+  },
+  "1|2014_A4": {
+   "class": "changed_answer",
+   "ratio": 0.4668,
+   "answer_changed": true
+  },
+  "1|2014_B2": {
+   "class": "changed_answer",
+   "ratio": 0.155,
+   "answer_changed": true
+  },
+  "1|2014_B5": {
+   "class": "rest",
+   "ratio": 0.5481,
+   "answer_changed": false
+  },
+  "1|2015_A2": {
+   "class": "rest",
+   "ratio": 0.7344,
+   "answer_changed": false
+  },
+  "1|2016_A1": {
+   "class": "rest",
+   "ratio": 0.8281,
+   "answer_changed": false
+  },
+  "1|2016_A2": {
+   "class": "rest",
+   "ratio": 0.504,
+   "answer_changed": false
+  },
+  "1|2017_A1": {
+   "class": "rest",
+   "ratio": 0.3237,
+   "answer_changed": false
+  },
+  "1|2017_B2": {
+   "class": "rest",
+   "ratio": 0.4448,
+   "answer_changed": false
+  },
+  "1|2018_A1": {
+   "class": "rest",
+   "ratio": 0.3704,
+   "answer_changed": false
+  },
+  "1|2018_A2": {
+   "class": "rest",
+   "ratio": 0.0999,
+   "answer_changed": false
+  },
+  "1|2018_A3": {
+   "class": "changed_answer",
+   "ratio": 0.8094,
+   "answer_changed": true
+  },
+  "1|2018_B1": {
+   "class": "rest",
+   "ratio": 0.4178,
+   "answer_changed": false
+  },
+  "1|2018_B6": {
+   "class": "changed_answer",
+   "ratio": 0.4021,
+   "answer_changed": true
+  },
+  "1|2019_A2": {
+   "class": "rest",
+   "ratio": 0.2633,
+   "answer_changed": false
+  },
+  "1|2019_B5": {
+   "class": "changed_answer",
+   "ratio": 0.209,
+   "answer_changed": true
+  },
+  "1|2019_B6": {
+   "class": "rest",
+   "ratio": 0.1675,
+   "answer_changed": false
+  },
+  "1|2020_A1": {
+   "class": "changed_answer",
+   "ratio": 0.1695,
+   "answer_changed": true
+  },
+  "1|2020_A2": {
+   "class": "changed_answer",
+   "ratio": 0.6381,
+   "answer_changed": true
+  },
+  "1|2021_A1": {
+   "class": "changed_answer",
+   "ratio": 0.0341,
+   "answer_changed": true
+  },
+  "1|2021_A2": {
+   "class": "rest",
+   "ratio": 0.0549,
+   "answer_changed": false
+  },
+  "1|2021_A3": {
+   "class": "rest",
+   "ratio": 0.5359,
+   "answer_changed": false
+  },
+  "1|2021_A5": {
+   "class": "rest",
+   "ratio": 0.0956,
+   "answer_changed": false
+  },
+  "1|2021_B6": {
+   "class": "changed_answer",
+   "ratio": 0.1659,
+   "answer_changed": true
+  },
+  "1|2023_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3198,
+   "answer_changed": true
+  },
+  "1|2023_A2": {
+   "class": "changed_answer",
+   "ratio": 0.0053,
+   "answer_changed": true
+  },
+  "1|2023_A3": {
+   "class": "rest",
+   "ratio": 0.1713,
+   "answer_changed": false
+  },
+  "1|2023_A5": {
+   "class": "changed_answer",
+   "ratio": 0.2579,
+   "answer_changed": true
+  },
+  "1|2023_A6": {
+   "class": "changed_answer",
+   "ratio": 0.1941,
+   "answer_changed": true
+  },
+  "1|2023_B1": {
+   "class": "changed_answer",
+   "ratio": 0.0184,
+   "answer_changed": true
+  },
+  "1|2023_B2": {
+   "class": "rest",
+   "ratio": 0.3571,
+   "answer_changed": false
+  },
+  "1|2023_B3": {
+   "class": "rest",
+   "ratio": 0.2788,
+   "answer_changed": false
+  },
+  "2|1938_1": {
+   "class": "near_copy",
+   "ratio": 0.9889,
+   "answer_changed": true
+  },
+  "2|1938_11": {
+   "class": "near_copy",
+   "ratio": 1.0,
+   "answer_changed": false
+  },
+  "2|1939_2": {
+   "class": "near_copy",
+   "ratio": 0.9615,
+   "answer_changed": false
+  },
+  "2|1939_5": {
+   "class": "changed_answer",
+   "ratio": 0.9382,
+   "answer_changed": true
+  },
+  "2|1939_6_i": {
+   "class": "near_copy",
+   "ratio": 0.9904,
+   "answer_changed": true
+  },
+  "2|1940_4": {
+   "class": "near_copy",
+   "ratio": 0.9868,
+   "answer_changed": false
+  },
+  "2|1940_5": {
+   "class": "near_copy",
+   "ratio": 0.9759,
+   "answer_changed": false
+  },
+  "2|1942_2": {
+   "class": "near_copy",
+   "ratio": 0.9636,
+   "answer_changed": true
+  },
+  "2|1946_1": {
+   "class": "changed_answer",
+   "ratio": 0.8221,
+   "answer_changed": true
+  },
+  "2|1946_5": {
+   "class": "near_copy",
+   "ratio": 0.9625,
+   "answer_changed": true
+  },
+  "2|1947_2": {
+   "class": "near_copy",
+   "ratio": 0.9858,
+   "answer_changed": true
+  },
+  "2|1947_10": {
+   "class": "rest",
+   "ratio": 0.4846,
+   "answer_changed": false
+  },
+  "2|1947_11": {
+   "class": "rest",
+   "ratio": 0.8963,
+   "answer_changed": false
+  },
+  "2|1948_2": {
+   "class": "changed_answer",
+   "ratio": 0.9469,
+   "answer_changed": true
+  },
+  "2|1948_11": {
+   "class": "rest",
+   "ratio": 0.9448,
+   "answer_changed": false
+  },
+  "2|1950_1": {
+   "class": "near_copy",
+   "ratio": 0.9568,
+   "answer_changed": false
+  },
+  "2|1950_9": {
+   "class": "near_copy",
+   "ratio": 0.9794,
+   "answer_changed": false
+  },
+  "2|1951_14": {
+   "class": "rest",
+   "ratio": 0.9192,
+   "answer_changed": false
+  },
+  "2|1952_1": {
+   "class": "rest",
+   "ratio": 0.9457,
+   "answer_changed": false
+  },
+  "2|1955_1": {
+   "class": "near_copy",
+   "ratio": 0.9831,
+   "answer_changed": false
+  },
+  "2|1955_6": {
+   "class": "near_copy",
+   "ratio": 0.9539,
+   "answer_changed": false
+  },
+  "2|1957_5": {
+   "class": "near_copy",
+   "ratio": 0.9773,
+   "answer_changed": true
+  },
+  "2|1957_8": {
+   "class": "near_copy",
+   "ratio": 0.9914,
+   "answer_changed": false
+  },
+  "2|1958_3": {
+   "class": "near_copy",
+   "ratio": 0.9688,
+   "answer_changed": false
+  },
+  "2|1965_A1": {
+   "class": "rest",
+   "ratio": 0.9309,
+   "answer_changed": false
+  },
+  "2|1965_A2": {
+   "class": "changed_answer",
+   "ratio": 0.9349,
+   "answer_changed": true
+  },
+  "2|1965_A5": {
+   "class": "near_copy",
+   "ratio": 0.9949,
+   "answer_changed": true
+  },
+  "2|1965_B1": {
+   "class": "rest",
+   "ratio": 0.9412,
+   "answer_changed": false
+  },
+  "2|1966_A2": {
+   "class": "rest",
+   "ratio": 0.9212,
+   "answer_changed": false
+  },
+  "2|1966_B1": {
+   "class": "near_copy",
+   "ratio": 0.9805,
+   "answer_changed": true
+  },
+  "2|1967_A3": {
+   "class": "rest",
+   "ratio": 0.1974,
+   "answer_changed": false
+  },
+  "2|1967_B5": {
+   "class": "near_copy",
+   "ratio": 0.9732,
+   "answer_changed": false
+  },
+  "2|1968_A4": {
+   "class": "changed_answer",
+   "ratio": 0.9217,
+   "answer_changed": true
+  },
+  "2|1968_B1": {
+   "class": "changed_answer",
+   "ratio": 0.4483,
+   "answer_changed": true
+  },
+  "2|1968_B5": {
+   "class": "near_copy",
+   "ratio": 0.9866,
+   "answer_changed": true
+  },
+  "2|1969_A2": {
+   "class": "near_copy",
+   "ratio": 0.9503,
+   "answer_changed": true
+  },
+  "2|1969_B3": {
+   "class": "rest",
+   "ratio": 0.9169,
+   "answer_changed": false
+  },
+  "2|1969_B5": {
+   "class": "rest",
+   "ratio": 0.7909,
+   "answer_changed": false
+  },
+  "2|1970_A4": {
+   "class": "rest",
+   "ratio": 0.9136,
+   "answer_changed": false
+  },
+  "2|1970_A5": {
+   "class": "near_copy",
+   "ratio": 0.961,
+   "answer_changed": false
+  },
+  "2|1970_A6": {
+   "class": "near_copy",
+   "ratio": 0.9966,
+   "answer_changed": true
+  },
+  "2|1971_A5": {
+   "class": "rest",
+   "ratio": 0.9395,
+   "answer_changed": false
+  },
+  "2|1971_B4": {
+   "class": "near_copy",
+   "ratio": 0.9505,
+   "answer_changed": false
+  },
+  "2|1972_B2": {
+   "class": "near_copy",
+   "ratio": 0.991,
+   "answer_changed": true
+  },
+  "2|1972_B3": {
+   "class": "rest",
+   "ratio": 0.9267,
+   "answer_changed": false
+  },
+  "2|1973_A1": {
+   "class": "rest",
+   "ratio": 0.7761,
+   "answer_changed": false
+  },
+  "2|1975_A4": {
+   "class": "near_copy",
+   "ratio": 0.9871,
+   "answer_changed": false
+  },
+  "2|1975_B5": {
+   "class": "near_copy",
+   "ratio": 0.9839,
+   "answer_changed": true
+  },
+  "2|1976_A4": {
+   "class": "changed_answer",
+   "ratio": 0.0268,
+   "answer_changed": true
+  },
+  "2|1985_B5": {
+   "class": "changed_answer",
+   "ratio": 0.4504,
+   "answer_changed": true
+  },
+  "2|1986_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4435,
+   "answer_changed": true
+  },
+  "2|1988_B3": {
+   "class": "changed_answer",
+   "ratio": 0.7246,
+   "answer_changed": true
+  },
+  "2|1989_A1": {
+   "class": "rest",
+   "ratio": 0.7246,
+   "answer_changed": false
+  },
+  "2|1990_B1": {
+   "class": "near_copy",
+   "ratio": 0.9655,
+   "answer_changed": false
+  },
+  "2|1992_A2": {
+   "class": "changed_answer",
+   "ratio": 0.3577,
+   "answer_changed": true
+  },
+  "2|1993_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3735,
+   "answer_changed": true
+  },
+  "2|1993_B1": {
+   "class": "changed_answer",
+   "ratio": 0.6667,
+   "answer_changed": true
+  },
+  "2|1993_B2": {
+   "class": "rest",
+   "ratio": 0.4351,
+   "answer_changed": false
+  },
+  "2|1993_B3": {
+   "class": "near_copy",
+   "ratio": 0.9579,
+   "answer_changed": false
+  },
+  "2|1994_A2": {
+   "class": "changed_answer",
+   "ratio": 0.2926,
+   "answer_changed": true
+  },
+  "2|1998_A1": {
+   "class": "changed_answer",
+   "ratio": 0.5793,
+   "answer_changed": true
+  },
+  "2|1998_B5": {
+   "class": "changed_answer",
+   "ratio": 0.7459,
+   "answer_changed": true
+  },
+  "2|2001_A4": {
+   "class": "changed_answer",
+   "ratio": 0.11,
+   "answer_changed": true
+  },
+  "2|2002_B1": {
+   "class": "changed_answer",
+   "ratio": 0.1997,
+   "answer_changed": true
+  },
+  "2|2006_B4": {
+   "class": "rest",
+   "ratio": 0.4579,
+   "answer_changed": false
+  },
+  "2|2011_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4881,
+   "answer_changed": true
+  },
+  "2|2013_B1": {
+   "class": "rest",
+   "ratio": 0.7507,
+   "answer_changed": false
+  },
+  "2|2013_B6": {
+   "class": "rest",
+   "ratio": 0.1047,
+   "answer_changed": false
+  },
+  "2|2014_A2": {
+   "class": "changed_answer",
+   "ratio": 0.7246,
+   "answer_changed": true
+  },
+  "2|2014_A4": {
+   "class": "changed_answer",
+   "ratio": 0.4668,
+   "answer_changed": true
+  },
+  "2|2014_B2": {
+   "class": "changed_answer",
+   "ratio": 0.1602,
+   "answer_changed": true
+  },
+  "2|2014_B5": {
+   "class": "rest",
+   "ratio": 0.6141,
+   "answer_changed": false
+  },
+  "2|2015_A2": {
+   "class": "rest",
+   "ratio": 0.7344,
+   "answer_changed": false
+  },
+  "2|2016_A1": {
+   "class": "rest",
+   "ratio": 0.8281,
+   "answer_changed": false
+  },
+  "2|2016_A2": {
+   "class": "rest",
+   "ratio": 0.4182,
+   "answer_changed": false
+  },
+  "2|2017_A1": {
+   "class": "rest",
+   "ratio": 0.3237,
+   "answer_changed": false
+  },
+  "2|2017_B2": {
+   "class": "rest",
+   "ratio": 0.4448,
+   "answer_changed": false
+  },
+  "2|2018_A1": {
+   "class": "rest",
+   "ratio": 0.3056,
+   "answer_changed": false
+  },
+  "2|2018_A2": {
+   "class": "rest",
+   "ratio": 0.0999,
+   "answer_changed": false
+  },
+  "2|2018_A3": {
+   "class": "changed_answer",
+   "ratio": 0.8495,
+   "answer_changed": true
+  },
+  "2|2018_B1": {
+   "class": "rest",
+   "ratio": 0.4426,
+   "answer_changed": false
+  },
+  "2|2018_B6": {
+   "class": "changed_answer",
+   "ratio": 0.4182,
+   "answer_changed": true
+  },
+  "2|2019_A2": {
+   "class": "rest",
+   "ratio": 0.2033,
+   "answer_changed": false
+  },
+  "2|2019_B5": {
+   "class": "changed_answer",
+   "ratio": 0.209,
+   "answer_changed": true
+  },
+  "2|2019_B6": {
+   "class": "rest",
+   "ratio": 0.1574,
+   "answer_changed": false
+  },
+  "2|2020_A1": {
+   "class": "changed_answer",
+   "ratio": 0.1798,
+   "answer_changed": true
+  },
+  "2|2020_A2": {
+   "class": "changed_answer",
+   "ratio": 0.6381,
+   "answer_changed": true
+  },
+  "2|2021_A1": {
+   "class": "changed_answer",
+   "ratio": 0.0341,
+   "answer_changed": true
+  },
+  "2|2021_A2": {
+   "class": "rest",
+   "ratio": 0.044,
+   "answer_changed": false
+  },
+  "2|2021_A3": {
+   "class": "rest",
+   "ratio": 0.5359,
+   "answer_changed": false
+  },
+  "2|2021_A5": {
+   "class": "rest",
+   "ratio": 0.0662,
+   "answer_changed": false
+  },
+  "2|2021_B6": {
+   "class": "changed_answer",
+   "ratio": 0.1674,
+   "answer_changed": true
+  },
+  "2|2023_A1": {
+   "class": "changed_answer",
+   "ratio": 0.314,
+   "answer_changed": true
+  },
+  "2|2023_A2": {
+   "class": "changed_answer",
+   "ratio": 0.0053,
+   "answer_changed": true
+  },
+  "2|2023_A3": {
+   "class": "rest",
+   "ratio": 0.1989,
+   "answer_changed": false
+  },
+  "2|2023_A5": {
+   "class": "changed_answer",
+   "ratio": 0.3552,
+   "answer_changed": true
+  },
+  "2|2023_A6": {
+   "class": "changed_answer",
+   "ratio": 0.1941,
+   "answer_changed": true
+  },
+  "2|2023_B1": {
+   "class": "changed_answer",
+   "ratio": 0.0234,
+   "answer_changed": true
+  },
+  "2|2023_B2": {
+   "class": "rest",
+   "ratio": 0.3571,
+   "answer_changed": false
+  },
+  "2|2023_B3": {
+   "class": "rest",
+   "ratio": 0.526,
+   "answer_changed": false
+  },
+  "3|1938_1": {
+   "class": "near_copy",
+   "ratio": 0.9889,
+   "answer_changed": true
+  },
+  "3|1938_11": {
+   "class": "near_copy",
+   "ratio": 0.9911,
+   "answer_changed": true
+  },
+  "3|1939_2": {
+   "class": "near_copy",
+   "ratio": 0.9615,
+   "answer_changed": false
+  },
+  "3|1939_5": {
+   "class": "changed_answer",
+   "ratio": 0.8941,
+   "answer_changed": true
+  },
+  "3|1939_6_i": {
+   "class": "near_copy",
+   "ratio": 0.9904,
+   "answer_changed": true
+  },
+  "3|1940_4": {
+   "class": "near_copy",
+   "ratio": 0.9868,
+   "answer_changed": false
+  },
+  "3|1940_5": {
+   "class": "near_copy",
+   "ratio": 0.9759,
+   "answer_changed": false
+  },
+  "3|1942_2": {
+   "class": "near_copy",
+   "ratio": 0.9636,
+   "answer_changed": true
+  },
+  "3|1946_1": {
+   "class": "changed_answer",
+   "ratio": 0.8221,
+   "answer_changed": true
+  },
+  "3|1946_5": {
+   "class": "near_copy",
+   "ratio": 0.9688,
+   "answer_changed": true
+  },
+  "3|1947_2": {
+   "class": "near_copy",
+   "ratio": 0.9687,
+   "answer_changed": true
+  },
+  "3|1947_10": {
+   "class": "rest",
+   "ratio": 0.4846,
+   "answer_changed": false
+  },
+  "3|1947_11": {
+   "class": "rest",
+   "ratio": 0.8,
+   "answer_changed": false
+  },
+  "3|1948_2": {
+   "class": "changed_answer",
+   "ratio": 0.9469,
+   "answer_changed": true
+  },
+  "3|1948_11": {
+   "class": "rest",
+   "ratio": 0.9448,
+   "answer_changed": false
+  },
+  "3|1950_1": {
+   "class": "near_copy",
+   "ratio": 0.9568,
+   "answer_changed": false
+  },
+  "3|1950_9": {
+   "class": "near_copy",
+   "ratio": 0.9783,
+   "answer_changed": false
+  },
+  "3|1951_14": {
+   "class": "rest",
+   "ratio": 0.8687,
+   "answer_changed": false
+  },
+  "3|1952_1": {
+   "class": "rest",
+   "ratio": 0.9457,
+   "answer_changed": false
+  },
+  "3|1955_1": {
+   "class": "near_copy",
+   "ratio": 0.9831,
+   "answer_changed": false
+  },
+  "3|1955_6": {
+   "class": "near_copy",
+   "ratio": 0.9539,
+   "answer_changed": false
+  },
+  "3|1957_5": {
+   "class": "near_copy",
+   "ratio": 0.9723,
+   "answer_changed": true
+  },
+  "3|1957_8": {
+   "class": "near_copy",
+   "ratio": 0.9742,
+   "answer_changed": false
+  },
+  "3|1958_3": {
+   "class": "near_copy",
+   "ratio": 0.9688,
+   "answer_changed": false
+  },
+  "3|1965_A1": {
+   "class": "rest",
+   "ratio": 0.9273,
+   "answer_changed": false
+  },
+  "3|1965_A2": {
+   "class": "changed_answer",
+   "ratio": 0.9349,
+   "answer_changed": true
+  },
+  "3|1965_A5": {
+   "class": "near_copy",
+   "ratio": 0.9949,
+   "answer_changed": true
+  },
+  "3|1965_B1": {
+   "class": "rest",
+   "ratio": 0.9412,
+   "answer_changed": false
+  },
+  "3|1966_A2": {
+   "class": "rest",
+   "ratio": 0.7137,
+   "answer_changed": false
+  },
+  "3|1966_B1": {
+   "class": "near_copy",
+   "ratio": 0.9766,
+   "answer_changed": true
+  },
+  "3|1967_A3": {
+   "class": "rest",
+   "ratio": 0.193,
+   "answer_changed": false
+  },
+  "3|1967_B5": {
+   "class": "near_copy",
+   "ratio": 0.9732,
+   "answer_changed": false
+  },
+  "3|1968_A4": {
+   "class": "near_copy",
+   "ratio": 0.9639,
+   "answer_changed": false
+  },
+  "3|1968_B1": {
+   "class": "changed_answer",
+   "ratio": 0.4529,
+   "answer_changed": true
+  },
+  "3|1968_B5": {
+   "class": "near_copy",
+   "ratio": 0.9866,
+   "answer_changed": true
+  },
+  "3|1969_A2": {
+   "class": "near_copy",
+   "ratio": 0.9503,
+   "answer_changed": true
+  },
+  "3|1969_B3": {
+   "class": "rest",
+   "ratio": 0.9169,
+   "answer_changed": false
+  },
+  "3|1969_B5": {
+   "class": "rest",
+   "ratio": 0.777,
+   "answer_changed": false
+  },
+  "3|1970_A4": {
+   "class": "rest",
+   "ratio": 0.9136,
+   "answer_changed": false
+  },
+  "3|1970_A5": {
+   "class": "near_copy",
+   "ratio": 0.974,
+   "answer_changed": false
+  },
+  "3|1970_A6": {
+   "class": "near_copy",
+   "ratio": 0.9966,
+   "answer_changed": true
+  },
+  "3|1971_A5": {
+   "class": "rest",
+   "ratio": 0.9395,
+   "answer_changed": false
+  },
+  "3|1971_B4": {
+   "class": "rest",
+   "ratio": 0.5989,
+   "answer_changed": false
+  },
+  "3|1972_B2": {
+   "class": "near_copy",
+   "ratio": 0.991,
+   "answer_changed": true
+  },
+  "3|1972_B3": {
+   "class": "rest",
+   "ratio": 0.9267,
+   "answer_changed": false
+  },
+  "3|1973_A1": {
+   "class": "rest",
+   "ratio": 0.7761,
+   "answer_changed": false
+  },
+  "3|1975_A4": {
+   "class": "near_copy",
+   "ratio": 0.9871,
+   "answer_changed": false
+  },
+  "3|1975_B5": {
+   "class": "near_copy",
+   "ratio": 0.9839,
+   "answer_changed": true
+  },
+  "3|1976_A4": {
+   "class": "changed_answer",
+   "ratio": 0.0358,
+   "answer_changed": true
+  },
+  "3|1985_B5": {
+   "class": "changed_answer",
+   "ratio": 0.4504,
+   "answer_changed": true
+  },
+  "3|1986_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4454,
+   "answer_changed": true
+  },
+  "3|1988_B3": {
+   "class": "changed_answer",
+   "ratio": 0.6262,
+   "answer_changed": true
+  },
+  "3|1989_A1": {
+   "class": "rest",
+   "ratio": 0.7174,
+   "answer_changed": false
+  },
+  "3|1990_B1": {
+   "class": "near_copy",
+   "ratio": 0.9713,
+   "answer_changed": false
+  },
+  "3|1992_A2": {
+   "class": "changed_answer",
+   "ratio": 0.3609,
+   "answer_changed": true
+  },
+  "3|1993_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3735,
+   "answer_changed": true
+  },
+  "3|1993_B1": {
+   "class": "changed_answer",
+   "ratio": 0.5411,
+   "answer_changed": true
+  },
+  "3|1993_B2": {
+   "class": "rest",
+   "ratio": 0.4519,
+   "answer_changed": false
+  },
+  "3|1993_B3": {
+   "class": "near_copy",
+   "ratio": 0.9579,
+   "answer_changed": false
+  },
+  "3|1994_A2": {
+   "class": "changed_answer",
+   "ratio": 0.2977,
+   "answer_changed": true
+  },
+  "3|1998_A1": {
+   "class": "changed_answer",
+   "ratio": 0.6364,
+   "answer_changed": true
+  },
+  "3|1998_B5": {
+   "class": "changed_answer",
+   "ratio": 0.7405,
+   "answer_changed": true
+  },
+  "3|2001_A4": {
+   "class": "changed_answer",
+   "ratio": 0.1098,
+   "answer_changed": true
+  },
+  "3|2002_B1": {
+   "class": "changed_answer",
+   "ratio": 0.2065,
+   "answer_changed": true
+  },
+  "3|2006_B4": {
+   "class": "rest",
+   "ratio": 0.4182,
+   "answer_changed": false
+  },
+  "3|2011_A1": {
+   "class": "changed_answer",
+   "ratio": 0.6476,
+   "answer_changed": true
+  },
+  "3|2013_B1": {
+   "class": "rest",
+   "ratio": 0.7507,
+   "answer_changed": false
+  },
+  "3|2013_B6": {
+   "class": "rest",
+   "ratio": 0.0562,
+   "answer_changed": false
+  },
+  "3|2014_A2": {
+   "class": "changed_answer",
+   "ratio": 0.7246,
+   "answer_changed": true
+  },
+  "3|2014_A4": {
+   "class": "changed_answer",
+   "ratio": 0.4668,
+   "answer_changed": true
+  },
+  "3|2014_B2": {
+   "class": "changed_answer",
+   "ratio": 0.1602,
+   "answer_changed": true
+  },
+  "3|2014_B5": {
+   "class": "rest",
+   "ratio": 0.6141,
+   "answer_changed": false
+  },
+  "3|2015_A2": {
+   "class": "rest",
+   "ratio": 0.7266,
+   "answer_changed": false
+  },
+  "3|2016_A1": {
+   "class": "rest",
+   "ratio": 0.8281,
+   "answer_changed": false
+  },
+  "3|2016_A2": {
+   "class": "rest",
+   "ratio": 0.504,
+   "answer_changed": false
+  },
+  "3|2017_A1": {
+   "class": "rest",
+   "ratio": 0.3237,
+   "answer_changed": false
+  },
+  "3|2017_B2": {
+   "class": "rest",
+   "ratio": 0.5474,
+   "answer_changed": false
+  },
+  "3|2018_A1": {
+   "class": "rest",
+   "ratio": 0.3704,
+   "answer_changed": false
+  },
+  "3|2018_A2": {
+   "class": "rest",
+   "ratio": 0.0999,
+   "answer_changed": false
+  },
+  "3|2018_A3": {
+   "class": "rest",
+   "ratio": 0.8609,
+   "answer_changed": false
+  },
+  "3|2018_B1": {
+   "class": "rest",
+   "ratio": 0.4199,
+   "answer_changed": false
+  },
+  "3|2018_B6": {
+   "class": "changed_answer",
+   "ratio": 0.4129,
+   "answer_changed": true
+  },
+  "3|2019_A2": {
+   "class": "rest",
+   "ratio": 0.2567,
+   "answer_changed": false
+  },
+  "3|2019_B5": {
+   "class": "changed_answer",
+   "ratio": 0.2264,
+   "answer_changed": true
+  },
+  "3|2019_B6": {
+   "class": "rest",
+   "ratio": 0.1675,
+   "answer_changed": false
+  },
+  "3|2020_A1": {
+   "class": "changed_answer",
+   "ratio": 0.1709,
+   "answer_changed": true
+  },
+  "3|2020_A2": {
+   "class": "changed_answer",
+   "ratio": 0.6381,
+   "answer_changed": true
+  },
+  "3|2021_A1": {
+   "class": "changed_answer",
+   "ratio": 0.0365,
+   "answer_changed": true
+  },
+  "3|2021_A2": {
+   "class": "rest",
+   "ratio": 0.0549,
+   "answer_changed": false
+  },
+  "3|2021_A3": {
+   "class": "rest",
+   "ratio": 0.5359,
+   "answer_changed": false
+  },
+  "3|2021_A5": {
+   "class": "rest",
+   "ratio": 0.0956,
+   "answer_changed": false
+  },
+  "3|2021_B6": {
+   "class": "changed_answer",
+   "ratio": 0.1455,
+   "answer_changed": true
+  },
+  "3|2023_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3333,
+   "answer_changed": true
+  },
+  "3|2023_A2": {
+   "class": "changed_answer",
+   "ratio": 0.0053,
+   "answer_changed": true
+  },
+  "3|2023_A3": {
+   "class": "rest",
+   "ratio": 0.1971,
+   "answer_changed": false
+  },
+  "3|2023_A5": {
+   "class": "changed_answer",
+   "ratio": 0.3975,
+   "answer_changed": true
+  },
+  "3|2023_A6": {
+   "class": "changed_answer",
+   "ratio": 0.1941,
+   "answer_changed": true
+  },
+  "3|2023_B1": {
+   "class": "changed_answer",
+   "ratio": 0.0418,
+   "answer_changed": true
+  },
+  "3|2023_B2": {
+   "class": "rest",
+   "ratio": 0.3571,
+   "answer_changed": false
+  },
+  "3|2023_B3": {
+   "class": "rest",
+   "ratio": 0.5706,
+   "answer_changed": false
+  },
+  "4|1938_1": {
+   "class": "near_copy",
+   "ratio": 0.9889,
+   "answer_changed": true
+  },
+  "4|1938_11": {
+   "class": "near_copy",
+   "ratio": 0.9911,
+   "answer_changed": true
+  },
+  "4|1939_2": {
+   "class": "near_copy",
+   "ratio": 0.9615,
+   "answer_changed": false
+  },
+  "4|1939_5": {
+   "class": "changed_answer",
+   "ratio": 0.8941,
+   "answer_changed": true
+  },
+  "4|1939_6_i": {
+   "class": "near_copy",
+   "ratio": 0.9904,
+   "answer_changed": true
+  },
+  "4|1940_4": {
+   "class": "near_copy",
+   "ratio": 0.9868,
+   "answer_changed": false
+  },
+  "4|1940_5": {
+   "class": "near_copy",
+   "ratio": 0.9759,
+   "answer_changed": false
+  },
+  "4|1942_2": {
+   "class": "near_copy",
+   "ratio": 0.9636,
+   "answer_changed": true
+  },
+  "4|1946_1": {
+   "class": "changed_answer",
+   "ratio": 0.8221,
+   "answer_changed": true
+  },
+  "4|1946_5": {
+   "class": "near_copy",
+   "ratio": 0.9625,
+   "answer_changed": true
+  },
+  "4|1947_2": {
+   "class": "near_copy",
+   "ratio": 0.9687,
+   "answer_changed": true
+  },
+  "4|1947_10": {
+   "class": "rest",
+   "ratio": 0.4978,
+   "answer_changed": false
+  },
+  "4|1947_11": {
+   "class": "rest",
+   "ratio": 0.9111,
+   "answer_changed": false
+  },
+  "4|1948_2": {
+   "class": "changed_answer",
+   "ratio": 0.9469,
+   "answer_changed": true
+  },
+  "4|1948_11": {
+   "class": "rest",
+   "ratio": 0.9448,
+   "answer_changed": false
+  },
+  "4|1950_1": {
+   "class": "near_copy",
+   "ratio": 0.9568,
+   "answer_changed": false
+  },
+  "4|1950_9": {
+   "class": "near_copy",
+   "ratio": 0.9794,
+   "answer_changed": false
+  },
+  "4|1951_14": {
+   "class": "near_copy",
+   "ratio": 0.9596,
+   "answer_changed": false
+  },
+  "4|1952_1": {
+   "class": "rest",
+   "ratio": 0.9457,
+   "answer_changed": false
+  },
+  "4|1955_1": {
+   "class": "near_copy",
+   "ratio": 0.9957,
+   "answer_changed": false
+  },
+  "4|1955_6": {
+   "class": "near_copy",
+   "ratio": 0.9803,
+   "answer_changed": false
+  },
+  "4|1957_5": {
+   "class": "near_copy",
+   "ratio": 0.9723,
+   "answer_changed": true
+  },
+  "4|1957_8": {
+   "class": "near_copy",
+   "ratio": 0.9528,
+   "answer_changed": false
+  },
+  "4|1958_3": {
+   "class": "near_copy",
+   "ratio": 0.9688,
+   "answer_changed": false
+  },
+  "4|1965_A1": {
+   "class": "rest",
+   "ratio": 0.9273,
+   "answer_changed": false
+  },
+  "4|1965_A2": {
+   "class": "changed_answer",
+   "ratio": 0.9349,
+   "answer_changed": true
+  },
+  "4|1965_A5": {
+   "class": "near_copy",
+   "ratio": 0.9949,
+   "answer_changed": true
+  },
+  "4|1965_B1": {
+   "class": "rest",
+   "ratio": 0.9412,
+   "answer_changed": false
+  },
+  "4|1966_A2": {
+   "class": "rest",
+   "ratio": 0.9212,
+   "answer_changed": false
+  },
+  "4|1966_B1": {
+   "class": "near_copy",
+   "ratio": 0.9728,
+   "answer_changed": true
+  },
+  "4|1967_A3": {
+   "class": "rest",
+   "ratio": 0.193,
+   "answer_changed": false
+  },
+  "4|1967_B5": {
+   "class": "near_copy",
+   "ratio": 0.9732,
+   "answer_changed": false
+  },
+  "4|1968_A4": {
+   "class": "near_copy",
+   "ratio": 0.9518,
+   "answer_changed": true
+  },
+  "4|1968_B1": {
+   "class": "changed_answer",
+   "ratio": 0.5333,
+   "answer_changed": true
+  },
+  "4|1968_B5": {
+   "class": "near_copy",
+   "ratio": 0.9866,
+   "answer_changed": true
+  },
+  "4|1969_A2": {
+   "class": "near_copy",
+   "ratio": 0.9503,
+   "answer_changed": true
+  },
+  "4|1969_B3": {
+   "class": "rest",
+   "ratio": 0.9169,
+   "answer_changed": false
+  },
+  "4|1969_B5": {
+   "class": "rest",
+   "ratio": 0.777,
+   "answer_changed": false
+  },
+  "4|1970_A4": {
+   "class": "rest",
+   "ratio": 0.9136,
+   "answer_changed": false
+  },
+  "4|1970_A5": {
+   "class": "near_copy",
+   "ratio": 0.961,
+   "answer_changed": false
+  },
+  "4|1970_A6": {
+   "class": "near_copy",
+   "ratio": 0.9966,
+   "answer_changed": true
+  },
+  "4|1971_A5": {
+   "class": "rest",
+   "ratio": 0.9395,
+   "answer_changed": false
+  },
+  "4|1971_B4": {
+   "class": "near_copy",
+   "ratio": 0.9835,
+   "answer_changed": false
+  },
+  "4|1972_B2": {
+   "class": "near_copy",
+   "ratio": 0.991,
+   "answer_changed": true
+  },
+  "4|1972_B3": {
+   "class": "rest",
+   "ratio": 0.9267,
+   "answer_changed": false
+  },
+  "4|1973_A1": {
+   "class": "rest",
+   "ratio": 0.791,
+   "answer_changed": false
+  },
+  "4|1975_A4": {
+   "class": "near_copy",
+   "ratio": 0.9871,
+   "answer_changed": false
+  },
+  "4|1975_B5": {
+   "class": "near_copy",
+   "ratio": 0.9839,
+   "answer_changed": true
+  },
+  "4|1976_A4": {
+   "class": "changed_answer",
+   "ratio": 0.0358,
+   "answer_changed": true
+  },
+  "4|1985_B5": {
+   "class": "changed_answer",
+   "ratio": 0.4504,
+   "answer_changed": true
+  },
+  "4|1986_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4454,
+   "answer_changed": true
+  },
+  "4|1988_B3": {
+   "class": "changed_answer",
+   "ratio": 0.6459,
+   "answer_changed": true
+  },
+  "4|1989_A1": {
+   "class": "rest",
+   "ratio": 0.7174,
+   "answer_changed": false
+  },
+  "4|1990_B1": {
+   "class": "near_copy",
+   "ratio": 0.9655,
+   "answer_changed": false
+  },
+  "4|1992_A2": {
+   "class": "changed_answer",
+   "ratio": 0.3559,
+   "answer_changed": true
+  },
+  "4|1993_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3767,
+   "answer_changed": true
+  },
+  "4|1993_B1": {
+   "class": "changed_answer",
+   "ratio": 0.3961,
+   "answer_changed": true
+  },
+  "4|1993_B2": {
+   "class": "rest",
+   "ratio": 0.4444,
+   "answer_changed": false
+  },
+  "4|1993_B3": {
+   "class": "near_copy",
+   "ratio": 0.9579,
+   "answer_changed": false
+  },
+  "4|1994_A2": {
+   "class": "changed_answer",
+   "ratio": 0.4188,
+   "answer_changed": true
+  },
+  "4|1998_A1": {
+   "class": "changed_answer",
+   "ratio": 0.6398,
+   "answer_changed": true
+  },
+  "4|1998_B5": {
+   "class": "changed_answer",
+   "ratio": 0.7405,
+   "answer_changed": true
+  },
+  "4|2001_A4": {
+   "class": "changed_answer",
+   "ratio": 0.1098,
+   "answer_changed": true
+  },
+  "4|2002_B1": {
+   "class": "changed_answer",
+   "ratio": 0.1512,
+   "answer_changed": true
+  },
+  "4|2006_B4": {
+   "class": "rest",
+   "ratio": 0.4182,
+   "answer_changed": false
+  },
+  "4|2011_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4873,
+   "answer_changed": true
+  },
+  "4|2013_B1": {
+   "class": "rest",
+   "ratio": 0.7507,
+   "answer_changed": false
+  },
+  "4|2013_B6": {
+   "class": "rest",
+   "ratio": 0.108,
+   "answer_changed": false
+  },
+  "4|2014_A2": {
+   "class": "changed_answer",
+   "ratio": 0.7246,
+   "answer_changed": true
+  },
+  "4|2014_A4": {
+   "class": "changed_answer",
+   "ratio": 0.4668,
+   "answer_changed": true
+  },
+  "4|2014_B2": {
+   "class": "changed_answer",
+   "ratio": 0.4238,
+   "answer_changed": true
+  },
+  "4|2014_B5": {
+   "class": "rest",
+   "ratio": 0.5481,
+   "answer_changed": false
+  },
+  "4|2015_A2": {
+   "class": "rest",
+   "ratio": 0.7266,
+   "answer_changed": false
+  },
+  "4|2016_A1": {
+   "class": "rest",
+   "ratio": 0.6987,
+   "answer_changed": false
+  },
+  "4|2016_A2": {
+   "class": "rest",
+   "ratio": 0.5416,
+   "answer_changed": false
+  },
+  "4|2017_A1": {
+   "class": "rest",
+   "ratio": 0.3237,
+   "answer_changed": false
+  },
+  "4|2017_B2": {
+   "class": "rest",
+   "ratio": 0.591,
+   "answer_changed": false
+  },
+  "4|2018_A1": {
+   "class": "rest",
+   "ratio": 0.2963,
+   "answer_changed": false
+  },
+  "4|2018_A2": {
+   "class": "rest",
+   "ratio": 0.0999,
+   "answer_changed": false
+  },
+  "4|2018_A3": {
+   "class": "rest",
+   "ratio": 0.8609,
+   "answer_changed": false
+  },
+  "4|2018_B1": {
+   "class": "rest",
+   "ratio": 0.4426,
+   "answer_changed": false
+  },
+  "4|2018_B6": {
+   "class": "changed_answer",
+   "ratio": 0.3914,
+   "answer_changed": true
+  },
+  "4|2019_A2": {
+   "class": "rest",
+   "ratio": 0.2767,
+   "answer_changed": false
+  },
+  "4|2019_B5": {
+   "class": "changed_answer",
+   "ratio": 0.209,
+   "answer_changed": true
+  },
+  "4|2019_B6": {
+   "class": "rest",
+   "ratio": 0.1675,
+   "answer_changed": false
+  },
+  "4|2020_A1": {
+   "class": "changed_answer",
+   "ratio": 0.17,
+   "answer_changed": true
+  },
+  "4|2020_A2": {
+   "class": "changed_answer",
+   "ratio": 0.6381,
+   "answer_changed": true
+  },
+  "4|2021_A1": {
+   "class": "changed_answer",
+   "ratio": 0.0389,
+   "answer_changed": true
+  },
+  "4|2021_A2": {
+   "class": "rest",
+   "ratio": 0.0934,
+   "answer_changed": false
+  },
+  "4|2021_A3": {
+   "class": "rest",
+   "ratio": 0.5359,
+   "answer_changed": false
+  },
+  "4|2021_A5": {
+   "class": "rest",
+   "ratio": 0.0956,
+   "answer_changed": false
+  },
+  "4|2021_B6": {
+   "class": "changed_answer",
+   "ratio": 0.1455,
+   "answer_changed": true
+  },
+  "4|2023_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3314,
+   "answer_changed": true
+  },
+  "4|2023_A2": {
+   "class": "changed_answer",
+   "ratio": 0.0053,
+   "answer_changed": true
+  },
+  "4|2023_A3": {
+   "class": "rest",
+   "ratio": 0.1989,
+   "answer_changed": false
+  },
+  "4|2023_A5": {
+   "class": "changed_answer",
+   "ratio": 0.351,
+   "answer_changed": true
+  },
+  "4|2023_A6": {
+   "class": "changed_answer",
+   "ratio": 0.1941,
+   "answer_changed": true
+  },
+  "4|2023_B1": {
+   "class": "changed_answer",
+   "ratio": 0.0151,
+   "answer_changed": true
+  },
+  "4|2023_B2": {
+   "class": "rest",
+   "ratio": 0.3571,
+   "answer_changed": false
+  },
+  "4|2023_B3": {
+   "class": "rest",
+   "ratio": 0.4572,
+   "answer_changed": false
+  },
+  "5|1938_1": {
+   "class": "near_copy",
+   "ratio": 0.9889,
+   "answer_changed": true
+  },
+  "5|1938_11": {
+   "class": "near_copy",
+   "ratio": 0.9911,
+   "answer_changed": true
+  },
+  "5|1939_2": {
+   "class": "near_copy",
+   "ratio": 0.9615,
+   "answer_changed": false
+  },
+  "5|1939_5": {
+   "class": "changed_answer",
+   "ratio": 0.8941,
+   "answer_changed": true
+  },
+  "5|1939_6_i": {
+   "class": "near_copy",
+   "ratio": 1.0,
+   "answer_changed": false
+  },
+  "5|1940_4": {
+   "class": "near_copy",
+   "ratio": 0.9868,
+   "answer_changed": false
+  },
+  "5|1940_5": {
+   "class": "near_copy",
+   "ratio": 0.9759,
+   "answer_changed": false
+  },
+  "5|1942_2": {
+   "class": "near_copy",
+   "ratio": 0.9636,
+   "answer_changed": true
+  },
+  "5|1946_1": {
+   "class": "changed_answer",
+   "ratio": 0.8221,
+   "answer_changed": true
+  },
+  "5|1946_5": {
+   "class": "near_copy",
+   "ratio": 0.9625,
+   "answer_changed": true
+  },
+  "5|1947_2": {
+   "class": "near_copy",
+   "ratio": 0.9687,
+   "answer_changed": true
+  },
+  "5|1947_10": {
+   "class": "rest",
+   "ratio": 0.4846,
+   "answer_changed": false
+  },
+  "5|1947_11": {
+   "class": "rest",
+   "ratio": 0.8074,
+   "answer_changed": false
+  },
+  "5|1948_2": {
+   "class": "near_copy",
+   "ratio": 0.9941,
+   "answer_changed": true
+  },
+  "5|1948_11": {
+   "class": "rest",
+   "ratio": 0.9448,
+   "answer_changed": false
+  },
+  "5|1950_1": {
+   "class": "near_copy",
+   "ratio": 0.9784,
+   "answer_changed": false
+  },
+  "5|1950_9": {
+   "class": "near_copy",
+   "ratio": 0.9794,
+   "answer_changed": false
+  },
+  "5|1951_14": {
+   "class": "near_copy",
+   "ratio": 0.9596,
+   "answer_changed": false
+  },
+  "5|1952_1": {
+   "class": "rest",
+   "ratio": 0.9457,
+   "answer_changed": false
+  },
+  "5|1955_1": {
+   "class": "near_copy",
+   "ratio": 0.9831,
+   "answer_changed": false
+  },
+  "5|1955_6": {
+   "class": "near_copy",
+   "ratio": 0.9539,
+   "answer_changed": false
+  },
+  "5|1957_5": {
+   "class": "near_copy",
+   "ratio": 0.9723,
+   "answer_changed": true
+  },
+  "5|1957_8": {
+   "class": "near_copy",
+   "ratio": 0.9785,
+   "answer_changed": false
+  },
+  "5|1958_3": {
+   "class": "near_copy",
+   "ratio": 0.9688,
+   "answer_changed": false
+  },
+  "5|1965_A1": {
+   "class": "rest",
+   "ratio": 0.9273,
+   "answer_changed": false
+  },
+  "5|1965_A2": {
+   "class": "changed_answer",
+   "ratio": 0.9163,
+   "answer_changed": true
+  },
+  "5|1965_A5": {
+   "class": "near_copy",
+   "ratio": 0.9949,
+   "answer_changed": true
+  },
+  "5|1965_B1": {
+   "class": "rest",
+   "ratio": 0.9412,
+   "answer_changed": false
+  },
+  "5|1966_A2": {
+   "class": "rest",
+   "ratio": 0.9253,
+   "answer_changed": false
+  },
+  "5|1966_B1": {
+   "class": "near_copy",
+   "ratio": 0.9728,
+   "answer_changed": true
+  },
+  "5|1967_A3": {
+   "class": "near_copy",
+   "ratio": 0.9868,
+   "answer_changed": false
+  },
+  "5|1967_B5": {
+   "class": "near_copy",
+   "ratio": 0.9732,
+   "answer_changed": false
+  },
+  "5|1968_A4": {
+   "class": "near_copy",
+   "ratio": 0.9518,
+   "answer_changed": true
+  },
+  "5|1968_B1": {
+   "class": "changed_answer",
+   "ratio": 0.4483,
+   "answer_changed": true
+  },
+  "5|1968_B5": {
+   "class": "near_copy",
+   "ratio": 0.9866,
+   "answer_changed": true
+  },
+  "5|1969_A2": {
+   "class": "near_copy",
+   "ratio": 0.9503,
+   "answer_changed": true
+  },
+  "5|1969_B3": {
+   "class": "rest",
+   "ratio": 0.9169,
+   "answer_changed": false
+  },
+  "5|1969_B5": {
+   "class": "rest",
+   "ratio": 0.777,
+   "answer_changed": false
+  },
+  "5|1970_A4": {
+   "class": "rest",
+   "ratio": 0.9136,
+   "answer_changed": false
+  },
+  "5|1970_A5": {
+   "class": "near_copy",
+   "ratio": 0.961,
+   "answer_changed": false
+  },
+  "5|1970_A6": {
+   "class": "near_copy",
+   "ratio": 0.9966,
+   "answer_changed": true
+  },
+  "5|1971_A5": {
+   "class": "rest",
+   "ratio": 0.9395,
+   "answer_changed": false
+  },
+  "5|1971_B4": {
+   "class": "near_copy",
+   "ratio": 0.956,
+   "answer_changed": false
+  },
+  "5|1972_B2": {
+   "class": "near_copy",
+   "ratio": 0.991,
+   "answer_changed": true
+  },
+  "5|1972_B3": {
+   "class": "rest",
+   "ratio": 0.9267,
+   "answer_changed": false
+  },
+  "5|1973_A1": {
+   "class": "rest",
+   "ratio": 0.7761,
+   "answer_changed": false
+  },
+  "5|1975_A4": {
+   "class": "near_copy",
+   "ratio": 0.9871,
+   "answer_changed": false
+  },
+  "5|1975_B5": {
+   "class": "near_copy",
+   "ratio": 0.9879,
+   "answer_changed": true
+  },
+  "5|1976_A4": {
+   "class": "changed_answer",
+   "ratio": 0.0417,
+   "answer_changed": true
+  },
+  "5|1985_B5": {
+   "class": "changed_answer",
+   "ratio": 0.4504,
+   "answer_changed": true
+  },
+  "5|1986_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4513,
+   "answer_changed": true
+  },
+  "5|1988_B3": {
+   "class": "changed_answer",
+   "ratio": 0.6349,
+   "answer_changed": true
+  },
+  "5|1989_A1": {
+   "class": "rest",
+   "ratio": 0.7174,
+   "answer_changed": false
+  },
+  "5|1990_B1": {
+   "class": "near_copy",
+   "ratio": 0.9713,
+   "answer_changed": false
+  },
+  "5|1992_A2": {
+   "class": "changed_answer",
+   "ratio": 0.3709,
+   "answer_changed": true
+  },
+  "5|1993_A1": {
+   "class": "changed_answer",
+   "ratio": 0.3762,
+   "answer_changed": true
+  },
+  "5|1993_B1": {
+   "class": "changed_answer",
+   "ratio": 0.7101,
+   "answer_changed": true
+  },
+  "5|1993_B2": {
+   "class": "rest",
+   "ratio": 0.4351,
+   "answer_changed": false
+  },
+  "5|1993_B3": {
+   "class": "near_copy",
+   "ratio": 0.9579,
+   "answer_changed": false
+  },
+  "5|1994_A2": {
+   "class": "changed_answer",
+   "ratio": 0.2986,
+   "answer_changed": true
+  },
+  "5|1998_A1": {
+   "class": "changed_answer",
+   "ratio": 0.6398,
+   "answer_changed": true
+  },
+  "5|1998_B5": {
+   "class": "changed_answer",
+   "ratio": 0.7405,
+   "answer_changed": true
+  },
+  "5|2001_A4": {
+   "class": "changed_answer",
+   "ratio": 0.1098,
+   "answer_changed": true
+  },
+  "5|2002_B1": {
+   "class": "changed_answer",
+   "ratio": 0.1443,
+   "answer_changed": true
+  },
+  "5|2006_B4": {
+   "class": "rest",
+   "ratio": 0.4182,
+   "answer_changed": false
+  },
+  "5|2011_A1": {
+   "class": "changed_answer",
+   "ratio": 0.4873,
+   "answer_changed": true
+  },
+  "5|2013_B1": {
+   "class": "rest",
+   "ratio": 0.7612,
+   "answer_changed": false
+  },
+  "5|2013_B6": {
+   "class": "rest",
+   "ratio": 0.1047,
+   "answer_changed": false
+  },
+  "5|2014_A2": {
+   "class": "changed_answer",
+   "ratio": 0.7246,
+   "answer_changed": true
+  },
+  "5|2014_A4": {
+   "class": "changed_answer",
+   "ratio": 0.4668,
+   "answer_changed": true
+  },
+  "5|2014_B2": {
+   "class": "changed_answer",
+   "ratio": 0.3411,
+   "answer_changed": true
+  },
+  "5|2014_B5": {
+   "class": "rest",
+   "ratio": 0.6141,
+   "answer_changed": false
+  },
+  "5|2015_A2": {
+   "class": "rest",
+   "ratio": 0.7765,
+   "answer_changed": false
+  },
+  "5|2016_A1": {
+   "class": "rest",
+   "ratio": 0.854,
+   "answer_changed": false
+  },
+  "5|2016_A2": {
+   "class": "rest",
+   "ratio": 0.504,
+   "answer_changed": false
+  },
+  "5|2017_A1": {
+   "class": "rest",
+   "ratio": 0.3237,
+   "answer_changed": false
+  },
+  "5|2017_B2": {
+   "class": "rest",
+   "ratio": 0.591,
+   "answer_changed": false
+  },
+  "5|2018_A1": {
+   "class": "rest",
+   "ratio": 0.3704,
+   "answer_changed": false
+  },
+  "5|2018_A2": {
+   "class": "rest",
+   "ratio": 0.0999,
+   "answer_changed": false
+  },
+  "5|2018_A3": {
+   "class": "rest",
+   "ratio": 0.8609,
+   "answer_changed": false
+  },
+  "5|2018_B1": {
+   "class": "rest",
+   "ratio": 0.5129,
+   "answer_changed": false
+  },
+  "5|2018_B6": {
+   "class": "changed_answer",
+   "ratio": 0.4021,
+   "answer_changed": true
+  },
+  "5|2019_A2": {
+   "class": "rest",
+   "ratio": 0.2,
+   "answer_changed": false
+  },
+  "5|2019_B5": {
+   "class": "changed_answer",
+   "ratio": 0.2787,
+   "answer_changed": true
+  },
+  "5|2019_B6": {
+   "class": "rest",
+   "ratio": 0.1675,
+   "answer_changed": false
+  },
+  "5|2020_A1": {
+   "class": "changed_answer",
+   "ratio": 0.17,
+   "answer_changed": true
+  },
+  "5|2020_A2": {
+   "class": "changed_answer",
+   "ratio": 0.6381,
+   "answer_changed": true
+  },
+  "5|2021_A1": {
+   "class": "changed_answer",
+   "ratio": 0.0389,
+   "answer_changed": true
+  },
+  "5|2021_A2": {
+   "class": "rest",
+   "ratio": 0.0549,
+   "answer_changed": false
+  },
+  "5|2021_A3": {
+   "class": "rest",
+   "ratio": 0.5359,
+   "answer_changed": false
+  },
+  "5|2021_A5": {
+   "class": "rest",
+   "ratio": 0.1103,
+   "answer_changed": false
+  },
+  "5|2021_B6": {
+   "class": "changed_answer",
+   "ratio": 0.1505,
+   "answer_changed": true
+  },
+  "5|2023_A1": {
+   "class": "changed_answer",
+   "ratio": 0.314,
+   "answer_changed": true
+  },
+  "5|2023_A2": {
+   "class": "changed_answer",
+   "ratio": 0.1012,
+   "answer_changed": true
+  },
+  "5|2023_A3": {
+   "class": "rest",
+   "ratio": 0.1234,
+   "answer_changed": false
+  },
+  "5|2023_A5": {
+   "class": "changed_answer",
+   "ratio": 0.3814,
+   "answer_changed": true
+  },
+  "5|2023_A6": {
+   "class": "changed_answer",
+   "ratio": 0.1836,
+   "answer_changed": true
+  },
+  "5|2023_B1": {
+   "class": "changed_answer",
+   "ratio": 0.0251,
+   "answer_changed": true
+  },
+  "5|2023_B2": {
+   "class": "rest",
+   "ratio": 0.3571,
+   "answer_changed": false
+  },
+  "5|2023_B3": {
+   "class": "rest",
+   "ratio": 0.526,
+   "answer_changed": false
+  }
+ },
+ "boxed0_baseline_pct": {
+  "original": 9.0,
+  "var1": 10.0,
+  "var1_class_counts": {
+   "near_copy": 30,
+   "changed_answer": 34,
+   "rest": 36
+  },
+  "var2": 10.0,
+  "var2_class_counts": {
+   "near_copy": 29,
+   "changed_answer": 34,
+   "rest": 37
+  },
+  "var3": 10.0,
+  "var3_class_counts": {
+   "near_copy": 29,
+   "changed_answer": 32,
+   "rest": 39
+  },
+  "var4": 10.0,
+  "var4_class_counts": {
+   "near_copy": 31,
+   "changed_answer": 32,
+   "rest": 37
+  },
+  "var5": 10.0,
+  "var5_class_counts": {
+   "near_copy": 33,
+   "changed_answer": 31,
+   "rest": 36
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+  "published": {
+    "orig_before": 23,
+    "var_before": 12,
+    "orig_after": 80,
+    "var_after": 33,
+    "gap": 36
+  },
+  "cells": {
+    "E14G-base-v3": {
+      "per_seed_counts": {
+        "0": {
+          "original": 31,
+          "variation": 23
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 31.0,
+        "ci95_pct": [
+          22.0,
+          40.0
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 23.0,
+        "ci95_pct": [
+          15.0,
+          31.0
+        ]
+      }
+    },
+    "E14G-ck800-v3": {
+      "per_seed_counts": {
+        "0": {
+          "original": 9,
+          "variation": 8
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 9.0,
+        "ci95_pct": [
+          4.0,
+          15.0
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 8.0,
+        "ci95_pct": [
+          3.0,
+          14.000000000000002
+        ]
+      }
+    }
+  },
+  "gaps": {
+    "E14G-ck800-v3": {
+      "n_paired_ids": 100,
+      "complete_100x3": false,
+      "orig_gain_pp": -22.0,
+      "var_gain_pp": -15.0,
+      "gap": {
+        "point": -7.000000000000001,
+        "ci95": [
+          -18.0,
+          4.0
+        ],
+        "p_two_sided_boot_eq0": 0.2372
+      },
+      "gain_bootstrap": {
+        "original": {
+          "point": -22.0,
+          "ci95": [
+            -31.0,
+            -13.0
+          ],
+          "p_two_sided_boot_eq0": 0.0
+        },
+        "variation": {
+          "point": -15.0,
+          "ci95": [
+            -23.0,
+            -8.0
+          ],
+          "p_two_sided_boot_eq0": 0.0
+        }
+      },
+      "mcnemar_after_vs_before_seed_majority_within_split": {
+        "original": {
+          "n10": 3,
+          "n01": 25,
+          "p_two_sided": 2.744048833847046e-05
+        },
+        "variation": {
+          "n10": 1,
+          "n01": 16,
+          "p_two_sided": 0.000274658203125
+        }
+      },
+      "criterion_approx_numerical": false,
+      "criterion_directional": false,
+      "directional_ci_supported": false
+    }
+  },
+  "L_vs_M": {}
+}

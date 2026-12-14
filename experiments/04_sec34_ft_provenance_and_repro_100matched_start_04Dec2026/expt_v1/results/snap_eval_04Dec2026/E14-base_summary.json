@@ -1,0 +1,19 @@
+{
+  "cell": "E14-base",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "lora": null,
+  "seeds": {
+    "0": {
+      "original": 24,
+      "variation": 20
+    },
+    "1": {
+      "original": 24,
+      "variation": 20
+    },
+    "2": {
+      "original": 29,
+      "variation": 17
+    }
+  }
+}

@@ -1,0 +1,14 @@
+matched 100 in rows 100
+band 512-1800 u: all522 15 (2.9%); scored100 4; nonscored 11
+band 512-1800 u+r: all522 24 (4.6%); scored100 6; nonscored 18
+band 512-3000 u: all522 68 (13.0%); scored100 19; nonscored 49
+band 512-3000 u+r: all522 85 (16.3%); scored100 23; nonscored 62
+band 512-4096 u: all522 137 (26.2%); scored100 33; nonscored 104
+band 512-4096 u+r: all522 152 (29.1%); scored100 34; nonscored 118
+band 512-6000 u: all522 220 (42.1%); scored100 53; nonscored 167
+band 512-6000 u+r: all522 236 (45.2%); scored100 56; nonscored 180
+band 512-8000 u: all522 277 (53.1%); scored100 61; nonscored 216
+band 512-8000 u+r: all522 287 (55.0%); scored100 64; nonscored 223
+band 512-8192 u: all522 283 (54.2%); scored100 62; nonscored 221
+band 512-8192 u+r: all522 292 (55.9%); scored100 64; nonscored 228
+shortest eligible unaided per problem pct [2193.2 3063.  4205.  5640.  7166.4]

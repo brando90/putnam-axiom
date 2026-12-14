@@ -1,0 +1,16 @@
+A09_lr0-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr0/checkpoint-16 (epoch 0.9808429118773946)
+A09_lr2e-4-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr2e-4/checkpoint-17
+A09_lr1e-5-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr1e-5/checkpoint-17
+A09_lr5e-5-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr5e-5/checkpoint-17
+A09_lr2e-4-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr2e-4/checkpoint-51
+A09_lr1e-5-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr1e-5/checkpoint-51
+A09_lr5e-5-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr5e-5/checkpoint-51
+A09_lr2e-4-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr2e-4/checkpoint-17 (epoch 1.0)
+A09_lr2e-4-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr2e-4/checkpoint-51 (epoch 3.0)
+A09_lr2e-4-e10 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr2e-4/checkpoint-160 (epoch 9.42911877394636)
+A09_lr5e-5-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr5e-5/checkpoint-17 (epoch 1.0)
+A09_lr5e-5-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr5e-5/checkpoint-51 (epoch 3.0)
+A09_lr5e-5-e10 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr5e-5/checkpoint-160 (epoch 9.42911877394636)
+A09_lr1e-5-e1 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr1e-5/checkpoint-17 (epoch 1.0)
+A09_lr1e-5-e3 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr1e-5/checkpoint-51 (epoch 3.0)
+A09_lr1e-5-e10 -> /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr1e-5/checkpoint-160 (epoch 9.42911877394636)

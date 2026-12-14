@@ -1,0 +1,1 @@
+MC converged_epoch=34 ep5=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_MC/checkpoint-330 final=/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_MC/final

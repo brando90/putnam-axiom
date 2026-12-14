@@ -1,0 +1,113 @@
+{
+  "published": {
+    "orig_before": 23,
+    "var_before": 12,
+    "orig_after": 80,
+    "var_after": 33,
+    "gap": 36
+  },
+  "cells": {
+    "E14G-base-v2": {
+      "per_seed_counts": {
+        "0": {
+          "original": 33,
+          "variation": 27
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 33.0,
+        "ci95_pct": [
+          24.0,
+          42.0
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 27.0,
+        "ci95_pct": [
+          19.0,
+          36.0
+        ]
+      }
+    },
+    "E14G-ck800-v2": {
+      "per_seed_counts": {
+        "0": {
+          "original": 7,
+          "variation": 10
+        }
+      },
+      "original": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 7.000000000000001,
+        "ci95_pct": [
+          3.0,
+          12.0
+        ]
+      },
+      "variation": {
+        "n_items": 100,
+        "n_seeds": 1,
+        "acc_mean_pct": 10.0,
+        "ci95_pct": [
+          5.0,
+          16.0
+        ]
+      }
+    }
+  },
+  "gaps": {
+    "E14G-ck800-v2": {
+      "n_paired_ids": 100,
+      "complete_100x3": false,
+      "orig_gain_pp": -26.0,
+      "var_gain_pp": -17.0,
+      "gap": {
+        "point": -9.0,
+        "ci95": [
+          -20.0,
+          2.0
+        ],
+        "p_two_sided_boot_eq0": 0.144
+      },
+      "gain_bootstrap": {
+        "original": {
+          "point": -26.0,
+          "ci95": [
+            -36.0,
+            -16.0
+          ],
+          "p_two_sided_boot_eq0": 0.0
+        },
+        "variation": {
+          "point": -17.0,
+          "ci95": [
+            -26.0,
+            -9.0
+          ],
+          "p_two_sided_boot_eq0": 0.0
+        }
+      },
+      "mcnemar_after_vs_before_seed_majority_within_split": {
+        "original": {
+          "n10": 3,
+          "n01": 29,
+          "p_two_sided": 2.5560148060321808e-06
+        },
+        "variation": {
+          "n10": 3,
+          "n01": 20,
+          "p_two_sided": 0.00048828125
+        }
+      },
+      "criterion_approx_numerical": false,
+      "criterion_directional": false,
+      "directional_ci_supported": false
+    }
+  },
+  "L_vs_M": {}
+}

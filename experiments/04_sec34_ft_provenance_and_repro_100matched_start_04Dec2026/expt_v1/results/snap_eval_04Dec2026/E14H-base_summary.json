@@ -1,0 +1,23 @@
+{
+  "cell": "E14H-base",
+  "prompt_format": "harness_exact",
+  "variation_snapshot": "1",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "lora": null,
+  "decoding": "sample",
+  "dtype": "auto",
+  "seeds": {
+    "0": {
+      "original": 31,
+      "variation": 22
+    },
+    "1": {
+      "original": 23,
+      "variation": 22
+    },
+    "2": {
+      "original": 24,
+      "variation": 23
+    }
+  }
+}

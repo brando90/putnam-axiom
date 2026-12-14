@@ -1,0 +1,23 @@
+{
+  "cell": "L14B-conv",
+  "prompt_format": "harness",
+  "variation_snapshot": "1",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "lora": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_LC_14B/final",
+  "decoding": "sample",
+  "dtype": "auto",
+  "seeds": {
+    "0": {
+      "original": 12,
+      "variation": 8
+    },
+    "1": {
+      "original": 14,
+      "variation": 12
+    },
+    "2": {
+      "original": 15,
+      "variation": 11
+    }
+  }
+}

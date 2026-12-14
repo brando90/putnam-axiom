@@ -1,0 +1,7 @@
+1 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-58 fixed
+2 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-116 valopt
+3 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-174 fixed
+10 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-580 fixed
+15 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-870 mid
+20 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-1160 fixed
+24 /lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A13_lr1e-3-b8w50/checkpoint-1392 conv

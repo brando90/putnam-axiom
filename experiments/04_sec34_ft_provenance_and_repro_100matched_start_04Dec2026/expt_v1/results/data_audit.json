@@ -1,0 +1,86 @@
+{
+  "training_file": "data/Putnam_AXIOM_Original_v3.json",
+  "training_sha256": "b763cba941864a53557d603634dd519f2f9edb9eda342fe9cf4826b67da3d00b",
+  "training_n": 522,
+  "matched_originals_file": "data/Putnam-AXIOM_Variations_v4/original.json",
+  "matched_originals_sha256": "71f5cb5e29d1d8c92e8400ac1a31b64c52a2db486cc7bb2fe92dcb4c77805ef1",
+  "matched_originals_n": 100,
+  "variations_file": "data/Putnam-AXIOM_Variations_v4/test.json",
+  "variations_sha256": "76c46b3626a8e8c4f09ad3431dc3add7a1e4a4a467064226ebfc0fe957dae96f",
+  "variations_n": 500,
+  "snapshot_counts": {
+    "1": 100,
+    "2": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100
+  },
+  "matched_originals_verbatim_in_training": 100,
+  "matched_solutions_verbatim_in_training": 100,
+  "matched_ids_in_training_ids": 100,
+  "v1_ids_equal_matched_original_ids": true,
+  "v1_problems_identical_to_matched_original": [
+    "1970_A6"
+  ],
+  "variation_problems_verbatim_in_training": [
+    {
+      "variation_id": "1938_11",
+      "snapshot": "2",
+      "matches_training_id": "1938_11"
+    },
+    {
+      "variation_id": "1939_6_i",
+      "snapshot": "5",
+      "matches_training_id": "1939_6_i"
+    },
+    {
+      "variation_id": "1970_A6",
+      "snapshot": "1",
+      "matches_training_id": "1970_A6"
+    }
+  ],
+  "fewshot_overlap": {
+    "1965_A1": {
+      "in_522_training_file": true,
+      "in_100_scored_originals": true,
+      "variation_snapshots_containing_key": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "1965_A2": {
+      "in_522_training_file": true,
+      "in_100_scored_originals": true,
+      "variation_snapshots_containing_key": []
+    },
+    "1965_B3": {
+      "in_522_training_file": true,
+      "in_100_scored_originals": false,
+      "variation_snapshots_containing_key": []
+    },
+    "1965_B1": {
+      "in_522_training_file": true,
+      "in_100_scored_originals": true,
+      "variation_snapshots_containing_key": []
+    }
+  },
+  "holdout": {
+    "historical_training_includes_every_scored_original": true,
+    "statement": "All 100 scored originals are inside the 522-problem training file, problem text and solution text. The historical design does not hold those 100 out."
+  },
+  "source_i": {
+    "commit": "b3d3e52755a5b3958f15bb878369e3c2562a918c",
+    "author": "emxia18",
+    "message": "qwen 14b outputs for comparison",
+    "date": "2025-03-31",
+    "original_correct": 34,
+    "variation_correct": 17,
+    "n": 100,
+    "ids_equal_matched_100": true,
+    "order_equals_v4_original_order": true,
+    "is_the_published_7b_run": false
+  }
+}

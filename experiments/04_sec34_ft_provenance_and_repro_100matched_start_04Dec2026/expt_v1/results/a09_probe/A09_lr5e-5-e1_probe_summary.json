@@ -1,0 +1,8 @@
+{
+  "cell": "A09_lr5e-5-e1",
+  "lora": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/runs/train_A09_lr5e-5/checkpoint-17",
+  "acc_pct": 74.0,
+  "median_tokens": 2213.0,
+  "trunc_pct": 23.5,
+  "boxed_pct": 81.0
+}

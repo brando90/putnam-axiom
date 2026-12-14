@@ -1,0 +1,21 @@
+Hey, Brando here. My PhD defense is done and I want to close out the Putnam-AXIOM §3.4 fine-tune contamination question for good. Please do a careful, adversarial QA review. Be blunt; I want the truth, not a nice-looking number.
+
+THE CLAIM (paper §3.4, ICML 2025 / arXiv 2508.08292): LoRA fine-tuning "until convergence" on the Putnam-AXIOM originals took a model from 23% to 80% on 100 originals and from 12% to 33% on the matched functional variations, i.e. fine-tuning (contamination) inflates accuracy on originals but not (much) on variations. Sanmi Koyejo flagged on Nov 24 2026 that the run is unverified; the original checkpoint and its 2nd-round config are unrecoverable.
+
+MAIN HYPOTHESIS TO SETTLE: fine-tuning on the originals inflates accuracy on the originals but not on the functional variations. Verdict must be confirmed / refuted / inconclusive, with numbers.
+
+FILES IN THIS FOLDER (read them all):
+- A13_FINAL_06Dec2026.md: preregistered (AMENDMENT 13) wide LR grid 1e-6..1e-3 + 3 knob arms (batch 8/32, warmup 0/50) at LR 1e-3, DeepSeek-R1-Distill-Qwen-7B LoRA r8 q,v, all 522 originals, single training seed 42, stop rule (loss <= 0.03 or <1% improvement for 2 epochs, cap 50). Checkpoints chosen by stop rule or PA validation loss only, never by test score. Scored in 3 prompt formats: training template (5 eval seeds), Eric's 0-shot P pipeline (3 seeds), 4-shot harness Hpre (3 seeds). Two-level paired bootstrap; problem slots paired across originals and variations (so variation resampling is by family slot). Variations = sets 1-5 pooled.
+- a15_analysis_excerpt.md: AMENDMENT 15 arms S (short official solutions, training template) and C (same solutions in 4-shot harness format), 7B, epoch-30 stop. Arm L (long-CoT traces) failed its coverage gate (no 512-1800 token band covers 80% of the 522), so L and P (permuted control) never ran; prereg verdict field says "inconclusive_length_manipulation_failed" - but that verdict is about A15's narrow question (does a long-CoT policy reveal memorization under the 4-shot prompt), not the §3.4 hypothesis.
+- ck800_excerpt.md: the original authors' recovered 14B LoRA checkpoint (ck800) results.
+- techreport_verdict_excerpt.tex: the current ICML-style tech report verdict paragraph and limitations, written Dec 5 BEFORE A13 finished (it says 7B shows no effect in Eric's P pipeline - A13 at LR 1e-3 contradicts that).
+
+PROPOSED A16 (not run): train A15 arms L and P on the 292 problems where long traces exist, score on the 64 covered matched originals (+ matched variations); ~16-20 H200-hours; selection-bias caveat (covered problems are ones the base can already solve or rationalize). Compute right now: every SNAP H100/H200/B200 GPU is occupied by other users; mercury nodes are 16GB A4000 with full disks.
+
+PLEASE ANSWER, numbered:
+1. Verdict on the main hypothesis (confirmed / refuted / inconclusive) and the exact numbers that justify it. Which checkpoints/arms are the honest primary readout (e.g. the preregistered conv checkpoints of the sensible-region arms)? Is it legitimate to say the 80% originals figure reproduces (7B LR 1e-3 conv: 78.4, 85.4, 78.6, 77.6; ck800 76.3) while the 33% variations figure does not (variations flat)? Point out anything that would make this cherry-picking (e.g. only LR 1e-3 memorizes; lower LRs show no effect).
+2. Is A16 (or any other experiment, e.g. a 2nd training seed of one LR 1e-3 arm, a 14B re-run, v5 variations rescore) NECESSARY to state a clear verdict on the main hypothesis, or only nice-to-have? Be concrete: if necessary, which ONE run, and why.
+3. Correct scoping/caveats that must be in the verdict (prompt-format dependence, 4-shot harness drop, single training seed, v4 near-copy variations, LoRA rank 8 q/v only, etc.).
+4. Publishability: is this publishable as (a) an arXiv preprint / technical note, (b) a Stanford SDR / SearchWorks deposit, (c) a workshop paper, (d) a main-conference paper? What venue-level strength does it have and what exactly is left to get there?
+5. Should the PR #8 branch content (experiment 04 folder: preregs, A10-A15 results, tech report draft) be landed on main now? Any reason not to?
+End with a 3-line summary: VERDICT / NEED_MORE_RUNS (yes/no + which) / PUBLISHABLE (where).
