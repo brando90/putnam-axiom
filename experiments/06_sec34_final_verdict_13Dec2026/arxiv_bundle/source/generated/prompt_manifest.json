@@ -1,0 +1,35 @@
+{
+ "example_problem_id": "2020_A2",
+ "n_fewshot": 4,
+ "fewshot_ids_note": "the four demonstrations of list_fewshot_samples()",
+ "prompts": {
+  "train_text_full": {
+   "chars": 919,
+   "sha256": "6d2bb9bdcfedaaa2c260962e2de0ff01b2791ada10d2817486effdd41b8eae29"
+  },
+  "train_template": {
+   "chars": 346,
+   "sha256": "be88e29e9d0de0098b76ea9f828835e92925f47f0563c0972df4584d91dc387f"
+  },
+  "train_noprefix": {
+   "chars": 104,
+   "sha256": "921199e3b9568e449815f153d5c0233f5947d18e75a9a80ce091b32f82ae32c3"
+  },
+  "p_raw": {
+   "chars": 344,
+   "sha256": "3616afa3f6c8578b8bca4d7aa5913063405385f1ee2af78943be4dfec0c6171f"
+  },
+  "p_noprefix": {
+   "chars": 105,
+   "sha256": "3bb4eff9b70177cb511715990422b106584c9f9dd9967f0fc3e302c9e9316d4a"
+  },
+  "harness_exact": {
+   "chars": 4022,
+   "sha256": "465c3b8cb8239244865a09140f8398f33571a1085c446e98ccf23efe49a67eca"
+  },
+  "harness_reconstruction": {
+   "chars": 4024,
+   "sha256": "1961891a68a501b2d1eca263262c059479d3e150b2c30433ba8d802ae0464d97"
+  }
+ }
+}

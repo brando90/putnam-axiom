@@ -1,0 +1,1 @@
+setuptools<80 added 12-04-2026 17:59 (triton needs it)

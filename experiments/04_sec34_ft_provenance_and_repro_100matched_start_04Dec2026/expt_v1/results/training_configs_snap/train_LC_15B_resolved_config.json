@@ -1,0 +1,39 @@
+{
+  "candidate": "LC",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "mode": "lora",
+  "epochs": 50,
+  "learning_rate": 0.0002,
+  "warmup_steps": 0,
+  "lora": {
+    "r": 8,
+    "alpha": 32,
+    "dropout": 0.1,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "max_length": 2003,
+  "per_device_batch_size": 2,
+  "gradient_accumulation_steps": 4,
+  "seed": 0,
+  "max_steps": -1,
+  "deepspeed": null,
+  "train_file": "/lfs/skampere1/0/brando9/sec34_ft_recovery_04Dec2026/putnam-axiom/data/Putnam_AXIOM_Original_v3.json",
+  "holdout": {
+    "train_n": 522,
+    "matched_n": 100,
+    "matched_ids_found_in_train": 100
+  },
+  "historical_train_on_all_522": true,
+  "prompt": "instruction plus problem plus solution, no few-shot block",
+  "loss": "full_text",
+  "loss_detail": "next-token loss on instruction, problem, and solution; pad labels are -100",
+  "grad_mask": {
+    "total_parameters": 1778177536,
+    "trainable_parameters": 1089536,
+    "lora_trainable_parameters": 1089536,
+    "non_lora_trainable_parameters": 0
+  }
+}

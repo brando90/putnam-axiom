@@ -10,7 +10,7 @@ Paper Section 3.4 (Gulati et al., ICML 2025, PMLR 267; arXiv:2508.08292): fine-t
 
 ## Terms
 
-- **Model.** 7B = DeepSeek-R1-Distill-Qwen-7B. 14B = DeepSeek-R1-Distill-Qwen-14B. Every fine-tune is LoRA rank 8, alpha 32, on q_proj and v_proj, trained on all 522 originals (52 of them held out as a validation slice in A13), single training seed 42.
+- **Model.** 7B = DeepSeek-R1-Distill-Qwen-7B. 14B = DeepSeek-R1-Distill-Qwen-14B. Every fine-tune is LoRA rank 8, alpha 32, on q_proj and v_proj, trained on all 522 originals (52 of them held out as a validation slice in A13), single training seed: 42 for the runs tabulated below (A13, A15, ck800), but 0 for the earlier L and M runs of experiment 04 (checked against each run's resolved_config.json on 13 December 2026; see experiment 04 `expt_v1/results/training_configs_snap/`).
 - **A13.** Preregistered learning-rate (LR) grid, 1e-6 to 1e-3, batch 32, warmup 50, full-text loss, stop rule (epoch-mean loss ≤ 0.03, or < 1% improvement for 2 epochs, cap 50). **conv** = the stop-rule checkpoint; **valopt** = the epoch with the lowest validation loss. Knob arms repeat LR 1e-3 with batch 8 or 32 and warmup 0 or 50 (b8w50, b32w0, b8w0). No checkpoint was chosen by a test score.
 - **A15 S.** 7B trained 30 epochs on the short official solutions in the training text format. **A15 C.** The same solutions in the 4-shot harness format.
 - **ck800.** Eric Chen's recovered 14B LoRA checkpoint (step 800, about 50 epochs, loss 0.021), March 2025.
@@ -74,7 +74,7 @@ Scope that must travel with the claim:
 
 | Venue | Verdict | What is left |
 |---|---|---|
-| arXiv technical note | Yes | Author list, affiliation, contact and acknowledgments (T8); T5 seed wording check; T6 commit the 4-shot diagnosis script; T9 training pip freeze. The tech report ([`../04_.../paper/main.pdf`](../04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/paper/main.pdf)) verdict, abstract and A13/A15 sections were updated 12-13-2026. |
+| arXiv technical note | Yes | Author list, affiliation, contact and acknowledgments (T8) and the go-ahead. T5, T6 and T9 were closed on 13 December 2026 (see the paper's open-items table). The source bundle is in [`arxiv_bundle/`](arxiv_bundle/README.md); its plain-text abstract is 2375 characters, above arXiv's 1920-character metadata limit, so it needs shortening for the form. The tech report ([`../04_.../paper/main.pdf`](../04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/paper/main.pdf)) verdict, abstract and A13/A15 sections were updated 12-13-2026. |
 | Stanford SDR / SearchWorks | Yes | Same as arXiv, then the author's go-ahead; fill \SDRIdentifier after deposit. |
 | Workshop (evaluation, contamination or reproducibility) | Plausible | Reframe around "few-shot harnesses hide memorization unless the training format matches" and the fit threshold; add 2 training seeds. |
 | Main conference | No | One model family, one seed, one LoRA recipe, 100 families; would need v5, a second family, full fine-tuning and realistic mixture contamination. |
