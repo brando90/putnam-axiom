@@ -1,0 +1,165 @@
+{
+  "run_id": "20261214T200006Z-e35b88da",
+  "started_utc": "2026-12-14T20:00:06+00:00",
+  "prompt_sha256": "e35b88dae46d8156538229dfb9085df55110c2e38526a3ddb6146bef959993d2",
+  "config_sha256": "050f25419e62970df5d9c97109973d702ce826676c66772df05bd4ed77bbc4b4",
+  "source": {
+    "revision": "f8fe3728ccac8e95e585ce114d40356664478673",
+    "dirty": false
+  },
+  "seats_requested": [
+    "agy",
+    "claude",
+    "codex",
+    "cursor-grok"
+  ],
+  "cli_versions": {
+    "agy": "1.5.30",
+    "claude": "2.1.347 (Claude Code)",
+    "codex": "codex-cli 0.177.4",
+    "cursor-grok": "2026.12.14-b001b4d"
+  },
+  "seats_ok": 1,
+  "missing_seats": [
+    "agy",
+    "claude",
+    "cursor-grok"
+  ],
+  "overall": "DO-NOT-MERGE",
+  "waiver": "only Brando can waive a missing seat",
+  "results": {
+    "claude": {
+      "seat": "claude",
+      "status": "crash",
+      "verdict": null,
+      "note": "exit code 1",
+      "attempts": [
+        {
+          "label": "Claude Code, model opus, effort max (requested)",
+          "log": "claude.log",
+          "stderr_log": "claude.stderr.log",
+          "exit_code": 1,
+          "status": "exited",
+          "command": [
+            "claude",
+            "-p",
+            "--dangerously-skip-permissions",
+            "--model",
+            "opus",
+            "--effort",
+            "max"
+          ],
+          "seconds": 2.3,
+          "verdict": null
+        }
+      ],
+      "log": "claude.log",
+      "log_size": 68,
+      "stderr_log": "claude.stderr.log",
+      "err_size": 0,
+      "log_sha256": "ba1b9841d447c7f8fe0d221798907e604ba1a751d8720ccbc35ab55984e8fd93",
+      "blocker_hint": false,
+      "seconds": 4.2
+    },
+    "codex": {
+      "seat": "codex",
+      "status": "ok",
+      "verdict": "DO-NOT-MERGE",
+      "note": "",
+      "attempts": [
+        {
+          "label": "Codex, model gpt-6-astra, model_reasoning_effort=ultra (requested)",
+          "log": "codex.log",
+          "stderr_log": "codex.stderr.log",
+          "exit_code": 0,
+          "status": "exited",
+          "command": [
+            "codex",
+            "exec",
+            "--dangerously-bypass-approvals-and-sandbox",
+            "--skip-git-repo-check",
+            "-m",
+            "gpt-6-astra",
+            "-c",
+            "model_reasoning_effort=\"ultra\"",
+            "-"
+          ],
+          "seconds": 270.1,
+          "verdict": "DO-NOT-MERGE"
+        }
+      ],
+      "log": "codex.log",
+      "log_size": 4055,
+      "stderr_log": "codex.stderr.log",
+      "err_size": 371013,
+      "log_sha256": "18beba8956853beefade4b3ef16d29e65bdfa4b673cb7c6fdccb9dabbdeb311f",
+      "blocker_hint": true,
+      "chosen": "Codex, model gpt-6-astra, model_reasoning_effort=ultra (requested)",
+      "seconds": 272.0
+    },
+    "agy": {
+      "seat": "agy",
+      "status": "timeout",
+      "verdict": null,
+      "note": "killed at the deadline",
+      "attempts": [
+        {
+          "label": "Gemini via agy, model gemini-4-neon-xhigh (requested)",
+          "log": "agy.log",
+          "stderr_log": "agy.stderr.log",
+          "exit_code": 1,
+          "status": "timeout",
+          "command": [
+            "agy",
+            "-p",
+            "<prompt>",
+            "--dangerously-skip-permissions",
+            "--disable-slash-commands",
+            "--model",
+            "gemini-4-neon-xhigh"
+          ],
+          "seconds": 598.4
+        }
+      ],
+      "log": "agy.log",
+      "log_size": 17830,
+      "stderr_log": "agy.stderr.log",
+      "err_size": 19,
+      "log_sha256": "ff0266fd3b64225dc534afb94d65fb3e4142d1c86641d250c9fcf3246fd9233b",
+      "blocker_hint": false,
+      "seconds": 600.5
+    },
+    "cursor-grok": {
+      "seat": "cursor-grok",
+      "status": "timeout",
+      "verdict": null,
+      "note": "killed at the deadline",
+      "attempts": [
+        {
+          "label": "Cursor agent, model grok-4.7-xhigh, print mode (requested)",
+          "log": "cursor-grok.log",
+          "stderr_log": "cursor-grok.stderr.log",
+          "exit_code": 143,
+          "status": "timeout",
+          "command": [
+            "agent",
+            "-p",
+            "--trust",
+            "--force",
+            "--model",
+            "grok-4.7-xhigh",
+            "<prompt>"
+          ],
+          "seconds": 598.7
+        }
+      ],
+      "log": "cursor-grok.log",
+      "log_size": 0,
+      "stderr_log": "cursor-grok.stderr.log",
+      "err_size": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocker_hint": false,
+      "seconds": 600.7
+    }
+  }
+}

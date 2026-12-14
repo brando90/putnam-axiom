@@ -15,7 +15,7 @@
 | `Putnam_AXIOM_Original_v3.json` | 522 | 378 / 522 (72.41%) | 144 | **522 / 522 (100.00%)** | 499 / 522 (95.59%) | **522 / 522 (100.00%)** |
 | `Putnam-AXIOM_Variations_v4/test.json` | 500 | 330 / 500 (66.00%) | 170 | **500 / 500 (100.00%)** | 490 / 500 (98.00%) | **500 / 500 (100.00%)** |
 
-Preserving `\boxed{...}` on reference answers eliminates `144/522` (`27.59%`) and `170/500` (`34.00%`) silent empty-parse failures in `math_verify 0.9.0`. Upstream normalizer/equivalence fixes eliminate the remaining `23/522` and `10/500` gold self-check failures under `exact_match`.
+Preserving `\boxed{...}` on reference answers eliminates `144/522` (`27.59%`) and `170/500` (`34.00%`) silent empty-parse failures in `math_verify 0.9.0`. Upstream normalizer/equivalence fixes (`#4034` string-identity fast-path plus `#4037`/`#4039` normalizer fixes) eliminate the remaining `23/522` and `10/500` gold self-check failures under `exact_match`.
 
 ## 2. 256-Token Truncation and Unboxed Bare-Number False-Positive Audit (`3,000` Archived Slots)
 
@@ -29,25 +29,25 @@ Preserving `\boxed{...}` on reference answers eliminates `144/522` (`27.59%`) an
 
 ## 3. 15-Model Archived Matched-100 Replay (`100` Originals vs. `100` Snapshot-1 Variations per Model)
 
-All percentages use the full denominator (`N = 100` Original, `N = 100` Variation; failures/missing slots count as `0`). Paired Orig−Var drops report 10,000-draw paired bootstrap 95% confidence intervals (seed `20261214`) and exact two-sided McNemar sign-test `p`-values.
+All percentages use the full denominator (`N = 100` Original, `N = 100` Variation; failures/missing slots count as `0`). Paired Orig−Var drops report 10,000-draw paired bootstrap 95% confidence intervals (seed `20261214`, common random draws across models and graders) and exact two-sided McNemar sign-test `p`-values.
 
 | Model | Thinking effort | Eligible (`n/200`) | `em_v1` Orig / Var (%) | `em_v1` Drop pp [95% CI] | `em_v2` Orig / Var (%) | `em_v2` Drop pp [95% CI] | `mv_v2` Orig / Var (%) | `mv_v2` Drop pp [95% CI] | `mv_v2` McNemar `p` |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `claude-fable-5-2` | `max` | 200 | 88.0 / 74.0 | 14.0 [8.0, 21.0] | 91.0 / 79.0 | 12.0 [6.0, 19.0] | 91.0 / 80.0 | 11.0 [5.0, 18.0] | 0.000977 |
-| `gemini-4-argon-high` | `high` | 197 | 88.0 / 77.0 | 11.0 [5.0, 18.0] | 90.0 / 79.0 | 11.0 [4.0, 18.0] | 90.0 / 80.0 | 10.0 [5.0, 16.0] | 0.001953 |
+| `claude-fable-5-2` | `max` | 200 | 88.0 / 74.0 | 14.0 [8.0, 21.0] | 91.0 / 79.0 | 12.0 [6.0, 19.0] | 91.0 / 80.0 | 11.0 [5.0, 17.0] | 0.000977 |
+| `gemini-4-argon-high` | `high` | 197 | 88.0 / 77.0 | 11.0 [5.0, 18.0] | 90.0 / 79.0 | 11.0 [5.0, 18.0] | 90.0 / 80.0 | 10.0 [5.0, 16.0] | 0.001953 |
 | `gemini-4-carbon-high` | `high` | 189 | 86.0 / 77.0 | 9.0 [2.0, 16.0] | 89.0 / 78.0 | 11.0 [3.0, 19.0] | 90.0 / 78.0 | 12.0 [5.0, 19.0] | 0.001831 |
 | `gemini-3.8-flash` | `high` | 200 | 87.0 / 73.0 | 14.0 [8.0, 21.0] | 87.0 / 74.0 | 13.0 [6.0, 20.0] | 88.0 / 76.0 | 12.0 [6.0, 19.0] | 0.000488 |
 | `gemini-4-neon-xhigh` | `xhigh` | 191 | 87.0 / 77.0 | 10.0 [3.0, 18.0] | 88.0 / 78.0 | 10.0 [2.0, 18.0] | 88.0 / 79.0 | 9.0 [1.0, 17.0] | 0.049042 |
 | `claude-opus-5-5` | `default (unset)` | 200 | 83.0 / 73.0 | 10.0 [4.0, 17.0] | 87.0 / 77.0 | 10.0 [3.0, 17.0] | 86.0 / 78.0 | 8.0 [1.0, 15.0] | 0.057373 |
 | `claude-sonnet-5-5` | `default (unset)` | 200 | 83.0 / 72.0 | 11.0 [3.0, 19.0] | 87.0 / 74.0 | 13.0 [6.0, 21.0] | 85.0 / 73.0 | 12.0 [4.0, 20.0] | 0.007538 |
-| `gpt-6-astra` | `max` | 200 | 82.0 / 71.0 | 11.0 [5.0, 17.0] | 83.0 / 72.0 | 11.0 [5.0, 18.0] | 83.0 / 74.0 | 9.0 [3.0, 16.0] | 0.011719 |
-| `gpt-6.2-astra` | `max` | 200 | 81.0 / 71.0 | 10.0 [5.0, 16.0] | 82.0 / 72.0 | 10.0 [4.0, 17.0] | 83.0 / 73.0 | 10.0 [4.0, 17.0] | 0.006348 |
+| `gpt-6-astra` | `max` | 200 | 82.0 / 71.0 | 11.0 [5.0, 18.0] | 83.0 / 72.0 | 11.0 [5.0, 18.0] | 83.0 / 74.0 | 9.0 [3.0, 16.0] | 0.011719 |
+| `gpt-6.2-astra` | `max` | 200 | 81.0 / 71.0 | 10.0 [5.0, 16.0] | 82.0 / 71.0 | 11.0 [5.0, 18.0] | 83.0 / 73.0 | 10.0 [4.0, 17.0] | 0.006348 |
 | `gpt-5.5` | `high` | 200 | 80.0 / 69.0 | 11.0 [5.0, 18.0] | 81.0 / 70.0 | 11.0 [4.0, 18.0] | 80.0 / 72.0 | 8.0 [1.0, 15.0] | 0.057373 |
-| `Kimi K3` | `default (unset)` | 161 | 67.0 / 57.0 | 10.0 [2.0, 18.0] | 67.0 / 58.0 | 9.0 [1.0, 17.0] | 66.0 / 58.0 | 8.0 [-1.0, 16.0] | 0.115318 |
+| `Kimi K3` | `default (unset)` | 161 | 67.0 / 57.0 | 10.0 [2.0, 18.0] | 67.0 / 58.0 | 9.0 [1.0, 17.0] | 66.0 / 58.0 | 8.0 [0.0, 17.0] | 0.115318 |
 | `DeepSeek V4.1 Flash 1017` | `default (unset)` | 151 | 65.0 / 51.0 | 14.0 [6.0, 22.0] | 66.0 / 52.0 | 14.0 [6.0, 22.0] | 62.0 / 50.0 | 12.0 [4.0, 20.0] | 0.007538 |
-| `GLM 5.3` | `default (unset)` | 73 | 34.0 / 28.0 | 6.0 [-2.0, 14.0] | 34.0 / 29.0 | 5.0 [-2.0, 13.0] | 32.0 / 28.0 | 4.0 [-3.0, 12.0] | 0.423950 |
-| `gpt-4o` | `n/a (non-reasoning)` | 200 | 27.0 / 24.0 | 3.0 [-5.0, 11.0] | 27.0 / 25.0 | 2.0 [-6.0, 10.0] | 27.0 / 26.0 | 1.0 [-7.0, 10.0] | 1.000000 |
-| `Qwen/Qwen2-Math-7B-Instruct` | `n/a (non-reasoning)` | 200 | 19.0 / 12.0 | 7.0 [1.0, 14.0] | 19.0 / 12.0 | 7.0 [1.0, 13.0] | 19.0 / 12.0 | 7.0 [1.0, 14.0] | 0.065430 |
+| `GLM 5.3` | `default (unset)` | 73 | 34.0 / 28.0 | 6.0 [-1.0, 14.0] | 34.0 / 29.0 | 5.0 [-2.0, 12.0] | 32.0 / 28.0 | 4.0 [-3.0, 11.0] | 0.423950 |
+| `gpt-4o` | `n/a (non-reasoning)` | 200 | 27.0 / 24.0 | 3.0 [-5.0, 11.0] | 27.0 / 25.0 | 2.0 [-6.0, 10.0] | 27.0 / 26.0 | 1.0 [-8.0, 9.0] | 1.000000 |
+| `Qwen/Qwen2-Math-7B-Instruct` | `n/a (non-reasoning)` | 200 | 19.0 / 12.0 | 7.0 [1.0, 13.0] | 19.0 / 12.0 | 7.0 [1.0, 13.0] | 19.0 / 12.0 | 7.0 [1.0, 13.0] | 0.065430 |
 
 ## 4. Cross-Model Rank Stability (Perlitz et al., `arXiv:2404.02112`)
 
@@ -56,12 +56,12 @@ Per Perlitz et al. (*"Do These Decisions Matter? Analyzing the Impact of Design 
 | Grader comparison | Metric | Spearman $\rho$ (`p`) | Kendall $\tau$ (`p`) | Pearson $r$ (`p`) | Mean signed shift (pp) | Mean abs shift (pp) | Max abs shift (pp) |
 |---|---|---:|---:|---:|---:|---:|---:|
 | `em_v1` vs `em_v2` | Original (%) | 0.9793 (`2.09e-10`) | 0.9412 (`1.67e-06`) | 0.9988 (`1.70e-18`) | +1.40 | 1.40 | 4.0 |
-| `em_v1` vs `em_v2` | Variation (%) | 0.9775 (`3.65e-10`) | 0.9353 (`2.52e-06`) | 0.9986 (`5.48e-18`) | +1.53 | 1.53 | 5.0 |
-| `em_v1` vs `em_v2` | Orig−Var Drop (pp) | 0.8992 (`5.12e-06`) | 0.8219 (`8.78e-05`) | 0.9426 (`1.47e-07`) | -0.13 | 0.67 | 2.0 |
-| `em_v1` vs `mv_v2` | Original (%) | 0.9811 (`1.16e-10`) | 0.9412 (`1.71e-06`) | 0.9980 (`5.06e-17`) | +0.87 | 1.67 | 4.0 |
+| `em_v1` vs `em_v2` | Variation (%) | 0.9766 (`4.66e-10`) | 0.9307 (`2.59e-06`) | 0.9984 (`1.24e-17`) | +1.47 | 1.47 | 5.0 |
+| `em_v1` vs `em_v2` | Orig−Var Drop (pp) | 0.8873 (`1.03e-05`) | 0.8089 (`1.21e-04`) | 0.9385 (`2.27e-07`) | -0.07 | 0.73 | 2.0 |
+| `em_v1` vs `mv_v2` | Original (%) | 0.9811 (`1.16e-10`) | 0.9412 (`1.70e-06`) | 0.9980 (`5.06e-17`) | +0.87 | 1.67 | 4.0 |
 | `em_v1` vs `mv_v2` | Variation (%) | 0.9649 (`6.33e-09`) | 0.9010 (`5.34e-06`) | 0.9976 (`1.84e-16`) | +2.07 | 2.20 | 6.0 |
 | `em_v1` vs `mv_v2` | Orig−Var Drop (pp) | 0.6972 (`3.86e-03`) | 0.6197 (`3.23e-03`) | 0.8632 (`3.41e-05`) | -1.20 | 1.73 | 3.0 |
-| `em_v2` vs `mv_v2` | Original (%) | 0.9919 (`4.84e-13`) | 0.9706 (`7.85e-07`) | 0.9986 (`5.89e-18`) | -0.53 | 0.93 | 4.0 |
-| `em_v2` vs `mv_v2` | Variation (%) | 0.9856 (`2.01e-11`) | 0.9557 (`1.29e-06`) | 0.9988 (`1.72e-18`) | +0.53 | 1.07 | 2.0 |
+| `em_v2` vs `mv_v2` | Original (%) | 0.9919 (`4.84e-13`) | 0.9706 (`7.84e-07`) | 0.9986 (`5.89e-18`) | -0.53 | 0.93 | 4.0 |
+| `em_v2` vs `mv_v2` | Variation (%) | 0.9874 (`8.42e-12`) | 0.9608 (`1.03e-06`) | 0.9987 (`2.98e-18`) | +0.60 | 1.13 | 2.0 |
 
-**Verdict:** Upgrading to Rylan Schaeffer & Brando Miranda's `math_verify` (`mv_v2`) and official upstream normalizer fixes (`em_v2`) eliminates `100%` of gold self-check failures (`522/522` Originals, `500/500` Variations v4) and eliminates unboxed bare-number false positives (`0/41` vs `2/41`), while preserving cross-model rankings ($\rho \ge 0.965$, $r \ge 0.997$) and confirming a positive Original-minus-Variation drop across all `15` models.
+**Conclusion:** Upgrading to Rylan Schaeffer & Brando Miranda's `math_verify` (`mv_v2`) and official upstream normalizer fixes (`em_v2`) eliminates `100%` of gold self-check failures (`522/522` Originals, `500/500` Variations v4) and eliminates unboxed bare-number false positives (`0/41` vs `2/41`), while keeping cross-model Original and Variation accuracy rankings highly correlated ($\rho \ge 0.9649$, $r \ge 0.9976$; Orig−Var Drop rank correlation is lower at $\rho = 0.6972$–$0.9122$ due to compressed drop magnitudes). All `15/15` models show positive Original-minus-Variation drop point estimates (`+1.0` to `+12.0 pp` under `mv_v2`), with `9/15` statistically significant at $\alpha = 0.05$ under exact two-sided McNemar (`6/15` non-significant, and `2/15` with 95% CIs spanning negative drops: `GLM 5.3 [-3.0, 11.0]` and `gpt-4o [-8.0, 9.0]`).

@@ -4,14 +4,20 @@ Covers:
 - EleutherAI/lm-evaluation-harness#3210, #3259: preserving \boxed{...} on gold for math_verify
 - EleutherAI/lm-evaluation-harness#3210 comment-3193885294: max_gen_toks: 2048 in task YAMLs
 - RylanSchaeffer/KoyejoLab-Test-Set-Contam-Generative-Evals@db75c5f2: boxed-required math_verify guard
-- <think>...</think> reasoning trace stripping (including raw 4-shot ck800 stutter & unclosed <think>)
-- \fbox{...} unwrapping in remove_boxed and score_math_verify
+- <think>...</think> reasoning trace stripping without resurrecting rejected guesses
+- \fbox{...} / \fbox {7} / \boxed\frac{1}{2} / escaped \{...\} / trailing prose \boxed handling
 - Upstream EleutherAI/lm-evaluation-harness#4034, #4037, #4039 normalizer/equivalence fixes
-- No parser regressions (2=3 vs 3 -> False, 1+ vs 1 -> False)
-- Secret scrub verification on src/deepseek_eval.py
+  (including multi-word units, comma-separated list/tuple checking, and trailing malformed-operator guards)
+- Valid chained equalities vs. contradictory equations/chains
+- Thread-safe SIGALRM timeout restoration
+- Frozen Experiment 02 pax_utils.py preservation
+- Recursive credential scan across src/, tests/, and experiments/07_*/
 """
 
 import importlib.util
+import re
+import signal
+import threading
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -23,7 +29,7 @@ HARNESS_UTILS_PATHS = [
     REPO_ROOT / "src/lm_evaluation_harness/tasks/putnam_axiom/utils.py",
     REPO_ROOT / "src/lm_evaluation_harness/tasks/putnam_axiom_zipfit/utils.py",
     REPO_ROOT / "src/lm_eval_utils.py",
-    REPO_ROOT / "experiments/02_frontier_models_original_vs_variations_nov2026/code/pax_utils.py",
+    REPO_ROOT / "src/util.py",
 ]
 
 TASK_YAML_PATHS = [
@@ -82,13 +88,14 @@ def test_rylan_math_verify_gold_boxed_and_guards(mod_path: Path):
     assert mod.score_math_verify(truncated_prose, "42", require_boxed=True) == 0
     assert mod.score_math_verify(truncated_prose, "42", require_boxed=False) == 1
 
-    # Explicit Final Answer template still works when unboxed
-    explicit = "Final Answer: The final answer is 42. I hope it is correct."
-    assert mod.score_math_verify(explicit, "42", require_boxed=True) == 1
+    # Explicit Final Answer / The answer is templates work across all 4 modules (including src/util.py)
+    assert mod.score_math_verify("Final Answer: The final answer is 42. I hope it is correct.", "42") == 1
+    assert mod.score_math_verify("Final Answer: The final answer is 42", "42") == 1
+    assert mod.score_math_verify("The answer is: 42", "42") == 1
 
 
 @pytest.mark.parametrize("mod_path", HARNESS_UTILS_PATHS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
-def test_strip_thinking_trace_modes(mod_path: Path):
+def test_strip_thinking_trace_and_boxed_edge_cases(mod_path: Path):
     pytest.importorskip("sympy")
     pytest.importorskip("math_verify")
     mod = _load_module(mod_path, f"think_{mod_path.stem}_{abs(hash(mod_path))}")
@@ -102,104 +109,173 @@ def test_strip_thinking_trace_modes(mod_path: Path):
     s2 = r"Let's check 5... no it is 7.</think> The final answer is $\boxed{7}$."
     assert mod.score_math_verify(s2, "7") == 1
 
-    # 3. Raw 4-shot DeepSeek-R1-Distill ck800 stutter (boxed BEFORE </think>, prose after)
+    # 3. Raw 4-shot DeepSeek-R1-Distill ck800 answer-first stutter (boxed BEFORE </think>, prose after)
     s3 = r"\boxed{9}." + "\n</think>\n\nLet's think step by step."
     assert mod.score_math_verify(s3, "9") == 1
 
-    # 4. Unclosed <think> truncation must not scrape boxed/bare numbers inside reasoning
-    s4 = r"<think>Wait, could it be \boxed{9}? Let me keep checking..."
-    assert mod.score_math_verify(s4, "9") == 0
+    # 4. Prompt-opened reasoning with rejected guess MUST NOT resurrect pre-</think> guess
+    s_rej1 = r"Maybe \boxed{5}? No, that is wrong.</think>I cannot solve this problem."
+    s_rej2 = r"Wait, could it be \boxed{5}? No, redo: the answer is 7.</think> Therefore the answer is 7."
+    s_rej3 = r"Maybe \boxed{5}?</think><think>No, wait, 5 is wrong..."
+    assert mod.score_math_verify(s_rej1, "5") == 0
+    assert mod.score_math_verify(s_rej2, "5") == 0
+    assert mod.score_math_verify(s_rej3, "5") == 0
 
-    # 5. Unclosed second <think> after an earlier </think> must not score
-    s5 = r"<think>first</think><think>Maybe \boxed{9}?"
-    assert mod.score_math_verify(s5, "9") == 0
-    doc9 = {"answer": "9", "solution": r"$\boxed{9}$"}
-    assert mod.process_results(doc9, [s5]) == {"exact_match": 0, "math_verify": 0}
+    # 5. Unclosed <think> and unclosed second <think> after earlier </think>
+    assert mod.score_math_verify(r"<think>Wait, could it be \boxed{9}? Let me keep checking...", "9") == 0
+    s_unclosed2 = r"<think>first</think><think>Maybe \boxed{9}?"
+    assert mod.score_math_verify(s_unclosed2, "9") == 0
+    if hasattr(mod, "process_results"):
+        doc9 = {"answer": "9", "solution": r"$\boxed{9}$"}
+        assert mod.process_results(doc9, [s_unclosed2]) == {"exact_match": 0, "math_verify": 0}
+        assert mod.process_results({"answer": "5", "solution": r"$\boxed{5}$"}, [s_rej1]) == {"exact_match": 0, "math_verify": 0}
 
-    # 6. Final \fbox after an earlier \boxed must win
-    s6 = r"\boxed{5}. Correction: \fbox{7}"
-    assert mod.last_boxed_only_string(s6) == r"\fbox{7}"
-    assert mod.score_math_verify(s6, "7") == 1
-    assert mod.score_math_verify(s6, "5") == 0
-
-    # 7. Contradictory equation \boxed{2=3} rejected, valid equations accepted (including \pm sets)
-    doc3 = {"answer": "3", "solution": r"$\boxed{3}$"}
-    assert mod.score_math_verify(r"\boxed{2=3}", "3") == 0
-    assert mod.process_results(doc3, [r"\boxed{2=3}"]) == {"exact_match": 0, "math_verify": 0}
-    assert mod.score_math_verify(r"\boxed{x=3}", "3") == 1
-    assert mod.score_math_verify(r"\boxed{1+2=3}", "3") == 1
-    assert mod.score_math_verify(r"\boxed{x = \pm \frac{1}{n!}}", r"\boxed{\pm \frac{1}{n!}}") == 1
+    # 6. Final \fbox / \fbox {7} / newline \boxed\n{7} / trailing prose \boxed / \boxed\frac / escaped \{
+    assert mod.last_boxed_only_string(r"\boxed{5}. Correction: \fbox{7}") == r"\fbox{7}"
+    assert mod.last_boxed_only_string(r"\boxed{5} Correction: \fbox {7}") == r"\fbox{7}"
+    assert mod.last_boxed_only_string("\\boxed{5}\n\\boxed\n{7}") == r"\boxed{7}"
+    assert mod.last_boxed_only_string(r"\boxed{7}. Always put your answer in \boxed format.") == r"\boxed{7}"
+    assert mod.last_boxed_only_string(r"The answer is \boxed\frac{1}{2}.") == r"\boxed{\frac{1}{2}}"
+    assert mod.last_boxed_only_string(r"Thus $A = \boxed 12^\circ$.") == r"\boxed 12^\circ"
+    escaped_box = r"\boxed{\left\{ \begin{array}{ll} 1 & x>0 \\ 0 & x\le 0 \end{array} \right.}"
+    assert mod.last_boxed_only_string(escaped_box) == escaped_box
+    assert mod.score_math_verify(r"\boxed{5} Correction: \fbox {7}", "7") == 1
+    assert mod.score_math_verify(r"\boxed{5} Correction: \fbox {7}", "5") == 0
+    assert mod.score_math_verify(r"The answer is \boxed\frac{1}{2}.", r"\frac{1}{2}") == 1
 
 
 @pytest.mark.parametrize("mod_path", HARNESS_UTILS_PATHS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
-def test_upstream_normalizer_and_equiv_fixes(mod_path: Path):
+def test_chained_vs_contradictory_equalities(mod_path: Path):
+    pytest.importorskip("sympy")
+    pytest.importorskip("math_verify")
+    mod = _load_module(mod_path, f"eq_{mod_path.stem}_{abs(hash(mod_path))}")
+
+    # Valid chained equalities must pass BOTH exact_match and math_verify
+    for cand, gold in [
+        (r"\boxed{x = \frac{1}{2} = 0.5}", r"\frac{1}{2}"),
+        (r"\boxed{S = 1 + 2 = 3}", "3"),
+        (r"\boxed{a = b = 1}", "1"),
+        (r"\boxed{2^3 = 4 + 4 = 8}", "8"),
+        (r"\boxed{x = \pm \frac{1}{n!}}", r"\pm \frac{1}{n!}"),
+    ]:
+        assert mod.score_math_verify(cand, gold) == 1, f"MV failed on valid {cand}"
+        if hasattr(mod, "process_results") and "pm" not in cand:
+            doc = {"answer": mod.normalize_final_answer(gold), "solution": f"$\\boxed{{{gold}}}$"}
+            assert mod.process_results(doc, [cand]) == {"exact_match": 1, "math_verify": 1}
+
+    # Contradictory equations and chains must be rejected by BOTH exact_match and math_verify
+    for bad_cand, gold in [
+        (r"\boxed{2=3}", "3"),
+        (r"\boxed{0 = 1 = 3}", "3"),
+        (r"\boxed{x = 2 = 3}", "3"),
+        (r"\boxed{2 = 3 = 4}", "4"),
+        (r"\boxed{x = x + 1}", "x+1"),
+        (r"\boxed{x + 1 = x + 2}", "x+2"),
+        (r"\boxed{0 \cdot x = 1}", "1"),
+        (r"\boxed{2 = 3\text{ units}}", "3"),
+        (r"\boxed{1\text{ } = 2 = 3}", "3"),
+    ]:
+        assert mod.score_math_verify(bad_cand, gold) == 0, f"MV accepted contradictory {bad_cand}"
+        assert mod.normalize_final_answer(mod.remove_boxed(mod.last_boxed_only_string(bad_cand))) == "[invalidanswer]"
+        if hasattr(mod, "process_results"):
+            doc = {"answer": mod.normalize_final_answer(gold), "solution": f"$\\boxed{{{gold}}}$"}
+            assert mod.process_results(doc, [bad_cand]) == {"exact_match": 0, "math_verify": 0}
+
+
+@pytest.mark.parametrize("mod_path", HARNESS_UTILS_PATHS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_upstream_normalizer_comma_and_equiv_fixes(mod_path: Path):
     pytest.importorskip("sympy")
     mod = _load_module(mod_path, f"norm_{mod_path.stem}_{abs(hash(mod_path))}")
 
-    # #4037: \left preserved (not corrupted to \le), standalone unit stripped, \sqrt[3]{2} preserved
+    # #4037: \left preserved, standalone & multi-word units stripped, \sqrt[3]{2} preserved
     assert mod.normalize_final_answer(r"\left(x+1\right)") == r"\left(x+1\right)"
     assert mod.normalize_final_answer_minerva(r"\left(x+1\right)") == r"\le(x+1\right)"
     assert mod.normalize_final_answer("5 ft") == "5"
+    assert mod.normalize_final_answer("5 square meters") == "5"
+    assert mod.normalize_final_answer(r"5\text{ square feet}") == "5"
     assert mod.normalize_final_answer(r"\sqrt[3]{2}") == r"\sqrt[3]{2}"
     assert mod.normalize_final_answer_minerva(r"\sqrt[3]{2}") == r"\sqrt{[}3]{2}"
 
-    # #4039: thousands comma stripped, coordinate/set list preserved
+    # #4039: thousands comma stripped, coordinate/set list preserved & compared elementwise
     assert mod.normalize_final_answer("100,000") == "100000"
     assert mod.normalize_final_answer("1,2") == "1,2"
     assert mod.normalize_final_answer_minerva("1,2") == "12"
+    assert mod.is_equiv("1,3", "1,2") is False
+    assert mod.is_equiv("1,2", "1") is False
+    assert mod.is_equiv("1,\\frac{4}{2}", "1,2") is True
+    assert mod.is_equiv("(1,3)", "(1,2)") is False
+    assert mod.is_equiv("(1,\\frac{4}{2})", "(1,2)") is True
 
-    # #4034: string identity fast-path for non-empty valid strings
+    # #4034: string identity fast-path for valid strings; reject empty/invalid/malformed trailing ops
     assert mod.is_equiv("(1,2)", "(1,2)") is True
     assert mod.is_equiv("[invalidanswer]", "[invalidanswer]") is False
     assert mod.is_equiv("", "") is False
-
-    # Guard against 71862a1-style parser regressions
+    for malformed in ["1+", "1^+", "1^-", "1^{+}", r"1\cdot", "1,"]:
+        assert mod.is_equiv(malformed, "1") is False, f"Accepted malformed {malformed}"
     assert mod.is_equiv("2=3", "3") is False
-    assert mod.is_equiv("1+", "1") is False
 
 
-def test_process_results_supports_strings_and_vllm_outputs():
+def test_timeout_restores_handler_and_is_thread_safe():
+    pytest.importorskip("sympy")
+    mod = _load_module(HARNESS_UTILS_PATHS[0], "pax_timeout_test")
+
+    prev = signal.getsignal(signal.SIGALRM)
+    assert mod.normalize_final_answer("x = 3") == "3"
+    assert signal.getsignal(signal.SIGALRM) == prev
+
+    results = {}
+
+    def worker():
+        results["contradict"] = mod.normalize_final_answer("2=3")
+        results["equiv"] = mod.is_equiv(r"\frac{2}{2}", "1")
+
+    t = threading.Thread(target=worker)
+    t.start()
+    t.join()
+    assert results == {"contradict": "[invalidanswer]", "equiv": True}
+
+
+def test_process_results_supports_strings_vllm_and_missing_mv(monkeypatch):
     pytest.importorskip("sympy")
     pytest.importorskip("math_verify")
     pax_mod = _load_module(HARNESS_UTILS_PATHS[0], "pax_utils_proc")
     lm_mod = _load_module(HARNESS_UTILS_PATHS[2], "lm_eval_utils_proc")
 
     doc = {"answer": r"\frac{9}{7}", "solution": r"Thus $\boxed{\dfrac{9}{7}}$."}
-    res_str = pax_mod.process_results(doc, [r"<think>check</think> $\boxed{\frac{9}{7}}$"])
-    assert res_str == {"exact_match": 1, "math_verify": 1}
+    assert pax_mod.process_results(doc, [r"<think>check</think> $\boxed{\frac{9}{7}}$"]) == {"exact_match": 1, "math_verify": 1}
 
     vllm_out = SimpleNamespace(outputs=[SimpleNamespace(text=r"<think>check</think> $\boxed{\frac{9}{7}}$")])
-    res_vllm = lm_mod.process_results(doc, [vllm_out])
-    assert res_vllm == {"exact_match": 1, "math_verify": 1}
+    assert lm_mod.process_results(doc, [vllm_out]) == {"exact_match": 1, "math_verify": 1}
 
-
-def test_src_util_parity():
-    pytest.importorskip("sympy")
-    pytest.importorskip("math_verify")
-    util_mod = _load_module(REPO_ROOT / "src/util.py", "src_util_parity")
-    assert util_mod.remove_boxed(r"\fbox{12}") == "12"
-    assert util_mod.normalize_final_answer(r"\left(x\right)") == r"\left(x\right)"
-    assert util_mod.normalize_final_answer(r"\sqrt[3]{2}") == r"\sqrt[3]{2}"
-    assert util_mod.normalize_final_answer("1,2") == "1,2"
-    assert util_mod.score_math_verify(r"<think>x</think>\boxed{\frac{9}{7}}", r"\dfrac{9}{7}") == 1
-
-
-def test_process_results_raises_when_math_verify_missing(monkeypatch):
-    pytest.importorskip("sympy")
-    mod = _load_module(HARNESS_UTILS_PATHS[0], "pax_utils_missing_mv")
-    monkeypatch.setattr(mod, "_HAS_MATH_VERIFY", False)
-    doc = {"answer": "7", "solution": r"$\boxed{7}$"}
+    monkeypatch.setattr(pax_mod, "_HAS_MATH_VERIFY", False)
     with pytest.raises(ImportError):
-        mod.process_results(doc, [r"$\boxed{7}$"])
+        pax_mod.process_results(doc, [r"$\boxed{\frac{9}{7}}$"])
 
 
-def test_src_eval_scripts_have_no_hardcoded_keys():
-    import re
+def test_frozen_exp02_pax_utils_untouched(monkeypatch):
+    import sys
 
+    pytest.importorskip("sympy")
+    monkeypatch.setitem(sys.modules, "datasets", SimpleNamespace(Dataset=object))
+    pax = _load_module(
+        REPO_ROOT / "experiments/02_frontier_models_original_vs_variations_nov2026/code/pax_utils.py",
+        "frozen_exp02_pax_utils",
+    )
+    assert not hasattr(pax, "score_math_verify")
+    assert pax.normalize_final_answer(r"\left(x+1\right)") == r"\le(x+1\right)"
+
+
+def test_repo_python_files_have_no_hardcoded_keys():
     pat = re.compile(r"(?:sk-[A-Za-z0-9_-]{12,}|hf_[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{20,}|sk-ant-[A-Za-z0-9_-]{12,})")
-    for py_path in sorted((REPO_ROOT / "src").glob("*.py")):
-        text = py_path.read_text(encoding="utf-8")
-        assert not pat.search(text), f"Hardcoded credential pattern in {py_path.name}"
+    scan_dirs = [
+        REPO_ROOT / "src",
+        REPO_ROOT / "tests",
+        REPO_ROOT / "experiments/07_lm_harness_rylan_math_verify_and_reasoning_replay_start_12Dec2026",
+    ]
+    for base in scan_dirs:
+        for py_path in sorted(base.rglob("*.py")):
+            text = py_path.read_text(encoding="utf-8", errors="ignore")
+            assert not pat.search(text), f"Hardcoded credential pattern in {py_path.relative_to(REPO_ROOT)}"
     assert 'os.environ["DEEPSEEK_API_KEY"]' in (REPO_ROOT / "src/deepseek_eval.py").read_text(encoding="utf-8")
     assert 'os.environ["OPENAI_API_KEY"]' in (REPO_ROOT / "src/api_eval.py").read_text(encoding="utf-8")
     assert 'os.environ["ANTHROPIC_API_KEY"]' in (REPO_ROOT / "src/claude_eval.py").read_text(encoding="utf-8")

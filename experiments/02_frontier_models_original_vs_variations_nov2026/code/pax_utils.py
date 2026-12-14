@@ -1,12 +1,9 @@
 import logging
 import re
 import signal
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
-try:
-    import datasets
-except ImportError:
-    datasets = None
+import datasets
 
 
 eval_logger = logging.getLogger(__name__)
@@ -16,25 +13,9 @@ try:
     from sympy.parsing.latex import parse_latex
 except ModuleNotFoundError:
     raise ModuleNotFoundError(
-        "`sympy` is required for generating translation task prompt templates. "
-        "please install sympy via pip install lm-eval[math] or pip install -e .[math]",
+        "`sympy` is required for generating translation task prompt templates. \
+please install sympy via pip install lm-eval[math] or pip install -e .[math]",
     )
-
-try:
-    from math_verify import (
-        LatexExtractionConfig,
-        parse as mv_parse,
-        verify as mv_verify,
-    )
-    from math_verify.errors import TimeoutException as MathVerifyTimeoutException
-
-    _HAS_MATH_VERIFY = True
-except ImportError:
-    LatexExtractionConfig = None
-    mv_parse = None
-    mv_verify = None
-    MathVerifyTimeoutException = TimeoutError
-    _HAS_MATH_VERIFY = False
 
 
 # taken from
@@ -43,7 +24,7 @@ def doc_to_text(doc: dict) -> str:
     return "Problem:" + "\n" + doc["problem"] + "\n\n" + "Solution:"
 
 
-def process_docs(dataset: Any) -> Any:
+def process_docs(dataset: datasets.Dataset) -> datasets.Dataset:
     def _process_doc(doc: dict) -> dict:
         out_doc = {
             "problem": doc["problem"],
@@ -60,8 +41,8 @@ def process_docs(dataset: Any) -> Any:
 
 
 def process_variations(
-    dataset: Any,
-) -> Any:
+    dataset: datasets.Dataset,
+) -> datasets.Dataset:
     # Always filter for variation=1, as that's all that exists in the variations split
     def filter_doc(doc: dict) -> bool:
         return int(doc.get("variation")) == 1
@@ -113,147 +94,24 @@ def list_fewshot_samples() -> list[dict]:
     ]
 
 
-def strip_thinking_trace(text: str) -> str:
-    """Strip <think>...</think> reasoning traces while preserving pre-</think> boxed answers.
-
-    Handles both standard chat-template outputs (where the prompt may open <think> and
-    only </think> appears in the completion) and raw 4-shot stutter (e.g., DeepSeek-R1-Distill
-    emitting '\\boxed{9}.\\n</think>\\n\\nLet's think step by step.'). Unclosed <think>
-    blocks are stripped so truncated reasoning is not scraped for bare numbers.
-    """
-    if not isinstance(text, str):
-        return ""
-    if "</think>" in text:
-        before_last, after_last = text.rsplit("</think>", 1)
-        after_clean = re.sub(r"<think>.*?</think>", "", after_last, flags=re.DOTALL)
-        if "<think>" in after_clean:
-            after_clean = after_clean.split("<think>", 1)[0]
-        after_clean = after_clean.strip()
-        has_answer_after = (
-            last_boxed_only_string(after_clean) is not None
-            or "Final Answer:" in after_clean
-            or "The answer is:" in after_clean
-        )
-        if has_answer_after:
-            return after_clean
-        before_clean = re.sub(r"<think>.*?</think>", "", before_last, flags=re.DOTALL)
-        if "<think>" in before_clean:
-            before_clean = before_clean.split("<think>", 1)[0]
-        if last_boxed_only_string(before_clean) is not None:
-            return before_clean.strip()
-        return after_clean
-    if "<think>" in text:
-        return text.split("<think>", 1)[0].strip()
-    return text
-
-
-def _normalize_boxed_for_math_verify(boxed_str: str) -> str:
-    if boxed_str.startswith("\\fbox{") and boxed_str.endswith("}"):
-        return "\\boxed{" + boxed_str[len("\\fbox{") :]
-    if boxed_str.startswith("\\boxed "):
-        return "\\boxed{" + boxed_str[len("\\boxed ") :].strip() + "}"
-    return boxed_str
-
-
-def _prepare_gold_for_math_verify(gold: str) -> str:
-    boxed = last_boxed_only_string(gold)
-    if boxed is not None:
-        return _normalize_boxed_for_math_verify(boxed)
-    return f"\\boxed{{{gold}}}"
-
-
-def _is_contradictory_equality(obj: Any) -> bool:
-    """Return True if a parsed SymPy object is a contradictory constant equation such as Eq(2, 3)."""
-    if obj is sympy.false:
-        return True
-    if isinstance(obj, sympy.Equality) and not obj.free_symbols:
-        if isinstance(obj.lhs, sympy.Set) or isinstance(obj.rhs, sympy.Set):
-            return False
-        try:
-            with timeout(seconds=1):
-                if sympy.simplify(obj) is sympy.false:
-                    return True
-        except Exception:
-            return False
-    return False
-
-
-def score_math_verify(
-    candidate: str,
-    gold: str,
-    *,
-    require_boxed: bool = True,
-) -> int:
-    """Score candidate against gold using math_verify with Rylan Schaeffer & Brando Miranda's fixes.
-
-    - Preserves \\boxed{...} on gold (EleutherAI/lm-evaluation-harness#3210, #3259).
-    - Strips <think>...</think> traces while preserving pre-</think> boxed answers.
-    - Unwraps \\fbox{...} into \\boxed{...}.
-    - Rejects contradictory equations (e.g., \\boxed{2=3}).
-    - When require_boxed=True (RylanSchaeffer/KoyejoLab-Test-Set-Contam-Generative-Evals@db75c5f2),
-      requires a \\boxed{...}/\\fbox{...} or explicit Final Answer template so raw prose
-      does not trigger bare-number false positives.
-    """
-    if not _HAS_MATH_VERIFY:
-        raise ImportError(
-            "math_verify is required for score_math_verify; install `math-verify[antlr4_11_0]`."
-        )
-    if not isinstance(candidate, str) or not isinstance(gold, str):
-        return 0
-
-    cleaned = strip_thinking_trace(candidate)
-    gold_wrapped = _prepare_gold_for_math_verify(gold)
-
-    boxed_pred = last_boxed_only_string(cleaned)
-    if boxed_pred is not None:
-        pred_wrapped = _normalize_boxed_for_math_verify(boxed_pred)
-    elif require_boxed:
-        unnorm = get_unnormalized_answer(cleaned)
-        if unnorm == "[invalidanswer]" or not unnorm.strip():
-            return 0
-        pred_wrapped = f"\\boxed{{{unnorm.strip().rstrip('.')}}}"
-    else:
-        pred_wrapped = cleaned
-
-    try:
-        extraction_cfg = [LatexExtractionConfig(boxed_match_priority=0)]
-        parsed_gold = mv_parse(gold_wrapped, extraction_config=extraction_cfg)
-        if not parsed_gold:
-            parsed_gold = mv_parse(gold_wrapped)
-        parsed_pred = mv_parse(pred_wrapped, extraction_config=extraction_cfg)
-        if not parsed_pred and not require_boxed:
-            parsed_pred = mv_parse(pred_wrapped)
-        if not parsed_gold or not parsed_pred:
-            return 0
-        if any(_is_contradictory_equality(x) for x in parsed_pred):
-            return 0
-        return int(bool(mv_verify(parsed_gold, parsed_pred)))
-    except (MathVerifyTimeoutException, TimeoutError, Exception) as exc:
-        eval_logger.debug(f"math_verify failed: {exc}")
-        return 0
-
-
 def process_results(doc: dict, results: List[str]) -> Dict[str, int]:
     candidates = results[0]
-    cleaned = strip_thinking_trace(candidates)
 
     try:
-        answer = ground_truth_boxed_answer(cleaned)
+        answer = ground_truth_boxed_answer(candidates)
     except Exception:
-        answer = get_generated_answer(cleaned)
+        answer = get_generated_answer(candidates)
 
     if is_equiv(answer, doc["answer"]):
         retval = 1
     else:
         retval = 0
 
-    gold_for_mv = doc.get("solution") if doc.get("solution") and last_boxed_only_string(doc["solution"]) else doc["answer"]
-    mv_retval = score_math_verify(candidates, gold_for_mv, require_boxed=True)
-
-    return {
+    results = {
         "exact_match": retval,
-        "math_verify": mv_retval,
     }
+
+    return results
 
 
 def ground_truth_boxed_answer(solution: str) -> str:
@@ -268,16 +126,13 @@ def get_generated_answer(result: str) -> str:
 
 
 def last_boxed_only_string(string: str) -> Optional[str]:
-    idx_boxed_brace = string.rfind("\\boxed{")
-    idx_fbox_brace = string.rfind("\\fbox{")
-    idx_boxed_space = string.rfind("\\boxed ")
-    idx = max(idx_boxed_brace, idx_fbox_brace, idx_boxed_space)
+    idx = string.rfind("\\boxed")
+    if "\\boxed " in string:
+        return "\\boxed " + string.split("\\boxed ")[-1].split("$")[0]
     if idx < 0:
-        idx = max(string.rfind("\\boxed"), string.rfind("\\fbox"))
+        idx = string.rfind("\\fbox")
         if idx < 0:
             return None
-    if idx == idx_boxed_space and idx > max(idx_boxed_brace, idx_fbox_brace):
-        return "\\boxed " + string[idx + len("\\boxed ") :].split("$")[0]
 
     i = idx
     right_brace_idx = None
@@ -301,16 +156,17 @@ def last_boxed_only_string(string: str) -> Optional[str]:
 
 
 def remove_boxed(s: str) -> str:
-    if s.startswith("\\boxed "):
-        return s[len("\\boxed ") :]
+    if "\\boxed " in s:
+        left = "\\boxed "
+        assert s[: len(left)] == left
+        return s[len(left) :]
 
-    if s.startswith("\\boxed{") and s.endswith("}"):
-        return s[len("\\boxed{") : -1]
+    left = "\\boxed{"
 
-    if s.startswith("\\fbox{") and s.endswith("}"):
-        return s[len("\\fbox{") : -1]
+    assert s[: len(left)] == left
+    assert s[-1] == "}"
 
-    raise ValueError(f"Unrecognized boxed string: {s!r}")
+    return s[len(left) : -1]
 
 
 class timeout:
@@ -329,9 +185,8 @@ class timeout:
         signal.alarm(0)
 
 
-def is_equiv_minerva(x1: str, x2: str) -> bool:
+def is_equiv(x1: str, x2: str) -> bool:
     """
-    Historical pre-fix Minerva SymPy equivalence (preserved verbatim for replay).
     x1 and x2 are normalized latex string
     """
     try:
@@ -373,26 +228,14 @@ def is_equiv_minerva(x1: str, x2: str) -> bool:
         return False
 
 
-def is_equiv(x1: str, x2: str) -> bool:
-    """
-    x1 and x2 are normalized latex string.
-    Includes upstream EleutherAI/lm-evaluation-harness#4034 string-identity fast-path.
-    """
-    if not isinstance(x1, str) or not isinstance(x2, str):
-        return False
-    if not x1 or not x2 or x1 == "[invalidanswer]" or x2 == "[invalidanswer]":
-        return False
-    if x1 == x2:
-        return True
-    if re.search(r"(?<!\^)[+\-*/=]\s*$", x1) or re.search(r"(?<!\^)[+\-*/=]\s*$", x2):
-        return False
-    return is_equiv_minerva(x1, x2)
-
-
 def get_unnormalized_answer(text: str) -> str:
     INVALID_ANSWER = "[invalidanswer]"
     end_seq = "I hope it is correct."
     text += end_seq
+    # match = re.search(
+    #     r"Final Answer: The final answer is(.*?). I hope it is correct.",
+    #     text,
+    # )
     match = re.search(
         r"(?:Final Answer: The final answer is|The answer is:)\s*(.*?)(?=I hope it is correct\.)",
         text,
@@ -461,9 +304,9 @@ REMOVED_EXPRESSIONS = [
 ]
 
 
-def normalize_final_answer_minerva(final_answer: str) -> str:
+def normalize_final_answer(final_answer: str) -> str:
     """
-    Historical pre-fix Minerva normalizer (preserved verbatim for replay).
+    Normalize a final answer to a quantitative reasoning question.
 
     Copied character for character from appendix D of Lewkowycz et al. (2022)
     """
@@ -494,54 +337,6 @@ def normalize_final_answer_minerva(final_answer: str) -> str:
 
     # Normalize 100,000 -> 100000
     if final_answer.replace(",", "").isdigit():
-        final_answer = final_answer.replace(",", "")
-
-    return final_answer
-
-
-def normalize_final_answer(final_answer: str) -> str:
-    """
-    Normalize a final answer to a quantitative reasoning question.
-
-    Based on appendix D of Lewkowycz et al. (2022) with upstream EleutherAI
-    lm-evaluation-harness fixes #4037 (LaTeX-command-safe unit removal and
-    indexed \\sqrt[n]{x} preservation) and #4039 (thousands-only comma stripping).
-    """
-    if "=" in final_answer:
-        try:
-            with timeout(seconds=2):
-                parsed_eq = parse_latex(final_answer)
-            if _is_contradictory_equality(parsed_eq):
-                return "[invalidanswer]"
-        except Exception:
-            pass
-    final_answer = final_answer.split("=")[-1]
-
-    for before, after in SUBSTITUTIONS:
-        final_answer = final_answer.replace(before, after)
-    for expr in REMOVED_EXPRESSIONS:
-        if expr.isalpha():
-            final_answer = re.sub(
-                rf"(?<![a-zA-Z\\]){re.escape(expr)}(?![a-zA-Z])", "", final_answer
-            )
-        else:
-            final_answer = final_answer.replace(expr, "")
-
-    # Extract answer that is in LaTeX math, is bold,
-    # is surrounded by a box, etc.
-    final_answer = re.sub(r"(.*?)(\$)(.*?)(\$)(.*)", "$\\3$", final_answer)
-    final_answer = re.sub(r"(\\text\{)(.*?)(\})", "\\2", final_answer)
-    final_answer = re.sub(r"(\\textbf\{)(.*?)(\})", "\\2", final_answer)
-    final_answer = re.sub(r"(\\overline\{)(.*?)(\})", "\\2", final_answer)
-    final_answer = re.sub(r"(\\boxed\{)(.*)(\})", "\\2", final_answer)
-
-    # Normalize shorthand TeX (preserving indexed \sqrt[n]{x} per #4037):
-    final_answer = re.sub(r"(frac)([^{])(.)", "frac{\\2}{\\3}", final_answer)
-    final_answer = re.sub(r"(sqrt)([^{\[])", "sqrt{\\2}", final_answer)
-    final_answer = final_answer.replace("$", "")
-
-    # Normalize 100,000 -> 100000 without corrupting coordinate/set lists like 1,2 (#4039)
-    if re.fullmatch(r"-?\d{1,3}(,\d{3})+", final_answer):
         final_answer = final_answer.replace(",", "")
 
     return final_answer

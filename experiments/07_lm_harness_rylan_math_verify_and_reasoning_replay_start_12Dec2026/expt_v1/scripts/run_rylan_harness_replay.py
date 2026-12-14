@@ -103,12 +103,10 @@ def _format_thinking_effort(name: str, raw_effort: Any) -> str:
     return s
 
 
-def _bootstrap_ci_diff(orig_arr: np.ndarray, var_arr: np.ndarray, rng: np.random.Generator) -> tuple[float, float, float]:
-    n = len(orig_arr)
+def _bootstrap_ci_diff(orig_arr: np.ndarray, var_arr: np.ndarray, boot_idx: np.ndarray) -> tuple[float, float, float]:
     diff = orig_arr - var_arr
     obs = float(np.mean(diff)) * 100.0
-    idx = rng.integers(0, n, size=(BOOTSTRAP_DRAWS, n))
-    boot = np.mean(diff[idx], axis=1) * 100.0
+    boot = np.mean(diff[boot_idx], axis=1) * 100.0
     lo, hi = np.percentile(boot, [2.5, 97.5])
     return obs, float(lo), float(hi)
 
@@ -196,6 +194,7 @@ def main():
 
     # 1. Explicit logged variation_guard check on archived v4 set
     receipt_path = out_dir / "guard.txt"
+    receipt_path.unlink(missing_ok=True)
     os.environ["VARIATION_GUARD_LOG"] = str(receipt_path)
     bad_rows = guard_mod.require_clean(
         VAR_DIR / "test.json",
@@ -218,8 +217,10 @@ def main():
 
     # 3. Load canonical matched-100 tasks (same 200 keys as Experiment 05)
     tasks = {t["key"]: t for t in _read_jsonl_gz(FRONTIER / "data/tasks.jsonl.gz")}
+    var_rows = json.loads((VAR_DIR / "test.json").read_text(encoding="utf-8"))
     matched_orig_keys = [k for k, t in tasks.items() if t["set"] == "orig" and t["matched100"]]
     assert len(matched_orig_keys) == 100
+    assert matched_orig_keys == [f"O:{r['year']}_{r['id']}" for r in var_rows[::5]]
     matched_var_keys = [f"V:{i * 5:03d}" for i in range(100)]
     assert len(matched_var_keys) == 100
     selected_keys = set(matched_orig_keys) | set(matched_var_keys)
@@ -236,8 +237,8 @@ def main():
         gold_v1[k] = utils_mod.normalize_final_answer_minerva(raw_inner)
         gold_v2[k] = utils_mod.normalize_final_answer(raw_inner)
 
-    # 4. Replay all 15 models across 3,000 matched slots
-    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    # 4. Replay all 15 models across 3,000 matched slots using common random bootstrap draws
+    boot_idx = np.random.default_rng(BOOTSTRAP_SEED).integers(0, 100, size=(BOOTSTRAP_DRAWS, 100))
     panel_rows = []
     audit_totals = {
         "total_slots": 0,
@@ -367,7 +368,7 @@ def main():
         for idx_g, gname in enumerate(["em_v1", "em_v2", "mv_v2", "mv_unboxed"]):
             o_arr = np.array([scores_by_key[k][idx_g] for k in matched_orig_keys], dtype=int)
             v_arr = np.array([scores_by_key[k][idx_g] for k in matched_var_keys], dtype=int)
-            drop, ci_lo, ci_hi = _bootstrap_ci_diff(o_arr, v_arr, rng)
+            drop, ci_lo, ci_hi = _bootstrap_ci_diff(o_arr, v_arr, boot_idx)
             pval = _mcnemar_exact_p(o_arr, v_arr)
             row_out[f"{gname}_orig_pct"] = round(float(np.mean(o_arr)) * 100.0, 2)
             row_out[f"{gname}_var_pct"] = round(float(np.mean(v_arr)) * 100.0, 2)
