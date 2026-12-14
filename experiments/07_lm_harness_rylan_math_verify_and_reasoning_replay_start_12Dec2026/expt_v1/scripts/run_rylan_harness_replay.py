@@ -192,20 +192,21 @@ def main():
     utils_mod = _load_module(UTILS_PATH, "putnam_axiom_utils_v2")
     guard_mod = _load_module(GUARD_PATH, "variation_guard")
 
-    # 1. Explicit logged variation_guard check on archived v4 set
+    # 1. Explicit logged variation_guard check on archived v4 set (validate into temp file first so refused runs never delete prior receipt)
     receipt_path = out_dir / "guard.txt"
-    receipt_path.unlink(missing_ok=True)
-    os.environ["VARIATION_GUARD_LOG"] = str(receipt_path)
-    bad_rows = guard_mod.require_clean(
-        VAR_DIR / "test.json",
-        VAR_DIR / "original.json",
-        override=args.historical_replay,
-    )
-    if receipt_path.exists():
-        receipt_path.write_text(
-            receipt_path.read_text(encoding="utf-8").replace(str(REPO_ROOT) + "/", ""),
-            encoding="utf-8",
+    with tempfile.TemporaryDirectory() as tmp_guard:
+        tmp_receipt = Path(tmp_guard) / "guard.txt"
+        os.environ["VARIATION_GUARD_LOG"] = str(tmp_receipt)
+        bad_rows = guard_mod.require_clean(
+            VAR_DIR / "test.json",
+            VAR_DIR / "original.json",
+            override=args.historical_replay,
         )
+        if tmp_receipt.exists():
+            receipt_path.write_text(
+                tmp_receipt.read_text(encoding="utf-8").replace(str(REPO_ROOT) + "/", ""),
+                encoding="utf-8",
+            )
 
     # 2. Gold self-check
     print("Running gold self-check on 522 originals + 500 v4 variations...", flush=True)

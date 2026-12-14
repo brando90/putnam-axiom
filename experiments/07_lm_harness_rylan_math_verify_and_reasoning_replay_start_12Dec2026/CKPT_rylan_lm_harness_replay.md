@@ -3,8 +3,8 @@
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/07_lm_harness_rylan_math_verify_and_reasoning_replay_start_12Dec2026/CKPT_rylan_lm_harness_replay.md>
 
 - **Created:** 12-14-2026 11:28 PST
-- **Last updated:** 12-14-2026 11:45 PST
-- **Companion dated Google Doc:** <https://docs.google.com/document/d/1jc4fw29N-jw9xtSmCgo6swMzK2IF4wFONF5KlcDltXU/edit>
+- **Last updated:** 12-14-2026 12:48 PST
+- **Companion dated Google Doc:** <https://docs.google.com/document/d/122LXs1VnnY7K9ytWIyKrH7npFsNH3MmnAwn_q5LkEx4/edit>
 
 ## Execution identity
 
@@ -14,27 +14,29 @@
 ## State
 
 - `COMPLETE` — pure CPU (`$0` API spend), `0/3,000` `em_v1` archived disagreements, `522/522` + `500/500` gold self-check pass, `0/41` unboxed `mv_v2` false positives.
+- **4-Reviewer Mega QA status (Trigger Rule 97):** `INCOMPLETE` (`2/4` seats `ok` in Round 2: `agy` `gemini-4-carbon-high` + `codex` `gpt-6-astra` `ultra`; `claude` CLI hit 5-hour limit until `1:30pm PST`, `cursor-grok` `grok-4.7-xhigh` timed out at `900s`). All Round-1 and Round-2 findings from `agy` and `codex` are fixed and deterministically re-verified; see [`qa/RECONCILIATION_14Dec2026.md`](qa/RECONCILIATION_14Dec2026.md).
 
 ## Completed steps
 
-1. Applied `v2.0` Rylan Schaeffer & Brando Miranda `math_verify`/reasoning fixes and upstream `#4034`/`#4037`/`#4039` fixes across all 5 utility modules and both task YAMLs.
+1. Applied `v2.0` Rylan Schaeffer & Brando Miranda `math_verify`/reasoning fixes and upstream `#4034`/`#4037`/`#4039` fixes across the 4 canonical `src/` utility modules and both task YAMLs (preserving frozen Experiment 02 `code/pax_utils.py` byte-identical to `bd15a79`).
 2. Scrubbed pre-existing hardcoded API keys from `src/deepseek_eval.py`, `src/api_eval.py`, `src/claude_eval.py`, and `src/hf_eval.py` (`0` credential literals remaining across tracked source files).
-3. Ran 1-stage opposite-family QA (`codex exec`, `gpt-6-astra`, `ultra` effort; `1 model, 1 stage`), resolved all 7 findings (including unclosed `<think>` tail, `\boxed{2=3}` guard with `not obj.free_symbols`, later `\fbox{...}`, fail-fast `ImportError`, explicit `--historical-replay`, and accurate 256-token truncation wording), and passed full `pytest tests` (`46 passed, 1 pre-existing skip, 0 failed`).
-4. Re-ran `run_rylan_harness_replay.py --historical-replay` (`3,000` slots, `0` disagreements, `100%` gold self-check), compiled `paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf`, and created the companion dated Google Doc.
+3. Ran 1-stage opposite-family QA (`codex exec`, `gpt-6-astra`, `ultra` effort; `1 model, 1 stage`), resolved all 7 findings, and pushed initial landing (`f8fe372`).
+4. Ran 2 rounds of 4-reviewer Mega QA (`mega_qa_runner.py`), reconciled all Round-1 (`codex` + `agy` `gemini-4-neon-xhigh`) and Round-2 (`agy` `gemini-4-carbon-high` + `codex` `gpt-6-astra` `ultra`) findings (including `NormalizationConfig(units=False)` preserving `1947_11`, article-regex fix for `10/522` Orig & `5/500` Var gold answers, chained/conjunction contradictions, `<think>`/`\boxed` edge cases, `ITIMER_REAL` timer restoration, and `guard.txt` atomic validation), passed `pytest -p no:cacheprovider -v tests` (`50 passed, 1 pre-existing skip, 0 failed`), re-ran `run_rylan_harness_replay.py --historical-replay`, published updated Google Doc `122LXs1VnnY7K9ytWIyKrH7npFsNH3MmnAwn_q5LkEx4`, and rebuilt `paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf`.
 
 ## Remaining steps
 
-- None (ready for commit and push to `origin/main`).
+- Optional (Brando decision): re-run the missing `claude` (after `1:30pm PST` reset) and `cursor-grok` seats to upgrade Mega QA from `INCOMPLETE` (`2/4`) to `4/4`, or waive those seats.
 
 ## Blockers
 
-- None.
+- External provider quota/timeout on 2 of 4 Mega QA seats (`claude` CLI 5-hour limit until `1:30pm PST`; `cursor-grok` `900s` timeout).
 
 ## Next resume action
 
-- Re-run `run_rylan_harness_replay.py --historical-replay` only if `utils.py` or benchmark keys change.
+- After `1:30pm PST`, run `claude` and `cursor-grok` against the landed `main` commit if `4/4` sign-off is desired.
 
 ## Log
 
 - `12-14-2026 11:28 PST`: Completed initial Experiment 07 replay (`3,000` slots, `0` disagreements, `100%` gold self-check) and wrote reports.
 - `12-14-2026 11:45 PST`: Reconciled all 7 Codex QA (`gpt-6-astra`, `ultra`; `1 model, 1 stage`) findings, re-verified `46 passed`, re-ran replay, created companion Google Doc `1jc4fw29N-jw9xtSmCgo6swMzK2IF4wFONF5KlcDltXU`, and rebuilt `mega_tech_report.pdf`.
+- `12-14-2026 12:48 PST`: Completed 2-round Mega QA reconciliation (`agy` + `codex` findings fixed; `50 passed, 1 skipped, 0 failed`; `11/15` significant under `mv_v2` McNemar; `em_v1` vs `mv_v2` Orig $\rho = 0.9865$, Var $\rho = 0.9649$), published post-Mega-QA Google Doc `122LXs1VnnY7K9ytWIyKrH7npFsNH3MmnAwn_q5LkEx4`, and rebuilt `mega_tech_report.pdf`. Mega QA status recorded honestly as `INCOMPLETE` (`2/4` seats `ok`).

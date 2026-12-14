@@ -6,7 +6,7 @@
 
 ## Frozen inputs and provenance
 
-- **Code under test:** `src/lm_evaluation_harness/tasks/putnam_axiom/utils.py` (`v2.0`, SHA-256 `0b8990f0689675144cedc4263491f255a9bed999d733a9c951198f3f77cf9d79`).
+- **Code under test:** `src/lm_evaluation_harness/tasks/putnam_axiom/utils.py` (`v2.0`, SHA-256 `194c1662386d13c99eb535413e3f405ff75c252d38da53194a1bbcf4910c9b3a`).
 - **Datasets (released `main`, no unmerged gold-key edits):**
   - `data/Putnam_AXIOM_Original_v3.json` (`N=522`, SHA-256 `b763cba941864a53557d603634dd519f2f9edb9eda342fe9cf4826b67da3d00b`).
   - `data/Putnam-AXIOM_Variations_v4/test.json` (`N=500`, SHA-256 `76c46b3626a8e8c4f09ad3431dc3add7a1e4a4a467064226ebfc0fe957dae96f`); historical near-copy override explicitly logged via `src/variation_guard.py` (`expt_v1/results/guard.txt`, `198` flagged rows).

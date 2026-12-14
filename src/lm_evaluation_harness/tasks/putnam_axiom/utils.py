@@ -2,6 +2,7 @@ import logging
 import re
 import signal
 import threading
+import time
 from typing import Any, Dict, List, Optional
 
 try:
@@ -24,6 +25,7 @@ except ModuleNotFoundError:
     )
 
 try:
+    from latex2sympy2_extended import NormalizationConfig
     from math_verify import (
         LatexExtractionConfig,
         parse as mv_parse,
@@ -33,6 +35,7 @@ try:
 
     _HAS_MATH_VERIFY = True
 except ImportError:
+    NormalizationConfig = None
     LatexExtractionConfig = None
     mv_parse = None
     mv_verify = None
@@ -117,13 +120,15 @@ def list_fewshot_samples() -> list[dict]:
 
 
 class timeout:
-    """Thread-safe SIGALRM timeout that restores the previous signal handler on exit."""
+    """Thread-safe SIGALRM timeout that preserves prior signal handlers and outer deadlines."""
 
     def __init__(self, seconds=1, error_message="Timeout"):
         self.seconds = seconds
         self.error_message = error_message
         self._active = False
         self._prev_handler = None
+        self._prev_timer = (0.0, 0.0)
+        self._entered_at = 0.0
 
     def handle_timeout(self, signum, frame):
         raise TimeoutError(self.error_message)
@@ -131,15 +136,25 @@ class timeout:
     def __enter__(self):
         if threading.current_thread() is threading.main_thread():
             self._prev_handler = signal.getsignal(signal.SIGALRM)
+            self._prev_timer = signal.getitimer(signal.ITIMER_REAL)
+            self._entered_at = time.monotonic()
             signal.signal(signal.SIGALRM, self.handle_timeout)
-            signal.alarm(self.seconds)
+            eff = float(self.seconds)
+            if self._prev_timer[0] > 0.0:
+                eff = min(eff, self._prev_timer[0])
+            signal.setitimer(signal.ITIMER_REAL, eff)
             self._active = True
         return self
 
     def __exit__(self, type, value, traceback):
         if self._active:
-            signal.alarm(0)
+            signal.setitimer(signal.ITIMER_REAL, 0.0)
             signal.signal(signal.SIGALRM, self._prev_handler)
+            prev_rem, prev_int = self._prev_timer
+            if prev_rem > 0.0:
+                elapsed = time.monotonic() - self._entered_at
+                rem = max(0.001, prev_rem - elapsed)
+                signal.setitimer(signal.ITIMER_REAL, rem, prev_int)
             self._active = False
 
 
@@ -201,38 +216,38 @@ def _split_top_level(s: str, sep: str) -> List[str]:
 def strip_thinking_trace(text: str) -> str:
     """Strip <think>...</think> reasoning traces while preserving raw 4-shot answer-first stutter.
 
-    - Standard `<think>...</think>` blocks and prompt-opened reasoning ending in `</think>`
-      return only the post-`</think>` text (with any unclosed `<think>` tail stripped),
-      so rejected guesses inside reasoning are never resurrected.
-    - Raw 4-shot answer-first stutter (e.g., DeepSeek-R1-Distill `ck800` emitting
-      `'\\boxed{9}.\\n</think>\\n\\nLet\\'s think step by step.'`) is preserved only when
-      no `<think>` opener precedes `</think>`, the post-`</think>` text has no valid answer,
-      and the completion starts directly with the boxed/final answer.
+    - First removes all matched `<think>...</think>` pairs so interleaved verification blocks
+      never wipe an earlier valid answer.
+    - If an unmatched `</think>` remains (prompt-opened `<think>`), takes only the post-`</think>`
+      text (stripping any trailing unclosed `<think>`), preserving pre-`</think>` text ONLY when
+      the entire prefix is a standalone boxed answer with optional punctuation (raw 4-shot
+      `ck800` stutter such as `'\\boxed{9}.\\n</think>\\n\\nLet\\'s think step by step.'`).
     """
     if not isinstance(text, str):
         return ""
-    if "</think>" in text:
-        before_last, after_last = text.rsplit("</think>", 1)
-        after_clean = re.sub(r"<think>.*?</think>", "", after_last, flags=re.DOTALL)
-        if "<think>" in after_clean:
-            after_clean = after_clean.split("<think>", 1)[0]
-        after_clean = after_clean.strip()
+    stripped = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    if "</think>" in stripped:
+        before_last, after_last = stripped.rsplit("</think>", 1)
+        if "<think>" in after_last:
+            after_last = after_last.split("<think>", 1)[0]
+        after_clean = after_last.strip()
         has_answer_after = (
             last_boxed_only_string(after_clean) is not None
             or get_unnormalized_answer(after_clean) != "[invalidanswer]"
         )
         if has_answer_after:
             return after_clean
-        if "<think>" not in before_last and re.match(
-            r"^\s*(?:Final Answer: The final answer is|The answer is:|\$?\\(?:boxed|fbox)(?![a-zA-Z]))",
-            before_last,
-        ):
-            if last_boxed_only_string(before_last) is not None:
-                return before_last.strip()
+        # Raw 4-shot answer-first stutter ONLY: prefix consists solely of a boxed answer (+ punctuation)
+        if "<think>" not in before_last:
+            boxed_pre = last_boxed_only_string(before_last)
+            if boxed_pre is not None:
+                remainder = before_last.replace(boxed_pre, "", 1)
+                if re.fullmatch(r"[\s\$.,;:!]*", remainder):
+                    return before_last.strip()
         return after_clean
-    if "<think>" in text:
-        return text.split("<think>", 1)[0].strip()
-    return text
+    if "<think>" in stripped:
+        return stripped.split("<think>", 1)[0].strip()
+    return stripped.strip() if stripped != text else text
 
 
 def _normalize_boxed_for_math_verify(boxed_str: str) -> str:
@@ -250,20 +265,55 @@ def _prepare_gold_for_math_verify(gold: str) -> str:
     return f"\\boxed{{{gold}}}"
 
 
+def _is_nonzero_constant_diff(diff: Any) -> bool:
+    """Return True iff `diff` has no free symbols and is provably nonzero beyond float roundoff."""
+    if diff.free_symbols or not getattr(diff, "is_number", False):
+        return False
+    if diff == 0:
+        return False
+    try:
+        val = complex(diff.evalf())
+        if abs(val) < 1e-9:
+            return False
+    except Exception:
+        pass
+    return True
+
+
 def _is_contradictory_equality(obj: Any) -> bool:
     """Return True if a parsed SymPy object (or conjunction) is provably contradictory."""
     if obj is sympy.false:
         return True
+    non_alg = (sympy.Set, SympyRelational, SympyBoolean)
     if isinstance(obj, sympy.And):
-        return any(_is_contradictory_equality(arg) for arg in obj.args)
+        if any(_is_contradictory_equality(arg) for arg in obj.args):
+            return True
+        # Check contradictory variable assignments across conjuncts, e.g. Eq(x, 1) & Eq(x, 2)
+        assigned: Dict[Any, List[Any]] = {}
+        for arg in obj.args:
+            if isinstance(arg, sympy.Equality):
+                if isinstance(arg.lhs, sympy.Symbol) and not isinstance(arg.rhs, non_alg):
+                    assigned.setdefault(arg.lhs, []).append(arg.rhs)
+                elif isinstance(arg.rhs, sympy.Symbol) and not isinstance(arg.lhs, non_alg):
+                    assigned.setdefault(arg.rhs, []).append(arg.lhs)
+        for vals in assigned.values():
+            for i in range(len(vals)):
+                for j in range(i + 1, len(vals)):
+                    try:
+                        with timeout(seconds=1):
+                            diff = sympy.simplify(vals[i] - vals[j])
+                        if _is_nonzero_constant_diff(diff):
+                            return True
+                    except Exception:
+                        continue
+        return False
     if isinstance(obj, sympy.Equality):
-        non_alg = (sympy.Set, SympyRelational, SympyBoolean)
         if isinstance(obj.lhs, non_alg) or isinstance(obj.rhs, non_alg):
             return False
         try:
             with timeout(seconds=1):
                 diff = sympy.simplify(obj.lhs - obj.rhs)
-            if not diff.free_symbols and getattr(diff, "is_number", False) and diff != 0:
+            if _is_nonzero_constant_diff(diff):
                 return True
         except Exception:
             return False
@@ -271,38 +321,78 @@ def _is_contradictory_equality(obj: Any) -> bool:
 
 
 def _has_contradictory_chain(raw_expr: str) -> bool:
-    """Return True if top-level `=`-separated segments contain any provably contradictory pair."""
-    segs = _split_top_level(raw_expr, "=")
-    if len(segs) <= 1:
-        return False
+    """Return True if an expression contains a provably contradictory equation chain or conjunction."""
     non_alg = (sympy.Set, SympyRelational, SympyBoolean)
-    parsed: List[Any] = []
-    for seg in segs:
-        cleaned = _normalize_segment(seg)
-        if not cleaned:
-            parsed.append(None)
+
+    # First check explicit logical conjunctions (\land / \wedge) for contradictory assignments (e.g. x=1 \land x=2)
+    conj_parts = re.split(r"\\(?:land|wedge)(?![a-zA-Z])", raw_expr)
+    if len(conj_parts) > 1:
+        assigned: Dict[Any, List[Any]] = {}
+        for cp in conj_parts:
+            if _has_contradictory_chain(cp):
+                return True
+            eq_segs = _split_top_level(cp, "=")
+            if len(eq_segs) == 2:
+                try:
+                    with timeout(seconds=1):
+                        p_l = parse_latex(_normalize_segment(eq_segs[0]))
+                        p_r = parse_latex(_normalize_segment(eq_segs[1]))
+                    if isinstance(p_l, sympy.Symbol) and not isinstance(p_r, non_alg):
+                        assigned.setdefault(p_l, []).append(p_r)
+                    elif isinstance(p_r, sympy.Symbol) and not isinstance(p_l, non_alg):
+                        assigned.setdefault(p_r, []).append(p_l)
+                except Exception:
+                    continue
+        for vals in assigned.values():
+            for i in range(len(vals)):
+                for j in range(i + 1, len(vals)):
+                    try:
+                        with timeout(seconds=1):
+                            diff = sympy.simplify(vals[i] - vals[j])
+                        if _is_nonzero_constant_diff(diff):
+                            return True
+                    except Exception:
+                        continue
+        return False
+
+    # Split on top-level commas, semicolons, and \text{and} so multi-root lists (x=1, x=2 or x=1, y=2)
+    # are validated per clause rather than concatenated into a false chain.
+    clause_str = re.sub(r",?\s*\\text\{\s*and\s*\}", ",", raw_expr)
+    clauses: List[str] = []
+    for c_part in _split_top_level(clause_str, ";"):
+        clauses.extend(_split_top_level(c_part, ","))
+
+    for clause in clauses:
+        segs = _split_top_level(clause, "=")
+        if len(segs) <= 1:
             continue
-        try:
-            with timeout(seconds=1):
-                p = parse_latex(cleaned)
-            if isinstance(p, non_alg):
-                p = None
-        except Exception:
-            p = None
-        parsed.append(p)
-    for i in range(len(parsed)):
-        if parsed[i] is None:
-            continue
-        for j in range(i + 1, len(parsed)):
-            if parsed[j] is None:
+        parsed: List[Any] = []
+        for seg in segs:
+            cleaned = _normalize_segment(seg)
+            if not cleaned:
+                parsed.append(None)
                 continue
             try:
                 with timeout(seconds=1):
-                    diff = sympy.simplify(parsed[i] - parsed[j])
-                if not diff.free_symbols and getattr(diff, "is_number", False) and diff != 0:
-                    return True
+                    p = parse_latex(cleaned)
+                if isinstance(p, non_alg):
+                    p = None
             except Exception:
+                p = None
+            parsed.append(p)
+        for i in range(len(parsed)):
+            if parsed[i] is None:
                 continue
+            for j in range(i + 1, len(parsed)):
+                if parsed[j] is None:
+                    continue
+                try:
+                    with timeout(seconds=1):
+                        diff = sympy.simplify(parsed[i] - parsed[j])
+                    if _is_nonzero_constant_diff(diff):
+                        return True
+                except Exception:
+                    continue
     return False
 
 
@@ -315,9 +405,11 @@ def score_math_verify(
     """Score candidate against gold using math_verify with Rylan Schaeffer & Brando Miranda's fixes.
 
     - Preserves \\boxed{...} on gold (EleutherAI/lm-evaluation-harness#3210, #3259).
+    - Disables lossy unit-stripping in math_verify so multi-variable sums (e.g. a + b + c + d)
+      are not truncated to 'a + b +'.
     - Strips <think>...</think> traces without resurrecting rejected reasoning guesses.
     - Unwraps \\fbox{...} into \\boxed{...}.
-    - Rejects contradictory equations and chains (e.g., \\boxed{2=3}, \\boxed{2=3=4}, \\boxed{x=x+1}).
+    - Rejects contradictory equations, chains, and conjunctions (e.g., 2=3, 2=3=4, x=x+1, x=1 \\land x=2).
     - When require_boxed=True (RylanSchaeffer/KoyejoLab-Test-Set-Contam-Generative-Evals@db75c5f2),
       requires a \\boxed{...}/\\fbox{...} or explicit Final Answer template so raw prose
       does not trigger bare-number false positives.
@@ -352,7 +444,12 @@ def score_math_verify(
             pass
 
     try:
-        extraction_cfg = [LatexExtractionConfig(boxed_match_priority=0)]
+        extraction_cfg = [
+            LatexExtractionConfig(
+                boxed_match_priority=0,
+                normalization_config=NormalizationConfig(basic_latex=True, units=False, malformed_operators=True, nits=True, boxed="all", equations=False),
+            )
+        ]
         parsed_gold = mv_parse(gold_wrapped, extraction_config=extraction_cfg)
         if not parsed_gold:
             parsed_gold = mv_parse(gold_wrapped)
@@ -407,6 +504,17 @@ def get_generated_answer(result: str) -> str:
     return answer
 
 
+def _in_inline_dollar_math(s: str, pos: int) -> bool:
+    """Return True if `pos` is inside an unescaped `$ ... $` inline math span."""
+    count = 0
+    i = 0
+    while i < pos:
+        if s[i] == "$" and not _is_escaped(s, i):
+            count += 1
+        i += 1
+    return (count % 2) == 1
+
+
 def last_boxed_only_string(string: str) -> Optional[str]:
     if not isinstance(string, str):
         return None
@@ -422,9 +530,16 @@ def last_boxed_only_string(string: str) -> Optional[str]:
             end_idx = _match_brace_group(string, j, "{", "}")
             if end_idx is not None:
                 return cmd + string[j : end_idx + 1]
-            continue
+            # An explicitly started but truncated \boxed{... is an incomplete final correction:
+            # do not silently fall back to a superseded earlier box.
+            return None
         if cmd == "\\boxed":
+            in_math = _in_inline_dollar_math(string, m.start())
             if string[j] == "\\":
+                if in_math and "$" in string[j:]:
+                    tail = string[j:].split("$", 1)[0].strip()
+                    if tail:
+                        return "\\boxed{" + tail + "}"
                 k = j + 1
                 while k < len(string) and string[k].isalpha():
                     k += 1
@@ -444,15 +559,34 @@ def last_boxed_only_string(string: str) -> Optional[str]:
                         if eb is None:
                             break
                         k = eb + 1
+                    elif ws < len(string) and string[ws] == "(":
+                        eb = _match_brace_group(string, ws, "(", ")")
+                        if eb is None:
+                            break
+                        k = eb + 1
                     else:
                         break
+                # Also capture simple trailing quotient like \pi/2
+                if k < len(string) and string[k] == "/":
+                    q = k + 1
+                    while q < len(string) and not string[q].isspace() and string[q] not in "$,;:":
+                        q += 1
+                    k = q
                 return "\\boxed{" + string[j:k] + "}"
             if j > m.end():
-                tail = string[j:].split("$")[0].strip()
+                tail = string[j:].split("$")[0].strip() if in_math else string[j:].strip()
                 tok = tail.split()[0] if tail.split() else ""
-                tok_clean = tok.rstrip(".,;:!)")
-                if tok_clean and not re.fullmatch(r"[a-zA-Z]{2,}", tok_clean):
-                    return "\\boxed " + tok_clean
+                tok_clean = tok.rstrip(".,;:")
+                if not tok_clean:
+                    continue
+                if not in_math:
+                    # Outside math mode, reject prose words, hyphenated prose (-style), or single-letter prose
+                    if re.fullmatch(r"-?[a-zA-Z]+(?:-[a-zA-Z]+)*", tok_clean):
+                        continue
+                else:
+                    if re.fullmatch(r"[a-zA-Z]{2,}", tok_clean):
+                        continue
+                return "\\boxed " + tok_clean
     return None
 
 
@@ -520,6 +654,10 @@ _TRAILING_MALFORMED_RE = re.compile(
 
 def _strip_outer_parens(s: str) -> Optional[str]:
     s = s.strip()
+    if s.startswith("\\left(") and s.endswith("\\right)"):
+        candidate = "(" + s[len("\\left(") : -len("\\right)")] + ")"
+        if _match_brace_group(candidate, 0, "(", ")") == len(candidate) - 1:
+            return candidate[1:-1]
     if len(s) >= 2 and s[0] == "(" and s[-1] == ")":
         if _match_brace_group(s, 0, "(", ")") == len(s) - 1:
             return s[1:-1]
@@ -530,7 +668,8 @@ def is_equiv(x1: str, x2: str) -> bool:
     """
     x1 and x2 are normalized latex string.
     Includes upstream EleutherAI/lm-evaluation-harness#4034 string-identity fast-path,
-    comma-separated list/tuple elementwise checking, and trailing malformed-operator guards.
+    comma-separated list/tuple elementwise checking (including \\left(...\\right)),
+    and trailing malformed-operator guards.
     """
     if not isinstance(x1, str) or not isinstance(x2, str):
         return False
@@ -679,8 +818,10 @@ def normalize_final_answer_minerva(final_answer: str) -> str:
 
 def _normalize_segment(seg: str) -> str:
     seg = seg.strip()
+    # Strip English articles "a " / "an " only before multi-letter words (never corrupting \tan, \alpha, \theta, or variable a)
+    seg = re.sub(r"(?<![a-zA-Z\\])(?:an|a)\s+(?=[a-zA-Z]{2,})", "", seg)
     for before, after in SUBSTITUTIONS:
-        if before == " ":
+        if before in ("an ", "a ", " "):
             continue
         seg = seg.replace(before, after)
     # Strip units BEFORE space removal so multi-word units ("5 square meters") strip cleanly
@@ -690,6 +831,13 @@ def _normalize_segment(seg: str) -> str:
         else:
             seg = seg.replace(expr, "")
     seg = seg.replace(" ", "")
+    # Re-apply post-space text substitutions (e.g. \text{ m} -> \text{}, \text{ and } -> ,)
+    for before, after in (
+        (",\\text{and}", ","),
+        ("\\text{and}", ","),
+        ("\\text{m}", "\\text{}"),
+    ):
+        seg = seg.replace(before, after)
     for expr in REMOVED_EXPRESSIONS:
         if not expr.isalpha():
             seg = seg.replace(expr, "")
@@ -726,9 +874,14 @@ def normalize_final_answer(final_answer: str) -> str:
     Based on appendix D of Lewkowycz et al. (2022) with upstream EleutherAI
     lm-evaluation-harness fixes #4037 (LaTeX-command-safe unit removal and
     indexed \\sqrt[n]{x} preservation) and #4039 (thousands-only comma stripping),
-    plus chained-equality contradiction checks.
+    plus chained-equality and conjunction contradiction checks.
     """
     if "=" in final_answer and _has_contradictory_chain(final_answer):
         return "[invalidanswer]"
+    # Preserve multi-root/multi-variable assignments (e.g. x=1, y=2) by normalizing per clause when multiple clauses exist
+    clause_str = re.sub(r",?\s*\\text\{\s*and\s*\}", ",", final_answer)
+    comma_clauses = _split_top_level(clause_str, ",")
+    if len(comma_clauses) > 1 and any("=" in c for c in comma_clauses):
+        return ",".join(_normalize_segment(_split_top_level(c, "=")[-1]) for c in comma_clauses)
     last_seg = _split_top_level(final_answer, "=")[-1]
     return _normalize_segment(last_seg)

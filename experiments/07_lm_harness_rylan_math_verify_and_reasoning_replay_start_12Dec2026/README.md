@@ -15,10 +15,11 @@
 
 ## Structure and status
 
-- **Status:** `COMPLETE` (12-14-2026, pure CPU, `$0` API spend).
-- **Companion dated Google Doc:** [Putnam-AXIOM Exp 07: lm-evaluation-harness Rylan math_verify and Reasoning Replay (12-14-2026)](https://docs.google.com/document/d/1jc4fw29N-jw9xtSmCgo6swMzK2IF4wFONF5KlcDltXU/edit)
+- **Status:** `COMPLETE` (12-14-2026, pure CPU, `$0` API spend). 4-reviewer Mega QA status: `INCOMPLETE` (`2/4` seats `ok` in Round 2 [`agy`, `codex`]; `claude` CLI 5h limit until `1:30pm PST`, `cursor-grok` timed out at `900s`; all `agy` + `codex` findings fixed and deterministically re-verified in [`qa/RECONCILIATION_14Dec2026.md`](qa/RECONCILIATION_14Dec2026.md)).
+- **Companion dated Google Doc:** [Putnam-AXIOM Exp 07: lm-evaluation-harness Rylan math_verify and Reasoning Replay (12-14-2026, Post-Mega-QA)](https://docs.google.com/document/d/122LXs1VnnY7K9ytWIyKrH7npFsNH3MmnAwn_q5LkEx4/edit)
 - [`PROTOCOL.md`](PROTOCOL.md) — frozen inputs, hashes, package versions, and statistical specification.
 - [`results.md`](results.md) — live result ledger and authoritative summary table.
 - [`CKPT_rylan_lm_harness_replay.md`](CKPT_rylan_lm_harness_replay.md) — dated checkpoint receipt.
+- [`qa/RECONCILIATION_14Dec2026.md`](qa/RECONCILIATION_14Dec2026.md) — 2-round Mega QA receipts and finding-by-finding reconciliation.
 - [`expt_v1/scripts/run_rylan_harness_replay.py`](expt_v1/scripts/run_rylan_harness_replay.py) — deterministic replay driver.
 - [`expt_v1/results/RESULTS_rylan_lm_harness_replay.md`](expt_v1/results/RESULTS_rylan_lm_harness_replay.md) — detailed report, alongside `gold_self_check.json`, `reasoning_truncation_and_fp_audit.json`, `model_panel_replay.csv`, `model_panel_summary.json`, and `guard.txt`.

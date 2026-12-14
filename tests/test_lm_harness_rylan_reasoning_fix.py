@@ -88,6 +88,10 @@ def test_rylan_math_verify_gold_boxed_and_guards(mod_path: Path):
     assert mod.score_math_verify(truncated_prose, "42", require_boxed=True) == 0
     assert mod.score_math_verify(truncated_prose, "42", require_boxed=False) == 1
 
+    # 1947_11 lossy unit-stripping regression check (NormalizationConfig(units=False))
+    assert mod.score_math_verify(r"\boxed{a + b + q + d}", r"\boxed{a + b + c + d}") == 0
+    assert mod.score_math_verify(r"\boxed{a+b+c+d}", r"\boxed{a + b + c + d}") == 1
+
     # Explicit Final Answer / The answer is templates work across all 4 modules (including src/util.py)
     assert mod.score_math_verify("Final Answer: The final answer is 42. I hope it is correct.", "42") == 1
     assert mod.score_math_verify("Final Answer: The final answer is 42", "42") == 1
@@ -117,9 +121,16 @@ def test_strip_thinking_trace_and_boxed_edge_cases(mod_path: Path):
     s_rej1 = r"Maybe \boxed{5}? No, that is wrong.</think>I cannot solve this problem."
     s_rej2 = r"Wait, could it be \boxed{5}? No, redo: the answer is 7.</think> Therefore the answer is 7."
     s_rej3 = r"Maybe \boxed{5}?</think><think>No, wait, 5 is wrong..."
-    assert mod.score_math_verify(s_rej1, "5") == 0
-    assert mod.score_math_verify(s_rej2, "5") == 0
-    assert mod.score_math_verify(s_rej3, "5") == 0
+    s_rej4 = r"\boxed{5}. No, that is wrong.</think>I cannot solve this problem."
+    s_rej5 = r"\boxed{5} might work? Wait, for n=2 it fails!</think>I could not solve this."
+    for s_rej in (s_rej1, s_rej2, s_rej3, s_rej4, s_rej5):
+        assert mod.score_math_verify(s_rej, "5") == 0
+
+    # 4b. Interleaved <think>...</think> verification block MUST NOT wipe earlier valid boxed answer
+    s_interleaved = "<think>step 1</think>\nThus $\\boxed{9}$.\n<think>double check: 3*3=9, ok.</think>\nVerified."
+    assert mod.score_math_verify(s_interleaved, "9") == 1
+    if hasattr(mod, "process_results"):
+        assert mod.process_results({"answer": "9", "solution": r"$\boxed{9}$"}, [s_interleaved]) == {"exact_match": 1, "math_verify": 1}
 
     # 5. Unclosed <think> and unclosed second <think> after earlier </think>
     assert mod.score_math_verify(r"<think>Wait, could it be \boxed{9}? Let me keep checking...", "9") == 0
@@ -135,6 +146,13 @@ def test_strip_thinking_trace_and_boxed_edge_cases(mod_path: Path):
     assert mod.last_boxed_only_string(r"\boxed{5} Correction: \fbox {7}") == r"\fbox{7}"
     assert mod.last_boxed_only_string("\\boxed{5}\n\\boxed\n{7}") == r"\boxed{7}"
     assert mod.last_boxed_only_string(r"\boxed{7}. Always put your answer in \boxed format.") == r"\boxed{7}"
+    assert mod.last_boxed_only_string(r"Final Answer: $\boxed{42}$. Use \boxed -style formatting.") == r"\boxed{42}"
+    assert mod.last_boxed_only_string(r"$\boxed{42}$, where \boxed a denotes boxing.") == r"\boxed{42}"
+    assert mod.last_boxed_only_string(r"\boxed{5}. Correction: \boxed{7") is None
+    assert mod.last_boxed_only_string(r"The answer is $\boxed 5!$") == r"\boxed 5!"
+    assert mod.last_boxed_only_string(r"The answer is $\boxed (x+1)$") == r"\boxed (x+1)"
+    assert mod.last_boxed_only_string(r"The answer is $\boxed \pi/2$") == r"\boxed{\pi/2}"
+    assert mod.last_boxed_only_string(r"The answer is $\boxed \sin(x)$") == r"\boxed{\sin(x)}"
     assert mod.last_boxed_only_string(r"The answer is \boxed\frac{1}{2}.") == r"\boxed{\frac{1}{2}}"
     assert mod.last_boxed_only_string(r"Thus $A = \boxed 12^\circ$.") == r"\boxed 12^\circ"
     escaped_box = r"\boxed{\left\{ \begin{array}{ll} 1 & x>0 \\ 0 & x\le 0 \end{array} \right.}"
@@ -153,9 +171,13 @@ def test_chained_vs_contradictory_equalities(mod_path: Path):
     # Valid chained equalities must pass BOTH exact_match and math_verify
     for cand, gold in [
         (r"\boxed{x = \frac{1}{2} = 0.5}", r"\frac{1}{2}"),
+        (r"\boxed{0.1 + 0.2 = 0.3}", "0.3"),
         (r"\boxed{S = 1 + 2 = 3}", "3"),
+        (r"\boxed{S = a + 1 = 3}", "3"),
         (r"\boxed{a = b = 1}", "1"),
         (r"\boxed{2^3 = 4 + 4 = 8}", "8"),
+        (r"\boxed{x = 1, x = 2}", r"1, 2"),
+        (r"\boxed{x = 1, y = 2}", r"1, 2"),
         (r"\boxed{x = \pm \frac{1}{n!}}", r"\pm \frac{1}{n!}"),
     ]:
         assert mod.score_math_verify(cand, gold) == 1, f"MV failed on valid {cand}"
@@ -163,7 +185,7 @@ def test_chained_vs_contradictory_equalities(mod_path: Path):
             doc = {"answer": mod.normalize_final_answer(gold), "solution": f"$\\boxed{{{gold}}}$"}
             assert mod.process_results(doc, [cand]) == {"exact_match": 1, "math_verify": 1}
 
-    # Contradictory equations and chains must be rejected by BOTH exact_match and math_verify
+    # Contradictory equations, chains, and conjunctions must be rejected by BOTH exact_match and math_verify
     for bad_cand, gold in [
         (r"\boxed{2=3}", "3"),
         (r"\boxed{0 = 1 = 3}", "3"),
@@ -172,6 +194,7 @@ def test_chained_vs_contradictory_equalities(mod_path: Path):
         (r"\boxed{x = x + 1}", "x+1"),
         (r"\boxed{x + 1 = x + 2}", "x+2"),
         (r"\boxed{0 \cdot x = 1}", "1"),
+        (r"\boxed{x = 1 \land x = 2}", "2"),
         (r"\boxed{2 = 3\text{ units}}", "3"),
         (r"\boxed{1\text{ } = 2 = 3}", "3"),
     ]:
@@ -191,6 +214,11 @@ def test_upstream_normalizer_comma_and_equiv_fixes(mod_path: Path):
     assert mod.normalize_final_answer(r"\left(x+1\right)") == r"\left(x+1\right)"
     assert mod.normalize_final_answer_minerva(r"\left(x+1\right)") == r"\le(x+1\right)"
     assert mod.normalize_final_answer("5 ft") == "5"
+    assert mod.normalize_final_answer(r"5 \text{ m}") == "5"
+    assert mod.normalize_final_answer(r"1 \text{ and } 2") == "1,2"
+    assert mod.normalize_final_answer(r"1, \text{ and } 2") == "1,2"
+    assert mod.normalize_final_answer(r"\tan \frac{\pi}{4}") == r"\tan\frac{\pi}{4}"
+    assert mod.normalize_final_answer("a - 1") == "a-1"
     assert mod.normalize_final_answer("5 square meters") == "5"
     assert mod.normalize_final_answer(r"5\text{ square feet}") == "5"
     assert mod.normalize_final_answer(r"\sqrt[3]{2}") == r"\sqrt[3]{2}"
@@ -205,6 +233,7 @@ def test_upstream_normalizer_comma_and_equiv_fixes(mod_path: Path):
     assert mod.is_equiv("1,\\frac{4}{2}", "1,2") is True
     assert mod.is_equiv("(1,3)", "(1,2)") is False
     assert mod.is_equiv("(1,\\frac{4}{2})", "(1,2)") is True
+    assert mod.is_equiv(mod.normalize_final_answer(r"\left(1, \frac{1}{2}\right)"), mod.normalize_final_answer(r"(1, \frac{1}{2})")) is True
 
     # #4034: string identity fast-path for valid strings; reject empty/invalid/malformed trailing ops
     assert mod.is_equiv("(1,2)", "(1,2)") is True
@@ -220,8 +249,14 @@ def test_timeout_restores_handler_and_is_thread_safe():
     mod = _load_module(HARNESS_UTILS_PATHS[0], "pax_timeout_test")
 
     prev = signal.getsignal(signal.SIGALRM)
-    assert mod.normalize_final_answer("x = 3") == "3"
-    assert signal.getsignal(signal.SIGALRM) == prev
+    signal.setitimer(signal.ITIMER_REAL, 10.0)
+    try:
+        assert mod.normalize_final_answer("x = 3") == "3"
+        assert signal.getsignal(signal.SIGALRM) == prev
+        rem, _ = signal.getitimer(signal.ITIMER_REAL)
+        assert rem > 5.0
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
 
     results = {}
 
