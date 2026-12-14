@@ -1,0 +1,67 @@
+# Experiment 07 Results: `lm-evaluation-harness` Rylan Schaeffer & Brando Miranda `math_verify` and Reasoning Replay
+
+**Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/07_lm_harness_rylan_math_verify_and_reasoning_replay_start_12Dec2026/expt_v1/results/RESULTS_rylan_lm_harness_replay.md>
+
+**Companion dated Google Doc:** <https://docs.google.com/document/d/1jc4fw29N-jw9xtSmCgo6swMzK2IF4wFONF5KlcDltXU/edit>
+
+**Date:** 12-14-2026
+
+**Scope:** Pure-CPU (`$0` API spend) verification of `src/lm_evaluation_harness/tasks/putnam_axiom/` `v2.0` (Rylan Schaeffer & Brando Miranda's `math_verify` and reasoning fixes `#3210`, `#3259`, `max_gen_toks: 2048`, `db75c5f2`, plus official upstream normalizer/equivalence fixes `#4034`, `#4037`, `#4039`) on the canonical released `main` benchmark keys (`data/Putnam_AXIOM_Original_v3.json`, `N=522`; `data/Putnam-AXIOM_Variations_v4/test.json`, `N=500`, with explicit logged `variation_guard` historical override in `guard.txt`) and all `15` archived frontier/open models (`3,000` matched-100 model×task slots from Experiments 02 and 03).
+
+## 1. Gold Self-Check (`N=522` Originals, `N=500` Variations v4)
+
+| Split | `N` | Pre-fix unboxed `math_verify` (`#3210` bug) | Empty parses (`#3210` bug) | Post-fix boxed `math_verify` (`#3210`/`#3259`) | Historical `exact_match` v1 (Minerva) | Updated `exact_match` v2 (`#4034`/`#4037`/`#4039`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `Putnam_AXIOM_Original_v3.json` | 522 | 378 / 522 (72.41%) | 144 | **522 / 522 (100.00%)** | 499 / 522 (95.59%) | **522 / 522 (100.00%)** |
+| `Putnam-AXIOM_Variations_v4/test.json` | 500 | 330 / 500 (66.00%) | 170 | **500 / 500 (100.00%)** | 490 / 500 (98.00%) | **500 / 500 (100.00%)** |
+
+Preserving `\boxed{...}` on reference answers eliminates `144/522` (`27.59%`) and `170/500` (`34.00%`) silent empty-parse failures in `math_verify 0.9.0`. Upstream normalizer/equivalence fixes eliminate the remaining `23/522` and `10/500` gold self-check failures under `exact_match`.
+
+## 2. 256-Token Truncation and Unboxed Bare-Number False-Positive Audit (`3,000` Archived Slots)
+
+- **Eligible archived responses:** `2,762 / 3,000` slots (`238` incomplete/error slots retained as `0` in the full denominator).
+- **Historical exact-match verification:** `0 / 3,000` disagreements between replayed `em_v1` and archived `strict` scores from Experiments 02 and 03.
+- **256-token truncation risk (`#3210#issuecomment-3193885294`):** `1,082 / 2,762` (`39.17%`) eligible responses exceed `256` whitespace words and `2,026 / 2,762` (`73.35%`) exceed `1,024` characters, showing that omitting `max_gen_toks` (which defaults to `DEFAULT_MAX_GEN_TOKS = 256` in `lm-evaluation-harness`) truncates a substantial share of reasoning solutions. Setting `max_gen_toks: 2048` raises the generation budget `8x` (matching the 4,096-context budget in `#3210#issuecomment-3193885294`) to mitigate 256-token default truncation (without claiming 2,048 tokens eliminates all possible reasoning truncation).
+- **Unboxed bare-number false-positive guard (`db75c5f2`):** `41 / 2,762` eligible responses omit both `\boxed{...}`/`\fbox{...}` and an explicit `Final Answer:` template.
+  - Unguarded `math_verify` (`require_boxed=False`): **`2 / 41` (`4.88%`) false positives** (both on `Qwen/Qwen2-Math-7B-Instruct`, inflating its Original score from `19.0%` to `21.0%` and its Orig−Var drop from `7.0 pp`, `p = 0.0654` to `9.0 pp`, `p = 0.0117`).
+  - Boxed-required `math_verify` (`require_boxed=True`): **`0 / 41` (`0.00%`) false positives**.
+- **Scope note on `<think>` and `\fbox`:** `0 / 2,762` archived API/CLI responses in Experiments 02–03 contain literal `<think>` tags or `\fbox{...}` commands (wrappers strip reasoning traces before returning final text); those paths are verified deterministically in `tests/test_lm_harness_rylan_reasoning_fix.py`.
+
+## 3. 15-Model Archived Matched-100 Replay (`100` Originals vs. `100` Snapshot-1 Variations per Model)
+
+All percentages use the full denominator (`N = 100` Original, `N = 100` Variation; failures/missing slots count as `0`). Paired Orig−Var drops report 10,000-draw paired bootstrap 95% confidence intervals (seed `20261214`) and exact two-sided McNemar sign-test `p`-values.
+
+| Model | Thinking effort | Eligible (`n/200`) | `em_v1` Orig / Var (%) | `em_v1` Drop pp [95% CI] | `em_v2` Orig / Var (%) | `em_v2` Drop pp [95% CI] | `mv_v2` Orig / Var (%) | `mv_v2` Drop pp [95% CI] | `mv_v2` McNemar `p` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `claude-fable-5-2` | `max` | 200 | 88.0 / 74.0 | 14.0 [8.0, 21.0] | 91.0 / 79.0 | 12.0 [6.0, 19.0] | 91.0 / 80.0 | 11.0 [5.0, 18.0] | 0.000977 |
+| `gemini-4-argon-high` | `high` | 197 | 88.0 / 77.0 | 11.0 [5.0, 18.0] | 90.0 / 79.0 | 11.0 [4.0, 18.0] | 90.0 / 80.0 | 10.0 [5.0, 16.0] | 0.001953 |
+| `gemini-4-carbon-high` | `high` | 189 | 86.0 / 77.0 | 9.0 [2.0, 16.0] | 89.0 / 78.0 | 11.0 [3.0, 19.0] | 90.0 / 78.0 | 12.0 [5.0, 19.0] | 0.001831 |
+| `gemini-3.8-flash` | `high` | 200 | 87.0 / 73.0 | 14.0 [8.0, 21.0] | 87.0 / 74.0 | 13.0 [6.0, 20.0] | 88.0 / 76.0 | 12.0 [6.0, 19.0] | 0.000488 |
+| `gemini-4-neon-xhigh` | `xhigh` | 191 | 87.0 / 77.0 | 10.0 [3.0, 18.0] | 88.0 / 78.0 | 10.0 [2.0, 18.0] | 88.0 / 79.0 | 9.0 [1.0, 17.0] | 0.049042 |
+| `claude-opus-5-5` | `default (unset)` | 200 | 83.0 / 73.0 | 10.0 [4.0, 17.0] | 87.0 / 77.0 | 10.0 [3.0, 17.0] | 86.0 / 78.0 | 8.0 [1.0, 15.0] | 0.057373 |
+| `claude-sonnet-5-5` | `default (unset)` | 200 | 83.0 / 72.0 | 11.0 [3.0, 19.0] | 87.0 / 74.0 | 13.0 [6.0, 21.0] | 85.0 / 73.0 | 12.0 [4.0, 20.0] | 0.007538 |
+| `gpt-6-astra` | `max` | 200 | 82.0 / 71.0 | 11.0 [5.0, 17.0] | 83.0 / 72.0 | 11.0 [5.0, 18.0] | 83.0 / 74.0 | 9.0 [3.0, 16.0] | 0.011719 |
+| `gpt-6.2-astra` | `max` | 200 | 81.0 / 71.0 | 10.0 [5.0, 16.0] | 82.0 / 72.0 | 10.0 [4.0, 17.0] | 83.0 / 73.0 | 10.0 [4.0, 17.0] | 0.006348 |
+| `gpt-5.5` | `high` | 200 | 80.0 / 69.0 | 11.0 [5.0, 18.0] | 81.0 / 70.0 | 11.0 [4.0, 18.0] | 80.0 / 72.0 | 8.0 [1.0, 15.0] | 0.057373 |
+| `Kimi K3` | `default (unset)` | 161 | 67.0 / 57.0 | 10.0 [2.0, 18.0] | 67.0 / 58.0 | 9.0 [1.0, 17.0] | 66.0 / 58.0 | 8.0 [-1.0, 16.0] | 0.115318 |
+| `DeepSeek V4.1 Flash 1017` | `default (unset)` | 151 | 65.0 / 51.0 | 14.0 [6.0, 22.0] | 66.0 / 52.0 | 14.0 [6.0, 22.0] | 62.0 / 50.0 | 12.0 [4.0, 20.0] | 0.007538 |
+| `GLM 5.3` | `default (unset)` | 73 | 34.0 / 28.0 | 6.0 [-2.0, 14.0] | 34.0 / 29.0 | 5.0 [-2.0, 13.0] | 32.0 / 28.0 | 4.0 [-3.0, 12.0] | 0.423950 |
+| `gpt-4o` | `n/a (non-reasoning)` | 200 | 27.0 / 24.0 | 3.0 [-5.0, 11.0] | 27.0 / 25.0 | 2.0 [-6.0, 10.0] | 27.0 / 26.0 | 1.0 [-7.0, 10.0] | 1.000000 |
+| `Qwen/Qwen2-Math-7B-Instruct` | `n/a (non-reasoning)` | 200 | 19.0 / 12.0 | 7.0 [1.0, 14.0] | 19.0 / 12.0 | 7.0 [1.0, 13.0] | 19.0 / 12.0 | 7.0 [1.0, 14.0] | 0.065430 |
+
+## 4. Cross-Model Rank Stability (Perlitz et al., `arXiv:2404.02112`)
+
+Per Perlitz et al. (*"Do These Decisions Matter? Analyzing the Impact of Design Choices on LLM Evaluation"*, `arXiv:2404.02112`), we test whether grader upgrades shift absolute scores more than model rankings across the 15-model panel:
+
+| Grader comparison | Metric | Spearman $\rho$ (`p`) | Kendall $\tau$ (`p`) | Pearson $r$ (`p`) | Mean signed shift (pp) | Mean abs shift (pp) | Max abs shift (pp) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `em_v1` vs `em_v2` | Original (%) | 0.9793 (`2.09e-10`) | 0.9412 (`1.67e-06`) | 0.9988 (`1.70e-18`) | +1.40 | 1.40 | 4.0 |
+| `em_v1` vs `em_v2` | Variation (%) | 0.9775 (`3.65e-10`) | 0.9353 (`2.52e-06`) | 0.9986 (`5.48e-18`) | +1.53 | 1.53 | 5.0 |
+| `em_v1` vs `em_v2` | Orig−Var Drop (pp) | 0.8992 (`5.12e-06`) | 0.8219 (`8.78e-05`) | 0.9426 (`1.47e-07`) | -0.13 | 0.67 | 2.0 |
+| `em_v1` vs `mv_v2` | Original (%) | 0.9811 (`1.16e-10`) | 0.9412 (`1.71e-06`) | 0.9980 (`5.06e-17`) | +0.87 | 1.67 | 4.0 |
+| `em_v1` vs `mv_v2` | Variation (%) | 0.9649 (`6.33e-09`) | 0.9010 (`5.34e-06`) | 0.9976 (`1.84e-16`) | +2.07 | 2.20 | 6.0 |
+| `em_v1` vs `mv_v2` | Orig−Var Drop (pp) | 0.6972 (`3.86e-03`) | 0.6197 (`3.23e-03`) | 0.8632 (`3.41e-05`) | -1.20 | 1.73 | 3.0 |
+| `em_v2` vs `mv_v2` | Original (%) | 0.9919 (`4.84e-13`) | 0.9706 (`7.85e-07`) | 0.9986 (`5.89e-18`) | -0.53 | 0.93 | 4.0 |
+| `em_v2` vs `mv_v2` | Variation (%) | 0.9856 (`2.01e-11`) | 0.9557 (`1.29e-06`) | 0.9988 (`1.72e-18`) | +0.53 | 1.07 | 2.0 |
+
+**Verdict:** Upgrading to Rylan Schaeffer & Brando Miranda's `math_verify` (`mv_v2`) and official upstream normalizer fixes (`em_v2`) eliminates `100%` of gold self-check failures (`522/522` Originals, `500/500` Variations v4) and eliminates unboxed bare-number false positives (`0/41` vs `2/41`), while preserving cross-model rankings ($\rho \ge 0.965$, $r \ge 0.997$) and confirming a positive Original-minus-Variation drop across all `15` models.

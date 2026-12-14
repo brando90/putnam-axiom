@@ -1,0 +1,15 @@
+% Mega tech report: all results of this repo, one section per result, in chronological order (Rule 93).
+% Do not list results here by hand: build_mega_report.py regenerates mega_results.tex from results/*.tex.
+\documentclass[11pt]{article}
+\input{mega_preamble}
+\input{mega_meta}
+\title{Putnam-AXIOM Mega Technical Report: Results in Chronological Order}
+\author{Brando Miranda}
+\date{Built \MegaBuilt\ ($\MegaCount$ results)}
+\begin{document}
+\maketitle
+\noindent Recorded results of the \texttt{putnam-axiom} repository in chronological order. Each section is one file in
+\texttt{results/}; each experiment's \texttt{results.md} and companion dated Google Doc remain the working record.
+\bigskip
+\input{mega_results}
+\end{document}

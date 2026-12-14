@@ -112,7 +112,7 @@ model_list = [
     # etc.
 ]
 
-client = OpenAI(api_key = "sk-83133dfe9dc64d4d8208d8f98f12686a", base_url = "https://api.deepseek.com")
+client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
 
 for model_name in model_list:
     if "deepseek" in model_name.lower():

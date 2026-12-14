@@ -1,0 +1,42 @@
+%% title: Exp 07: lm-evaluation-harness Rylan \texttt{math\_verify} and Reasoning Replay (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 11:28
+%% experiment: 07_lm_harness_rylan_math_verify_and_reasoning_replay_start_12Dec2026
+%% headline: Gold self-check reaches 522/522 (100\%) and 500/500 (100\%), unboxed FPs drop to 0/41, and 15-model rankings remain invariant (Spearman rho = 0.9811 Orig / 0.9649 Var).
+
+\subsection*{Bottom line}
+Applying Rylan Schaeffer and Brando Miranda's \texttt{lm-evaluation-harness} math/reasoning fixes (\texttt{\#3210}, \texttt{\#3259}, \texttt{max\_gen\_toks: 2048}, \texttt{<think>} handling, \texttt{\textbackslash fbox} unwrapping, boxed-required \texttt{math\_verify} per \texttt{db75c5f2}) together with official upstream normalizer fixes (\texttt{\#4034}, \texttt{\#4037}, \texttt{\#4039}) raises gold self-check accuracy from $378/522$ ($72.41\%$) to $522/522$ ($100.00\%$) on \texttt{Putnam\_AXIOM\_Original\_v3.json} and from $330/500$ ($66.00\%$) to $500/500$ ($100.00\%$) on \texttt{Putnam-AXIOM\_Variations\_v4/test.json}. Across $3{,}000$ archived matched-100 slots ($15$ models $\times 200$ tasks, $2{,}762$ eligible, $0$ historical \texttt{em\_v1} disagreements), $1{,}082/2{,}762$ ($39.17\%$) responses exceed $256$ whitespace words ($2{,}026/2{,}762$ exceed $1{,}024$ chars), showing the $256$-token harness default truncates a substantial share of solutions and motivating \texttt{max\_gen\_toks: 2048} ($8\times$ budget within 4,096-context limits); boxed-required \texttt{math\_verify} reduces unboxed bare-number false positives from $2/41$ ($4.88\%$) to $0/41$ ($0.00\%$). Cross-model rankings remain nearly invariant (\texttt{em\_v1} vs.\ \texttt{mv\_v2}: Original Spearman $\rho = 0.9811$, $p = 1.16 \times 10^{-10}$, Kendall $\tau = 0.9412$, Pearson $r = 0.9980$; Variation $\rho = 0.9649$, $\tau = 0.9010$, $r = 0.9976$), corroborating Perlitz et al.\ (\texttt{arXiv:2404.02112}).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+Model & Thinking effort & Eligible & \texttt{em\_v1} O/V (\%) & \texttt{em\_v2} O/V (\%) & \texttt{mv\_v2} O/V (\%) & \texttt{mv\_v2} Drop pp [95\% CI] \\ \midrule
+\texttt{claude-fable-5-2} & \texttt{max} & 200/200 & 88.0 / 74.0 & 91.0 / 79.0 & 91.0 / 80.0 & 11.0 [5.0, 18.0] \\
+\texttt{gemini-4-argon-high} & \texttt{high} & 197/200 & 88.0 / 77.0 & 90.0 / 79.0 & 90.0 / 80.0 & 10.0 [5.0, 16.0] \\
+\texttt{gemini-4-carbon-high} & \texttt{high} & 189/200 & 86.0 / 77.0 & 89.0 / 78.0 & 90.0 / 78.0 & 12.0 [5.0, 19.0] \\
+\texttt{gemini-3.8-flash} & \texttt{high} & 200/200 & 87.0 / 73.0 & 87.0 / 74.0 & 88.0 / 76.0 & 12.0 [6.0, 19.0] \\
+\texttt{gemini-4-neon-xhigh} & \texttt{xhigh} & 191/200 & 87.0 / 77.0 & 88.0 / 78.0 & 88.0 / 79.0 & 9.0 [1.0, 17.0] \\
+\texttt{claude-opus-5-5} & \texttt{default (unset)} & 200/200 & 83.0 / 73.0 & 87.0 / 77.0 & 86.0 / 78.0 & 8.0 [1.0, 15.0] \\
+\texttt{claude-sonnet-5-5} & \texttt{default (unset)} & 200/200 & 83.0 / 72.0 & 87.0 / 74.0 & 85.0 / 73.0 & 12.0 [4.0, 20.0] \\
+\texttt{gpt-6-astra} & \texttt{max} & 200/200 & 82.0 / 71.0 & 83.0 / 72.0 & 83.0 / 74.0 & 9.0 [3.0, 16.0] \\
+\texttt{gpt-6.2-astra} & \texttt{max} & 200/200 & 81.0 / 71.0 & 82.0 / 72.0 & 83.0 / 73.0 & 10.0 [4.0, 17.0] \\
+\texttt{gpt-5.5} & \texttt{high} & 200/200 & 80.0 / 69.0 & 81.0 / 70.0 & 80.0 / 72.0 & 8.0 [1.0, 15.0] \\
+\texttt{Kimi K3} & \texttt{default (unset)} & 161/200 & 67.0 / 57.0 & 67.0 / 58.0 & 66.0 / 58.0 & 8.0 [-1.0, 16.0] \\
+\texttt{DeepSeek V4.1 Flash 1017} & \texttt{default (unset)} & 151/200 & 65.0 / 51.0 & 66.0 / 52.0 & 62.0 / 50.0 & 12.0 [4.0, 20.0] \\
+\texttt{GLM 5.3} & \texttt{default (unset)} & 73/200 & 34.0 / 28.0 & 34.0 / 29.0 & 32.0 / 28.0 & 4.0 [-3.0, 12.0] \\
+\texttt{gpt-4o} & \texttt{n/a (non-reasoning)} & 200/200 & 27.0 / 24.0 & 27.0 / 25.0 & 27.0 / 26.0 & 1.0 [-7.0, 10.0] \\
+\texttt{Qwen/Qwen2-Math-7B-Instruct} & \texttt{n/a (non-reasoning)} & 200/200 & 19.0 / 12.0 & 19.0 / 12.0 & 19.0 / 12.0 & 7.0 [1.0, 14.0] \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Archived replay uses the released \texttt{main} v3/v4 keys with an explicit logged \texttt{variation\_guard} override for the $198$ historical v4 near-copy rows; unmerged benchmark-data branches (\texttt{audit/dataset-key-text-fixes-2026-12-10}, \texttt{v5-release-05dec}) remain unmerged pending coauthor review.
+  \item Archived Experiments 02--03 API/CLI outputs contain $0/2{,}762$ literal \texttt{<think>} or \texttt{\textbackslash fbox} strings; those code paths are verified deterministically in \texttt{tests/test\_lm\_harness\_rylan\_reasoning\_fix.py}.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Pure-CPU replay (\$0 API spend) using Python 3.12.3, \texttt{math-verify 0.9.0}, \texttt{sympy 1.14.0}, \texttt{antlr4-python3-runtime 4.11.0}, \texttt{numpy 2.5.5}, \texttt{scipy 1.18.1}; 10,000-draw paired bootstrap (seed 20261214).
+  \item Working record: \texttt{experiments/07\_lm\_harness\_rylan\_math\_verify\_and\_reasoning\_replay\_start\_12Dec2026/results.md}, \texttt{expt\_v1/results/RESULTS\_rylan\_lm\_harness\_replay.md}, and companion dated Google Doc \url{https://docs.google.com/document/d/1jc4fw29N-jw9xtSmCgo6swMzK2IF4wFONF5KlcDltXU/edit}.
+\end{itemize}

@@ -48,8 +48,9 @@ If other tasks on this dataset are already supported:
 
 ### Changelog
 
-* Initial implementation for Putnam-AXIOM benchmark suite
+* Initial implementation for Putnam-AXIOM benchmark suite (`v1.0`)
 * Added variation tasks for robustness testing and contamination evaluation
+* `v2.0` (12-14-2026): Added Rylan Schaeffer & Brando Miranda's `lm-evaluation-harness` math/reasoning fixes (`#3210`, `#3259`, `max_gen_toks: 2048`, `<think>...</think>` stripping, `\fbox{...}` unwrapping, boxed-required `math_verify` metric per `db75c5f2`) and official upstream normalizer/equivalence fixes (`#4034`, `#4037`, `#4039`). Historical `normalize_final_answer_minerva` and `is_equiv_minerva` are preserved verbatim.
 
 
 

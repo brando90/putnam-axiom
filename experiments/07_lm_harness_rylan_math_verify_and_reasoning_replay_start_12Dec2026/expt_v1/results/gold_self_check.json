@@ -1,0 +1,26 @@
+{
+  "original_v3_522": {
+    "exact_match_v1_minerva": 499,
+    "exact_match_v1_minerva_pct": 95.59,
+    "exact_match_v2_upstream": 522,
+    "exact_match_v2_upstream_pct": 100.0,
+    "n": 522,
+    "post_fix_boxed_math_verify": 522,
+    "post_fix_boxed_math_verify_pct": 100.0,
+    "pre_fix_unboxed_math_verify": 378,
+    "pre_fix_unboxed_math_verify_pct": 72.41,
+    "pre_fix_unboxed_parse_empty": 144
+  },
+  "variations_v4_500": {
+    "exact_match_v1_minerva": 490,
+    "exact_match_v1_minerva_pct": 98.0,
+    "exact_match_v2_upstream": 500,
+    "exact_match_v2_upstream_pct": 100.0,
+    "n": 500,
+    "post_fix_boxed_math_verify": 500,
+    "post_fix_boxed_math_verify_pct": 100.0,
+    "pre_fix_unboxed_math_verify": 330,
+    "pre_fix_unboxed_math_verify_pct": 66.0,
+    "pre_fix_unboxed_parse_empty": 170
+  }
+}

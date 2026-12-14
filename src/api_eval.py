@@ -150,13 +150,13 @@ class MyLM(LM):
 torch.cuda.empty_cache()
 gc.collect()
 
-client = OpenAI(api_key = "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")
-# client = OpenAI(api_key = "sk-83133dfe9dc64d4d8208d8f98f12686a", base_url = "https://api.deepseek.com")
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+# client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
 
 
 
 
-# client = anthropic.Anthropic(api_key = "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")
+# client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 lm_obj = MyLM()
 task_manager = tasks.TaskManager()
