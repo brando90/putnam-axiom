@@ -170,3 +170,13 @@ src/models
 /.local/
 .DS_Store
 .env.*
+
+# Local credential files belong outside the repository.
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials*
+/keys/
+/secrets/
