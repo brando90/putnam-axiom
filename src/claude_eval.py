@@ -50,7 +50,7 @@ class MyLM(LM):
 torch.cuda.empty_cache()
 gc.collect()
 
-client = anthropic.Anthropic(api_key = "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")
+client = anthropic.Anthropic(api_key = os.environ["ANTHROPIC_API_KEY"])
 
 lm_obj = MyLM()
 task_manager = tasks.TaskManager()
