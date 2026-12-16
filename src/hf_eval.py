@@ -67,7 +67,7 @@ model_list = [
     "deepseek-ai/DeepSeek-R1"
 ]
 
-API_KEY = API_KEY = os.environ["OPENAI_API_KEY"]
+API_KEY = os.environ["DEEPSEEK_API_KEY"]
 client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com")
 
 for model_name in model_list:
