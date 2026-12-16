@@ -1,2 +1,5 @@
 row,year,problem_id,lanes,issues,decision
 445,2021,A3,Gemini 4 Neon xhigh (Antigravity),"Uses undeclared coordinate variable 'e' in a^2 + c^2 + e^2 = D, colliding with Euler's constant e.","left unchanged (adjudicator: ok, or no defect confirmed by sympy / hand check)"
+355,2014,B5,Gemini 4 Carbon high (Antigravity),Ambiguous multi-part ask (two smallest p values plus product) vs key 6; wording inherited from the original problem (rows 355-359),left unchanged (key 6 is the stated product)
+47,1946,5,Gemini 4 Carbon high (Antigravity),"Constant semi-axis named z / o next to coordinate letters (rows 47, 49)",left unchanged (declared by the stated equation; no key effect)
+390,2018,A2,Gemini 4 Carbon high (Antigravity),"""multiple determinant values"" can read as varying the order, not g (rows 390-394)",left unchanged (original wording; key 0 follows the original answer)
