@@ -1,0 +1,45 @@
+{
+ "start": "2026-12-17T13:36:08.106-06:00",
+ "end": "2026-12-17T13:37:58.222-06:00",
+ "elapsed_s": 110.115,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P20.lean --timeout 110 --decl P20.Hop --decl P20.Walk --decl P20.Spec --decl P20.answer --decl P20.Shape --decl P20.shape --decl P20.Near --decl P20.advance --decl P20.bounds --decl P20.short --decl P20.lower --decl P20.base --decl P20.attain --decl P20.solves --decl P20.unique --decl P20.gold --decl P20.witness --decl P20.negative --decl P20.other_wrong --decl P20.frozen",
+ "timeout_s": 120,
+ "exit": 1,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P20.lean",
+  "declarations": [
+   "P20.Hop",
+   "P20.Walk",
+   "P20.Spec",
+   "P20.answer",
+   "P20.Shape",
+   "P20.shape",
+   "P20.Near",
+   "P20.advance",
+   "P20.bounds",
+   "P20.short",
+   "P20.lower",
+   "P20.base",
+   "P20.attain",
+   "P20.solves",
+   "P20.unique",
+   "P20.gold",
+   "P20.witness",
+   "P20.negative",
+   "P20.other_wrong",
+   "P20.frozen"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "inconclusive",
+  "problems": [
+   "could not run Lean: TimeoutExpired"
+  ],
+  "command": "lake env lean P20.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)"
+ },
+ "stderr": "",
+ "sha256": "f0abe52316a70d33d18f1ee1df395de3314ec939c4adec03d7e87ade59d42d74",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

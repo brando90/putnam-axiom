@@ -1,0 +1,81 @@
+{
+ "start": "2026-12-17T13:33:23.892-06:00",
+ "end": "2026-12-17T13:33:30.600-06:00",
+ "elapsed_s": 6.708,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P02.lean --timeout 110 --decl P02.curve --decl P02.Meets --decl P02.Ratio --decl P02.Spec --decl P02.gold --decl P02.slope --decl P02.witness --decl P02.solves --decl P02.negative",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P02.lean",
+  "declarations": [
+   "P02.curve",
+   "P02.Meets",
+   "P02.Ratio",
+   "P02.Spec",
+   "P02.gold",
+   "P02.slope",
+   "P02.witness",
+   "P02.solves",
+   "P02.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P02.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P02.curve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.Meets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.Ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.slope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P02.curve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.Meets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.Ratio": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.gold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.slope": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "2215ab66bea3beebaf8e262e56b4be3205142ce7430b6fbcc3d0e8a47eaa3638",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

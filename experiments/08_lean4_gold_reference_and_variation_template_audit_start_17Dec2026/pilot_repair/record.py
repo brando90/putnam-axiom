@@ -2,7 +2,8 @@
 import subprocess,sys,time,datetime,json,shlex,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-LOG=ROOT/'logs/lean_gold_check'
+import os
+LOG=Path(os.environ.get('PILOT_LOG',ROOT/'logs/lean_gold_check'))
 def run(tag,args,cwd=ROOT,limit=180):
     def now():return datetime.datetime.now().astimezone().isoformat(timespec='milliseconds')
     LOG.mkdir(parents=True,exist_ok=True)

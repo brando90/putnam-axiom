@@ -1,0 +1,38 @@
+{
+ "start": "2026-12-17T13:34:20.180-06:00",
+ "end": "2026-12-17T13:36:10.298-06:00",
+ "elapsed_s": 110.117,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P10.lean --timeout 110 --decl P10.links --decl P10.valid --decl P10.orders --decl P10.gap --decl P10.step --decl P10.exact_orders --decl P10.count --decl P10.gold --decl P10.Spec --decl P10.solves --decl P10.unique --decl P10.witness --decl P10.negative",
+ "timeout_s": 120,
+ "exit": 1,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P10.lean",
+  "declarations": [
+   "P10.links",
+   "P10.valid",
+   "P10.orders",
+   "P10.gap",
+   "P10.step",
+   "P10.exact_orders",
+   "P10.count",
+   "P10.gold",
+   "P10.Spec",
+   "P10.solves",
+   "P10.unique",
+   "P10.witness",
+   "P10.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "inconclusive",
+  "problems": [
+   "could not run Lean: TimeoutExpired"
+  ],
+  "command": "lake env lean P10.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)"
+ },
+ "stderr": "",
+ "sha256": "58e294c1f7e91b2ebcf992cae9c3c3e9a29c75e5aac2cf6d4be17598e1d2c857",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

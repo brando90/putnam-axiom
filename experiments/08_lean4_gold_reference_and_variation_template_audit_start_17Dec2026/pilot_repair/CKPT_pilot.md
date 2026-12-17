@@ -42,5 +42,26 @@ The first blinded request timed out. A second request asks for definitions alone
 ```sh
 python3 record.py replay_v uv run --python 3.12 --with sympy==1.14.0 python numeric_v.py
 python3 record.py replay_o python3 numeric_o.py
-uv run --python 3.12 --with numpy==2.5.5 --with sympy==1.14.0 python generator.py
+(cd ../../.. && uv run --python 3.12 --with numpy==2.5.5 --with sympy==1.14.0 python experiments/08*/pilot_repair/generator.py)
+```
+
+## As of 12-17-2026 13:47 Central
+
+The arithmetic milestone landed at affbcb4. The definitions in DualV and DualO came
+from a fresh Claude Code session (claude-opus-5-5, Thinking effort high, tools off).
+Session input and response are under logs/lean_gold_check. Neither earlier solutions
+nor primary Lean sources were supplied. The first attempt timed out at 285 seconds.
+The retry supplied definitions. Their proofs may use primary lemmas. The two
+renamings and the missing log domain guard are tested explicitly.
+
+The new files are pilot diagnostics. The released data, generator and existing
+evidence remain unchanged. No benchmark acceptance or approval to scale follows.
+Next run the clean replay below. It makes no model requests. Python 3.12, uv,
+Git and elan with Lean 4.22.0 are required. The Lake project fetches its locked
+dependencies on first use. A prebuilt Mathlib package cache is optional. The
+bundled checker is byte-identical to the [public checker at e803f62](https://github.com/brando90/agents-config/blob/e803f62cc0548041e85ba81826e943bb8e9f2a6a/skills/proof-lean-numeric/scripts/lean_check.py).
+
+```sh
+cd ~/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair
+python3 build.py
 ```

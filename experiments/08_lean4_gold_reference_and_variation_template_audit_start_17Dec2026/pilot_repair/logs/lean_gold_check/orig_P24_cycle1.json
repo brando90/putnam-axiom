@@ -1,0 +1,11 @@
+{
+  "command": "cd ../expt_v1/lean && lake env lean ../../pilot_repair/lean/P24.lean",
+  "sha256": "49df963b89cfa4ea91e1752416f83a1025bedd87ee4f353c1798f40068ab1dfc",
+  "cwd": "pilot_repair",
+  "start": "2026-12-17T19:30:53.325348+00:00",
+  "cycle": 1,
+  "stop": "2026-12-17T19:31:07.584125+00:00",
+  "seconds": 14.258,
+  "exit": 1,
+  "output": "../../pilot_repair/lean/P24.lean:23:4: error: type mismatch, term\n  h\nafter simplification has type\n  \u2191n \u2223 eval 0 f : Prop\nbut is expected to have type\n  \u2191n \u2223 f.coeff 0 : Prop\n"
+}

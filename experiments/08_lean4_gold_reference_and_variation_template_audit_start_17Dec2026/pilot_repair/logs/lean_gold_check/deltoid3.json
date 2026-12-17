@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:47:07.380-06:00",
+ "end": "2026-12-17T13:47:12.821-06:00",
+ "elapsed_s": 5.44,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean Try03.lean'",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "Try03.lean:95:84: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nTry03.lean:100:84: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nTry03.lean:139:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'P03.signed_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.no_slip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+ "stderr": ""
+}

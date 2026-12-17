@@ -1,0 +1,81 @@
+{
+ "start": "2026-12-17T13:38:23.204-06:00",
+ "end": "2026-12-17T13:38:31.345-06:00",
+ "elapsed_s": 8.141,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P03.lean --timeout 110 --decl P03.mark --decl P03.inside --decl P03.Spec --decl P03.gold --decl P03.Claim --decl P03.witness --decl P03.unique --decl P03.disk --decl P03.negative",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P03.lean",
+  "declarations": [
+   "P03.mark",
+   "P03.inside",
+   "P03.Spec",
+   "P03.gold",
+   "P03.Claim",
+   "P03.witness",
+   "P03.unique",
+   "P03.disk",
+   "P03.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P03.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P03.mark' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.inside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.disk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P03.negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P03.mark": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.inside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.gold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.Claim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.disk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P03.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "40af8aca0aa6848e557c323e6611ff7b9a949f2f655c2bab1dee31f0f820b885",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

@@ -1,0 +1,9 @@
+{
+ "cwd": "/tmp/putnam-rr-1217",
+ "command": "CLAUDE_CONFIG_DIR=~/.claude-su claude -p --safe-mode --dangerously-skip-permissions --no-session-persistence --tools '' --model claude-opus-5-5 --effort high --output-format json",
+ "sha256": "3204d6fb46f8a255a2dc6784f4586ea4fd62449f0012241865b3f4600094173c",
+ "start": "2026-12-17T13:31:50.061899-06:00",
+ "timeout_s": 285,
+ "outcome": "TimeoutExpired, no response returned",
+ "stdin": "python3 second.py"
+}

@@ -1,0 +1,110 @@
+{
+ "start": "2026-12-17T13:34:57.791-06:00",
+ "end": "2026-12-17T13:35:02.585-06:00",
+ "elapsed_s": 4.794,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P15.lean --timeout 110 --decl P15.digits --decl P15.first --decl P15.append01 --decl P15.Spec --decl P15.gold --decl P15.template_ans --decl P15.composite --decl P15.classify --decl P15.solves --decl P15.witness --decl P15.frozen --decl P15.negative",
+ "timeout_s": 120,
+ "exit": 1,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P15.lean",
+  "declarations": [
+   "P15.digits",
+   "P15.first",
+   "P15.append01",
+   "P15.Spec",
+   "P15.gold",
+   "P15.template_ans",
+   "P15.composite",
+   "P15.classify",
+   "P15.solves",
+   "P15.witness",
+   "P15.frozen",
+   "P15.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "failed",
+  "problems": [
+   "Lean exited 1",
+   "sorry present",
+   "P15.composite depends on non-core axioms ['sorryAx']",
+   "P15.classify depends on non-core axioms ['sorryAx']",
+   "P15.solves depends on non-core axioms ['sorryAx']",
+   "P15.witness depends on non-core axioms ['sorryAx']",
+   "P15.frozen depends on non-core axioms ['sorryAx']",
+   "P15.negative depends on non-core axioms ['sorryAx']"
+  ],
+  "command": "lake env lean P15.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 1,
+  "output_tail": ".proofcheck_68877_P15.lean:27:31: error: not a positivity goal\n<<<PROOFCHECK-REPORT>>>\n'P15.digits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P15.first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P15.append01' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P15.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P15.gold' does not depend on any axioms\n'P15.template_ans' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P15.composite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P15.classify' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P15.solves' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P15.witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P15.frozen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P15.negative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P15.digits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P15.first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P15.append01": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P15.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P15.gold": [],
+   "P15.template_ans": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P15.composite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P15.classify": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P15.solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P15.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P15.frozen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P15.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "0f3f1e722aeaba728d79305f8f51e5816870ffea81bea6e5f90985881018d721",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

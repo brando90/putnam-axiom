@@ -1,0 +1,101 @@
+{
+ "start": "2026-12-17T13:36:29.268-06:00",
+ "end": "2026-12-17T13:36:34.263-06:00",
+ "elapsed_s": 4.995,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P08.lean --timeout 110 --decl P08.template_ans --decl P08.homEval --decl P08.OddPolyHyp --decl P08.witness --decl P08.pow_even_mod_two --decl P08.pow_odd_mod_two --decl P08.gold_solves --decl P08.roots --decl P08.Hyp --decl P08.Spec --decl P08.noRoot --decl P08.solves --decl P08.negative",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P08.lean",
+  "declarations": [
+   "P08.template_ans",
+   "P08.homEval",
+   "P08.OddPolyHyp",
+   "P08.witness",
+   "P08.pow_even_mod_two",
+   "P08.pow_odd_mod_two",
+   "P08.gold_solves",
+   "P08.roots",
+   "P08.Hyp",
+   "P08.Spec",
+   "P08.noRoot",
+   "P08.solves",
+   "P08.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P08.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P08.template_ans' does not depend on any axioms\n'P08.homEval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.OddPolyHyp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.pow_even_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.pow_odd_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.roots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.Hyp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.noRoot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P08.negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P08.template_ans": [],
+   "P08.homEval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.OddPolyHyp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.pow_even_mod_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.pow_odd_mod_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.gold_solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.roots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.Hyp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.noRoot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P08.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "e9bc551edbce43909bfd9c410b07e58ed7d9e5f190213903dd03f3c5045b0cd5",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

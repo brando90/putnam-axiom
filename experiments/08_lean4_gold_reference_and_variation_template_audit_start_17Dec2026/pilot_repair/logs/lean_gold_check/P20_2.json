@@ -1,0 +1,107 @@
+{
+ "start": "2026-12-17T13:38:15.141-06:00",
+ "end": "2026-12-17T13:38:20.712-06:00",
+ "elapsed_s": 5.57,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P20.lean --timeout 110 --decl P20.Hop --decl P20.Walk --decl P20.Spec --decl P20.answer --decl P20.hopLimit --decl P20.bounds --decl P20.lower --decl P20.base --decl P20.attain --decl P20.solves --decl P20.unique --decl P20.gold --decl P20.witness --decl P20.negative --decl P20.other_wrong --decl P20.frozen",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P20.lean",
+  "declarations": [
+   "P20.Hop",
+   "P20.Walk",
+   "P20.Spec",
+   "P20.answer",
+   "P20.hopLimit",
+   "P20.bounds",
+   "P20.lower",
+   "P20.base",
+   "P20.attain",
+   "P20.solves",
+   "P20.unique",
+   "P20.gold",
+   "P20.witness",
+   "P20.negative",
+   "P20.other_wrong",
+   "P20.frozen"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P20.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P20.Hop' depends on axioms: [propext]\n'P20.Walk' depends on axioms: [propext]\n'P20.Spec' depends on axioms: [propext]\n'P20.answer' does not depend on any axioms\n'P20.hopLimit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.base' depends on axioms: [propext, Quot.sound]\n'P20.attain' depends on axioms: [propext, Quot.sound]\n'P20.solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.gold' does not depend on any axioms\n'P20.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.negative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.other_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P20.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P20.Hop": [
+    "propext"
+   ],
+   "P20.Walk": [
+    "propext"
+   ],
+   "P20.Spec": [
+    "propext"
+   ],
+   "P20.answer": [],
+   "P20.hopLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.base": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.attain": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.gold": [],
+   "P20.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.other_wrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P20.frozen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "e4a93ad658facb9e6d8269a11a69f7c6d95a9fc7dce771d8bc3848cb6cf9a0e2",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

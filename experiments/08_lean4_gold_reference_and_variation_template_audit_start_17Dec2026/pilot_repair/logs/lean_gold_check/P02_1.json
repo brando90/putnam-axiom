@@ -1,0 +1,92 @@
+{
+ "start": "2026-12-17T13:33:03.783-06:00",
+ "end": "2026-12-17T13:33:11.595-06:00",
+ "elapsed_s": 7.812,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P02.lean --timeout 110 --decl P02.curve --decl P02.Meets --decl P02.Ratio --decl P02.Spec --decl P02.gold --decl P02.slope --decl P02.witness --decl P02.solves --decl P02.negative",
+ "timeout_s": 120,
+ "exit": 1,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P02.lean",
+  "declarations": [
+   "P02.curve",
+   "P02.Meets",
+   "P02.Ratio",
+   "P02.Spec",
+   "P02.gold",
+   "P02.slope",
+   "P02.witness",
+   "P02.solves",
+   "P02.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "failed",
+  "problems": [
+   "Lean exited 1",
+   "sorry present",
+   "P02.slope depends on non-core axioms ['sorryAx']",
+   "P02.witness depends on non-core axioms ['sorryAx']",
+   "P02.solves depends on non-core axioms ['sorryAx']",
+   "P02.negative depends on non-core axioms ['sorryAx']"
+  ],
+  "command": "lake env lean P02.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 1,
+  "output_tail": ".proofcheck_66740_P02.lean:10:2: error: type mismatch, term\n  HasDerivAt.deriv (hasDerivAt_pow 3 a)\nafter simplification has type\n  True : Prop\nbut is expected to have type\n  deriv curve a = 3 * a ^ 2 : Prop\n<<<PROOFCHECK-REPORT>>>\n'P02.curve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.Meets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.Ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P02.slope' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P02.witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P02.solves' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P02.negative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P02.curve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.Meets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.Ratio": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.gold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P02.slope": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P02.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P02.solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P02.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "1205b1754018ff64da2d3da5d5210083befb59866bf38ecc71a747d54b3e4783",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

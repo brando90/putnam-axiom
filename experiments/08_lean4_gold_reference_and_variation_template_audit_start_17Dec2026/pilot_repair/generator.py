@@ -34,7 +34,7 @@ import sympy as s
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-LOG = HERE / "logs/lean_gold_check"
+LOG = Path(os.environ.get("PILOT_LOG", HERE / "logs/lean_gold_check"))
 V1 = HERE.parent / "expt_v1"
 sys.path.insert(0, str(ROOT / "src"))
 import generate_variations as gv

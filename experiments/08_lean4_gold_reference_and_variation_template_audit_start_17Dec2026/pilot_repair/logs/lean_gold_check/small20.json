@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:47:19.685-06:00",
+ "end": "2026-12-17T13:47:48.956-06:00",
+ "elapsed_s": 29.272,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean Try20.lean'",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "Try20.lean:109:2: error: interval_cases failed: could not find bounds on x\n",
+ "stderr": ""
+}

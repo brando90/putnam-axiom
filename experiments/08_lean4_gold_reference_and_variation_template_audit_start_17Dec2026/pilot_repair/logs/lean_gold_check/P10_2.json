@@ -1,0 +1,108 @@
+{
+ "start": "2026-12-17T13:36:24.312-06:00",
+ "end": "2026-12-17T13:36:29.266-06:00",
+ "elapsed_s": 4.954,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P10.lean --timeout 110 --decl P10.links --decl P10.valid --decl P10.orders --decl P10.gap --decl P10.step --decl P10.exact_orders --decl P10.count --decl P10.gold --decl P10.Spec --decl P10.solves --decl P10.unique --decl P10.witness --decl P10.negative",
+ "timeout_s": 120,
+ "exit": 1,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P10.lean",
+  "declarations": [
+   "P10.links",
+   "P10.valid",
+   "P10.orders",
+   "P10.gap",
+   "P10.step",
+   "P10.exact_orders",
+   "P10.count",
+   "P10.gold",
+   "P10.Spec",
+   "P10.solves",
+   "P10.unique",
+   "P10.witness",
+   "P10.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "failed",
+  "problems": [
+   "Lean exited 1",
+   "sorry present",
+   "P10.step depends on non-core axioms ['sorryAx']",
+   "P10.exact_orders depends on non-core axioms ['sorryAx']",
+   "P10.solves depends on non-core axioms ['sorryAx']",
+   "P10.unique depends on non-core axioms ['sorryAx']",
+   "P10.witness depends on non-core axioms ['sorryAx']",
+   "P10.negative depends on non-core axioms ['sorryAx']"
+  ],
+  "command": "lake env lean P10.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 1,
+  "output_tail": "∈ xs ↔ x ≤ z ∧ z ≤ x + (n + 1)\nxb : x ≤ x ∧ x ≤ x + (n + 1)\n⊢ sorry () ∈ xs ↔ x + 1 ≤ sorry () ∧ sorry () ≤ x + 1 + n\n.proofcheck_70212_P10.lean:62:25: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - d ≥ 1\n  b + c - d ≥ 0\nwhere\n b := ↑a\n c := ↑n\n d := ↑z\n.proofcheck_70212_P10.lean:64:50: error: unknown identifier 'a'\n.proofcheck_70212_P10.lean:56:23: warning: This simp argument is unused:\n  hn\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵h̵n̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n<<<PROOFCHECK-REPORT>>>\n'P10.links' does not depend on any axioms\n'P10.valid' does not depend on any axioms\n'P10.orders' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P10.gap' depends on axioms: [propext, Quot.sound]\n'P10.step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P10.exact_orders' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P10.count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P10.gold' depends on axioms: [propext]\n'P10.Spec' depends on axioms: [propext, Quot.sound]\n'P10.solves' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P10.unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P10.witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'P10.negative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P10.links": [],
+   "P10.valid": [],
+   "P10.orders": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P10.gap": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P10.step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P10.exact_orders": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P10.count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P10.gold": [
+    "propext"
+   ],
+   "P10.Spec": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P10.solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P10.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P10.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ],
+   "P10.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "58e294c1f7e91b2ebcf992cae9c3c3e9a29c75e5aac2cf6d4be17598e1d2c857",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

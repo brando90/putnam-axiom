@@ -1,0 +1,76 @@
+{
+ "start": "2026-12-17T13:33:03.785-06:00",
+ "end": "2026-12-17T13:33:08.595-06:00",
+ "elapsed_s": 4.81,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P06.lean --timeout 110 --decl P06.template_ans --decl P06.Distinct4 --decl P06.QuarticRootSpec --decl P06.witness --decl P06.divsOfFour --decl P06.mem_divsOfFour --decl P06.four_subset_prod_four_sum_zero --decl P06.gold_solves --decl P06.Spec --decl P06.gold --decl P06.negative --decl P06.repaired",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P06.lean",
+  "declarations": [
+   "P06.template_ans",
+   "P06.Distinct4",
+   "P06.QuarticRootSpec",
+   "P06.witness",
+   "P06.divsOfFour",
+   "P06.mem_divsOfFour",
+   "P06.four_subset_prod_four_sum_zero",
+   "P06.gold_solves",
+   "P06.Spec",
+   "P06.gold",
+   "P06.negative",
+   "P06.repaired"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P06.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P06.template_ans' does not depend on any axioms\n'P06.Distinct4' does not depend on any axioms\n'P06.QuarticRootSpec' does not depend on any axioms\n'P06.witness' depends on axioms: [propext, Quot.sound]\n'P06.divsOfFour' depends on axioms: [propext, Quot.sound]\n'P06.mem_divsOfFour' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P06.four_subset_prod_four_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P06.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P06.Spec' does not depend on any axioms\n'P06.gold' does not depend on any axioms\n'P06.negative' depends on axioms: [propext, Quot.sound]\n'P06.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P06.template_ans": [],
+   "P06.Distinct4": [],
+   "P06.QuarticRootSpec": [],
+   "P06.witness": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P06.divsOfFour": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P06.mem_divsOfFour": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P06.four_subset_prod_four_sum_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P06.gold_solves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P06.Spec": [],
+   "P06.gold": [],
+   "P06.negative": [
+    "Quot.sound",
+    "propext"
+   ],
+   "P06.repaired": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "1b3b100af36c3c6042a6d91cfc1a6c886fe7c30712651baeb48fb9e8fb2b9d79",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

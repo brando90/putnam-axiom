@@ -1,0 +1,43 @@
+[2026-12-17T19:46:35.550+00:00] /Users/brandomiranda/.cache/uv/builds-v0/.tmprxZYct/bin/python /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/generator.py, Python 3.12.3, NumPy 2.5.5, SymPy 1.14.0, script SHA256 8a4ad281ff96ef706d1b2c8d20502c2f0d4177e101c1fa670edd8e2b69ac3786
+[2026-12-17T19:46:35.552+00:00] /Users/brandomiranda/.cache/uv/builds-v0/.tmprxZYct/bin/python src/variation_guard.py --variations data/Putnam-AXIOM_Variations_v4/test.json --originals data/Putnam-AXIOM_Variations_v4/original.json
+[2026-12-17T19:46:35.722+00:00] FAIL: 198 failing rows; by set: 1=39, 2=39, 3=37, 4=41, 5=42 exit=1
+[2026-12-17T19:46:35.722+00:00] /Users/brandomiranda/.cache/uv/builds-v0/.tmprxZYct/bin/python tests/test_variation_not_near_copy.py
+[2026-12-17T19:46:35.889+00:00] ok   test_synthetic_identical_row_is_caught
+ok   test_synthetic_renamed_long_problem_is_caught_by_similarity
+ok   test_synthetic_genuine_variation_passes
+ok   test_v4_is_known_bad
+ok   test_v5_passes_if_present
+ok   test_identical_row_is_never_exempt
+ok   test_rename_only_needs_tag_and_allowlist
+ok   test_small_constant_change_exempt_only_if_answer_differs exit=0
+[2026-12-17T19:46:35.889+00:00] No released V5 here. Its optional test is a skip even if pytest is absent.
+[2026-12-17T19:46:35.889+00:00] Audit-only override for frozen defects. No release, training or model evaluation.
+2026-12-17T13:46:36 OVERRIDE [variation_guard] data/Putnam-AXIOM_Variations_v4/test.json: 198 near-copy rows (e.g. 1938_1 set 1, 1938_1 set 2, 1938_1 set 3, 1938_1 set 4, 1938_1 set 5)
+[2026-12-17T19:46:36.054+00:00] Generator source fingerprint 6dc8cc3c745959538854d073dc703b9865dac0edc7a176e5d96219840f195fee
+[2026-12-17T19:46:36.055+00:00] Registered 105, matched 100, explicit 22, auxiliary ['2016_A1']
+[2026-12-17T19:46:36.150+00:00] 1938_11 0.0934s {"scope":"explicit","sample":{"match":18,"ambiguous":2},"edge":{"match":1,"ambiguous":1},"frozen":{"match":4,"ambiguous":1}}
+[2026-12-17T19:46:36.191+00:00] 1939_2 0.0411s {"scope":"explicit","sample":{"match":20},"edge":{"match":1,"ambiguous":1},"frozen":{"ambiguous":1,"match":4}}
+[2026-12-17T19:46:36.291+00:00] 1939_6_i 0.0992s {"scope":"explicit","sample":{"match":20},"edge":{"match":2},"frozen":{"match":5}}
+[2026-12-17T19:46:36.294+00:00] 1947_2 0.0034s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":5},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.302+00:00] 1947_10 0.0074s {"scope":"explicit","sample":{"infeasible":20},"edge":{"infeasible":3,"match":2},"frozen":{"infeasible":4,"match":1}}
+[2026-12-17T19:46:36.303+00:00] 1947_11 0.0016s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":2},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.307+00:00] 1948_2 0.0035s {"scope":"explicit","sample":{"match":20},"edge":{"match":2},"frozen":{"match":5}}
+[2026-12-17T19:46:36.452+00:00] 1952_1 0.1444s {"scope":"explicit","sample":{"match":20},"edge":{"match":1,"ambiguous":1},"frozen":{"match":4,"ambiguous":1}}
+[2026-12-17T19:46:36.454+00:00] 1955_1 0.0020s {"scope":"explicit","sample":{"match":20},"edge":{"match":3},"frozen":{"match":5}}
+[2026-12-17T19:46:36.460+00:00] 1965_A5 0.0055s {"scope":"explicit","sample":{"match":20},"edge":{"match":2},"frozen":{"match":5}}
+[2026-12-17T19:46:36.462+00:00] 1966_A2 0.0019s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":1,"ambiguous":1},"frozen":{"mismatch":4,"ambiguous":1}}
+[2026-12-17T19:46:36.463+00:00] 1966_B1 0.0014s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":3},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.465+00:00] 1970_A5 0.0017s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":2},"frozen":{"mismatch":4,"ambiguous":1}}
+[2026-12-17T19:46:36.468+00:00] 1970_A6 0.0034s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":2},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.470+00:00] 1989_A1 0.0013s {"scope":"explicit","sample":{"mismatch":16,"match":4},"edge":{"match":2,"mismatch":2},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.543+00:00] 1993_A1 0.0729s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":5,"ambiguous":1},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.792+00:00] 1998_A1 0.2484s {"scope":"explicit","sample":{"mismatch":20},"edge":{"match":2,"mismatch":2},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.854+00:00] 2001_A4 0.0617s {"scope":"explicit","sample":{"mismatch":20},"edge":{"match":1,"mismatch":2},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.857+00:00] 2020_A1 0.0032s {"scope":"explicit","sample":{"mismatch":13,"match":7},"edge":{"mismatch":4,"match":4},"frozen":{"mismatch":3,"match":2}}
+[2026-12-17T19:46:36.871+00:00] 2021_A1 0.0135s {"scope":"explicit","sample":{"mismatch":7,"match":13},"edge":{"match":19,"mismatch":12},"frozen":{"match":3,"mismatch":2}}
+[2026-12-17T19:46:36.874+00:00] 1950_9 0.0033s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":3},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.876+00:00] 2018_A1 0.0018s {"scope":"explicit","sample":{"mismatch":20},"edge":{"mismatch":2},"frozen":{"mismatch":5}}
+[2026-12-17T19:46:36.878+00:00] 2016_A1 0.0018s {"scope":"auxiliary","sample":{"match":20},"edge":{"match":1,"ambiguous":1},"frozen":{"ambiguous":2,"match":3}}
+[2026-12-17T19:46:36.880+00:00] generator_summary.json SHA256 9c02ac0a0f3bc8894d351e8b906f394a60161c2c621381212087429503326147
+[2026-12-17T19:46:36.880+00:00] generator_cases.jsonl SHA256 714ff11f2e973cd3fd2aee952d6827545ed0889599fb9269bf14c432e50b6cc8
+[2026-12-17T19:46:36.880+00:00] Complete. 674 case receipts. Counts are diagnostic comparisons only.

@@ -1,0 +1,93 @@
+{
+ "start": "2026-12-17T13:39:02.330-06:00",
+ "end": "2026-12-17T13:39:08.027-06:00",
+ "elapsed_s": 5.697,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P11.lean --timeout 110 --decl P11.Point --decl P11.sq --decl P11.cross --decl P11.inscribed --decl P11.value --decl P11.Spec --decl P11.gold --decl P11.wrong --decl P11.witness --decl P11.refutes --decl P11.negative",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P11.lean",
+  "declarations": [
+   "P11.Point",
+   "P11.sq",
+   "P11.cross",
+   "P11.inscribed",
+   "P11.value",
+   "P11.Spec",
+   "P11.gold",
+   "P11.wrong",
+   "P11.witness",
+   "P11.refutes",
+   "P11.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P11.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P11.Point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.cross' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.inscribed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.wrong' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P11.negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P11.Point": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.cross": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.inscribed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.value": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.gold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.wrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.refutes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P11.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "ed0cedf381fb765118dd5eba68ede024580c8b5ec98d9d9d63a272f995f141b1",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

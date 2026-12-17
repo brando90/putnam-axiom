@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:43:28.262-06:00",
+ "end": "2026-12-17T13:43:32.991-06:00",
+ "elapsed_s": 4.729,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean P19.lean'",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "P19.lean:199:34: error: tactic 'decide' failed for proposition\n  (Nat.digits 10 1111).length ≤ 4\nsince its 'Decidable' instance\n  (Nat.digits 10 1111).length.decLe 4\ndid not reduce to 'isTrue' or 'isFalse'.\n\nAfter unfolding the instances 'instDecidableEqBool', 'Bool.decEq', and 'Nat.decLe', reduction got stuck at the 'Decidable' instance\n  match (Nat.digits 10 1111).length.ble 4, true with\n  | false, false => isTrue ⋯\n  | false, true => isFalse ⋯\n  | true, false => isFalse ⋯\n  | true, true => isTrue ⋯\nP19.lean:199:51: error: tactic 'decide' failed for proposition\n  Nat.digits 10 1111 = List.replicate 0 0 ++ List.replicate 4 1\nsince its 'Decidable' instance\n  instDecidableEqList (Nat.digits 10 1111) (List.replicate 0 0 ++ List.replicate 4 1)\ndid not reduce to 'isTrue' or 'isFalse'.\n\nAfter unfolding the instance 'instDecidableEqList', reduction got stuck at the 'Decidable' instance\n  (Nat.digits 10 1111).hasDecEq (List.replicate 0 0 ++ List.replicate 4 1)\n",
+ "stderr": ""
+}

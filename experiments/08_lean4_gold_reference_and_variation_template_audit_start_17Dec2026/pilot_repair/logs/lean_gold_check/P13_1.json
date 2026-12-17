@@ -1,0 +1,111 @@
+{
+ "start": "2026-12-17T13:40:16.298-06:00",
+ "end": "2026-12-17T13:40:52.138-06:00",
+ "elapsed_s": 35.839,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P13.lean --timeout 110 --decl P13.Point --decl P13.surface --decl P13.circle --decl P13.Spec --decl P13.gold --decl P13.wrong --decl P13.corrected --decl P13.witness --decl P13.refutes --decl P13.yz --decl P13.direction --decl P13.upper --decl P13.negative --decl P13.template",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P13.lean",
+  "declarations": [
+   "P13.Point",
+   "P13.surface",
+   "P13.circle",
+   "P13.Spec",
+   "P13.gold",
+   "P13.wrong",
+   "P13.corrected",
+   "P13.witness",
+   "P13.refutes",
+   "P13.yz",
+   "P13.direction",
+   "P13.upper",
+   "P13.negative",
+   "P13.template"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P13.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P13.Point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.surface' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.circle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.wrong' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.yz' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.negative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P13.template' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P13.Point": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.surface": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.circle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.gold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.wrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.corrected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.refutes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.yz": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.direction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P13.template": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "266d478026d548ebe8fd0d88b245a15e4d163193d072239939025a9a4862849c",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

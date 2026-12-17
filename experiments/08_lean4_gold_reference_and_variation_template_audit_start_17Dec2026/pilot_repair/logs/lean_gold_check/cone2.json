@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:41:26.756-06:00",
+ "end": "2026-12-17T13:41:34.135-06:00",
+ "elapsed_s": 7.379,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean P17.lean'",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "P17.lean:27:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n",
+ "stderr": ""
+}

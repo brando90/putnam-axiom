@@ -1,0 +1,11 @@
+{
+  "command": "cd ../expt_v1/lean && lake env lean ../../pilot_repair/lean/P23.lean",
+  "sha256": "1b9b16068e49506f9e07dcb63c56dd728e9c35f59db6bfc046c52c9937aea309",
+  "cwd": "pilot_repair",
+  "start": "2026-12-17T19:32:42.518304+00:00",
+  "cycle": 1,
+  "stop": "2026-12-17T19:32:47.736410+00:00",
+  "seconds": 5.218,
+  "exit": 1,
+  "output": "../../pilot_repair/lean/P23.lean:21:69: error: unsolved goals\n\u22a2 {i \u2208 {0} | (365 * (2023 + i) + (2024 + i) / 4 + (2024 + i) / 400 - (2024 + i) / 100 + 358) % 7 = 2}.card = 1\n"
+}

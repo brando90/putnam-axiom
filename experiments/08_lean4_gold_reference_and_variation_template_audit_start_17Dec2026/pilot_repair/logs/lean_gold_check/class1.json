@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:37:22.592-06:00",
+ "end": "2026-12-17T13:37:27.005-06:00",
+ "elapsed_s": 4.413,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean P04.lean'",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "P04.lean:56:15: error: type mismatch, term\n  (even_nonneg h x).left\nafter simplification has type\n  f |x| = f x : Prop\nbut is expected to have type\n  f √(x ^ 2) = f x : Prop\nP04.lean:59:47: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  f √(↑n * x ^ 2 + x ^ 2)\ncase neg\nf : ℝ → ℝ\nh : Hyp f\nx : ℝ\nn : ℕ\nih : n ≠ 0 → f √(↑n * x ^ 2) = f x ^ n\nhn : n + 1 ≠ 0\nz : ¬n = 0\nhe : f √(↑n * x ^ 2 + x ^ 2) = f x ^ n * f x\n⊢ f √(↑n * (x ^ 1 * x) + x ^ 1 * x) = f x ^ (n + 1)\nP04.lean:69:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  |?a| ^ 2\nc : ℝ\nhc : c ≠ 0\nf g : ℝ → ℝ\nhf : Hyp f\nhg : Hyp g\nhe : f c = g c\nq : ℚ\nhq : q ≠ 0\nhd : q.den ^ 2 ≠ 0\nhn : q.num.natAbs ^ 2 ≠ 0\nden : ↑q.den ≠ 0\n⊢ ↑q.den ^ 2 * (c * ↑q) ^ 2 = ↑q.num.natAbs ^ 2 * c ^ 2\n",
+ "stderr": ""
+}

@@ -1,0 +1,11 @@
+{
+  "command": "cd ../expt_v1/lean && lake env lean ../../pilot_repair/lean/P23.lean",
+  "sha256": "e91dcdaeef4c315156c78cc796b8159889a543e50251295ce3c35a6372b54b3a",
+  "cwd": "pilot_repair",
+  "start": "2026-12-17T19:33:42.036518+00:00",
+  "cycle": 2,
+  "stop": "2026-12-17T19:33:46.893228+00:00",
+  "seconds": 4.856,
+  "exit": 1,
+  "output": "../../pilot_repair/lean/P23.lean:22:71: error: unsolved goals\n\u22a2 {x \u2208 {0} | (365 * (2023 + x) + (2024 + x) / 4 + (2024 + x) / 400 - (2024 + x) / 100 + 333 + 25) % 7 = 2}.card = 1\n../../pilot_repair/lean/P23.lean:25:47: error: unsolved goals\ncase pos\nday : \u2115\nh : Spec day gold\nw : weekday day 2000 = 2\nhz : \u2191{x \u2208 {0} | weekday day (2000 + x) = 2}.card = 1 / 400\n\u22a2 False\n\ncase neg\nday : \u2115\nh : Spec day gold\nw : \u00acweekday day 2000 = 2\nhz : \u2191{x \u2208 {0} | weekday day (2000 + x) = 2}.card = 1 / 400\n\u22a2 False\n../../pilot_repair/lean/P23.lean:30:49: error: unsolved goals\ncase pos\nday : \u2115\nh : Spec day wrong\nw : weekday day 2000 = 2\nhz : \u2191{x \u2208 {0} | weekday day (2000 + x) = 2}.card = 1 / 7\n\u22a2 False\n\ncase neg\nday : \u2115\nh : Spec day wrong\nw : \u00acweekday day 2000 = 2\nhz : \u2191{x \u2208 {0} | weekday day (2000 + x) = 2}.card = 1 / 7\n\u22a2 False\n../../pilot_repair/lean/P23.lean:37:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g \u2265 0\n  -1 \u2264 g - 4*h \u2264 2\n  -1 \u2264 g - 400*i \u2264 398\n  -1 \u2264 g - 100*j \u2264 98\n  365*g + h + i - j \u2265 0\n  302 \u2264 100*f - g \u2264 401\n  2 \u2264 400*e - g \u2264 401\n  d + e - f + 365*g \u2265 -146000\n  398 \u2264 4*d - g \u2264 401\n  7*b - 7*c + d + e - f - h - i + j \u2264 -146001\n  a \u2265 0\n  -333 \u2264 a - 7*b + 365*g + h + i - j \u2264 -327\n  -146333 \u2264 a - 7*c + d + e - f + 365*g \u2264 -146327\nwhere\n a := \u2191day\n b := \u2191(365 * (y - 1) + y / 4 + y / 400 - y / 100 + 333 + day) / 7\n c := \u2191(365 * (y + 400 - 1) + (y + 400) / 4 + (y + 400) / 400 - (y + 400) / 100 + 333 + day) / 7\n d := \u2191(y + 400) / 4\n e := \u2191(y + 400) / 400\n f := \u2191(y + 400) / 100\n g := \u2191(y - 1)\n h := \u2191y / 4\n i := \u2191y / 400\n j := \u2191y / 100\n"
+}

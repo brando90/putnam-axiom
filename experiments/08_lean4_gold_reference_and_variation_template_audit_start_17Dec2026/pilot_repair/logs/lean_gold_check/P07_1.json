@@ -1,0 +1,87 @@
+{
+ "start": "2026-12-17T13:38:34.205-06:00",
+ "end": "2026-12-17T13:39:04.076-06:00",
+ "elapsed_s": 29.872,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project lean --file P07.lean --timeout 110 --decl P07.h --decl P07.coneSq --decl P07.ringRegion --decl P07.Spec --decl P07.gold --decl P07.Claim --decl P07.tangency --decl P07.witness --decl P07.unique --decl P07.negative",
+ "timeout_s": 120,
+ "exit": 0,
+ "stdout": {
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/lean",
+  "file": "P07.lean",
+  "declarations": [
+   "P07.h",
+   "P07.coneSq",
+   "P07.ringRegion",
+   "P07.Spec",
+   "P07.gold",
+   "P07.Claim",
+   "P07.tangency",
+   "P07.witness",
+   "P07.unique",
+   "P07.negative"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean P07.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'P07.h' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.coneSq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.ringRegion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.tangency' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'P07.negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+   "P07.h": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.coneSq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.ringRegion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.Spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.gold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.Claim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.tangency": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P07.negative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "stderr": "",
+ "sha256": "a0126299c51e3b0493e46f249b716aee77a74b79b99423bdc7a320e31a6d0314",
+ "checker": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43"
+}

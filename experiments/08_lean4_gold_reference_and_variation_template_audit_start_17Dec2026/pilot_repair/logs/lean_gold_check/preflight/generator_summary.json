@@ -1,0 +1,303 @@
+{
+  "1938_11": {
+    "scope": "explicit",
+    "sample": {
+      "match": 18,
+      "ambiguous": 2
+    },
+    "edge": {
+      "match": 1,
+      "ambiguous": 1
+    },
+    "frozen": {
+      "match": 4,
+      "ambiguous": 1
+    }
+  },
+  "1939_2": {
+    "scope": "explicit",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 1,
+      "ambiguous": 1
+    },
+    "frozen": {
+      "ambiguous": 1,
+      "match": 4
+    }
+  },
+  "1939_6_i": {
+    "scope": "explicit",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 2
+    },
+    "frozen": {
+      "match": 5
+    }
+  },
+  "1947_2": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 5
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "1947_10": {
+    "scope": "explicit",
+    "sample": {
+      "infeasible": 20
+    },
+    "edge": {
+      "infeasible": 3,
+      "match": 2
+    },
+    "frozen": {
+      "infeasible": 4,
+      "match": 1
+    }
+  },
+  "1947_11": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "1948_2": {
+    "scope": "explicit",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 2
+    },
+    "frozen": {
+      "match": 5
+    }
+  },
+  "1952_1": {
+    "scope": "explicit",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 1,
+      "ambiguous": 1
+    },
+    "frozen": {
+      "match": 4,
+      "ambiguous": 1
+    }
+  },
+  "1955_1": {
+    "scope": "explicit",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 3
+    },
+    "frozen": {
+      "match": 5
+    }
+  },
+  "1965_A5": {
+    "scope": "explicit",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 2
+    },
+    "frozen": {
+      "match": 5
+    }
+  },
+  "1966_A2": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 1,
+      "ambiguous": 1
+    },
+    "frozen": {
+      "mismatch": 4,
+      "ambiguous": 1
+    }
+  },
+  "1966_B1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 3
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "1970_A5": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 4,
+      "ambiguous": 1
+    }
+  },
+  "1970_A6": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "1989_A1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 16,
+      "match": 4
+    },
+    "edge": {
+      "match": 2,
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "1993_A1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 5,
+      "ambiguous": 1
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "1998_A1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "match": 2,
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "2001_A4": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "match": 1,
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "2020_A1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 13,
+      "match": 7
+    },
+    "edge": {
+      "mismatch": 4,
+      "match": 4
+    },
+    "frozen": {
+      "mismatch": 3,
+      "match": 2
+    }
+  },
+  "2021_A1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 7,
+      "match": 13
+    },
+    "edge": {
+      "match": 19,
+      "mismatch": 12
+    },
+    "frozen": {
+      "match": 3,
+      "mismatch": 2
+    }
+  },
+  "1950_9": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 3
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "2018_A1": {
+    "scope": "explicit",
+    "sample": {
+      "mismatch": 20
+    },
+    "edge": {
+      "mismatch": 2
+    },
+    "frozen": {
+      "mismatch": 5
+    }
+  },
+  "2016_A1": {
+    "scope": "auxiliary",
+    "sample": {
+      "match": 20
+    },
+    "edge": {
+      "match": 1,
+      "ambiguous": 1
+    },
+    "frozen": {
+      "ambiguous": 2,
+      "match": 3
+    }
+  }
+}

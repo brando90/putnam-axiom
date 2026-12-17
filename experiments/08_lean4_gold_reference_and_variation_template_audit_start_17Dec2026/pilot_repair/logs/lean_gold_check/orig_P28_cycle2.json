@@ -1,0 +1,11 @@
+{
+  "command": "cd ../expt_v1/lean && lake env lean ../../pilot_repair/lean/P28.lean",
+  "sha256": "fb9c946e81eec49643b2ea98c5c5624504995f1c681526fcf249421f85d88258",
+  "cwd": "pilot_repair",
+  "start": "2026-12-17T19:35:57.404571+00:00",
+  "cycle": 2,
+  "stop": "2026-12-17T19:36:02.498328+00:00",
+  "seconds": 5.094,
+  "exit": 0,
+  "output": ""
+}

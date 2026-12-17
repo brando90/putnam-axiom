@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:43:09.444-06:00",
+ "end": "2026-12-17T13:43:50.481-06:00",
+ "elapsed_s": 41.036,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean P16.lean'",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "P16.lean:23:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nP16.lean:45:14: error: failed to prove positivity/nonnegativity/nonzeroness\nP16.lean:69:39: error: unsolved goals\nh : Spec 63 28 gold\ne : gold = answer 63 28\nq : 7626856498493348859814320061849 / 10000000000000000000000000000 = 441 * (√3 / √2) ^ 2\n⊢ False\n",
+ "stderr": ""
+}

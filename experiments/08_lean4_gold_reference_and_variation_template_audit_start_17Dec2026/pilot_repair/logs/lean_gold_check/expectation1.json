@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:41:34.178-06:00",
+ "end": "2026-12-17T13:41:40.176-06:00",
+ "elapsed_s": 5.997,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean P14.lean'",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "",
+ "stderr": ""
+}

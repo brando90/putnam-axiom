@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:43:49.543-06:00",
+ "end": "2026-12-17T13:43:57.137-06:00",
+ "elapsed_s": 7.594,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -c 'cd lean && lake env lean Try07.lean'",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "Try07.lean:187:2: error: no goals to be solved\n",
+ "stderr": ""
+}
