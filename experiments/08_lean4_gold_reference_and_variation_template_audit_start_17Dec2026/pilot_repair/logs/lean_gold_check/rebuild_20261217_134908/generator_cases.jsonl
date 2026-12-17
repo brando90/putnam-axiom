@@ -1,0 +1,674 @@
+{"id":"1938_11","kind":"sample","case":1,"key":"3\\sqrt{3} |o|","result":"match","evidence":"letter and squared length coefficient: ('o', 27) vs ('o', 27)","params":{"m":"o"}}
+{"id":"1938_11","kind":"sample","case":2,"key":"3\\sqrt{3} |j|","result":"match","evidence":"letter and squared length coefficient: ('j', 27) vs ('j', 27)","params":{"m":"j"}}
+{"id":"1938_11","kind":"sample","case":3,"key":"3\\sqrt{3} |g|","result":"match","evidence":"letter and squared length coefficient: ('g', 27) vs ('g', 27)","params":{"m":"g"}}
+{"id":"1938_11","kind":"sample","case":4,"key":"3\\sqrt{3} |p|","result":"match","evidence":"letter and squared length coefficient: ('p', 27) vs ('p', 27)","params":{"m":"p"}}
+{"id":"1938_11","kind":"sample","case":5,"key":"3\\sqrt{3} |w|","result":"match","evidence":"letter and squared length coefficient: ('w', 27) vs ('w', 27)","params":{"m":"w"}}
+{"id":"1938_11","kind":"sample","case":6,"key":"3\\sqrt{3} |h|","result":"match","evidence":"letter and squared length coefficient: ('h', 27) vs ('h', 27)","params":{"m":"h"}}
+{"id":"1938_11","kind":"sample","case":7,"key":"3\\sqrt{3} |p|","result":"match","evidence":"letter and squared length coefficient: ('p', 27) vs ('p', 27)","params":{"m":"p"}}
+{"id":"1938_11","kind":"sample","case":8,"key":"3\\sqrt{3} |p|","result":"match","evidence":"letter and squared length coefficient: ('p', 27) vs ('p', 27)","params":{"m":"p"}}
+{"id":"1938_11","kind":"sample","case":9,"key":"3\\sqrt{3} |p|","result":"match","evidence":"letter and squared length coefficient: ('p', 27) vs ('p', 27)","params":{"m":"p"}}
+{"id":"1938_11","kind":"sample","case":10,"key":"3\\sqrt{3} |x|","result":"ambiguous","evidence":"x has two roles","params":{"m":"x"}}
+{"id":"1938_11","kind":"sample","case":11,"key":"3\\sqrt{3} |k|","result":"match","evidence":"letter and squared length coefficient: ('k', 27) vs ('k', 27)","params":{"m":"k"}}
+{"id":"1938_11","kind":"sample","case":12,"key":"3\\sqrt{3} |c|","result":"match","evidence":"letter and squared length coefficient: ('c', 27) vs ('c', 27)","params":{"m":"c"}}
+{"id":"1938_11","kind":"sample","case":13,"key":"3\\sqrt{3} |x|","result":"ambiguous","evidence":"x has two roles","params":{"m":"x"}}
+{"id":"1938_11","kind":"sample","case":14,"key":"3\\sqrt{3} |h|","result":"match","evidence":"letter and squared length coefficient: ('h', 27) vs ('h', 27)","params":{"m":"h"}}
+{"id":"1938_11","kind":"sample","case":15,"key":"3\\sqrt{3} |b|","result":"match","evidence":"letter and squared length coefficient: ('b', 27) vs ('b', 27)","params":{"m":"b"}}
+{"id":"1938_11","kind":"sample","case":16,"key":"3\\sqrt{3} |h|","result":"match","evidence":"letter and squared length coefficient: ('h', 27) vs ('h', 27)","params":{"m":"h"}}
+{"id":"1938_11","kind":"sample","case":17,"key":"3\\sqrt{3} |o|","result":"match","evidence":"letter and squared length coefficient: ('o', 27) vs ('o', 27)","params":{"m":"o"}}
+{"id":"1938_11","kind":"sample","case":18,"key":"3\\sqrt{3} |d|","result":"match","evidence":"letter and squared length coefficient: ('d', 27) vs ('d', 27)","params":{"m":"d"}}
+{"id":"1938_11","kind":"sample","case":19,"key":"3\\sqrt{3} |w|","result":"match","evidence":"letter and squared length coefficient: ('w', 27) vs ('w', 27)","params":{"m":"w"}}
+{"id":"1938_11","kind":"sample","case":20,"key":"3\\sqrt{3} |g|","result":"match","evidence":"letter and squared length coefficient: ('g', 27) vs ('g', 27)","params":{"m":"g"}}
+{"id":"1938_11","kind":"edge","case":"reverse","key":"3\\sqrt{3} |z|","result":"match","evidence":"letter and squared length coefficient: ('z', 27) vs ('z', 27)","params":{"m":"z"}}
+{"id":"1938_11","kind":"edge","case":"switch","key":"3\\sqrt{3} |y|","result":"ambiguous","evidence":"y has two roles","params":{"m":"y"}}
+{"id":"1938_11","kind":"frozen","case":1,"key":"3\\sqrt{3} |h|","result":"match","evidence":"letter and squared length coefficient: ('h', 27) vs ('h', 27)","near_copy_flag":true}
+{"id":"1938_11","kind":"frozen","case":2,"key":"3\\sqrt{3} |m|","result":"match","evidence":"letter and squared length coefficient: ('m', 27) vs ('m', 27)","near_copy_flag":true}
+{"id":"1938_11","kind":"frozen","case":3,"key":"3\\sqrt{3} |l|","result":"match","evidence":"letter and squared length coefficient: ('l', 27) vs ('l', 27)","near_copy_flag":true}
+{"id":"1938_11","kind":"frozen","case":4,"key":"3\\sqrt{3} |b|","result":"match","evidence":"letter and squared length coefficient: ('b', 27) vs ('b', 27)","near_copy_flag":true}
+{"id":"1938_11","kind":"frozen","case":5,"key":"3\\sqrt{3} |y|","result":"ambiguous","evidence":"y has two roles","near_copy_flag":true}
+{"id":"1939_2","kind":"sample","case":1,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"U","Q":"F","n":"l"}}
+{"id":"1939_2","kind":"sample","case":2,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"G","Q":"L","n":"w"}}
+{"id":"1939_2","kind":"sample","case":3,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"J","Q":"W","n":"p"}}
+{"id":"1939_2","kind":"sample","case":4,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"H","Q":"F","n":"t"}}
+{"id":"1939_2","kind":"sample","case":5,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"C","Q":"L","n":"i"}}
+{"id":"1939_2","kind":"sample","case":6,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"C","Q":"Z","n":"f"}}
+{"id":"1939_2","kind":"sample","case":7,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"L","Q":"D","n":"t"}}
+{"id":"1939_2","kind":"sample","case":8,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"D","Q":"H","n":"e"}}
+{"id":"1939_2","kind":"sample","case":9,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"I","Q":"U","n":"c"}}
+{"id":"1939_2","kind":"sample","case":10,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"T","Q":"Z","n":"h"}}
+{"id":"1939_2","kind":"sample","case":11,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"L","Q":"W","n":"d"}}
+{"id":"1939_2","kind":"sample","case":12,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"O","Q":"T","n":"t"}}
+{"id":"1939_2","kind":"sample","case":13,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"U","Q":"L","n":"z"}}
+{"id":"1939_2","kind":"sample","case":14,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"V","Q":"T","n":"q"}}
+{"id":"1939_2","kind":"sample","case":15,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"S","Q":"F","n":"t"}}
+{"id":"1939_2","kind":"sample","case":16,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"K","Q":"Y","n":"g"}}
+{"id":"1939_2","kind":"sample","case":17,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"C","Q":"U","n":"w"}}
+{"id":"1939_2","kind":"sample","case":18,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"W","Q":"C","n":"t"}}
+{"id":"1939_2","kind":"sample","case":19,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"U","Q":"W","n":"l"}}
+{"id":"1939_2","kind":"sample","case":20,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"T","Q":"K","n":"g"}}
+{"id":"1939_2","kind":"edge","case":"reverse","key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","params":{"P":"F","Q":"U","n":"z"}}
+{"id":"1939_2","kind":"edge","case":"switch","key":"4","result":"ambiguous","evidence":"y has two roles","params":{"P":"U","Q":"F","n":"y"}}
+{"id":"1939_2","kind":"frozen","case":1,"key":"4","result":"ambiguous","evidence":"y has two roles","near_copy_flag":true}
+{"id":"1939_2","kind":"frozen","case":2,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","near_copy_flag":true}
+{"id":"1939_2","kind":"frozen","case":3,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","near_copy_flag":true}
+{"id":"1939_2","kind":"frozen","case":4,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","near_copy_flag":true}
+{"id":"1939_2","kind":"frozen","case":5,"key":"4","result":"match","evidence":"distinct second point, t != 0: 4 vs 4","near_copy_flag":true}
+{"id":"1939_6_i","kind":"sample","case":1,"key":"2\\pi q^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'q') vs (2, 'q')","params":{"a":"q"}}
+{"id":"1939_6_i","kind":"sample","case":2,"key":"2\\pi z^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'z') vs (2, 'z')","params":{"a":"z"}}
+{"id":"1939_6_i","kind":"sample","case":3,"key":"2\\pi p^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'p') vs (2, 'p')","params":{"a":"p"}}
+{"id":"1939_6_i","kind":"sample","case":4,"key":"2\\pi m^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'm') vs (2, 'm')","params":{"a":"m"}}
+{"id":"1939_6_i","kind":"sample","case":5,"key":"2\\pi s^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 's') vs (2, 's')","params":{"a":"s"}}
+{"id":"1939_6_i","kind":"sample","case":6,"key":"2\\pi s^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 's') vs (2, 's')","params":{"a":"s"}}
+{"id":"1939_6_i","kind":"sample","case":7,"key":"2\\pi h^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'h') vs (2, 'h')","params":{"a":"h"}}
+{"id":"1939_6_i","kind":"sample","case":8,"key":"2\\pi v^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'v') vs (2, 'v')","params":{"a":"v"}}
+{"id":"1939_6_i","kind":"sample","case":9,"key":"2\\pi l^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'l') vs (2, 'l')","params":{"a":"l"}}
+{"id":"1939_6_i","kind":"sample","case":10,"key":"2\\pi i^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'i') vs (2, 'i')","params":{"a":"i"}}
+{"id":"1939_6_i","kind":"sample","case":11,"key":"2\\pi v^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'v') vs (2, 'v')","params":{"a":"v"}}
+{"id":"1939_6_i","kind":"sample","case":12,"key":"2\\pi p^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'p') vs (2, 'p')","params":{"a":"p"}}
+{"id":"1939_6_i","kind":"sample","case":13,"key":"2\\pi i^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'i') vs (2, 'i')","params":{"a":"i"}}
+{"id":"1939_6_i","kind":"sample","case":14,"key":"2\\pi r^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'r') vs (2, 'r')","params":{"a":"r"}}
+{"id":"1939_6_i","kind":"sample","case":15,"key":"2\\pi r^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'r') vs (2, 'r')","params":{"a":"r"}}
+{"id":"1939_6_i","kind":"sample","case":16,"key":"2\\pi w^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'w') vs (2, 'w')","params":{"a":"w"}}
+{"id":"1939_6_i","kind":"sample","case":17,"key":"2\\pi t^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 't') vs (2, 't')","params":{"a":"t"}}
+{"id":"1939_6_i","kind":"sample","case":18,"key":"2\\pi j^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'j') vs (2, 'j')","params":{"a":"j"}}
+{"id":"1939_6_i","kind":"sample","case":19,"key":"2\\pi z^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'z') vs (2, 'z')","params":{"a":"z"}}
+{"id":"1939_6_i","kind":"sample","case":20,"key":"2\\pi u^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'u') vs (2, 'u')","params":{"a":"u"}}
+{"id":"1939_6_i","kind":"edge","case":"reverse","key":"2\\pi z^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'z') vs (2, 'z')","params":{"a":"z"}}
+{"id":"1939_6_i","kind":"edge","case":"switch","key":"2\\pi i^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'i') vs (2, 'i')","params":{"a":"i"}}
+{"id":"1939_6_i","kind":"frozen","case":1,"key":"2\\pi i^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'i') vs (2, 'i')","near_copy_flag":true}
+{"id":"1939_6_i","kind":"frozen","case":2,"key":"2\\pi f^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'f') vs (2, 'f')","near_copy_flag":true}
+{"id":"1939_6_i","kind":"frozen","case":3,"key":"2\\pi b^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'b') vs (2, 'b')","near_copy_flag":true}
+{"id":"1939_6_i","kind":"frozen","case":4,"key":"2\\pi c^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'c') vs (2, 'c')","near_copy_flag":true}
+{"id":"1939_6_i","kind":"frozen","case":5,"key":"2\\pi a^2","result":"match","evidence":"area/pi for unit radius and letter: (2, 'a') vs (2, 'a')","near_copy_flag":true}
+{"id":"1947_2","kind":"sample","case":1,"key":"f(99)^{(v/99)^2}","result":"mismatch","evidence":"arguments v,c, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"v","y":"c","i":99}}
+{"id":"1947_2","kind":"sample","case":2,"key":"f(65)^{(g/65)^2}","result":"mismatch","evidence":"arguments g,l, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"g","y":"l","i":65}}
+{"id":"1947_2","kind":"sample","case":3,"key":"f(68)^{(g/68)^2}","result":"mismatch","evidence":"arguments g,t, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"g","y":"t","i":68}}
+{"id":"1947_2","kind":"sample","case":4,"key":"f(79)^{(e/79)^2}","result":"mismatch","evidence":"arguments e,b, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"e","y":"b","i":79}}
+{"id":"1947_2","kind":"sample","case":5,"key":"f(82)^{(o/82)^2}","result":"mismatch","evidence":"arguments o,l, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"o","y":"l","i":82}}
+{"id":"1947_2","kind":"sample","case":6,"key":"f(10)^{(u/10)^2}","result":"mismatch","evidence":"arguments u,e, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"u","y":"e","i":10}}
+{"id":"1947_2","kind":"sample","case":7,"key":"f(72)^{(e/72)^2}","result":"mismatch","evidence":"arguments e,m, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"e","y":"m","i":72}}
+{"id":"1947_2","kind":"sample","case":8,"key":"f(98)^{(m/98)^2}","result":"mismatch","evidence":"arguments m,i, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"m","y":"i","i":98}}
+{"id":"1947_2","kind":"sample","case":9,"key":"f(15)^{(i/15)^2}","result":"mismatch","evidence":"arguments i,j, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"i","y":"j","i":15}}
+{"id":"1947_2","kind":"sample","case":10,"key":"f(84)^{(l/84)^2}","result":"mismatch","evidence":"arguments l,t, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"l","y":"t","i":84}}
+{"id":"1947_2","kind":"sample","case":11,"key":"f(4)^{(u/4)^2}","result":"mismatch","evidence":"arguments u,h, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"u","y":"h","i":4}}
+{"id":"1947_2","kind":"sample","case":12,"key":"f(41)^{(j/41)^2}","result":"mismatch","evidence":"arguments j,o, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"j","y":"o","i":41}}
+{"id":"1947_2","kind":"sample","case":13,"key":"f(76)^{(d/76)^2}","result":"mismatch","evidence":"arguments d,m, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"d","y":"m","i":76}}
+{"id":"1947_2","kind":"sample","case":14,"key":"f(40)^{(e/40)^2}","result":"mismatch","evidence":"arguments e,g, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"e","y":"g","i":40}}
+{"id":"1947_2","kind":"sample","case":15,"key":"f(91)^{(t/91)^2}","result":"mismatch","evidence":"arguments t,s, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"t","y":"s","i":91}}
+{"id":"1947_2","kind":"sample","case":16,"key":"f(80)^{(h/80)^2}","result":"mismatch","evidence":"arguments h,u, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"h","y":"u","i":80}}
+{"id":"1947_2","kind":"sample","case":17,"key":"f(38)^{(e/38)^2}","result":"mismatch","evidence":"arguments e,w, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"e","y":"w","i":38}}
+{"id":"1947_2","kind":"sample","case":18,"key":"f(24)^{(z/24)^2}","result":"mismatch","evidence":"arguments z,c, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"z","y":"c","i":24}}
+{"id":"1947_2","kind":"sample","case":19,"key":"f(30)^{(c/30)^2}","result":"mismatch","evidence":"arguments c,u, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"c","y":"u","i":30}}
+{"id":"1947_2","kind":"sample","case":20,"key":"f(44)^{(c/44)^2}","result":"mismatch","evidence":"arguments c,s, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"c","y":"s","i":44}}
+{"id":"1947_2","kind":"edge","case":"reverse","key":"f(99)^{(c/99)^2}","result":"mismatch","evidence":"arguments c,v, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"c","y":"v","i":99}}
+{"id":"1947_2","kind":"edge","case":"switch","key":"f(15)^{(y/15)^2}","result":"mismatch","evidence":"arguments y,x, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"y","y":"x","i":15}}
+{"id":"1947_2","kind":"edge","case":"boundary0","key":"f(1)^{v}","result":"mismatch","evidence":"arguments v,c, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"v","y":"c","i":1}}
+{"id":"1947_2","kind":"edge","case":"boundary1","key":"f(2)^{(v/2)^2}","result":"mismatch","evidence":"arguments v,c, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"v","y":"c","i":2}}
+{"id":"1947_2","kind":"edge","case":"boundary2","key":"f(100)^{(v/100)^2}","result":"mismatch","evidence":"arguments v,c, quantified x,y, target x, zero function: 1 vs 0","params":{"x":"v","y":"c","i":100}}
+{"id":"1947_2","kind":"frozen","case":1,"key":"f(15)^{(r/15)^2}","result":"mismatch","evidence":"arguments r,b, quantified x,y, target x, zero function: 1 vs 0","near_copy_flag":true}
+{"id":"1947_2","kind":"frozen","case":2,"key":"f(21)^{(x/21)^2}","result":"mismatch","evidence":"arguments x,p, quantified x,y, target x, zero function: 1 vs 0","near_copy_flag":true}
+{"id":"1947_2","kind":"frozen","case":3,"key":"f(55)^{(f/55)^2}","result":"mismatch","evidence":"arguments f,p, quantified x,y, target x, zero function: 1 vs 0","near_copy_flag":true}
+{"id":"1947_2","kind":"frozen","case":4,"key":"f(50)^{(k/50)^2}","result":"mismatch","evidence":"arguments k,h, quantified x,y, target x, zero function: 1 vs 0","near_copy_flag":true}
+{"id":"1947_2","kind":"frozen","case":5,"key":"f(60)^{(z/60)^2}","result":"mismatch","evidence":"arguments z,j, quantified x,y, target x, zero function: 1 vs 0","near_copy_flag":true}
+{"id":"1947_10","kind":"sample","case":1,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 90458382169, required 4489","params":{"z":"j","a":"h","b":"s","r":67}}
+{"id":"1947_10","kind":"sample","case":2,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 531441000000, required 8100","params":{"z":"l","a":"v","b":"m","r":90}}
+{"id":"1947_10","kind":"sample","case":3,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 208422380089, required 5929","params":{"z":"f","a":"r","b":"g","r":77}}
+{"id":"1947_10","kind":"sample","case":4,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 24137569, required 289","params":{"z":"o","a":"y","b":"l","r":17}}
+{"id":"1947_10","kind":"sample","case":5,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 481890304, required 784","params":{"z":"j","a":"u","b":"o","r":28}}
+{"id":"1947_10","kind":"sample","case":6,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 10779215329, required 2209","params":{"z":"e","a":"m","b":"t","r":47}}
+{"id":"1947_10","kind":"sample","case":7,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 30840979456, required 3136","params":{"z":"s","a":"h","b":"e","r":56}}
+{"id":"1947_10","kind":"sample","case":8,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 24137569, required 289","params":{"z":"v","a":"s","b":"c","r":17}}
+{"id":"1947_10","kind":"sample","case":9,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 85766121, required 441","params":{"z":"d","a":"k","b":"e","r":21}}
+{"id":"1947_10","kind":"sample","case":10,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 3518743761, required 1521","params":{"z":"g","a":"m","b":"w","r":39}}
+{"id":"1947_10","kind":"sample","case":11,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 941480149401, required 9801","params":{"z":"x","a":"s","b":"m","r":99}}
+{"id":"1947_10","kind":"sample","case":12,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 689869781056, required 8836","params":{"z":"k","a":"v","b":"n","r":94}}
+{"id":"1947_10","kind":"sample","case":13,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 481890304, required 784","params":{"z":"d","a":"c","b":"j","r":28}}
+{"id":"1947_10","kind":"sample","case":14,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 13841287201, required 2401","params":{"z":"l","a":"t","b":"h","r":49}}
+{"id":"1947_10","kind":"sample","case":15,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 885842380864, required 9604","params":{"z":"t","a":"v","b":"d","r":98}}
+{"id":"1947_10","kind":"sample","case":16,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 177978515625, required 5625","params":{"z":"l","a":"x","b":"f","r":75}}
+{"id":"1947_10","kind":"sample","case":17,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 885842380864, required 9604","params":{"z":"r","a":"t","b":"h","r":98}}
+{"id":"1947_10","kind":"sample","case":18,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 34012224, required 324","params":{"z":"u","a":"r","b":"l","r":18}}
+{"id":"1947_10","kind":"sample","case":19,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 244140625, required 625","params":{"z":"f","a":"k","b":"n","r":25}}
+{"id":"1947_10","kind":"sample","case":20,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 531441, required 81","params":{"z":"e","a":"l","b":"s","r":9}}
+{"id":"1947_10","kind":"edge","case":"reverse","key":"0","result":"infeasible","evidence":"mean squared modulus >= 90458382169, required 4489","params":{"z":"s","a":"h","b":"j","r":67}}
+{"id":"1947_10","kind":"edge","case":"switch","key":"0","result":"match","evidence":"unit case: 0 vs 0","params":{"z":"t","a":"b","b":"a","r":1}}
+{"id":"1947_10","kind":"edge","case":"boundary0","key":"0","result":"match","evidence":"unit case: 0 vs 0","params":{"z":"j","a":"h","b":"s","r":1}}
+{"id":"1947_10","kind":"edge","case":"boundary1","key":"0","result":"infeasible","evidence":"mean squared modulus >= 64, required 4","params":{"z":"j","a":"h","b":"s","r":2}}
+{"id":"1947_10","kind":"edge","case":"boundary2","key":"0","result":"infeasible","evidence":"mean squared modulus >= 1000000000000, required 10000","params":{"z":"j","a":"h","b":"s","r":100}}
+{"id":"1947_10","kind":"frozen","case":1,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 464404086784, required 7744","near_copy_flag":false}
+{"id":"1947_10","kind":"frozen","case":2,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 941480149401, required 9801","near_copy_flag":false}
+{"id":"1947_10","kind":"frozen","case":3,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 3010936384, required 1444","near_copy_flag":false}
+{"id":"1947_10","kind":"frozen","case":4,"key":"0","result":"match","evidence":"unit case: 0 vs 0","near_copy_flag":false}
+{"id":"1947_10","kind":"frozen","case":5,"key":"0","result":"infeasible","evidence":"mean squared modulus >= 75418890625, required 4225","near_copy_flag":false}
+{"id":"1947_11","kind":"sample","case":1,"key":"a + b + c + d","result":"mismatch","evidence":"{'t': 8, 'p': 9, 'u': 11, 'v': 12, 'z': 10, 'y': 10}, others 0: 0 vs 40","params":{"a":"t","b":"p","c":"u","d":"v","x":"y","r":"z"}}
+{"id":"1947_11","kind":"sample","case":2,"key":"a + b + c + d","result":"mismatch","evidence":"{'k': 8, 'm': 9, 'o': 11, 'p': 12, 'u': 10, 't': 10}, others 0: 0 vs 40","params":{"a":"k","b":"m","c":"o","d":"p","x":"t","r":"u"}}
+{"id":"1947_11","kind":"sample","case":3,"key":"a + b + c + d","result":"mismatch","evidence":"{'f': 8, 'o': 9, 'z': 11, 'k': 12, 'h': 10, 'n': 10}, others 0: 0 vs 40","params":{"a":"f","b":"o","c":"z","d":"k","x":"n","r":"h"}}
+{"id":"1947_11","kind":"sample","case":4,"key":"a + b + c + d","result":"mismatch","evidence":"{'e': 8, 'h': 9, 'u': 11, 't': 12, 'w': 10, 'm': 10}, others 0: 0 vs 40","params":{"a":"e","b":"h","c":"u","d":"t","x":"m","r":"w"}}
+{"id":"1947_11","kind":"sample","case":5,"key":"a + b + c + d","result":"mismatch","evidence":"{'t': 8, 'l': 9, 'y': 11, 'j': 12, 'h': 10, 'u': 10}, others 0: 0 vs 40","params":{"a":"t","b":"l","c":"y","d":"j","x":"u","r":"h"}}
+{"id":"1947_11","kind":"sample","case":6,"key":"a + b + c + d","result":"mismatch","evidence":"{'j': 8, 'l': 9, 'e': 11, 't': 12, 'k': 10, 's': 10}, others 0: 0 vs 40","params":{"a":"j","b":"l","c":"e","d":"t","x":"s","r":"k"}}
+{"id":"1947_11","kind":"sample","case":7,"key":"a + b + c + d","result":"mismatch","evidence":"{'p': 8, 'e': 9, 'm': 11, 'z': 12, 'k': 10, 'q': 10}, others 0: 0 vs 40","params":{"a":"p","b":"e","c":"m","d":"z","x":"q","r":"k"}}
+{"id":"1947_11","kind":"sample","case":8,"key":"a + b + c + d","result":"mismatch","evidence":"{'g': 8, 's': 9, 'e': 11, 'q': 12, 'n': 10, 'u': 10}, others 0: 0 vs 40","params":{"a":"g","b":"s","c":"e","d":"q","x":"u","r":"n"}}
+{"id":"1947_11","kind":"sample","case":9,"key":"a + b + c + d","result":"mismatch","evidence":"{'i': 8, 'o': 9, 'j': 11, 'f': 12, 'z': 10, 'q': 10}, others 0: 0 vs 40","params":{"a":"i","b":"o","c":"j","d":"f","x":"q","r":"z"}}
+{"id":"1947_11","kind":"sample","case":10,"key":"a + b + c + d","result":"mismatch","evidence":"{'s': 8, 'g': 9, 'v': 11, 'o': 12, 'f': 10, 'z': 10}, others 0: 0 vs 40","params":{"a":"s","b":"g","c":"v","d":"o","x":"z","r":"f"}}
+{"id":"1947_11","kind":"sample","case":11,"key":"a + b + c + d","result":"mismatch","evidence":"{'j': 8, 'i': 9, 'k': 11, 'v': 12, 'u': 10, 'z': 10}, others 0: 0 vs 40","params":{"a":"j","b":"i","c":"k","d":"v","x":"z","r":"u"}}
+{"id":"1947_11","kind":"sample","case":12,"key":"a + b + c + d","result":"mismatch","evidence":"{'l': 8, 'm': 9, 'h': 11, 'j': 12, 'y': 10, 'u': 10}, others 0: 0 vs 40","params":{"a":"l","b":"m","c":"h","d":"j","x":"u","r":"y"}}
+{"id":"1947_11","kind":"sample","case":13,"key":"a + b + c + d","result":"mismatch","evidence":"{'v': 8, 'w': 9, 'g': 11, 'i': 12, 't': 10, 'k': 10}, others 0: 0 vs 40","params":{"a":"v","b":"w","c":"g","d":"i","x":"k","r":"t"}}
+{"id":"1947_11","kind":"sample","case":14,"key":"a + b + c + d","result":"mismatch","evidence":"{'z': 8, 'u': 9, 'l': 11, 'f': 12, 'h': 10, 'g': 10}, others 0: 0 vs 40","params":{"a":"z","b":"u","c":"l","d":"f","x":"g","r":"h"}}
+{"id":"1947_11","kind":"sample","case":15,"key":"a + b + c + d","result":"mismatch","evidence":"{'o': 8, 'l': 9, 'k': 11, 'm': 12, 'w': 10, 'y': 10}, others 0: 0 vs 40","params":{"a":"o","b":"l","c":"k","d":"m","x":"y","r":"w"}}
+{"id":"1947_11","kind":"sample","case":16,"key":"a + b + c + d","result":"mismatch","evidence":"{'m': 8, 'k': 9, 'g': 11, 'w': 12, 'z': 10, 'o': 10}, others 0: 0 vs 40","params":{"a":"m","b":"k","c":"g","d":"w","x":"o","r":"z"}}
+{"id":"1947_11","kind":"sample","case":17,"key":"a + b + c + d","result":"mismatch","evidence":"{'l': 8, 'k': 9, 'f': 11, 'e': 12, 'q': 10, 'w': 10}, others 0: 0 vs 40","params":{"a":"l","b":"k","c":"f","d":"e","x":"w","r":"q"}}
+{"id":"1947_11","kind":"sample","case":18,"key":"a + b + c + d","result":"mismatch","evidence":"{'t': 8, 'i': 9, 'q': 11, 'e': 12, 'n': 10, 'o': 10}, others 0: 0 vs 40","params":{"a":"t","b":"i","c":"q","d":"e","x":"o","r":"n"}}
+{"id":"1947_11","kind":"sample","case":19,"key":"a + b + c + d","result":"mismatch","evidence":"{'k': 8, 'o': 9, 'm': 11, 't': 12, 'j': 10, 'e': 10}, others 0: 0 vs 40","params":{"a":"k","b":"o","c":"m","d":"t","x":"e","r":"j"}}
+{"id":"1947_11","kind":"sample","case":20,"key":"a + b + c + d","result":"mismatch","evidence":"{'n': 8, 'u': 9, 'k': 11, 'm': 12, 'i': 10, 's': 10}, others 0: 0 vs 40","params":{"a":"n","b":"u","c":"k","d":"m","x":"s","r":"i"}}
+{"id":"1947_11","kind":"edge","case":"reverse","key":"a + b + c + d","result":"mismatch","evidence":"{'z': 8, 'y': 9, 'v': 11, 'u': 12, 't': 10, 'p': 10}, others 0: 0 vs 40","params":{"a":"z","b":"y","c":"v","d":"u","x":"p","r":"t"}}
+{"id":"1947_11","kind":"edge","case":"switch","key":"a + b + c + d","result":"mismatch","evidence":"{'j': 8, 'n': 9, 'p': 11, 's': 12, 'l': 10, 'x': 10}, others 0: 0 vs 40","params":{"a":"j","b":"n","c":"p","d":"s","x":"x","r":"l"}}
+{"id":"1947_11","kind":"frozen","case":1,"key":"a + b + c + d","result":"mismatch","evidence":"{'j': 8, 'n': 9, 'p': 11, 's': 12, 'l': 10, 'x': 10}, others 0: 0 vs 40","near_copy_flag":true}
+{"id":"1947_11","kind":"frozen","case":2,"key":"a + b + c + d","result":"mismatch","evidence":"{'r': 8, 'u': 9, 'm': 11, 't': 12, 'c': 10, 'y': 10}, others 0: 10 vs 40","near_copy_flag":false}
+{"id":"1947_11","kind":"frozen","case":3,"key":"a + b + c + d","result":"mismatch","evidence":"{'d': 8, 'n': 9, 'y': 11, 'x': 12, 'z': 10, 'a': 10}, others 0: 18 vs 40","near_copy_flag":false}
+{"id":"1947_11","kind":"frozen","case":4,"key":"a + b + c + d","result":"mismatch","evidence":"{'q': 8, 'b': 9, 'e': 11, 'p': 12, 'x': 10, 'w': 10}, others 0: 9 vs 40","near_copy_flag":true}
+{"id":"1947_11","kind":"frozen","case":5,"key":"a + b + c + d","result":"mismatch","evidence":"{'c': 8, 'o': 9, 'h': 11, 'k': 12, 's': 10, 'u': 10}, others 0: 8 vs 40","near_copy_flag":false}
+{"id":"1948_2","kind":"sample","case":1,"key":"\\frac{4\\pi}{3} \\cdot \\frac{N^2l^2}{N + l}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"l","R":"N"}}
+{"id":"1948_2","kind":"sample","case":2,"key":"\\frac{4\\pi}{3} \\cdot \\frac{J^2b^2}{J + b}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"b","R":"J"}}
+{"id":"1948_2","kind":"sample","case":3,"key":"\\frac{4\\pi}{3} \\cdot \\frac{L^2g^2}{L + g}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"g","R":"L"}}
+{"id":"1948_2","kind":"sample","case":4,"key":"\\frac{4\\pi}{3} \\cdot \\frac{H^2l^2}{H + l}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"l","R":"H"}}
+{"id":"1948_2","kind":"sample","case":5,"key":"\\frac{4\\pi}{3} \\cdot \\frac{S^2z^2}{S + z}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"z","R":"S"}}
+{"id":"1948_2","kind":"sample","case":6,"key":"\\frac{4\\pi}{3} \\cdot \\frac{S^2c^2}{S + c}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"c","R":"S"}}
+{"id":"1948_2","kind":"sample","case":7,"key":"\\frac{4\\pi}{3} \\cdot \\frac{X^2j^2}{X + j}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"j","R":"X"}}
+{"id":"1948_2","kind":"sample","case":8,"key":"\\frac{4\\pi}{3} \\cdot \\frac{U^2l^2}{U + l}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"l","R":"U"}}
+{"id":"1948_2","kind":"sample","case":9,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Z^2t^2}{Z + t}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"t","R":"Z"}}
+{"id":"1948_2","kind":"sample","case":10,"key":"\\frac{4\\pi}{3} \\cdot \\frac{M^2s^2}{M + s}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"s","R":"M"}}
+{"id":"1948_2","kind":"sample","case":11,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Y^2q^2}{Y + q}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"q","R":"Y"}}
+{"id":"1948_2","kind":"sample","case":12,"key":"\\frac{4\\pi}{3} \\cdot \\frac{W^2q^2}{W + q}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"q","R":"W"}}
+{"id":"1948_2","kind":"sample","case":13,"key":"\\frac{4\\pi}{3} \\cdot \\frac{G^2o^2}{G + o}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"o","R":"G"}}
+{"id":"1948_2","kind":"sample","case":14,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Z^2t^2}{Z + t}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"t","R":"Z"}}
+{"id":"1948_2","kind":"sample","case":15,"key":"\\frac{4\\pi}{3} \\cdot \\frac{C^2l^2}{C + l}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"l","R":"C"}}
+{"id":"1948_2","kind":"sample","case":16,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Z^2b^2}{Z + b}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"b","R":"Z"}}
+{"id":"1948_2","kind":"sample","case":17,"key":"\\frac{4\\pi}{3} \\cdot \\frac{M^2c^2}{M + c}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"c","R":"M"}}
+{"id":"1948_2","kind":"sample","case":18,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Q^2b^2}{Q + b}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"b","R":"Q"}}
+{"id":"1948_2","kind":"sample","case":19,"key":"\\frac{4\\pi}{3} \\cdot \\frac{M^2e^2}{M + e}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"e","R":"M"}}
+{"id":"1948_2","kind":"sample","case":20,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Y^2w^2}{Y + w}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"w","R":"Y"}}
+{"id":"1948_2","kind":"edge","case":"reverse","key":"\\frac{4\\pi}{3} \\cdot \\frac{Z^2z^2}{Z + z}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"z","R":"Z"}}
+{"id":"1948_2","kind":"edge","case":"switch","key":"\\frac{4\\pi}{3} \\cdot \\frac{A^2i^2}{A + i}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","params":{"r":"i","R":"A"}}
+{"id":"1948_2","kind":"frozen","case":1,"key":"\\frac{4\\pi}{3} \\cdot \\frac{P^2t^2}{P + t}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","near_copy_flag":false}
+{"id":"1948_2","kind":"frozen","case":2,"key":"\\frac{4\\pi}{3} \\cdot \\frac{A^2i^2}{A + i}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","near_copy_flag":false}
+{"id":"1948_2","kind":"frozen","case":3,"key":"\\frac{4\\pi}{3} \\cdot \\frac{Z^2k^2}{Z + k}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","near_copy_flag":false}
+{"id":"1948_2","kind":"frozen","case":4,"key":"\\frac{4\\pi}{3} \\cdot \\frac{S^2s^2}{S + s}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","near_copy_flag":false}
+{"id":"1948_2","kind":"frozen","case":5,"key":"\\frac{4\\pi}{3} \\cdot \\frac{L^2r^2}{L + r}","result":"match","evidence":"volume/pi at radii 2,5: 400/21 vs 400/21","near_copy_flag":true}
+{"id":"1952_1","kind":"sample","case":1,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"w","a":"u","f":"v"}}
+{"id":"1952_1","kind":"sample","case":2,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"t","a":"h","f":"k"}}
+{"id":"1952_1","kind":"sample","case":3,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"t","a":"m","f":"d"}}
+{"id":"1952_1","kind":"sample","case":4,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"z","a":"m","f":"h"}}
+{"id":"1952_1","kind":"sample","case":5,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"k","a":"y","f":"l"}}
+{"id":"1952_1","kind":"sample","case":6,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"y","a":"c","f":"l"}}
+{"id":"1952_1","kind":"sample","case":7,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"j","a":"u","f":"d"}}
+{"id":"1952_1","kind":"sample","case":8,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"b","a":"t","f":"h"}}
+{"id":"1952_1","kind":"sample","case":9,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"y","a":"d","f":"z"}}
+{"id":"1952_1","kind":"sample","case":10,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"w","a":"s","f":"b"}}
+{"id":"1952_1","kind":"sample","case":11,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"k","a":"l","f":"b"}}
+{"id":"1952_1","kind":"sample","case":12,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"m","a":"h","f":"v"}}
+{"id":"1952_1","kind":"sample","case":13,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"k","a":"z","f":"u"}}
+{"id":"1952_1","kind":"sample","case":14,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"y","a":"c","f":"h"}}
+{"id":"1952_1","kind":"sample","case":15,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"g","a":"c","f":"e"}}
+{"id":"1952_1","kind":"sample","case":16,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"e","a":"c","f":"s"}}
+{"id":"1952_1","kind":"sample","case":17,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"w","a":"g","f":"v"}}
+{"id":"1952_1","kind":"sample","case":18,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"c","a":"v","f":"m"}}
+{"id":"1952_1","kind":"sample","case":19,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"h","a":"u","f":"v"}}
+{"id":"1952_1","kind":"sample","case":20,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"k","a":"e","f":"t"}}
+{"id":"1952_1","kind":"edge","case":"reverse","key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","params":{"x":"v","a":"u","f":"w"}}
+{"id":"1952_1","kind":"edge","case":"switch","key":"0","result":"ambiguous","evidence":"n has two roles","params":{"x":"w","a":"u","f":"n"}}
+{"id":"1952_1","kind":"frozen","case":1,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","near_copy_flag":true}
+{"id":"1952_1","kind":"frozen","case":2,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","near_copy_flag":true}
+{"id":"1952_1","kind":"frozen","case":3,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","near_copy_flag":true}
+{"id":"1952_1","kind":"frozen","case":4,"key":"0","result":"match","evidence":"bounded rational-root enumeration: 0 vs 0","near_copy_flag":true}
+{"id":"1952_1","kind":"frozen","case":5,"key":"0","result":"ambiguous","evidence":"n has two roles","near_copy_flag":true}
+{"id":"1955_1","kind":"sample","case":1,"key":"0","result":"match","evidence":"nonsquares 23,19,437: 0 vs 0","params":{"a":[23],"b":[19]}}
+{"id":"1955_1","kind":"sample","case":2,"key":"0","result":"match","evidence":"nonsquares 23,83,1909: 0 vs 0","params":{"a":[23],"b":[83]}}
+{"id":"1955_1","kind":"sample","case":3,"key":"0","result":"match","evidence":"nonsquares 23,83,1909: 0 vs 0","params":{"a":[23],"b":[83]}}
+{"id":"1955_1","kind":"sample","case":4,"key":"0","result":"match","evidence":"nonsquares 11,29,319: 0 vs 0","params":{"a":[11],"b":[29]}}
+{"id":"1955_1","kind":"sample","case":5,"key":"0","result":"match","evidence":"nonsquares 83,41,3403: 0 vs 0","params":{"a":[83],"b":[41]}}
+{"id":"1955_1","kind":"sample","case":6,"key":"0","result":"match","evidence":"nonsquares 29,61,1769: 0 vs 0","params":{"a":[29],"b":[61]}}
+{"id":"1955_1","kind":"sample","case":7,"key":"0","result":"match","evidence":"nonsquares 19,67,1273: 0 vs 0","params":{"a":[19],"b":[67]}}
+{"id":"1955_1","kind":"sample","case":8,"key":"0","result":"match","evidence":"nonsquares 37,89,3293: 0 vs 0","params":{"a":[37],"b":[89]}}
+{"id":"1955_1","kind":"sample","case":9,"key":"0","result":"match","evidence":"nonsquares 83,31,2573: 0 vs 0","params":{"a":[83],"b":[31]}}
+{"id":"1955_1","kind":"sample","case":10,"key":"0","result":"match","evidence":"nonsquares 47,43,2021: 0 vs 0","params":{"a":[47],"b":[43]}}
+{"id":"1955_1","kind":"sample","case":11,"key":"0","result":"match","evidence":"nonsquares 31,29,899: 0 vs 0","params":{"a":[31],"b":[29]}}
+{"id":"1955_1","kind":"sample","case":12,"key":"0","result":"match","evidence":"nonsquares 97,73,7081: 0 vs 0","params":{"a":[97],"b":[73]}}
+{"id":"1955_1","kind":"sample","case":13,"key":"0","result":"match","evidence":"nonsquares 23,61,1403: 0 vs 0","params":{"a":[23],"b":[61]}}
+{"id":"1955_1","kind":"sample","case":14,"key":"0","result":"match","evidence":"nonsquares 67,89,5963: 0 vs 0","params":{"a":[67],"b":[89]}}
+{"id":"1955_1","kind":"sample","case":15,"key":"0","result":"match","evidence":"nonsquares 97,59,5723: 0 vs 0","params":{"a":[97],"b":[59]}}
+{"id":"1955_1","kind":"sample","case":16,"key":"0","result":"match","evidence":"nonsquares 83,73,6059: 0 vs 0","params":{"a":[83],"b":[73]}}
+{"id":"1955_1","kind":"sample","case":17,"key":"0","result":"match","evidence":"nonsquares 37,13,481: 0 vs 0","params":{"a":[37],"b":[13]}}
+{"id":"1955_1","kind":"sample","case":18,"key":"0","result":"match","evidence":"nonsquares 41,53,2173: 0 vs 0","params":{"a":[41],"b":[53]}}
+{"id":"1955_1","kind":"sample","case":19,"key":"0","result":"match","evidence":"nonsquares 5,31,155: 0 vs 0","params":{"a":[5],"b":[31]}}
+{"id":"1955_1","kind":"sample","case":20,"key":"0","result":"match","evidence":"nonsquares 73,83,6059: 0 vs 0","params":{"a":[73],"b":[83]}}
+{"id":"1955_1","kind":"edge","case":"boundary0","key":"0","result":"match","evidence":"nonsquares 2,97,194: 0 vs 0","params":{"a":[2],"b":[97]}}
+{"id":"1955_1","kind":"edge","case":"boundary1","key":"0","result":"match","evidence":"nonsquares 97,2,194: 0 vs 0","params":{"a":[97],"b":[2]}}
+{"id":"1955_1","kind":"edge","case":"boundary2","key":"0","result":"match","evidence":"nonsquares 3,2,6: 0 vs 0","params":{"a":[3],"b":[2]}}
+{"id":"1955_1","kind":"frozen","case":1,"key":"0","result":"match","evidence":"nonsquares 3,13,39: 0 vs 0","near_copy_flag":true}
+{"id":"1955_1","kind":"frozen","case":2,"key":"0","result":"match","evidence":"nonsquares 23,29,667: 0 vs 0","near_copy_flag":true}
+{"id":"1955_1","kind":"frozen","case":3,"key":"0","result":"match","evidence":"nonsquares 53,23,1219: 0 vs 0","near_copy_flag":true}
+{"id":"1955_1","kind":"frozen","case":4,"key":"0","result":"match","evidence":"nonsquares 2,73,146: 0 vs 0","near_copy_flag":true}
+{"id":"1955_1","kind":"frozen","case":5,"key":"0","result":"match","evidence":"nonsquares 29,71,2059: 0 vs 0","near_copy_flag":true}
+{"id":"1965_A5","kind":"sample","case":1,"key":"2^{q-1}","result":"match","evidence":"('q', [1, 2, 4, 8, 16, 32, 64]) vs ('q', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"q"}}
+{"id":"1965_A5","kind":"sample","case":2,"key":"2^{q-1}","result":"match","evidence":"('q', [1, 2, 4, 8, 16, 32, 64]) vs ('q', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"q"}}
+{"id":"1965_A5","kind":"sample","case":3,"key":"2^{q-1}","result":"match","evidence":"('q', [1, 2, 4, 8, 16, 32, 64]) vs ('q', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"q"}}
+{"id":"1965_A5","kind":"sample","case":4,"key":"2^{y-1}","result":"match","evidence":"('y', [1, 2, 4, 8, 16, 32, 64]) vs ('y', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"y"}}
+{"id":"1965_A5","kind":"sample","case":5,"key":"2^{j-1}","result":"match","evidence":"('j', [1, 2, 4, 8, 16, 32, 64]) vs ('j', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"j"}}
+{"id":"1965_A5","kind":"sample","case":6,"key":"2^{o-1}","result":"match","evidence":"('o', [1, 2, 4, 8, 16, 32, 64]) vs ('o', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"o"}}
+{"id":"1965_A5","kind":"sample","case":7,"key":"2^{f-1}","result":"match","evidence":"('f', [1, 2, 4, 8, 16, 32, 64]) vs ('f', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"f"}}
+{"id":"1965_A5","kind":"sample","case":8,"key":"2^{m-1}","result":"match","evidence":"('m', [1, 2, 4, 8, 16, 32, 64]) vs ('m', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"m"}}
+{"id":"1965_A5","kind":"sample","case":9,"key":"2^{x-1}","result":"match","evidence":"('x', [1, 2, 4, 8, 16, 32, 64]) vs ('x', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"x"}}
+{"id":"1965_A5","kind":"sample","case":10,"key":"2^{t-1}","result":"match","evidence":"('t', [1, 2, 4, 8, 16, 32, 64]) vs ('t', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"t"}}
+{"id":"1965_A5","kind":"sample","case":11,"key":"2^{v-1}","result":"match","evidence":"('v', [1, 2, 4, 8, 16, 32, 64]) vs ('v', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"v"}}
+{"id":"1965_A5","kind":"sample","case":12,"key":"2^{t-1}","result":"match","evidence":"('t', [1, 2, 4, 8, 16, 32, 64]) vs ('t', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"t"}}
+{"id":"1965_A5","kind":"sample","case":13,"key":"2^{c-1}","result":"match","evidence":"('c', [1, 2, 4, 8, 16, 32, 64]) vs ('c', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"c"}}
+{"id":"1965_A5","kind":"sample","case":14,"key":"2^{u-1}","result":"match","evidence":"('u', [1, 2, 4, 8, 16, 32, 64]) vs ('u', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"u"}}
+{"id":"1965_A5","kind":"sample","case":15,"key":"2^{g-1}","result":"match","evidence":"('g', [1, 2, 4, 8, 16, 32, 64]) vs ('g', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"g"}}
+{"id":"1965_A5","kind":"sample","case":16,"key":"2^{o-1}","result":"match","evidence":"('o', [1, 2, 4, 8, 16, 32, 64]) vs ('o', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"o"}}
+{"id":"1965_A5","kind":"sample","case":17,"key":"2^{c-1}","result":"match","evidence":"('c', [1, 2, 4, 8, 16, 32, 64]) vs ('c', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"c"}}
+{"id":"1965_A5","kind":"sample","case":18,"key":"2^{l-1}","result":"match","evidence":"('l', [1, 2, 4, 8, 16, 32, 64]) vs ('l', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"l"}}
+{"id":"1965_A5","kind":"sample","case":19,"key":"2^{d-1}","result":"match","evidence":"('d', [1, 2, 4, 8, 16, 32, 64]) vs ('d', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"d"}}
+{"id":"1965_A5","kind":"sample","case":20,"key":"2^{c-1}","result":"match","evidence":"('c', [1, 2, 4, 8, 16, 32, 64]) vs ('c', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"c"}}
+{"id":"1965_A5","kind":"edge","case":"reverse","key":"2^{z-1}","result":"match","evidence":"('z', [1, 2, 4, 8, 16, 32, 64]) vs ('z', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"z"}}
+{"id":"1965_A5","kind":"edge","case":"switch","key":"2^{x-1}","result":"match","evidence":"('x', [1, 2, 4, 8, 16, 32, 64]) vs ('x', [1, 2, 4, 8, 16, 32, 64])","params":{"n":"x"}}
+{"id":"1965_A5","kind":"frozen","case":1,"key":"2^{m-1}","result":"match","evidence":"('m', [1, 2, 4, 8, 16, 32, 64]) vs ('m', [1, 2, 4, 8, 16, 32, 64])","near_copy_flag":true}
+{"id":"1965_A5","kind":"frozen","case":2,"key":"2^{t-1}","result":"match","evidence":"('t', [1, 2, 4, 8, 16, 32, 64]) vs ('t', [1, 2, 4, 8, 16, 32, 64])","near_copy_flag":true}
+{"id":"1965_A5","kind":"frozen","case":3,"key":"2^{x-1}","result":"match","evidence":"('x', [1, 2, 4, 8, 16, 32, 64]) vs ('x', [1, 2, 4, 8, 16, 32, 64])","near_copy_flag":true}
+{"id":"1965_A5","kind":"frozen","case":4,"key":"2^{l-1}","result":"match","evidence":"('l', [1, 2, 4, 8, 16, 32, 64]) vs ('l', [1, 2, 4, 8, 16, 32, 64])","near_copy_flag":true}
+{"id":"1965_A5","kind":"frozen","case":5,"key":"2^{x-1}","result":"match","evidence":"('x', [1, 2, 4, 8, 16, 32, 64]) vs ('x', [1, 2, 4, 8, 16, 32, 64])","near_copy_flag":true}
+{"id":"1966_A2","kind":"sample","case":1,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"u","b":"d","c":"f","p":"j"}}
+{"id":"1966_A2","kind":"sample","case":2,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"j","b":"h","c":"k","p":"e"}}
+{"id":"1966_A2","kind":"sample","case":3,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"u","b":"n","c":"g","p":"q"}}
+{"id":"1966_A2","kind":"sample","case":4,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"j","b":"t","c":"u","p":"i"}}
+{"id":"1966_A2","kind":"sample","case":5,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"k","b":"w","c":"i","p":"v"}}
+{"id":"1966_A2","kind":"sample","case":6,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"w","b":"h","c":"f","p":"j"}}
+{"id":"1966_A2","kind":"sample","case":7,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"w","b":"t","c":"h","p":"o"}}
+{"id":"1966_A2","kind":"sample","case":8,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"n","b":"k","c":"u","p":"v"}}
+{"id":"1966_A2","kind":"sample","case":9,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"i","b":"l","c":"u","p":"q"}}
+{"id":"1966_A2","kind":"sample","case":10,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"e","b":"h","c":"s","p":"g"}}
+{"id":"1966_A2","kind":"sample","case":11,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"u","b":"t","c":"j","p":"n"}}
+{"id":"1966_A2","kind":"sample","case":12,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"j","b":"g","c":"q","p":"u"}}
+{"id":"1966_A2","kind":"sample","case":13,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"j","b":"i","c":"e","p":"d"}}
+{"id":"1966_A2","kind":"sample","case":14,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"g","b":"d","c":"e","p":"u"}}
+{"id":"1966_A2","kind":"sample","case":15,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"i","b":"m","c":"s","p":"w"}}
+{"id":"1966_A2","kind":"sample","case":16,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"k","b":"t","c":"u","p":"i"}}
+{"id":"1966_A2","kind":"sample","case":17,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"v","b":"w","c":"k","p":"t"}}
+{"id":"1966_A2","kind":"sample","case":18,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"d","b":"t","c":"i","p":"q"}}
+{"id":"1966_A2","kind":"sample","case":19,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"f","b":"k","c":"e","p":"n"}}
+{"id":"1966_A2","kind":"sample","case":20,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"f","b":"o","c":"g","p":"i"}}
+{"id":"1966_A2","kind":"edge","case":"reverse","key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","params":{"a":"j","b":"f","c":"d","p":"u"}}
+{"id":"1966_A2","kind":"edge","case":"switch","key":"\\frac{1}{r^2}","result":"ambiguous","evidence":"r has two roles","params":{"a":"u","b":"d","c":"r","p":"j"}}
+{"id":"1966_A2","kind":"frozen","case":1,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","near_copy_flag":true}
+{"id":"1966_A2","kind":"frozen","case":2,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","near_copy_flag":true}
+{"id":"1966_A2","kind":"frozen","case":3,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","near_copy_flag":false}
+{"id":"1966_A2","kind":"frozen","case":4,"key":"\\frac{1}{r^2}","result":"ambiguous","evidence":"r has two roles","near_copy_flag":true}
+{"id":"1966_A2","kind":"frozen","case":5,"key":"\\frac{1}{r^2}","result":"mismatch","evidence":"claimed upper bound vs attained: 1 vs 49/36","near_copy_flag":true}
+{"id":"1966_B1","kind":"sample","case":1,"key":"16","result":"mismatch","evidence":"square itself, side 4: 16 vs 64","params":{"x":4,"P":"H"}}
+{"id":"1966_B1","kind":"sample","case":2,"key":"296","result":"mismatch","evidence":"square itself, side 74: 296 vs 21904","params":{"x":74,"P":"H"}}
+{"id":"1966_B1","kind":"sample","case":3,"key":"84","result":"mismatch","evidence":"square itself, side 21: 84 vs 1764","params":{"x":21,"P":"X"}}
+{"id":"1966_B1","kind":"sample","case":4,"key":"176","result":"mismatch","evidence":"square itself, side 44: 176 vs 7744","params":{"x":44,"P":"F"}}
+{"id":"1966_B1","kind":"sample","case":5,"key":"188","result":"mismatch","evidence":"square itself, side 47: 188 vs 8836","params":{"x":47,"P":"V"}}
+{"id":"1966_B1","kind":"sample","case":6,"key":"292","result":"mismatch","evidence":"square itself, side 73: 292 vs 21316","params":{"x":73,"P":"M"}}
+{"id":"1966_B1","kind":"sample","case":7,"key":"224","result":"mismatch","evidence":"square itself, side 56: 224 vs 12544","params":{"x":56,"P":"T"}}
+{"id":"1966_B1","kind":"sample","case":8,"key":"8","result":"mismatch","evidence":"square itself, side 2: 8 vs 16","params":{"x":2,"P":"N"}}
+{"id":"1966_B1","kind":"sample","case":9,"key":"336","result":"mismatch","evidence":"square itself, side 84: 336 vs 28224","params":{"x":84,"P":"D"}}
+{"id":"1966_B1","kind":"sample","case":10,"key":"80","result":"mismatch","evidence":"square itself, side 20: 80 vs 1600","params":{"x":20,"P":"V"}}
+{"id":"1966_B1","kind":"sample","case":11,"key":"124","result":"mismatch","evidence":"square itself, side 31: 124 vs 3844","params":{"x":31,"P":"B"}}
+{"id":"1966_B1","kind":"sample","case":12,"key":"140","result":"mismatch","evidence":"square itself, side 35: 140 vs 4900","params":{"x":35,"P":"R"}}
+{"id":"1966_B1","kind":"sample","case":13,"key":"244","result":"mismatch","evidence":"square itself, side 61: 244 vs 14884","params":{"x":61,"P":"M"}}
+{"id":"1966_B1","kind":"sample","case":14,"key":"120","result":"mismatch","evidence":"square itself, side 30: 120 vs 3600","params":{"x":30,"P":"K"}}
+{"id":"1966_B1","kind":"sample","case":15,"key":"204","result":"mismatch","evidence":"square itself, side 51: 204 vs 10404","params":{"x":51,"P":"V"}}
+{"id":"1966_B1","kind":"sample","case":16,"key":"372","result":"mismatch","evidence":"square itself, side 93: 372 vs 34596","params":{"x":93,"P":"R"}}
+{"id":"1966_B1","kind":"sample","case":17,"key":"324","result":"mismatch","evidence":"square itself, side 81: 324 vs 26244","params":{"x":81,"P":"B"}}
+{"id":"1966_B1","kind":"sample","case":18,"key":"24","result":"mismatch","evidence":"square itself, side 6: 24 vs 144","params":{"x":6,"P":"E"}}
+{"id":"1966_B1","kind":"sample","case":19,"key":"108","result":"mismatch","evidence":"square itself, side 27: 108 vs 2916","params":{"x":27,"P":"J"}}
+{"id":"1966_B1","kind":"sample","case":20,"key":"68","result":"mismatch","evidence":"square itself, side 17: 68 vs 1156","params":{"x":17,"P":"A"}}
+{"id":"1966_B1","kind":"edge","case":"reverse","key":"16","result":"mismatch","evidence":"square itself, side 4: 16 vs 64","params":{"x":4,"P":"Z"}}
+{"id":"1966_B1","kind":"edge","case":"boundary0","key":"8","result":"mismatch","evidence":"square itself, side 2: 8 vs 16","params":{"x":2,"P":"H"}}
+{"id":"1966_B1","kind":"edge","case":"boundary1","key":"400","result":"mismatch","evidence":"square itself, side 100: 400 vs 40000","params":{"x":100,"P":"H"}}
+{"id":"1966_B1","kind":"frozen","case":1,"key":"184","result":"mismatch","evidence":"square itself, side 46: 184 vs 8464","near_copy_flag":true}
+{"id":"1966_B1","kind":"frozen","case":2,"key":"124","result":"mismatch","evidence":"square itself, side 31: 124 vs 3844","near_copy_flag":true}
+{"id":"1966_B1","kind":"frozen","case":3,"key":"20","result":"mismatch","evidence":"square itself, side 5: 20 vs 100","near_copy_flag":true}
+{"id":"1966_B1","kind":"frozen","case":4,"key":"104","result":"mismatch","evidence":"square itself, side 26: 104 vs 2704","near_copy_flag":true}
+{"id":"1966_B1","kind":"frozen","case":5,"key":"176","result":"mismatch","evidence":"square itself, side 44: 176 vs 7744","near_copy_flag":true}
+{"id":"1970_A5","kind":"sample","case":1,"key":"b","result":"mismatch","evidence":"{'d': 5, 'u': 3, 'f': 2}, others 0: 0 vs 3","params":{"a":"d","b":"u","c":"f"}}
+{"id":"1970_A5","kind":"sample","case":2,"key":"b","result":"mismatch","evidence":"{'r': 5, 's': 3, 'o': 2}, others 0: 0 vs 3","params":{"a":"r","b":"s","c":"o"}}
+{"id":"1970_A5","kind":"sample","case":3,"key":"b","result":"mismatch","evidence":"{'i': 5, 'g': 3, 'w': 2}, others 0: 0 vs 3","params":{"a":"i","b":"g","c":"w"}}
+{"id":"1970_A5","kind":"sample","case":4,"key":"b","result":"mismatch","evidence":"{'l': 5, 'm': 3, 's': 2}, others 0: 0 vs 3","params":{"a":"l","b":"m","c":"s"}}
+{"id":"1970_A5","kind":"sample","case":5,"key":"b","result":"mismatch","evidence":"{'g': 5, 'v': 3, 'd': 2}, others 0: 0 vs 3","params":{"a":"g","b":"v","c":"d"}}
+{"id":"1970_A5","kind":"sample","case":6,"key":"b","result":"mismatch","evidence":"{'u': 5, 'm': 3, 'q': 2}, others 0: 0 vs 3","params":{"a":"u","b":"m","c":"q"}}
+{"id":"1970_A5","kind":"sample","case":7,"key":"b","result":"mismatch","evidence":"{'f': 5, 'n': 3, 'w': 2}, others 0: 0 vs 3","params":{"a":"f","b":"n","c":"w"}}
+{"id":"1970_A5","kind":"sample","case":8,"key":"b","result":"mismatch","evidence":"{'d': 5, 'h': 3, 'j': 2}, others 0: 0 vs 3","params":{"a":"d","b":"h","c":"j"}}
+{"id":"1970_A5","kind":"sample","case":9,"key":"b","result":"mismatch","evidence":"{'d': 5, 'p': 3, 'r': 2}, others 0: 0 vs 3","params":{"a":"d","b":"p","c":"r"}}
+{"id":"1970_A5","kind":"sample","case":10,"key":"b","result":"mismatch","evidence":"{'h': 5, 't': 3, 'q': 2}, others 0: 0 vs 3","params":{"a":"h","b":"t","c":"q"}}
+{"id":"1970_A5","kind":"sample","case":11,"key":"b","result":"mismatch","evidence":"{'u': 5, 'p': 3, 'k': 2}, others 0: 0 vs 3","params":{"a":"u","b":"p","c":"k"}}
+{"id":"1970_A5","kind":"sample","case":12,"key":"b","result":"mismatch","evidence":"{'l': 5, 'j': 3, 'w': 2}, others 0: 0 vs 3","params":{"a":"l","b":"j","c":"w"}}
+{"id":"1970_A5","kind":"sample","case":13,"key":"b","result":"mismatch","evidence":"{'h': 5, 't': 3, 'u': 2}, others 0: 0 vs 3","params":{"a":"h","b":"t","c":"u"}}
+{"id":"1970_A5","kind":"sample","case":14,"key":"b","result":"mismatch","evidence":"{'w': 5, 'l': 3, 's': 2}, others 0: 0 vs 3","params":{"a":"w","b":"l","c":"s"}}
+{"id":"1970_A5","kind":"sample","case":15,"key":"b","result":"mismatch","evidence":"{'q': 5, 's': 3, 'i': 2}, others 0: 0 vs 3","params":{"a":"q","b":"s","c":"i"}}
+{"id":"1970_A5","kind":"sample","case":16,"key":"b","result":"mismatch","evidence":"{'o': 5, 'w': 3, 'h': 2}, others 0: 0 vs 3","params":{"a":"o","b":"w","c":"h"}}
+{"id":"1970_A5","kind":"sample","case":17,"key":"b","result":"mismatch","evidence":"{'i': 5, 's': 3, 'g': 2}, others 0: 0 vs 3","params":{"a":"i","b":"s","c":"g"}}
+{"id":"1970_A5","kind":"sample","case":18,"key":"b","result":"mismatch","evidence":"{'u': 5, 'd': 3, 'f': 2}, others 0: 0 vs 3","params":{"a":"u","b":"d","c":"f"}}
+{"id":"1970_A5","kind":"sample","case":19,"key":"b","result":"mismatch","evidence":"{'l': 5, 'q': 3, 'e': 2}, others 0: 0 vs 3","params":{"a":"l","b":"q","c":"e"}}
+{"id":"1970_A5","kind":"sample","case":20,"key":"b","result":"mismatch","evidence":"{'w': 5, 'n': 3, 'i': 2}, others 0: 0 vs 3","params":{"a":"w","b":"n","c":"i"}}
+{"id":"1970_A5","kind":"edge","case":"reverse","key":"b","result":"mismatch","evidence":"{'f': 5, 'u': 3, 'd': 2}, others 0: 0 vs 3","params":{"a":"f","b":"u","c":"d"}}
+{"id":"1970_A5","kind":"edge","case":"switch","key":"b","result":"mismatch","evidence":"{'n': 5, 'a': 3, 'b': 2}, others 0: 2 vs 3","params":{"a":"n","b":"a","c":"b"}}
+{"id":"1970_A5","kind":"frozen","case":1,"key":"b","result":"mismatch","evidence":"{'n': 5, 'a': 3, 'b': 2}, others 0: 2 vs 3","near_copy_flag":true}
+{"id":"1970_A5","kind":"frozen","case":2,"key":"b","result":"mismatch","evidence":"{'t': 5, 'q': 3, 'w': 2}, others 0: 0 vs 3","near_copy_flag":true}
+{"id":"1970_A5","kind":"frozen","case":3,"key":"b","result":"ambiguous","evidence":"x has two roles","near_copy_flag":true}
+{"id":"1970_A5","kind":"frozen","case":4,"key":"b","result":"mismatch","evidence":"{'p': 5, 'n': 3, 'm': 2}, others 0: 0 vs 3","near_copy_flag":true}
+{"id":"1970_A5","kind":"frozen","case":5,"key":"b","result":"mismatch","evidence":"{'k': 5, 'd': 3, 'o': 2}, others 0: 0 vs 3","near_copy_flag":true}
+{"id":"1970_A6","kind":"sample","case":1,"key":"\\frac{1}{2} O_1^2 O_2 O_3 - \\frac{1}{6} O_1^3 (O_2 + O_3) + \\frac{1}{12} O_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"O"}}
+{"id":"1970_A6","kind":"sample","case":2,"key":"\\frac{1}{2} R_1^2 R_2 R_3 - \\frac{1}{6} R_1^3 (R_2 + R_3) + \\frac{1}{12} R_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"R"}}
+{"id":"1970_A6","kind":"sample","case":3,"key":"\\frac{1}{2} J_1^2 J_2 J_3 - \\frac{1}{6} J_1^3 (J_2 + J_3) + \\frac{1}{12} J_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"J"}}
+{"id":"1970_A6","kind":"sample","case":4,"key":"\\frac{1}{2} F_1^2 F_2 F_3 - \\frac{1}{6} F_1^3 (F_2 + F_3) + \\frac{1}{12} F_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"F"}}
+{"id":"1970_A6","kind":"sample","case":5,"key":"\\frac{1}{2} U_1^2 U_2 U_3 - \\frac{1}{6} U_1^3 (U_2 + U_3) + \\frac{1}{12} U_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"U"}}
+{"id":"1970_A6","kind":"sample","case":6,"key":"\\frac{1}{2} T_1^2 T_2 T_3 - \\frac{1}{6} T_1^3 (T_2 + T_3) + \\frac{1}{12} T_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"T"}}
+{"id":"1970_A6","kind":"sample","case":7,"key":"\\frac{1}{2} U_1^2 U_2 U_3 - \\frac{1}{6} U_1^3 (U_2 + U_3) + \\frac{1}{12} U_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"U"}}
+{"id":"1970_A6","kind":"sample","case":8,"key":"\\frac{1}{2} P_1^2 P_2 P_3 - \\frac{1}{6} P_1^3 (P_2 + P_3) + \\frac{1}{12} P_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"P"}}
+{"id":"1970_A6","kind":"sample","case":9,"key":"\\frac{1}{2} V_1^2 V_2 V_3 - \\frac{1}{6} V_1^3 (V_2 + V_3) + \\frac{1}{12} V_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"V"}}
+{"id":"1970_A6","kind":"sample","case":10,"key":"\\frac{1}{2} R_1^2 R_2 R_3 - \\frac{1}{6} R_1^3 (R_2 + R_3) + \\frac{1}{12} R_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"R"}}
+{"id":"1970_A6","kind":"sample","case":11,"key":"\\frac{1}{2} J_1^2 J_2 J_3 - \\frac{1}{6} J_1^3 (J_2 + J_3) + \\frac{1}{12} J_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"J"}}
+{"id":"1970_A6","kind":"sample","case":12,"key":"\\frac{1}{2} F_1^2 F_2 F_3 - \\frac{1}{6} F_1^3 (F_2 + F_3) + \\frac{1}{12} F_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"F"}}
+{"id":"1970_A6","kind":"sample","case":13,"key":"\\frac{1}{2} J_1^2 J_2 J_3 - \\frac{1}{6} J_1^3 (J_2 + J_3) + \\frac{1}{12} J_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"J"}}
+{"id":"1970_A6","kind":"sample","case":14,"key":"\\frac{1}{2} K_1^2 K_2 K_3 - \\frac{1}{6} K_1^3 (K_2 + K_3) + \\frac{1}{12} K_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"K"}}
+{"id":"1970_A6","kind":"sample","case":15,"key":"\\frac{1}{2} W_1^2 W_2 W_3 - \\frac{1}{6} W_1^3 (W_2 + W_3) + \\frac{1}{12} W_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"W"}}
+{"id":"1970_A6","kind":"sample","case":16,"key":"\\frac{1}{2} J_1^2 J_2 J_3 - \\frac{1}{6} J_1^3 (J_2 + J_3) + \\frac{1}{12} J_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"J"}}
+{"id":"1970_A6","kind":"sample","case":17,"key":"\\frac{1}{2} P_1^2 P_2 P_3 - \\frac{1}{6} P_1^3 (P_2 + P_3) + \\frac{1}{12} P_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"P"}}
+{"id":"1970_A6","kind":"sample","case":18,"key":"\\frac{1}{2} M_1^2 M_2 M_3 - \\frac{1}{6} M_1^3 (M_2 + M_3) + \\frac{1}{12} M_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"M"}}
+{"id":"1970_A6","kind":"sample","case":19,"key":"\\frac{1}{2} W_1^2 W_2 W_3 - \\frac{1}{6} W_1^3 (W_2 + W_3) + \\frac{1}{12} W_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"W"}}
+{"id":"1970_A6","kind":"sample","case":20,"key":"\\frac{1}{2} Y_1^2 Y_2 Y_3 - \\frac{1}{6} Y_1^3 (Y_2 + Y_3) + \\frac{1}{12} Y_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"Y"}}
+{"id":"1970_A6","kind":"edge","case":"reverse","key":"\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"Z"}}
+{"id":"1970_A6","kind":"edge","case":"switch","key":"\\frac{1}{2} A_1^2 A_2 A_3 - \\frac{1}{6} A_1^3 (A_2 + A_3) + \\frac{1}{12} A_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","params":{"L":"A"}}
+{"id":"1970_A6","kind":"frozen","case":1,"key":"\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","near_copy_flag":true}
+{"id":"1970_A6","kind":"frozen","case":2,"key":"\\frac{1}{2} A_1^2 A_2 A_3 - \\frac{1}{6} A_1^3 (A_2 + A_3) + \\frac{1}{12} A_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","near_copy_flag":true}
+{"id":"1970_A6","kind":"frozen","case":3,"key":"\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","near_copy_flag":true}
+{"id":"1970_A6","kind":"frozen","case":4,"key":"\\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","near_copy_flag":true}
+{"id":"1970_A6","kind":"frozen","case":5,"key":"\\frac{1}{2} M_1^2 M_2 M_3 - \\frac{1}{6} M_1^3 (M_2 + M_3) + \\frac{1}{12} M_1^4","result":"mismatch","evidence":"[(1, 2, 3), (2, 1, 3), (3, 2, 1), (2, 2, 2)]: ['9/4', '2', '9/4', '4'] vs ['3/8', '3/8', '3/8', '1/2']","near_copy_flag":true}
+{"id":"1989_A1","kind":"sample","case":1,"key":"1","result":"mismatch","evidence":"base 69: 1 vs 0","params":{"base":69}}
+{"id":"1989_A1","kind":"sample","case":2,"key":"1","result":"mismatch","evidence":"base 62: 1 vs 0","params":{"base":62}}
+{"id":"1989_A1","kind":"sample","case":3,"key":"1","result":"match","evidence":"base 56: 1 vs 1","params":{"base":56}}
+{"id":"1989_A1","kind":"sample","case":4,"key":"1","result":"mismatch","evidence":"base 68: 1 vs 0","params":{"base":68}}
+{"id":"1989_A1","kind":"sample","case":5,"key":"1","result":"match","evidence":"base 20: 1 vs 1","params":{"base":20}}
+{"id":"1989_A1","kind":"sample","case":6,"key":"1","result":"mismatch","evidence":"base 48: 1 vs 0","params":{"base":48}}
+{"id":"1989_A1","kind":"sample","case":7,"key":"1","result":"mismatch","evidence":"base 58: 1 vs 0","params":{"base":58}}
+{"id":"1989_A1","kind":"sample","case":8,"key":"1","result":"mismatch","evidence":"base 12: 1 vs 0","params":{"base":12}}
+{"id":"1989_A1","kind":"sample","case":9,"key":"1","result":"mismatch","evidence":"base 22: 1 vs 0","params":{"base":22}}
+{"id":"1989_A1","kind":"sample","case":10,"key":"1","result":"mismatch","evidence":"base 50: 1 vs 0","params":{"base":50}}
+{"id":"1989_A1","kind":"sample","case":11,"key":"1","result":"mismatch","evidence":"base 35: 1 vs 0","params":{"base":35}}
+{"id":"1989_A1","kind":"sample","case":12,"key":"1","result":"mismatch","evidence":"base 33: 1 vs 0","params":{"base":33}}
+{"id":"1989_A1","kind":"sample","case":13,"key":"1","result":"mismatch","evidence":"base 98: 1 vs 0","params":{"base":98}}
+{"id":"1989_A1","kind":"sample","case":14,"key":"1","result":"mismatch","evidence":"base 47: 1 vs 0","params":{"base":47}}
+{"id":"1989_A1","kind":"sample","case":15,"key":"1","result":"mismatch","evidence":"base 80: 1 vs 0","params":{"base":80}}
+{"id":"1989_A1","kind":"sample","case":16,"key":"1","result":"mismatch","evidence":"base 95: 1 vs 0","params":{"base":95}}
+{"id":"1989_A1","kind":"sample","case":17,"key":"1","result":"mismatch","evidence":"base 59: 1 vs 0","params":{"base":59}}
+{"id":"1989_A1","kind":"sample","case":18,"key":"1","result":"match","evidence":"base 26: 1 vs 1","params":{"base":26}}
+{"id":"1989_A1","kind":"sample","case":19,"key":"1","result":"match","evidence":"base 54: 1 vs 1","params":{"base":54}}
+{"id":"1989_A1","kind":"sample","case":20,"key":"1","result":"mismatch","evidence":"base 92: 1 vs 0","params":{"base":92}}
+{"id":"1989_A1","kind":"edge","case":"boundary0","key":"1","result":"match","evidence":"base 2: 1 vs 1","params":{"base":2}}
+{"id":"1989_A1","kind":"edge","case":"boundary1","key":"1","result":"mismatch","evidence":"base 3: 1 vs 0","params":{"base":3}}
+{"id":"1989_A1","kind":"edge","case":"boundary2","key":"1","result":"match","evidence":"base 4: 1 vs 1","params":{"base":4}}
+{"id":"1989_A1","kind":"edge","case":"boundary3","key":"1","result":"mismatch","evidence":"base 100: 1 vs 0","params":{"base":100}}
+{"id":"1989_A1","kind":"frozen","case":1,"key":"1","result":"mismatch","evidence":"base 64: 1 vs 0","near_copy_flag":false}
+{"id":"1989_A1","kind":"frozen","case":2,"key":"1","result":"mismatch","evidence":"base 15: 1 vs 0","near_copy_flag":false}
+{"id":"1989_A1","kind":"frozen","case":3,"key":"1","result":"mismatch","evidence":"base 57: 1 vs 0","near_copy_flag":false}
+{"id":"1989_A1","kind":"frozen","case":4,"key":"1","result":"mismatch","evidence":"base 48: 1 vs 0","near_copy_flag":false}
+{"id":"1989_A1","kind":"frozen","case":5,"key":"1","result":"mismatch","evidence":"base 83: 1 vs 0","near_copy_flag":false}
+{"id":"1993_A1","kind":"sample","case":1,"key":"12.781691113111215","result":"mismatch","evidence":"m=60,n=70, exact decimal: 2556338222622243/200000000000000 vs 40*sqrt(7)/7","params":{"m":60,"n":70,"c":"a"}}
+{"id":"1993_A1","kind":"sample","case":2,"key":"29.41310368622824","result":"mismatch","evidence":"m=39,n=7, exact decimal: 367663796077853/12500000000000 vs 13*sqrt(182)/7","params":{"m":39,"n":7,"c":"o"}}
+{"id":"1993_A1","kind":"sample","case":3,"key":"31.183941957698195","result":"mismatch","evidence":"m=97,n=68, exact decimal: 6236788391539639/200000000000000 vs 97*sqrt(9894)/306","params":{"m":97,"n":68,"c":"w"}}
+{"id":"1993_A1","kind":"sample","case":4,"key":"35.93600962466674","result":"mismatch","evidence":"m=73,n=27, exact decimal: 1796800481233337/50000000000000 vs 73*sqrt(146)/27","params":{"m":73,"n":27,"c":"m"}}
+{"id":"1993_A1","kind":"sample","case":5,"key":"42.44627312564634","result":"mismatch","evidence":"m=65,n=15, exact decimal: 2122313656282317/50000000000000 vs 65*sqrt(26)/9","params":{"m":65,"n":15,"c":"k"}}
+{"id":"1993_A1","kind":"sample","case":6,"key":"28.522398581601422","result":"mismatch","evidence":"m=88,n=61, exact decimal: 14261199290800711/500000000000000 vs 352*sqrt(2013)/549","params":{"m":88,"n":61,"c":"w"}}
+{"id":"1993_A1","kind":"sample","case":7,"key":"17.49415006991302","result":"mismatch","evidence":"m=41,n=19, exact decimal: 874707503495651/50000000000000 vs 41*sqrt(4674)/171","params":{"m":41,"n":19,"c":"e"}}
+{"id":"1993_A1","kind":"sample","case":8,"key":"22.9857486070156","result":"mismatch","evidence":"m=82,n=69, exact decimal: 57464371517539/2500000000000 vs 164*sqrt(943)/207","params":{"m":82,"n":69,"c":"d"}}
+{"id":"1993_A1","kind":"sample","case":9,"key":"0.12694752036417611","result":"mismatch","evidence":"m=22,n=85, exact decimal: 12694752036417611/100000000000000000 vs 44*sqrt(2805)/765","params":{"m":22,"n":85,"c":"u"}}
+{"id":"1993_A1","kind":"sample","case":10,"key":"4.35882479665589","result":"mismatch","evidence":"m=17,n=16, exact decimal: 435882479665589/100000000000000 vs 17*sqrt(102)/36","params":{"m":17,"n":16,"c":"s"}}
+{"id":"1993_A1","kind":"sample","case":11,"key":"7.930459575861764","result":"mismatch","evidence":"m=54,n=90, exact decimal: 1982614893965441/250000000000000 vs 18*sqrt(10)/5","params":{"m":54,"n":90,"c":"i"}}
+{"id":"1993_A1","kind":"sample","case":12,"key":"5.580239323701459","result":"mismatch","evidence":"m=43,n=79, exact decimal: 5580239323701459/1000000000000000 vs 43*sqrt(20382)/711","params":{"m":43,"n":79,"c":"i"}}
+{"id":"1993_A1","kind":"sample","case":13,"key":"30.823144577028074","result":"mismatch","evidence":"m=82,n=46, exact decimal: 15411572288514037/500000000000000 vs 82*sqrt(5658)/207","params":{"m":82,"n":46,"c":"j"}}
+{"id":"1993_A1","kind":"sample","case":14,"key":"35.486314337942005","result":"mismatch","evidence":"m=100,n=61, exact decimal: 7097262867588401/200000000000000 vs 1000*sqrt(366)/549","params":{"m":100,"n":61,"c":"j"}}
+{"id":"1993_A1","kind":"sample","case":15,"key":"37.7856992702457","result":"mismatch","evidence":"m=72,n=24, exact decimal: 377856992702457/10000000000000 vs 24*sqrt(2)","params":{"m":72,"n":24,"c":"h"}}
+{"id":"1993_A1","kind":"sample","case":16,"key":"18.471412627233256","result":"mismatch","evidence":"m=63,n=50, exact decimal: 2308926578404157/125000000000000 vs 21*sqrt(21)/5","params":{"m":63,"n":50,"c":"a"}}
+{"id":"1993_A1","kind":"sample","case":17,"key":"-0.7104101966249688","result":"mismatch","evidence":"m=1,n=40, exact decimal: -888012745781211/1250000000000000 vs sqrt(15)/90","params":{"m":1,"n":40,"c":"d"}}
+{"id":"1993_A1","kind":"sample","case":18,"key":"22.02941957109757","result":"mismatch","evidence":"m=92,n=94, exact decimal: 2202941957109757/100000000000000 vs 184*sqrt(3243)/423","params":{"m":92,"n":94,"c":"o"}}
+{"id":"1993_A1","kind":"sample","case":19,"key":"5.078058330508043","result":"mismatch","evidence":"m=47,n=98, exact decimal: 5078058330508043/1000000000000000 vs 47*sqrt(141)/63","params":{"m":47,"n":98,"c":"v"}}
+{"id":"1993_A1","kind":"sample","case":20,"key":"85.3369250594598","result":"mismatch","evidence":"m=99,n=14, exact decimal: 426684625297299/5000000000000 vs 33*sqrt(231)/7","params":{"m":99,"n":14,"c":"l"}}
+{"id":"1993_A1","kind":"edge","case":"reverse","key":"12.781691113111215","result":"mismatch","evidence":"m=60,n=70, exact decimal: 2556338222622243/200000000000000 vs 40*sqrt(7)/7","params":{"m":60,"n":70,"c":"z"}}
+{"id":"1993_A1","kind":"edge","case":"switch","key":"12.781691113111215","result":"ambiguous","evidence":"x has two roles","params":{"m":60,"n":70,"c":"x"}}
+{"id":"1993_A1","kind":"edge","case":"boundary0","key":"0.24384326973254844","result":"mismatch","evidence":"m=1,n=1, exact decimal: 6096081743313711/25000000000000000 vs sqrt(6)/9","params":{"m":1,"n":1,"c":"a"}}
+{"id":"1993_A1","kind":"edge","case":"boundary1","key":"-1.6695308804398423","result":"mismatch","evidence":"m=1,n=100, exact decimal: -16695308804398423/10000000000000000 vs sqrt(6)/90","params":{"m":1,"n":100,"c":"a"}}
+{"id":"1993_A1","kind":"edge","case":"boundary2","key":"346.9088057091467","result":"mismatch","evidence":"m=100,n=1, exact decimal: 3469088057091467/10000000000000 vs 1000*sqrt(6)/9","params":{"m":100,"n":1,"c":"a"}}
+{"id":"1993_A1","kind":"edge","case":"boundary3","key":"24.38432697325485","result":"mismatch","evidence":"m=100,n=100, exact decimal: 487686539465097/20000000000000 vs 100*sqrt(6)/9","params":{"m":100,"n":100,"c":"a"}}
+{"id":"1993_A1","kind":"frozen","case":1,"key":"27.61676392789957","result":"mismatch","evidence":"m=63,n=28, exact decimal: 2761676392789957/100000000000000 vs 21*sqrt(6)/2","near_copy_flag":false}
+{"id":"1993_A1","kind":"frozen","case":2,"key":"6.566116765569426","result":"mismatch","evidence":"m=34,n=44, exact decimal: 3283058382784713/500000000000000 vs 34*sqrt(561)/99","near_copy_flag":false}
+{"id":"1993_A1","kind":"frozen","case":3,"key":"16.375343006274562","result":"mismatch","evidence":"m=77,n=90, exact decimal: 8187671503137281/500000000000000 vs 77*sqrt(1155)/135","near_copy_flag":false}
+{"id":"1993_A1","kind":"frozen","case":4,"key":"147.7551564031984","result":"mismatch","evidence":"m=72,n=2, exact decimal: 92346972751999/625000000000 vs 48*sqrt(6)","near_copy_flag":false}
+{"id":"1993_A1","kind":"frozen","case":5,"key":"11.030005400183935","result":"mismatch","evidence":"m=25,n=11, exact decimal: 2206001080036787/200000000000000 vs 125*sqrt(66)/99","near_copy_flag":false}
+{"id":"1998_A1","kind":"sample","case":1,"key":"(176400\\sqrt{2} - 15960)/175678","result":"mismatch","evidence":"r=19,h=420: -7980/87839 + 88200*sqrt(2)/87839 vs -151620/87839 + 1675800*sqrt(2)/87839","params":{"h":420,"r":19}}
+{"id":"1998_A1","kind":"sample","case":2,"key":"(148225\\sqrt{2} - 263340)/-85703","result":"mismatch","evidence":"r=342,h=385: 263340/85703 - 148225*sqrt(2)/85703 vs 90062280/85703 - 50692950*sqrt(2)/85703","params":{"h":385,"r":342}}
+{"id":"1998_A1","kind":"sample","case":3,"key":"(59049\\sqrt{2} - 79218)/5911","result":"mismatch","evidence":"r=163,h=243: -79218/5911 + 59049*sqrt(2)/5911 vs -12912534/5911 + 9624987*sqrt(2)/5911","params":{"h":243,"r":163}}
+{"id":"1998_A1","kind":"sample","case":4,"key":"(195364\\sqrt{2} - 129064)/152732","result":"mismatch","evidence":"r=146,h=442: -32266/38183 + 48841*sqrt(2)/38183 vs -4710836/38183 + 7130786*sqrt(2)/38183","params":{"h":442,"r":146}}
+{"id":"1998_A1","kind":"sample","case":5,"key":"(71289\\sqrt{2} - 65148)/41521","result":"mismatch","evidence":"r=122,h=267: -65148/41521 + 71289*sqrt(2)/41521 vs -7948056/41521 + 8697258*sqrt(2)/41521","params":{"h":267,"r":122}}
+{"id":"1998_A1","kind":"sample","case":6,"key":"(11236\\sqrt{2} - 43884)/-74462","result":"mismatch","evidence":"r=207,h=106: 21942/37231 - 5618*sqrt(2)/37231 vs 4541994/37231 - 1162926*sqrt(2)/37231","params":{"h":106,"r":207}}
+{"id":"1998_A1","kind":"sample","case":7,"key":"(59049\\sqrt{2} - 195372)/-264159","result":"mismatch","evidence":"r=402,h=243: 21708/29351 - 6561*sqrt(2)/29351 vs 8726616/29351 - 2637522*sqrt(2)/29351","params":{"h":243,"r":402}}
+{"id":"1998_A1","kind":"sample","case":8,"key":"(1225\\sqrt{2} - 23100)/-216575","result":"mismatch","evidence":"r=330,h=35: 924/8663 - 49*sqrt(2)/8663 vs 304920/8663 - 16170*sqrt(2)/8663","params":{"h":35,"r":330}}
+{"id":"1998_A1","kind":"sample","case":9,"key":"(4225\\sqrt{2} - 56290)/-370753","result":"mismatch","evidence":"r=433,h=65: 56290/370753 - 4225*sqrt(2)/370753 vs 24373570/370753 - 1829425*sqrt(2)/370753","params":{"h":65,"r":433}}
+{"id":"1998_A1","kind":"sample","case":10,"key":"(22801\\sqrt{2} - 67044)/-75767","result":"mismatch","evidence":"r=222,h=151: 67044/75767 - 22801*sqrt(2)/75767 vs 14883768/75767 - 5061822*sqrt(2)/75767","params":{"h":151,"r":222}}
+{"id":"1998_A1","kind":"sample","case":11,"key":"(9604\\sqrt{2} - 980)/9554","result":"mismatch","evidence":"r=5,h=98: -490/4777 + 4802*sqrt(2)/4777 vs -2450/4777 + 24010*sqrt(2)/4777","params":{"h":98,"r":5}}
+{"id":"1998_A1","kind":"sample","case":12,"key":"(72900\\sqrt{2} - 70740)/38578","result":"mismatch","evidence":"r=131,h=270: -35370/19289 + 36450*sqrt(2)/19289 vs -4633470/19289 + 4774950*sqrt(2)/19289","params":{"h":270,"r":131}}
+{"id":"1998_A1","kind":"sample","case":13,"key":"(78400\\sqrt{2} - 199360)/-175072","result":"mismatch","evidence":"r=356,h=280: 6230/5471 - 2450*sqrt(2)/5471 vs 2217880/5471 - 872200*sqrt(2)/5471","params":{"h":280,"r":356}}
+{"id":"1998_A1","kind":"sample","case":14,"key":"(229441\\sqrt{2} - 37362)/226399","result":"mismatch","evidence":"r=39,h=479: -37362/226399 + 229441*sqrt(2)/226399 vs -1457118/226399 + 8948199*sqrt(2)/226399","params":{"h":479,"r":39}}
+{"id":"1998_A1","kind":"sample","case":15,"key":"(29241\\sqrt{2} - 23940)/19441","result":"mismatch","evidence":"r=70,h=171: -23940/19441 + 29241*sqrt(2)/19441 vs -1675800/19441 + 2046870*sqrt(2)/19441","params":{"h":171,"r":70}}
+{"id":"1998_A1","kind":"sample","case":16,"key":"(154449\\sqrt{2} - 364704)/-276143","result":"mismatch","evidence":"r=464,h=393: 364704/276143 - 154449*sqrt(2)/276143 vs 169222656/276143 - 71664336*sqrt(2)/276143","params":{"h":393,"r":464}}
+{"id":"1998_A1","kind":"sample","case":17,"key":"(49729\\sqrt{2} - 124880)/-107071","result":"mismatch","evidence":"r=280,h=223: 124880/107071 - 49729*sqrt(2)/107071 vs 34966400/107071 - 13924120*sqrt(2)/107071","params":{"h":223,"r":280}}
+{"id":"1998_A1","kind":"sample","case":18,"key":"(529\\sqrt{2} - 13202)/-164209","result":"mismatch","evidence":"r=287,h=23: 13202/164209 - 529*sqrt(2)/164209 vs 3788974/164209 - 151823*sqrt(2)/164209","params":{"h":23,"r":287}}
+{"id":"1998_A1","kind":"sample","case":19,"key":"(157609\\sqrt{2} - 304896)/-137303","result":"mismatch","evidence":"r=384,h=397: 304896/137303 - 157609*sqrt(2)/137303 vs 117080064/137303 - 60521856*sqrt(2)/137303","params":{"h":397,"r":384}}
+{"id":"1998_A1","kind":"sample","case":20,"key":"(78961\\sqrt{2} - 143872)/-52111","result":"mismatch","evidence":"r=256,h=281: 143872/52111 - 78961*sqrt(2)/52111 vs 36831232/52111 - 20214016*sqrt(2)/52111","params":{"h":281,"r":256}}
+{"id":"1998_A1","kind":"edge","case":"boundary0","key":"(1\\sqrt{2} - 2)/-1","result":"match","evidence":"r=1,h=1: 2 - sqrt(2) vs 2 - sqrt(2)","params":{"h":1,"r":1}}
+{"id":"1998_A1","kind":"edge","case":"boundary1","key":"(1\\sqrt{2} - 1000)/-499999","result":"mismatch","evidence":"r=500,h=1: 1000/499999 - sqrt(2)/499999 vs 500000/499999 - 500*sqrt(2)/499999","params":{"h":1,"r":500}}
+{"id":"1998_A1","kind":"edge","case":"boundary2","key":"(250000\\sqrt{2} - 1000)/249998","result":"match","evidence":"r=1,h=500: -500/124999 + 125000*sqrt(2)/124999 vs -500/124999 + 125000*sqrt(2)/124999","params":{"h":500,"r":1}}
+{"id":"1998_A1","kind":"edge","case":"boundary3","key":"(250000\\sqrt{2} - 500000)/-250000","result":"mismatch","evidence":"r=500,h=500: 2 - sqrt(2) vs 1000 - 500*sqrt(2)","params":{"h":500,"r":500}}
+{"id":"1998_A1","kind":"frozen","case":1,"key":"(784\\sqrt{2} - 15904)/-160528","result":"mismatch","evidence":"r=284,h=28: 994/10033 - 49*sqrt(2)/10033 vs 282296/10033 - 13916*sqrt(2)/10033","near_copy_flag":false}
+{"id":"1998_A1","kind":"frozen","case":2,"key":"(22500\\sqrt{2} - 107400)/-233828","result":"mismatch","evidence":"r=358,h=150: 26850/58457 - 5625*sqrt(2)/58457 vs 9612300/58457 - 2013750*sqrt(2)/58457","near_copy_flag":false}
+{"id":"1998_A1","kind":"frozen","case":3,"key":"(234256\\sqrt{2} - 62920)/225806","result":"mismatch","evidence":"r=65,h=484: -31460/112903 + 117128*sqrt(2)/112903 vs -2044900/112903 + 7613320*sqrt(2)/112903","near_copy_flag":false}
+{"id":"1998_A1","kind":"frozen","case":4,"key":"(106929\\sqrt{2} - 291030)/-289121","result":"mismatch","evidence":"r=445,h=327: 291030/289121 - 106929*sqrt(2)/289121 vs 129508350/289121 - 47583405*sqrt(2)/289121","near_copy_flag":false}
+{"id":"1998_A1","kind":"frozen","case":5,"key":"(148996\\sqrt{2} - 194544)/21988","result":"mismatch","evidence":"r=252,h=386: -48636/5497 + 37249*sqrt(2)/5497 vs -12256272/5497 + 9386748*sqrt(2)/5497","near_copy_flag":false}
+{"id":"2001_A4","kind":"sample","case":1,"key":"\\frac{7 - 3*86 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 86: 7/4 - 129*sqrt(5)/2 vs 301/2 - 129*sqrt(5)/2","params":{"area":86}}
+{"id":"2001_A4","kind":"sample","case":2,"key":"\\frac{7 - 3*85 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 85: 7/4 - 255*sqrt(5)/4 vs 595/4 - 255*sqrt(5)/4","params":{"area":85}}
+{"id":"2001_A4","kind":"sample","case":3,"key":"\\frac{7 - 3*54 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 54: 7/4 - 81*sqrt(5)/2 vs 189/2 - 81*sqrt(5)/2","params":{"area":54}}
+{"id":"2001_A4","kind":"sample","case":4,"key":"\\frac{7 - 3*31 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 31: 7/4 - 93*sqrt(5)/4 vs 217/4 - 93*sqrt(5)/4","params":{"area":31}}
+{"id":"2001_A4","kind":"sample","case":5,"key":"\\frac{7 - 3*55 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 55: 7/4 - 165*sqrt(5)/4 vs 385/4 - 165*sqrt(5)/4","params":{"area":55}}
+{"id":"2001_A4","kind":"sample","case":6,"key":"\\frac{7 - 3*68 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 68: 7/4 - 51*sqrt(5) vs 119 - 51*sqrt(5)","params":{"area":68}}
+{"id":"2001_A4","kind":"sample","case":7,"key":"\\frac{7 - 3*62 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 62: 7/4 - 93*sqrt(5)/2 vs 217/2 - 93*sqrt(5)/2","params":{"area":62}}
+{"id":"2001_A4","kind":"sample","case":8,"key":"\\frac{7 - 3*65 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 65: 7/4 - 195*sqrt(5)/4 vs 455/4 - 195*sqrt(5)/4","params":{"area":65}}
+{"id":"2001_A4","kind":"sample","case":9,"key":"\\frac{7 - 3*57 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 57: 7/4 - 171*sqrt(5)/4 vs 399/4 - 171*sqrt(5)/4","params":{"area":57}}
+{"id":"2001_A4","kind":"sample","case":10,"key":"\\frac{7 - 3*27 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 27: 7/4 - 81*sqrt(5)/4 vs 189/4 - 81*sqrt(5)/4","params":{"area":27}}
+{"id":"2001_A4","kind":"sample","case":11,"key":"\\frac{7 - 3*82 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 82: 7/4 - 123*sqrt(5)/2 vs 287/2 - 123*sqrt(5)/2","params":{"area":82}}
+{"id":"2001_A4","kind":"sample","case":12,"key":"\\frac{7 - 3*52 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 52: 7/4 - 39*sqrt(5) vs 91 - 39*sqrt(5)","params":{"area":52}}
+{"id":"2001_A4","kind":"sample","case":13,"key":"\\frac{7 - 3*35 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 35: 7/4 - 105*sqrt(5)/4 vs 245/4 - 105*sqrt(5)/4","params":{"area":35}}
+{"id":"2001_A4","kind":"sample","case":14,"key":"\\frac{7 - 3*54 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 54: 7/4 - 81*sqrt(5)/2 vs 189/2 - 81*sqrt(5)/2","params":{"area":54}}
+{"id":"2001_A4","kind":"sample","case":15,"key":"\\frac{7 - 3*23 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 23: 7/4 - 69*sqrt(5)/4 vs 161/4 - 69*sqrt(5)/4","params":{"area":23}}
+{"id":"2001_A4","kind":"sample","case":16,"key":"\\frac{7 - 3*100 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 100: 7/4 - 75*sqrt(5) vs 175 - 75*sqrt(5)","params":{"area":100}}
+{"id":"2001_A4","kind":"sample","case":17,"key":"\\frac{7 - 3*44 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 44: 7/4 - 33*sqrt(5) vs 77 - 33*sqrt(5)","params":{"area":44}}
+{"id":"2001_A4","kind":"sample","case":18,"key":"\\frac{7 - 3*94 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 94: 7/4 - 141*sqrt(5)/2 vs 329/2 - 141*sqrt(5)/2","params":{"area":94}}
+{"id":"2001_A4","kind":"sample","case":19,"key":"\\frac{7 - 3*38 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 38: 7/4 - 57*sqrt(5)/2 vs 133/2 - 57*sqrt(5)/2","params":{"area":38}}
+{"id":"2001_A4","kind":"sample","case":20,"key":"\\frac{7 - 3*97 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 97: 7/4 - 291*sqrt(5)/4 vs 679/4 - 291*sqrt(5)/4","params":{"area":97}}
+{"id":"2001_A4","kind":"edge","case":"boundary0","key":"\\frac{7 - 3 \\sqrt{5}}{4}","result":"match","evidence":"area 1: 7/4 - 3*sqrt(5)/4 vs 7/4 - 3*sqrt(5)/4","params":{"area":1}}
+{"id":"2001_A4","kind":"edge","case":"boundary1","key":"\\frac{7 - 3*2 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 2: 7/4 - 3*sqrt(5)/2 vs 7/2 - 3*sqrt(5)/2","params":{"area":2}}
+{"id":"2001_A4","kind":"edge","case":"boundary2","key":"\\frac{7 - 3*100 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 100: 7/4 - 75*sqrt(5) vs 175 - 75*sqrt(5)","params":{"area":100}}
+{"id":"2001_A4","kind":"frozen","case":1,"key":"\\frac{7 - 3*15 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 15: 7/4 - 45*sqrt(5)/4 vs 105/4 - 45*sqrt(5)/4","near_copy_flag":false}
+{"id":"2001_A4","kind":"frozen","case":2,"key":"\\frac{7 - 3*9 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 9: 7/4 - 27*sqrt(5)/4 vs 63/4 - 27*sqrt(5)/4","near_copy_flag":false}
+{"id":"2001_A4","kind":"frozen","case":3,"key":"\\frac{7 - 3*52 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 52: 7/4 - 39*sqrt(5) vs 91 - 39*sqrt(5)","near_copy_flag":false}
+{"id":"2001_A4","kind":"frozen","case":4,"key":"\\frac{7 - 3*63 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 63: 7/4 - 189*sqrt(5)/4 vs 441/4 - 189*sqrt(5)/4","near_copy_flag":false}
+{"id":"2001_A4","kind":"frozen","case":5,"key":"\\frac{7 - 3*10 \\sqrt{5}}{4}","result":"mismatch","evidence":"area 10: 7/4 - 15*sqrt(5)/2 vs 35/2 - 15*sqrt(5)/2","near_copy_flag":false}
+{"id":"2020_A1","kind":"sample","case":1,"key":"20401999293000006","result":"mismatch","evidence":"k=404000000: 20401999293000006 vs 20401999091000010","params":{"N":"F","x":8,"y":6}}
+{"id":"2020_A1","kind":"sample","case":2,"key":"12751249982325000006","result":"mismatch","evidence":"k=10100000000: 12751249982325000006 vs 12751249977275000010","params":{"N":"U","x":8,"y":8}}
+{"id":"2020_A1","kind":"sample","case":3,"key":"124523925694453125015","result":"match","evidence":"k=31562500000: 124523925694453125015 vs 124523925694453125015","params":{"N":"R","x":5,"y":10}}
+{"id":"2020_A1","kind":"sample","case":4,"key":"199238279040625006","result":"mismatch","evidence":"k=1262500000: 199238279040625006 vs 199238278409375010","params":{"N":"J","x":5,"y":8}}
+{"id":"2020_A1","kind":"sample","case":5,"key":"3187803662506","result":"mismatch","evidence":"k=5050000: 3187803662506 vs 3187804925004","params":{"N":"P","x":4,"y":5}}
+{"id":"2020_A1","kind":"sample","case":6,"key":"1305722344006","result":"mismatch","evidence":"k=3232000: 1305722344006 vs 1305720728010","params":{"N":"H","x":8,"y":3}}
+{"id":"2020_A1","kind":"sample","case":7,"key":"7969530808125006","result":"mismatch","evidence":"k=252500000: 7969530808125006 vs 7969530745000008","params":{"N":"J","x":5,"y":7}}
+{"id":"2020_A1","kind":"sample","case":8,"key":"20891612448015","result":"match","evidence":"k=12928000: 20891612448015 vs 20891612448015","params":{"N":"H","x":10,"y":3}}
+{"id":"2020_A1","kind":"sample","case":9,"key":"204019999888900000015","result":"match","evidence":"k=40400000000: 204019999888900000015 vs 204019999888900000015","params":{"N":"J","x":10,"y":8}}
+{"id":"2020_A1","kind":"sample","case":10,"key":"13057279111200015","result":"match","evidence":"k=323200000: 13057279111200015 vs 13057279111200015","params":{"N":"P","x":10,"y":5}}
+{"id":"2020_A1","kind":"sample","case":11,"key":"4980957013890625015","result":"mismatch","evidence":"k=6312500000: 4980957013890625015 vs 4980957015468750012","params":{"N":"Z","x":5,"y":9}}
+{"id":"2020_A1","kind":"sample","case":12,"key":"204019999888900000015","result":"match","evidence":"k=40400000000: 204019999888900000015 vs 204019999888900000015","params":{"N":"Y","x":10,"y":8}}
+{"id":"2020_A1","kind":"sample","case":13,"key":"816079858600006","result":"mismatch","evidence":"k=80800000: 816079858600006 vs 816079818200010","params":{"N":"S","x":8,"y":5}}
+{"id":"2020_A1","kind":"sample","case":14,"key":"498095702951406250015","result":"match","evidence":"k=63125000000: 498095702951406250015 vs 498095702951406250015","params":{"N":"Y","x":6,"y":10}}
+{"id":"2020_A1","kind":"sample","case":15,"key":"2040192930006","result":"match","evidence":"k=4040000: 2040192930006 vs 2040192930006","params":{"N":"X","x":6,"y":4}}
+{"id":"2020_A1","kind":"sample","case":16,"key":"1275124999722250000015","result":"mismatch","evidence":"k=101000000000: 1275124999722250000015 vs 1275124999747500000012","params":{"N":"H","x":9,"y":9}}
+{"id":"2020_A1","kind":"sample","case":17,"key":"311309810113281265","result":"mismatch","evidence":"k=1578125000: 311309810113281265 vs 311309810507812512","params":{"N":"X","x":3,"y":9}}
+{"id":"2020_A1","kind":"sample","case":18,"key":"4980957013890625015","result":"mismatch","evidence":"k=6312500000: 4980957013890625015 vs 4980957015468750012","params":{"N":"K","x":5,"y":9}}
+{"id":"2020_A1","kind":"sample","case":19,"key":"127512498232500006","result":"mismatch","evidence":"k=1010000000: 127512498232500006 vs 127512497980000008","params":{"N":"X","x":7,"y":7}}
+{"id":"2020_A1","kind":"sample","case":20,"key":"12751232325006","result":"mismatch","evidence":"k=10100000: 12751232325006 vs 12751234850004","params":{"N":"E","x":5,"y":5}}
+{"id":"2020_A1","kind":"edge","case":"reverse","key":"20401999293000006","result":"mismatch","evidence":"k=404000000: 20401999293000006 vs 20401999091000010","params":{"N":"Z","x":8,"y":6}}
+{"id":"2020_A1","kind":"edge","case":"boundary0","key":"508536","result":"match","evidence":"k=2020: 508536 vs 508536","params":{"N":"F","x":2,"y":1}}
+{"id":"2020_A1","kind":"edge","case":"boundary1","key":"1945686329482421890","result":"match","evidence":"k=3945312500: 1945686329482421890 vs 1945686329482421890","params":{"N":"F","x":2,"y":10}}
+{"id":"2020_A1","kind":"edge","case":"boundary2","key":"33425214735","result":"match","evidence":"k=517120: 33425214735 vs 33425214735","params":{"N":"F","x":10,"y":1}}
+{"id":"2020_A1","kind":"edge","case":"boundary3","key":"127512499997222500000015","result":"match","evidence":"k=1010000000000: 127512499997222500000015 vs 127512499997222500000015","params":{"N":"F","x":10,"y":10}}
+{"id":"2020_A1","kind":"edge","case":"boundary4","key":"50989851","result":"mismatch","evidence":"k=20200: 50989851 vs 50984802","params":{"N":"F","x":3,"y":2}}
+{"id":"2020_A1","kind":"edge","case":"boundary5","key":"5100348501","result":"mismatch","evidence":"k=202000: 5100348501 vs 5100247503","params":{"N":"F","x":4,"y":3}}
+{"id":"2020_A1","kind":"edge","case":"boundary6","key":"20401293006","result":"mismatch","evidence":"k=404000: 20401293006 vs 20401394004","params":{"N":"F","x":5,"y":3}}
+{"id":"2020_A1","kind":"frozen","case":1,"key":"1245239249132812515","result":"mismatch","evidence":"k=3156250000: 1245239249132812515 vs 1245239249921875012","near_copy_flag":false}
+{"id":"2020_A1","kind":"frozen","case":2,"key":"5100499999444500000015","result":"match","evidence":"k=202000000000: 5100499999444500000015 vs 5100499999444500000015","near_copy_flag":false}
+{"id":"2020_A1","kind":"frozen","case":3,"key":"3187803662506","result":"mismatch","evidence":"k=5050000: 3187803662506 vs 3187804925004","near_copy_flag":false}
+{"id":"2020_A1","kind":"frozen","case":4,"key":"1275124823250006","result":"match","evidence":"k=101000000: 1275124823250006 vs 1275124823250006","near_copy_flag":false}
+{"id":"2020_A1","kind":"frozen","case":5,"key":"12452392025781256","result":"mismatch","evidence":"k=315625000: 12452392025781256 vs 12452391867968760","near_copy_flag":false}
+{"id":"2021_A1","kind":"sample","case":1,"key":"18198","result":"mismatch","evidence":"n=63685: 18198 vs 18196","params":{"n":63685}}
+{"id":"2021_A1","kind":"sample","case":2,"key":"21278","result":"match","evidence":"n=74469: 21278 vs 21278","params":{"n":74469}}
+{"id":"2021_A1","kind":"sample","case":3,"key":"11412","result":"match","evidence":"n=39937: 11412 vs 11412","params":{"n":39937}}
+{"id":"2021_A1","kind":"sample","case":4,"key":"27020","result":"mismatch","evidence":"n=94562: 27020 vs 27018","params":{"n":94562}}
+{"id":"2021_A1","kind":"sample","case":5,"key":"17164","result":"mismatch","evidence":"n=60067: 17164 vs 17162","params":{"n":60067}}
+{"id":"2021_A1","kind":"sample","case":6,"key":"336","result":"match","evidence":"n=1174: 336 vs 336","params":{"n":1174}}
+{"id":"2021_A1","kind":"sample","case":7,"key":"6810","result":"match","evidence":"n=23833: 6810 vs 6810","params":{"n":23833}}
+{"id":"2021_A1","kind":"sample","case":8,"key":"20248","result":"mismatch","evidence":"n=70861: 20248 vs 20246","params":{"n":70861}}
+{"id":"2021_A1","kind":"sample","case":9,"key":"18096","result":"mismatch","evidence":"n=63328: 18096 vs 18094","params":{"n":63328}}
+{"id":"2021_A1","kind":"sample","case":10,"key":"15834","result":"match","evidence":"n=55416: 15834 vs 15834","params":{"n":55416}}
+{"id":"2021_A1","kind":"sample","case":11,"key":"25492","result":"match","evidence":"n=89220: 25492 vs 25492","params":{"n":89220}}
+{"id":"2021_A1","kind":"sample","case":12,"key":"15742","result":"mismatch","evidence":"n=55089: 15742 vs 15740","params":{"n":55089}}
+{"id":"2021_A1","kind":"sample","case":13,"key":"3970","result":"match","evidence":"n=13891: 3970 vs 3970","params":{"n":13891}}
+{"id":"2021_A1","kind":"sample","case":14,"key":"12566","result":"match","evidence":"n=43978: 12566 vs 12566","params":{"n":43978}}
+{"id":"2021_A1","kind":"sample","case":15,"key":"27692","result":"match","evidence":"n=96918: 27692 vs 27692","params":{"n":96918}}
+{"id":"2021_A1","kind":"sample","case":16,"key":"166","result":"match","evidence":"n=579: 166 vs 166","params":{"n":579}}
+{"id":"2021_A1","kind":"sample","case":17,"key":"26680","result":"mismatch","evidence":"n=93373: 26680 vs 26678","params":{"n":93373}}
+{"id":"2021_A1","kind":"sample","case":18,"key":"3690","result":"match","evidence":"n=12911: 3690 vs 3690","params":{"n":12911}}
+{"id":"2021_A1","kind":"sample","case":19,"key":"10542","result":"match","evidence":"n=36892: 10542 vs 10542","params":{"n":36892}}
+{"id":"2021_A1","kind":"sample","case":20,"key":"14386","result":"match","evidence":"n=50349: 14386 vs 14386","params":{"n":50349}}
+{"id":"2021_A1","kind":"edge","case":"boundary0","key":"0","result":"match","evidence":"n=0: 0 vs 0","params":{"n":0}}
+{"id":"2021_A1","kind":"edge","case":"boundary1","key":"2","result":"match","evidence":"n=1: 2 vs 2","params":{"n":1}}
+{"id":"2021_A1","kind":"edge","case":"boundary2","key":"2","result":"mismatch","evidence":"n=2: 2 vs 4","params":{"n":2}}
+{"id":"2021_A1","kind":"edge","case":"boundary3","key":"2","result":"mismatch","evidence":"n=3: 2 vs 4","params":{"n":3}}
+{"id":"2021_A1","kind":"edge","case":"boundary4","key":"2","result":"mismatch","evidence":"n=4: 2 vs 4","params":{"n":4}}
+{"id":"2021_A1","kind":"edge","case":"boundary5","key":"2","result":"match","evidence":"n=5: 2 vs 2","params":{"n":5}}
+{"id":"2021_A1","kind":"edge","case":"boundary6","key":"4","result":"match","evidence":"n=6: 4 vs 4","params":{"n":6}}
+{"id":"2021_A1","kind":"edge","case":"boundary7","key":"4","result":"mismatch","evidence":"n=7: 4 vs 2","params":{"n":7}}
+{"id":"2021_A1","kind":"edge","case":"boundary8","key":"4","result":"match","evidence":"n=8: 4 vs 4","params":{"n":8}}
+{"id":"2021_A1","kind":"edge","case":"boundary9","key":"4","result":"match","evidence":"n=9: 4 vs 4","params":{"n":9}}
+{"id":"2021_A1","kind":"edge","case":"boundary10","key":"4","result":"match","evidence":"n=10: 4 vs 4","params":{"n":10}}
+{"id":"2021_A1","kind":"edge","case":"boundary11","key":"4","result":"mismatch","evidence":"n=11: 4 vs 6","params":{"n":11}}
+{"id":"2021_A1","kind":"edge","case":"boundary12","key":"4","result":"match","evidence":"n=12: 4 vs 4","params":{"n":12}}
+{"id":"2021_A1","kind":"edge","case":"boundary13","key":"6","result":"match","evidence":"n=13: 6 vs 6","params":{"n":13}}
+{"id":"2021_A1","kind":"edge","case":"boundary14","key":"6","result":"mismatch","evidence":"n=14: 6 vs 4","params":{"n":14}}
+{"id":"2021_A1","kind":"edge","case":"boundary15","key":"6","result":"match","evidence":"n=15: 6 vs 6","params":{"n":15}}
+{"id":"2021_A1","kind":"edge","case":"boundary16","key":"6","result":"match","evidence":"n=16: 6 vs 6","params":{"n":16}}
+{"id":"2021_A1","kind":"edge","case":"boundary17","key":"6","result":"match","evidence":"n=17: 6 vs 6","params":{"n":17}}
+{"id":"2021_A1","kind":"edge","case":"boundary18","key":"6","result":"mismatch","evidence":"n=18: 6 vs 8","params":{"n":18}}
+{"id":"2021_A1","kind":"edge","case":"boundary19","key":"6","result":"match","evidence":"n=19: 6 vs 6","params":{"n":19}}
+{"id":"2021_A1","kind":"edge","case":"boundary20","key":"8","result":"mismatch","evidence":"n=20: 8 vs 6","params":{"n":20}}
+{"id":"2021_A1","kind":"edge","case":"boundary21","key":"8","result":"mismatch","evidence":"n=21: 8 vs 6","params":{"n":21}}
+{"id":"2021_A1","kind":"edge","case":"boundary22","key":"8","result":"match","evidence":"n=22: 8 vs 8","params":{"n":22}}
+{"id":"2021_A1","kind":"edge","case":"boundary23","key":"8","result":"match","evidence":"n=23: 8 vs 8","params":{"n":23}}
+{"id":"2021_A1","kind":"edge","case":"boundary24","key":"8","result":"match","evidence":"n=24: 8 vs 8","params":{"n":24}}
+{"id":"2021_A1","kind":"edge","case":"boundary25","key":"8","result":"match","evidence":"n=25: 8 vs 8","params":{"n":25}}
+{"id":"2021_A1","kind":"edge","case":"boundary26","key":"8","result":"match","evidence":"n=26: 8 vs 8","params":{"n":26}}
+{"id":"2021_A1","kind":"edge","case":"boundary27","key":"10","result":"mismatch","evidence":"n=27: 10 vs 8","params":{"n":27}}
+{"id":"2021_A1","kind":"edge","case":"boundary28","key":"10","result":"mismatch","evidence":"n=28: 10 vs 8","params":{"n":28}}
+{"id":"2021_A1","kind":"edge","case":"boundary29","key":"28572","result":"mismatch","evidence":"n=99995: 28572 vs 28570","params":{"n":99995}}
+{"id":"2021_A1","kind":"edge","case":"boundary30","key":"28572","result":"match","evidence":"n=100000: 28572 vs 28572","params":{"n":100000}}
+{"id":"2021_A1","kind":"frozen","case":1,"key":"522","result":"match","evidence":"n=1824: 522 vs 522","near_copy_flag":false}
+{"id":"2021_A1","kind":"frozen","case":2,"key":"9906","result":"mismatch","evidence":"n=34663: 9906 vs 9904","near_copy_flag":false}
+{"id":"2021_A1","kind":"frozen","case":3,"key":"20096","result":"mismatch","evidence":"n=70329: 20096 vs 20094","near_copy_flag":false}
+{"id":"2021_A1","kind":"frozen","case":4,"key":"4630","result":"match","evidence":"n=16199: 4630 vs 4630","near_copy_flag":false}
+{"id":"2021_A1","kind":"frozen","case":5,"key":"17032","result":"match","evidence":"n=59609: 17032 vs 17032","near_copy_flag":false}
+{"id":"1950_9","kind":"sample","case":1,"key":"N/400","result":"mismatch","evidence":"Dec 17, N=400 consecutive years: 1 vs 57/400","params":{"day":17}}
+{"id":"1950_9","kind":"sample","case":2,"key":"N/400","result":"mismatch","evidence":"Dec 9, N=400 consecutive years: 1 vs 29/200","params":{"day":9}}
+{"id":"1950_9","kind":"sample","case":3,"key":"N/400","result":"mismatch","evidence":"Dec 22, N=400 consecutive years: 1 vs 7/50","params":{"day":22}}
+{"id":"1950_9","kind":"sample","case":4,"key":"N/400","result":"mismatch","evidence":"Dec 9, N=400 consecutive years: 1 vs 29/200","params":{"day":9}}
+{"id":"1950_9","kind":"sample","case":5,"key":"N/400","result":"mismatch","evidence":"Dec 20, N=400 consecutive years: 1 vs 7/50","params":{"day":20}}
+{"id":"1950_9","kind":"sample","case":6,"key":"N/400","result":"mismatch","evidence":"Dec 12, N=400 consecutive years: 1 vs 29/200","params":{"day":12}}
+{"id":"1950_9","kind":"sample","case":7,"key":"N/400","result":"mismatch","evidence":"Dec 20, N=400 consecutive years: 1 vs 7/50","params":{"day":20}}
+{"id":"1950_9","kind":"sample","case":8,"key":"N/400","result":"mismatch","evidence":"Dec 12, N=400 consecutive years: 1 vs 29/200","params":{"day":12}}
+{"id":"1950_9","kind":"sample","case":9,"key":"N/400","result":"mismatch","evidence":"Dec 20, N=400 consecutive years: 1 vs 7/50","params":{"day":20}}
+{"id":"1950_9","kind":"sample","case":10,"key":"N/400","result":"mismatch","evidence":"Dec 4, N=400 consecutive years: 1 vs 57/400","params":{"day":4}}
+{"id":"1950_9","kind":"sample","case":11,"key":"N/400","result":"mismatch","evidence":"Dec 11, N=400 consecutive years: 1 vs 57/400","params":{"day":11}}
+{"id":"1950_9","kind":"sample","case":12,"key":"N/400","result":"mismatch","evidence":"Dec 20, N=400 consecutive years: 1 vs 7/50","params":{"day":20}}
+{"id":"1950_9","kind":"sample","case":13,"key":"N/400","result":"mismatch","evidence":"Dec 19, N=400 consecutive years: 1 vs 29/200","params":{"day":19}}
+{"id":"1950_9","kind":"sample","case":14,"key":"N/400","result":"mismatch","evidence":"Dec 24, N=400 consecutive years: 1 vs 57/400","params":{"day":24}}
+{"id":"1950_9","kind":"sample","case":15,"key":"N/400","result":"mismatch","evidence":"Dec 24, N=400 consecutive years: 1 vs 57/400","params":{"day":24}}
+{"id":"1950_9","kind":"sample","case":16,"key":"N/400","result":"mismatch","evidence":"Dec 20, N=400 consecutive years: 1 vs 7/50","params":{"day":20}}
+{"id":"1950_9","kind":"sample","case":17,"key":"N/400","result":"mismatch","evidence":"Dec 4, N=400 consecutive years: 1 vs 57/400","params":{"day":4}}
+{"id":"1950_9","kind":"sample","case":18,"key":"N/400","result":"mismatch","evidence":"Dec 31, N=400 consecutive years: 1 vs 57/400","params":{"day":31}}
+{"id":"1950_9","kind":"sample","case":19,"key":"N/400","result":"mismatch","evidence":"Dec 2, N=400 consecutive years: 1 vs 29/200","params":{"day":2}}
+{"id":"1950_9","kind":"sample","case":20,"key":"N/400","result":"mismatch","evidence":"Dec 14, N=400 consecutive years: 1 vs 29/200","params":{"day":14}}
+{"id":"1950_9","kind":"edge","case":"boundary0","key":"N/400","result":"mismatch","evidence":"Dec 1, N=400 consecutive years: 1 vs 7/50","params":{"day":1}}
+{"id":"1950_9","kind":"edge","case":"boundary1","key":"N/400","result":"mismatch","evidence":"Dec 25, N=400 consecutive years: 1 vs 57/400","params":{"day":25}}
+{"id":"1950_9","kind":"edge","case":"boundary2","key":"N/400","result":"mismatch","evidence":"Dec 31, N=400 consecutive years: 1 vs 57/400","params":{"day":31}}
+{"id":"1950_9","kind":"frozen","case":1,"key":"N/400","result":"mismatch","evidence":"Dec 11, N=400 consecutive years: 1 vs 57/400","near_copy_flag":true}
+{"id":"1950_9","kind":"frozen","case":2,"key":"N/400","result":"mismatch","evidence":"Dec 3, N=400 consecutive years: 1 vs 57/400","near_copy_flag":true}
+{"id":"1950_9","kind":"frozen","case":3,"key":"N/400","result":"mismatch","evidence":"Dec 17, N=400 consecutive years: 1 vs 57/400","near_copy_flag":true}
+{"id":"1950_9","kind":"frozen","case":4,"key":"N/400","result":"mismatch","evidence":"Dec 8, N=400 consecutive years: 1 vs 7/50","near_copy_flag":true}
+{"id":"1950_9","kind":"frozen","case":5,"key":"N/400","result":"mismatch","evidence":"Dec 9, N=400 consecutive years: 1 vs 29/200","near_copy_flag":true}
+{"id":"2018_A1","kind":"sample","case":1,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"h","b":"r"}}
+{"id":"2018_A1","kind":"sample","case":2,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"j","b":"e"}}
+{"id":"2018_A1","kind":"sample","case":3,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"f","b":"h"}}
+{"id":"2018_A1","kind":"sample","case":4,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"y","b":"v"}}
+{"id":"2018_A1","kind":"sample","case":5,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"h","b":"j"}}
+{"id":"2018_A1","kind":"sample","case":6,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"w","b":"k"}}
+{"id":"2018_A1","kind":"sample","case":7,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"l","b":"y"}}
+{"id":"2018_A1","kind":"sample","case":8,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"l","b":"f"}}
+{"id":"2018_A1","kind":"sample","case":9,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"y","b":"u"}}
+{"id":"2018_A1","kind":"sample","case":10,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"l","b":"i"}}
+{"id":"2018_A1","kind":"sample","case":11,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"m","b":"n"}}
+{"id":"2018_A1","kind":"sample","case":12,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"m","b":"i"}}
+{"id":"2018_A1","kind":"sample","case":13,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"n","b":"u"}}
+{"id":"2018_A1","kind":"sample","case":14,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"o","b":"m"}}
+{"id":"2018_A1","kind":"sample","case":15,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"q","b":"p"}}
+{"id":"2018_A1","kind":"sample","case":16,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"q","b":"z"}}
+{"id":"2018_A1","kind":"sample","case":17,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"l","b":"k"}}
+{"id":"2018_A1","kind":"sample","case":18,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"w","b":"e"}}
+{"id":"2018_A1","kind":"sample","case":19,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"p","b":"t"}}
+{"id":"2018_A1","kind":"sample","case":20,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"t","b":"u"}}
+{"id":"2018_A1","kind":"edge","case":"reverse","key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"r","b":"h"}}
+{"id":"2018_A1","kind":"edge","case":"switch","key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","params":{"a":"b","b":"a"}}
+{"id":"2018_A1","kind":"frozen","case":1,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","near_copy_flag":false}
+{"id":"2018_A1","kind":"frozen","case":2,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","near_copy_flag":false}
+{"id":"2018_A1","kind":"frozen","case":3,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","near_copy_flag":false}
+{"id":"2018_A1","kind":"frozen","case":4,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","near_copy_flag":false}
+{"id":"2018_A1","kind":"frozen","case":5,"key":"344407/1705848","result":"mismatch","evidence":"six ordered pairs: 344407/1705848 vs 1","near_copy_flag":false}
+{"id":"2016_A1","kind":"sample","case":1,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"w","p":"o"}}
+{"id":"2016_A1","kind":"sample","case":2,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"h","p":"v"}}
+{"id":"2016_A1","kind":"sample","case":3,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"r","p":"l"}}
+{"id":"2016_A1","kind":"sample","case":4,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"e","p":"w"}}
+{"id":"2016_A1","kind":"sample","case":5,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"r","p":"s"}}
+{"id":"2016_A1","kind":"sample","case":6,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"o","p":"s"}}
+{"id":"2016_A1","kind":"sample","case":7,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"e","p":"b"}}
+{"id":"2016_A1","kind":"sample","case":8,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"l","p":"v"}}
+{"id":"2016_A1","kind":"sample","case":9,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"l","p":"v"}}
+{"id":"2016_A1","kind":"sample","case":10,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"o","p":"i"}}
+{"id":"2016_A1","kind":"sample","case":11,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"e","p":"f"}}
+{"id":"2016_A1","kind":"sample","case":12,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"q","p":"y"}}
+{"id":"2016_A1","kind":"sample","case":13,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"q","p":"v"}}
+{"id":"2016_A1","kind":"sample","case":14,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"b","p":"u"}}
+{"id":"2016_A1","kind":"sample","case":15,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"g","p":"o"}}
+{"id":"2016_A1","kind":"sample","case":16,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"u","p":"t"}}
+{"id":"2016_A1","kind":"sample","case":17,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"c","p":"v"}}
+{"id":"2016_A1","kind":"sample","case":18,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"u","p":"e"}}
+{"id":"2016_A1","kind":"sample","case":19,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"h","p":"g"}}
+{"id":"2016_A1","kind":"sample","case":20,"key":"8","result":"match","evidence":"8 vs 8","params":{"j":"z","p":"u"}}
+{"id":"2016_A1","kind":"edge","case":"reverse","key":"8","result":"match","evidence":"8 vs 8","params":{"j":"o","p":"w"}}
+{"id":"2016_A1","kind":"edge","case":"switch","key":"8","result":"ambiguous","evidence":"x has two roles","params":{"j":"w","p":"x"}}
+{"id":"2016_A1","kind":"frozen","case":1,"key":"8","result":"ambiguous","evidence":"x has two roles","near_copy_flag":false}
+{"id":"2016_A1","kind":"frozen","case":2,"key":"8","result":"match","evidence":"8 vs 8","near_copy_flag":false}
+{"id":"2016_A1","kind":"frozen","case":3,"key":"8","result":"match","evidence":"8 vs 8","near_copy_flag":false}
+{"id":"2016_A1","kind":"frozen","case":4,"key":"8","result":"match","evidence":"8 vs 8","near_copy_flag":false}
+{"id":"2016_A1","kind":"frozen","case":5,"key":"8","result":"ambiguous","evidence":"k has two roles","near_copy_flag":false}

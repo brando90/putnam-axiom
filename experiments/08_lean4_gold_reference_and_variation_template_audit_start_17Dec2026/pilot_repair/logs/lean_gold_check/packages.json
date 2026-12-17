@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:49:08.542-06:00",
+ "end": "2026-12-17T13:49:08.546-06:00",
+ "elapsed_s": 0.004,
+ "cwd": "/Users/brandomiranda/.codex/worktrees/pilot-replay-5e26407/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "ln -s /Users/brandomiranda/veribench/veribench_dataset/lean_src/.lake/packages lean/.lake/packages",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "",
+ "stderr": ""
+}

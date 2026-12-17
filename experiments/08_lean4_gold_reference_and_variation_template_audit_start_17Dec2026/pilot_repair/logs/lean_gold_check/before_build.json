@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:49:08.265-06:00",
+ "end": "2026-12-17T13:49:08.542-06:00",
+ "elapsed_s": 0.276,
+ "cwd": "/Users/brandomiranda/.codex/worktrees/pilot-replay-5e26407/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "sh -ec 'git rev-parse HEAD; git status --porcelain; test -z \"$(git status --porcelain)\"; test ! -e lean/.lake; git diff --exit-code acc2bbc -- ../../../data ../../../src/variations ../../../src/generate_variations.py'",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "5e26407667c5b5872a9988c24e21fa1ca8c89b3f\n",
+ "stderr": ""
+}

@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:58:45.240-06:00",
+ "end": "2026-12-17T13:58:45.342-06:00",
+ "elapsed_s": 0.102,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 report.py --write",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "Report and CSV {'UNFORMALIZABLE': 3, 'PROVED': 10, 'FORMALIZED_UNPROVED': 1, 'DISAGREES': 18} with 18 review-only corrections\n32 primary, 11 secondary, 1 linked counterexample. All 10 positive records have witnesses and rejected controls.\nTemplate gate FAIL. See REPORT.md for the exact missing proofs and domain failures.\nPrior plus repair primary compile seconds 2584.263 maximum 283.417 maximum failed compiles 5\n0eb7df99a1b96f785b4423aa63322b27d356d25b50f2f44ad4d8bcbc5e8f7b36 results.csv\ncfa737fcffa314c8c4ea8696823245e1b60d557bde9796695ee16137967bf553 corrections.json\na11f417e870c410a1ba8cb9b36d9e47a52b83404b98488320189d981fa4ad7de REPORT.md\n",
+ "stderr": ""
+}

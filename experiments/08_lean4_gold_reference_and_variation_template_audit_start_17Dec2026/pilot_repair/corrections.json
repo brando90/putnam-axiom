@@ -1,0 +1,1441 @@
+[
+  {
+    "id": "1947_2",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "f(15)^{(r/15)^2}",
+      "2": "f(21)^{(x/21)^2}",
+      "3": "f(55)^{(f/55)^2}",
+      "4": "f(50)^{(k/50)^2}",
+      "5": "f(60)^{(z/60)^2}"
+    },
+    "counterexample": "The continuous zero function needs value 0 at x = 0. Lean gives 1 for 0⁰ and the source treats it as undefined. Some displayed variables are free. With the arguments properly quantified, continuity and equality at any nonzero anchor determine the whole function, including the zero branch.",
+    "proposed_fix": "Bind both arguments, use the requested x and anchor c ≠ 0. Return 0 when f(c) = 0 and f(c)^((x/c)²) otherwise. Avoid f as an argument name in set 3.",
+    "review_only": true,
+    "lean": "lean/P04.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "f(15)^{(r/15)^2}",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "inputs": [
+            "r",
+            "b"
+          ],
+          "anchor": 15,
+          "witness": "f identically zero, all inputs zero, 0^0=1",
+          "literal_test": {
+            "function": "1+t²",
+            "b": 0,
+            "r": 30,
+            "query": 30,
+            "box": 2608757776,
+            "function_value": 901
+          }
+        },
+        {
+          "set": "2",
+          "key": "f(21)^{(x/21)^2}",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "inputs": [
+            "x",
+            "p"
+          ],
+          "anchor": 21,
+          "witness": "f identically zero, all inputs zero, 0^0=1",
+          "literal_test": {
+            "function": "1+t²",
+            "p": 0,
+            "x": 42,
+            "query": 42,
+            "box": 38167092496,
+            "function_value": 1765
+          }
+        },
+        {
+          "set": "3",
+          "key": "f(55)^{(f/55)^2}",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "inputs": [
+            "f",
+            "p"
+          ],
+          "anchor": 55,
+          "witness": "f identically zero, all inputs zero, 0^0=1",
+          "literal_test": {
+            "function": "1+t²",
+            "p": 0,
+            "f": 110,
+            "query": 110,
+            "box": 83844715368976,
+            "function_value": 12101
+          }
+        },
+        {
+          "set": "4",
+          "key": "f(50)^{(k/50)^2}",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "inputs": [
+            "k",
+            "h"
+          ],
+          "anchor": 50,
+          "witness": "f identically zero, all inputs zero, 0^0=1",
+          "literal_test": {
+            "function": "1+t²",
+            "h": 0,
+            "k": 100,
+            "query": 100,
+            "box": 39125037510001,
+            "function_value": 10001
+          }
+        },
+        {
+          "set": "5",
+          "key": "f(60)^{(z/60)^2}",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "inputs": [
+            "z",
+            "j"
+          ],
+          "anchor": 60,
+          "witness": "f identically zero, all inputs zero, 0^0=1",
+          "literal_test": {
+            "function": "1+t²",
+            "j": 0,
+            "z": 120,
+            "query": 120,
+            "box": 168148301774401,
+            "function_value": 14401
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "1947_11",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "a + b + c + d",
+      "2": "a + b + c + d",
+      "3": "a + b + c + d",
+      "4": "a + b + c + d",
+      "5": "a + b + c + d"
+    },
+    "counterexample": "The frozen a+b+c+d uses stale symbols. The four integers 8, 9, 11, 12 admit root 10 and require 40. For set 1, taking (a,b,c,d) = (1,2,3,4) gives 10 instead of 40. The distinct signed divisors of 4 give the sum rule for the displayed integers.",
+    "proposed_fix": "Sum the four integers actually named in each question. Bind the polynomial variable and root separately.",
+    "review_only": true,
+    "lean": "lean/P06.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "a + b + c + d",
+          "outcome": "CONTRADICTED",
+          "key_value": "10",
+          "reference": "40",
+          "control": "41 rejected",
+          "parameters": [
+            "j",
+            "n",
+            "p",
+            "s"
+          ],
+          "assignment": {
+            "a": 1,
+            "b": 2,
+            "c": 3,
+            "d": 4,
+            "j": 12,
+            "n": 11,
+            "p": 9,
+            "s": 8,
+            "x": 10
+          },
+          "root": 10
+        },
+        {
+          "set": "2",
+          "key": "a + b + c + d",
+          "outcome": "CONTRADICTED",
+          "key_value": "10",
+          "reference": "40",
+          "control": "41 rejected",
+          "parameters": [
+            "r",
+            "u",
+            "m",
+            "t"
+          ],
+          "assignment": {
+            "a": 1,
+            "b": 2,
+            "c": 3,
+            "d": 4,
+            "r": 12,
+            "u": 11,
+            "m": 9,
+            "t": 8,
+            "y": 10
+          },
+          "root": 10
+        },
+        {
+          "set": "3",
+          "key": "a + b + c + d",
+          "outcome": "CONTRADICTED",
+          "key_value": "27",
+          "reference": "40",
+          "control": "41 rejected",
+          "parameters": [
+            "d",
+            "n",
+            "y",
+            "x"
+          ],
+          "assignment": {
+            "a": 10,
+            "b": 2,
+            "c": 3,
+            "d": 12,
+            "n": 11,
+            "y": 9,
+            "x": 8
+          },
+          "root": 10
+        },
+        {
+          "set": "4",
+          "key": "a + b + c + d",
+          "outcome": "CONTRADICTED",
+          "key_value": "19",
+          "reference": "40",
+          "control": "41 rejected",
+          "parameters": [
+            "q",
+            "b",
+            "e",
+            "p"
+          ],
+          "assignment": {
+            "a": 1,
+            "b": 11,
+            "c": 3,
+            "d": 4,
+            "q": 12,
+            "e": 9,
+            "p": 8,
+            "w": 10
+          },
+          "root": 10
+        },
+        {
+          "set": "5",
+          "key": "a + b + c + d",
+          "outcome": "CONTRADICTED",
+          "key_value": "19",
+          "reference": "40",
+          "control": "41 rejected",
+          "parameters": [
+            "c",
+            "o",
+            "h",
+            "k"
+          ],
+          "assignment": {
+            "a": 1,
+            "b": 2,
+            "c": 12,
+            "d": 4,
+            "o": 11,
+            "h": 9,
+            "k": 8,
+            "u": 10
+          },
+          "root": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "1966_A2",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "\\frac{1}{r^2}",
+      "2": "\\frac{1}{r^2}",
+      "3": "\\frac{1}{r^2}",
+      "4": "\\frac{1}{r^2}",
+      "5": "\\frac{1}{r^2}"
+    },
+    "counterexample": "A 3–4–5 triangle has inradius 1 and attains 49/36 > 1. Lean also constructs a family unbounded at inradius 1. Set 4 reuses r as a side.",
+    "proposed_fix": "No finite upper bound exists. Change the answer accordingly and rename the colliding side. A lower-bound question would be a different problem.",
+    "review_only": true,
+    "lean": "lean/P11.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "\\frac{1}{r^2}",
+          "outcome": "CONTRADICTED",
+          "witness": {
+            "q": 3,
+            "u": 4,
+            "s": 5
+          },
+          "r": "1",
+          "lhs": "49/36",
+          "bound": "1",
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "2",
+          "key": "\\frac{1}{r^2}",
+          "outcome": "CONTRADICTED",
+          "witness": {
+            "y": 3,
+            "s": 4,
+            "f": 5
+          },
+          "r": "1",
+          "lhs": "49/36",
+          "bound": "1",
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "3",
+          "key": "\\frac{1}{r^2}",
+          "outcome": "CONTRADICTED",
+          "witness": {
+            "f": 3,
+            "l": 4,
+            "g": 5
+          },
+          "r": "1",
+          "lhs": "49/36",
+          "bound": "1",
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "4",
+          "key": "\\frac{1}{r^2}",
+          "outcome": "OPEN",
+          "control": "No defined comparison",
+          "reason": "r is both a side and the inradius, impossible for a triangle."
+        },
+        {
+          "set": "5",
+          "key": "\\frac{1}{r^2}",
+          "outcome": "CONTRADICTED",
+          "witness": {
+            "z": 3,
+            "b": 4,
+            "t": 5
+          },
+          "r": "1",
+          "lhs": "49/36",
+          "bound": "1",
+          "control": "upper bound 0 rejected by same witness"
+        }
+      ]
+    }
+  },
+  {
+    "id": "1966_B1",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "184",
+      "2": "124",
+      "3": "20",
+      "4": "104",
+      "5": "176"
+    },
+    "counterexample": "A strictly interior square of side L−2 gives 4(L−2)² > 4L for every frozen L ≥ 5. Independent arithmetic uses side L−1. A route to the upper bound is to bound each squared coordinate increment by L times its absolute value. Convexity should bound total variation by 2L per coordinate. That step remains unproved in Lean.",
+    "proposed_fix": "Reject 4L. Investigate 4L², which the containing square attains if the boundary is allowed. Do not accept it without an upper-bound proof.",
+    "review_only": true,
+    "lean": "lean/P12.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "184",
+          "outcome": "CONTRADICTED",
+          "side": 46,
+          "interior_square_side": 45,
+          "squared_sum": 8100,
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "2",
+          "key": "124",
+          "outcome": "CONTRADICTED",
+          "side": 31,
+          "interior_square_side": 30,
+          "squared_sum": 3600,
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "3",
+          "key": "20",
+          "outcome": "CONTRADICTED",
+          "side": 5,
+          "interior_square_side": 4,
+          "squared_sum": 64,
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "4",
+          "key": "104",
+          "outcome": "CONTRADICTED",
+          "side": 26,
+          "interior_square_side": 25,
+          "squared_sum": 2500,
+          "control": "upper bound 0 rejected by same witness"
+        },
+        {
+          "set": "5",
+          "key": "176",
+          "outcome": "CONTRADICTED",
+          "side": 44,
+          "interior_square_side": 43,
+          "squared_sum": 7396,
+          "control": "upper bound 0 rejected by same witness"
+        }
+      ]
+    }
+  },
+  {
+    "id": "1970_A5",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "b",
+      "2": "b",
+      "3": "b",
+      "4": "b",
+      "5": "b"
+    },
+    "counterexample": "In set 1, b names the shortest axis. At semiaxes (5,3,2) a circle of radius 3 fits and no larger circle fits. Sets 2, 4 and 5 leave b unbound and set 3 collides with x. The theorem uses three ordered positive semiaxes.",
+    "proposed_fix": "Return the middle semiaxis under the displayed ordering. Rename the parameter x in set 3.",
+    "review_only": true,
+    "lean": "lean/P13.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "b",
+          "outcome": "CONTRADICTED",
+          "key_value": "2",
+          "reference": "3",
+          "control": "1 rejected",
+          "assignment": {
+            "b": 2,
+            "n": 5,
+            "a": 3
+          },
+          "direction_x_squared": "125/189"
+        },
+        {
+          "set": "2",
+          "key": "b",
+          "outcome": "CONTRADICTED",
+          "key_value": "2",
+          "reference": "3",
+          "control": "1 rejected",
+          "assignment": {
+            "b": 2,
+            "t": 5,
+            "q": 3,
+            "w": 2
+          },
+          "direction_x_squared": "125/189"
+        },
+        {
+          "set": "3",
+          "key": "b",
+          "outcome": "OPEN",
+          "control": "No defined comparison",
+          "reason": "The middle semiaxis x is also a coordinate. The symbol b is unbound."
+        },
+        {
+          "set": "4",
+          "key": "b",
+          "outcome": "CONTRADICTED",
+          "key_value": "2",
+          "reference": "3",
+          "control": "1 rejected",
+          "assignment": {
+            "b": 2,
+            "p": 5,
+            "n": 3,
+            "m": 2
+          },
+          "direction_x_squared": "125/189"
+        },
+        {
+          "set": "5",
+          "key": "b",
+          "outcome": "CONTRADICTED",
+          "key_value": "2",
+          "reference": "3",
+          "control": "1 rejected",
+          "assignment": {
+            "b": 2,
+            "k": 5,
+            "d": 3,
+            "o": 2
+          },
+          "direction_x_squared": "125/189"
+        }
+      ]
+    }
+  },
+  {
+    "id": "1970_A6",
+    "scope": "original_and_variation_template",
+    "frozen": {
+      "original": "\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4",
+      "1": "\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4",
+      "2": "\\frac{1}{2} A_1^2 A_2 A_3 - \\frac{1}{6} A_1^3 (A_2 + A_3) + \\frac{1}{12} A_1^4",
+      "3": "\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4",
+      "4": "\\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4",
+      "5": "\\frac{1}{2} M_1^2 M_2 M_3 - \\frac{1}{6} M_1^3 (M_2 + M_3) + \\frac{1}{12} M_1^4"
+    },
+    "counterexample": "For lengths (1,2,3) the mean minimum is 3/8. The frozen expression gives 9/4, even larger than the shortest interval. Lean integrates the joint distribution and also rejects the swapped formula.",
+    "proposed_fix": "Integrate the product of (1−t/Lᵢ) from 0 to the shortest length for positive Lᵢ. P14.answer gives the normalized polynomial.",
+    "review_only": true,
+    "lean": "lean/P14.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4",
+          "outcome": "CONTRADICTED",
+          "key_value": "9/4",
+          "reference": "3/8",
+          "control": "2 rejected",
+          "lengths": [
+            1,
+            2,
+            3
+          ],
+          "swapped_lengths": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "set": "2",
+          "key": "\\frac{1}{2} A_1^2 A_2 A_3 - \\frac{1}{6} A_1^3 (A_2 + A_3) + \\frac{1}{12} A_1^4",
+          "outcome": "CONTRADICTED",
+          "key_value": "9/4",
+          "reference": "3/8",
+          "control": "2 rejected",
+          "lengths": [
+            1,
+            2,
+            3
+          ],
+          "swapped_lengths": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "set": "3",
+          "key": "\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4",
+          "outcome": "CONTRADICTED",
+          "key_value": "9/4",
+          "reference": "3/8",
+          "control": "2 rejected",
+          "lengths": [
+            1,
+            2,
+            3
+          ],
+          "swapped_lengths": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "set": "4",
+          "key": "\\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4",
+          "outcome": "CONTRADICTED",
+          "key_value": "9/4",
+          "reference": "3/8",
+          "control": "2 rejected",
+          "lengths": [
+            1,
+            2,
+            3
+          ],
+          "swapped_lengths": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "set": "5",
+          "key": "\\frac{1}{2} M_1^2 M_2 M_3 - \\frac{1}{6} M_1^3 (M_2 + M_3) + \\frac{1}{12} M_1^4",
+          "outcome": "CONTRADICTED",
+          "key_value": "9/4",
+          "reference": "3/8",
+          "control": "2 rejected",
+          "lengths": [
+            1,
+            2,
+            3
+          ],
+          "swapped_lengths": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "set": "original",
+          "key": "\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4",
+          "outcome": "CONTRADICTED",
+          "key_value": "9/4",
+          "reference": "3/8",
+          "control": "2 rejected",
+          "lengths": [
+            1,
+            2,
+            3
+          ],
+          "swapped_lengths": [
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "1989_A1",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "1",
+      "2": "1",
+      "3": "1",
+      "4": "1",
+      "5": "1"
+    },
+    "counterexample": "The alternating numeral with two ones is b²+1. All longer ones factor and the single digit 1 is not prime. For each of the five frozen bases b²+1 is composite, contradicting count 1.",
+    "proposed_fix": "Return the primality indicator of b²+1 for b ≥ 2. Use 0 for all five boxes.",
+    "review_only": true,
+    "lean": "lean/P15.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "1",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "base": 64,
+          "factors": "{17: 1, 241: 1}"
+        },
+        {
+          "set": "2",
+          "key": "1",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "base": 15,
+          "factors": "{2: 1, 113: 1}"
+        },
+        {
+          "set": "3",
+          "key": "1",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "base": 57,
+          "factors": "{2: 1, 5: 3, 13: 1}"
+        },
+        {
+          "set": "4",
+          "key": "1",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "base": 48,
+          "factors": "{5: 1, 461: 1}"
+        },
+        {
+          "set": "5",
+          "key": "1",
+          "outcome": "CONTRADICTED",
+          "key_value": "1",
+          "reference": "0",
+          "control": "2 rejected",
+          "base": 83,
+          "factors": "{2: 1, 5: 1, 13: 1, 53: 1}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "1993_A1",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "27.61676392789957",
+      "2": "6.566116765569426",
+      "3": "16.375343006274562",
+      "4": "147.7551564031984",
+      "5": "11.030005400183935"
+    },
+    "counterexample": "The two positive intersections of ax−bx³ with the horizontal line and the equal-area integral determine the height uniquely. At (63,28) the required 21√(3/2) differs from 27.61676392789957. All five decimals differ by more than 3/4.",
+    "proposed_fix": "Use (a/3)√(2a/(3b)) for positive a,b.",
+    "review_only": true,
+    "lean": "lean/P16.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "27.61676392789957",
+          "outcome": "CONTRADICTED",
+          "key_value": "2761676392789957/100000000000000",
+          "reference": "21*sqrt(6)/2",
+          "control": "0 rejected",
+          "coefficients": [
+            63,
+            -28
+          ],
+          "endpoint": "sqrt(6)/2"
+        },
+        {
+          "set": "2",
+          "key": "6.566116765569426",
+          "outcome": "CONTRADICTED",
+          "key_value": "3283058382784713/500000000000000",
+          "reference": "34*sqrt(561)/99",
+          "control": "0 rejected",
+          "coefficients": [
+            34,
+            -44
+          ],
+          "endpoint": "sqrt(561)/33"
+        },
+        {
+          "set": "3",
+          "key": "16.375343006274562",
+          "outcome": "CONTRADICTED",
+          "key_value": "8187671503137281/500000000000000",
+          "reference": "77*sqrt(1155)/135",
+          "control": "0 rejected",
+          "coefficients": [
+            77,
+            -90
+          ],
+          "endpoint": "sqrt(1155)/45"
+        },
+        {
+          "set": "4",
+          "key": "147.7551564031984",
+          "outcome": "CONTRADICTED",
+          "key_value": "92346972751999/625000000000",
+          "reference": "48*sqrt(6)",
+          "control": "0 rejected",
+          "coefficients": [
+            72,
+            -2
+          ],
+          "endpoint": "2*sqrt(6)"
+        },
+        {
+          "set": "5",
+          "key": "11.030005400183935",
+          "outcome": "CONTRADICTED",
+          "key_value": "2206001080036787/200000000000000",
+          "reference": "125*sqrt(66)/99",
+          "control": "0 rejected",
+          "coefficients": [
+            25,
+            -11
+          ],
+          "endpoint": "5*sqrt(66)/33"
+        }
+      ]
+    }
+  },
+  {
+    "id": "1998_A1",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "(784\\sqrt{2} - 15904)/-160528",
+      "2": "(22500\\sqrt{2} - 107400)/-233828",
+      "3": "(234256\\sqrt{2} - 62920)/225806",
+      "4": "(106929\\sqrt{2} - 291030)/-289121",
+      "5": "(148996\\sqrt{2} - 194544)/21988"
+    },
+    "counterexample": "All four upper corners on the cone force s/√2 = R(1−s/h). None of the five boxed sides satisfies this condition. The positive solution is unique and attained for a centered square.",
+    "proposed_fix": "Use √2 Rh/(h+√2 R) for positive radius R and height h.",
+    "review_only": true,
+    "lean": "lean/P17.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "(784\\sqrt{2} - 15904)/-160528",
+          "outcome": "CONTRADICTED",
+          "key_value": "994/10033 - 49*sqrt(2)/10033",
+          "reference": "282296/10033 - 13916*sqrt(2)/10033",
+          "control": "28 rejected",
+          "radius": 284,
+          "height": 28
+        },
+        {
+          "set": "2",
+          "key": "(22500\\sqrt{2} - 107400)/-233828",
+          "outcome": "CONTRADICTED",
+          "key_value": "26850/58457 - 5625*sqrt(2)/58457",
+          "reference": "9612300/58457 - 2013750*sqrt(2)/58457",
+          "control": "150 rejected",
+          "radius": 358,
+          "height": 150
+        },
+        {
+          "set": "3",
+          "key": "(234256\\sqrt{2} - 62920)/225806",
+          "outcome": "CONTRADICTED",
+          "key_value": "-31460/112903 + 117128*sqrt(2)/112903",
+          "reference": "-2044900/112903 + 7613320*sqrt(2)/112903",
+          "control": "484 rejected",
+          "radius": 65,
+          "height": 484
+        },
+        {
+          "set": "4",
+          "key": "(106929\\sqrt{2} - 291030)/-289121",
+          "outcome": "CONTRADICTED",
+          "key_value": "291030/289121 - 106929*sqrt(2)/289121",
+          "reference": "129508350/289121 - 47583405*sqrt(2)/289121",
+          "control": "327 rejected",
+          "radius": 445,
+          "height": 327
+        },
+        {
+          "set": "5",
+          "key": "(148996\\sqrt{2} - 194544)/21988",
+          "outcome": "CONTRADICTED",
+          "key_value": "-48636/5497 + 37249*sqrt(2)/5497",
+          "reference": "-12256272/5497 + 9386748*sqrt(2)/5497",
+          "control": "386 rejected",
+          "radius": 252,
+          "height": 386
+        }
+      ]
+    }
+  },
+  {
+    "id": "2001_A4",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "\\frac{7 - 3*15 \\sqrt{5}}{4}",
+      "2": "\\frac{7 - 3*9 \\sqrt{5}}{4}",
+      "3": "\\frac{7 - 3*52 \\sqrt{5}}{4}",
+      "4": "\\frac{7 - 3*63 \\sqrt{5}}{4}",
+      "5": "\\frac{7 - 3*10 \\sqrt{5}}{4}"
+    },
+    "counterexample": "All boxes are negative at the five areas K. In affine coordinates the three independent side fractions satisfy the midpoint constraints only at (√5−1)/2. Their determinant gives a positive area.",
+    "proposed_fix": "Multiply the whole unit-area answer by K, giving K(7−3√5)/4.",
+    "review_only": true,
+    "lean": "lean/P18.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "\\frac{7 - 3*15 \\sqrt{5}}{4}",
+          "outcome": "CONTRADICTED",
+          "key_value": "7/4 - 45*sqrt(5)/4",
+          "reference": "105/4 - 45*sqrt(5)/4",
+          "control": "-1 rejected",
+          "area": 15,
+          "domain": "explicit triangle witness"
+        },
+        {
+          "set": "2",
+          "key": "\\frac{7 - 3*9 \\sqrt{5}}{4}",
+          "outcome": "CONTRADICTED",
+          "key_value": "7/4 - 27*sqrt(5)/4",
+          "reference": "63/4 - 27*sqrt(5)/4",
+          "control": "-1 rejected",
+          "area": 9,
+          "domain": "explicit triangle witness"
+        },
+        {
+          "set": "3",
+          "key": "\\frac{7 - 3*52 \\sqrt{5}}{4}",
+          "outcome": "CONTRADICTED",
+          "key_value": "7/4 - 39*sqrt(5)",
+          "reference": "91 - 39*sqrt(5)",
+          "control": "-1 rejected",
+          "area": 52,
+          "domain": "explicit triangle witness"
+        },
+        {
+          "set": "4",
+          "key": "\\frac{7 - 3*63 \\sqrt{5}}{4}",
+          "outcome": "CONTRADICTED",
+          "key_value": "7/4 - 189*sqrt(5)/4",
+          "reference": "441/4 - 189*sqrt(5)/4",
+          "control": "-1 rejected",
+          "area": 63,
+          "domain": "explicit triangle witness"
+        },
+        {
+          "set": "5",
+          "key": "\\frac{7 - 3*10 \\sqrt{5}}{4}",
+          "outcome": "CONTRADICTED",
+          "key_value": "7/4 - 15*sqrt(5)/2",
+          "reference": "35/2 - 15*sqrt(5)/2",
+          "control": "-1 rejected",
+          "area": 10,
+          "domain": "explicit triangle witness"
+        }
+      ]
+    }
+  },
+  {
+    "id": "2020_A1",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "1245239249132812515",
+      "2": "5100499999444500000015",
+      "3": "3187803662506",
+      "4": "1275124823250006",
+      "5": "12452392025781256"
+    },
+    "counterexample": "Decimal coverage and injective counting require a multiple of four ones for the factor 101 and enough trailing zeros for 2 and 5. Sets 1, 3, 5 require 1245239249921875012, 3187804925004, 12452391867968760 respectively. Sets 2 and 4 agree.",
+    "proposed_fix": "For divisor N = 2^x 5^y 101 and digit cap N, use z = max(x,y), k = floor((N−z)/4) and k(N+1−z)−2k(k+1). Replace only sets 1, 3 and 5.",
+    "review_only": true,
+    "lean": "lean/P19.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "1245239249132812515",
+          "outcome": "CONTRADICTED",
+          "key_value": "1245239249132812515",
+          "reference": "1245239249921875012",
+          "control": "1245239249921875011 rejected",
+          "divisor": 3156250000,
+          "min_zeros": 9,
+          "terms": 789062497
+        },
+        {
+          "set": "2",
+          "key": "5100499999444500000015",
+          "outcome": "AGREES",
+          "key_value": "5100499999444500000015",
+          "reference": "5100499999444500000015",
+          "control": "5100499999444500000014 rejected",
+          "divisor": 202000000000,
+          "min_zeros": 10,
+          "terms": 50499999997
+        },
+        {
+          "set": "3",
+          "key": "3187803662506",
+          "outcome": "CONTRADICTED",
+          "key_value": "3187803662506",
+          "reference": "3187804925004",
+          "control": "3187804925003 rejected",
+          "divisor": 5050000,
+          "min_zeros": 5,
+          "terms": 1262498
+        },
+        {
+          "set": "4",
+          "key": "1275124823250006",
+          "outcome": "AGREES",
+          "key_value": "1275124823250006",
+          "reference": "1275124823250006",
+          "control": "1275124823250005 rejected",
+          "divisor": 101000000,
+          "min_zeros": 6,
+          "terms": 25249998
+        },
+        {
+          "set": "5",
+          "key": "12452392025781256",
+          "outcome": "CONTRADICTED",
+          "key_value": "12452392025781256",
+          "reference": "12452391867968760",
+          "control": "12452391867968759 rejected",
+          "divisor": 315625000,
+          "min_zeros": 8,
+          "terms": 78906248
+        }
+      ]
+    }
+  },
+  {
+    "id": "2021_A1",
+    "scope": "variation_template",
+    "frozen": {
+      "1": "522",
+      "2": "9906",
+      "3": "20096",
+      "4": "4630",
+      "5": "17032"
+    },
+    "counterexample": "Sets 2 and 3 need 9904 and 20094 jumps to (34663,34663) and (70329,70329), two fewer than the keys. The proof covers the 12 jumps, the lower bound, attainment and all small exceptions. Sets 1, 4 and 5 agree.",
+    "proposed_fix": "For nonnegative n use 2 ceil(n/7) plus 2 exactly for n in {2,3,4,6,11,13,18}. Correct only sets 2 and 3.",
+    "review_only": true,
+    "lean": "lean/P20.lean",
+    "receipt": "logs/lean_gold_check/numeric_v.json",
+    "arithmetic": {
+      "outcome": "CONTRADICTED",
+      "rows": [
+        {
+          "set": "1",
+          "key": "522",
+          "outcome": "AGREES",
+          "key_value": "522",
+          "reference": "522",
+          "control": "521 rejected",
+          "target": 1824,
+          "pairs_34_43": 257,
+          "suffix": [
+            [
+              -3,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "set": "2",
+          "key": "9906",
+          "outcome": "CONTRADICTED",
+          "key_value": "9906",
+          "reference": "9904",
+          "control": "9903 rejected",
+          "target": 34663,
+          "pairs_34_43": 4949,
+          "suffix": [
+            [
+              0,
+              5
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "set": "3",
+          "key": "20096",
+          "outcome": "CONTRADICTED",
+          "key_value": "20096",
+          "reference": "20094",
+          "control": "20093 rejected",
+          "target": 70329,
+          "pairs_34_43": 10046,
+          "suffix": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "set": "4",
+          "key": "4630",
+          "outcome": "AGREES",
+          "key_value": "4630",
+          "reference": "4630",
+          "control": "4629 rejected",
+          "target": 16199,
+          "pairs_34_43": 2314,
+          "suffix": [
+            [
+              -3,
+              4
+            ],
+            [
+              4,
+              -3
+            ]
+          ]
+        },
+        {
+          "set": "5",
+          "key": "17032",
+          "outcome": "AGREES",
+          "key_value": "17032",
+          "reference": "17032",
+          "control": "17031 rejected",
+          "target": 59609,
+          "pairs_34_43": 8512,
+          "suffix": [
+            [
+              -3,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "1938_3",
+    "scope": "original",
+    "frozen": {
+      "original": "12"
+    },
+    "counterexample": "At t = 2 the velocity is (11,33), so 1210 exceeds 12². The cubic derivative of y is unbounded. Refuting the maximum does not settle the separate inflection claim.",
+    "proposed_fix": "State that there is no finite maximum over the full motion. Review the inflection request separately.",
+    "review_only": true,
+    "lean": "lean/P21.lean",
+    "receipt": "logs/lean_gold_check/orig_numeric.json",
+    "arithmetic": {
+      "boxes": [
+        "12"
+      ],
+      "outcome": "CONTRADICTED",
+      "t": 2,
+      "velocity": [
+        11,
+        33
+      ],
+      "speed_squared": 1210,
+      "control": "13 rejected at t=2",
+      "reference": "No finite global maximum. The fourth-degree y has an unbounded derivative."
+    }
+  },
+  {
+    "id": "1950_9",
+    "scope": "original_and_variation_template",
+    "frozen": {
+      "original": "N/400",
+      "1": "N/400",
+      "2": "N/400",
+      "3": "N/400",
+      "4": "N/400",
+      "5": "N/400"
+    },
+    "counterexample": "N counts sampled years in the question and successful years in the solution. For 400 years beginning in 2000, Wednesday counts for the original and sets 1–5 are 57, 57, 57, 57, 56, 58. N/400 would give 1 for each.",
+    "proposed_fix": "Specify the first year and divide hits by sampled years. P23.corrected uses whole Gregorian cycles and a remainder. For a uniform 400-year cycle divide the listed counts by 400.",
+    "review_only": true,
+    "lean": "lean/P23.lean",
+    "receipt": "logs/lean_gold_check/orig_numeric.json",
+    "arithmetic": {
+      "boxes": [
+        "N/400",
+        "N/400",
+        "N/400",
+        "N/400",
+        "N/400",
+        "N/400"
+      ],
+      "outcome": "CONTRADICTED",
+      "december_days": [
+        25,
+        11,
+        3,
+        17,
+        8,
+        9
+      ],
+      "hits_2000_to_2399": [
+        57,
+        57,
+        57,
+        57,
+        56,
+        58
+      ],
+      "reference": "N=400 sampled years gives these counts divided by 400. N/400 instead gives 1. The solution redefines N to count hits.",
+      "control": "1/7 rejected in every 400-year cycle tested"
+    }
+  },
+  {
+    "id": "1996_A2",
+    "scope": "original",
+    "frozen": {
+      "original": "2"
+    },
+    "counterexample": "The midpoint radii about the midpoint of the centers cover exactly [1,2]. The frozen 2 is the outer radius. The difference is 1.",
+    "proposed_fix": "Replace 2 with 1.",
+    "review_only": true,
+    "lean": "lean/P27.lean",
+    "receipt": "logs/lean_gold_check/orig_numeric.json",
+    "arithmetic": {
+      "boxes": [
+        "2"
+      ],
+      "outcome": "CONTRADICTED",
+      "key_value": "2",
+      "reference": "1",
+      "control": "3 rejected",
+      "midpoint_samples": 324,
+      "attained_radii": [
+        1,
+        2
+      ],
+      "reference_argument": "Triangle and reverse triangle inequalities bound the norm of half the vector sum between (3-1)/2 and (3+1)/2."
+    }
+  },
+  {
+    "id": "2012_A5",
+    "scope": "original",
+    "frozen": {
+      "original": "13"
+    },
+    "counterexample": "Four distinct valid pairs have total weight at least 15, excluding 13. Exact enumeration below weight 6 and translation over the field of five elements give first weights 3, 4, 4, 6. The general classification remains open here.",
+    "proposed_fix": "Review 17 as the requested sum. Supply a separate classification proof for the full question.",
+    "review_only": true,
+    "lean": "lean/P28.lean",
+    "receipt": "logs/lean_gold_check/orig_numeric.json",
+    "arithmetic": {
+      "boxes": [
+        "13"
+      ],
+      "outcome": "CONTRADICTED",
+      "key_value": "13",
+      "reference": "17",
+      "control": "14 rejected",
+      "weights": [
+        3,
+        4,
+        4,
+        6
+      ],
+      "passing_and_total": {
+        "2,1": [
+          1,
+          4
+        ],
+        "2,2": [
+          6,
+          64
+        ],
+        "2,3": [
+          0,
+          4096
+        ],
+        "3,1": [
+          2,
+          9
+        ],
+        "3,2": [
+          0,
+          729
+        ]
+      },
+      "witness_weight_six": "x -> x+1 over F5",
+      "limitation": "First four weights only. No general orbit classification claimed."
+    }
+  },
+  {
+    "id": "2018_A1",
+    "scope": "original_and_variation_template",
+    "frozen": {
+      "original": "344407/1705848",
+      "1": "344407/1705848",
+      "2": "344407/1705848",
+      "3": "344407/1705848",
+      "4": "344407/1705848",
+      "5": "344407/1705848"
+    },
+    "counterexample": "The six ordered pairs exhaust the positive solutions, including each reversal. Both coordinate sums are 1702521, so the ratio is 1. The stored 344407/1705848 and its reciprocal fail.",
+    "proposed_fix": "Return 1 for the original and each consistent renaming. Include all six ordered pairs from P30.pairs.",
+    "review_only": true,
+    "lean": "lean/P30.lean",
+    "receipt": "logs/lean_gold_check/orig_numeric.json",
+    "arithmetic": {
+      "boxes": [
+        "344407/1705848",
+        "344407/1705848",
+        "344407/1705848",
+        "344407/1705848",
+        "344407/1705848",
+        "344407/1705848"
+      ],
+      "outcome": "CONTRADICTED",
+      "key_value": "344407/1705848",
+      "reference": "1",
+      "control": "1705848/344407 rejected",
+      "pairs": [
+        [
+          673,
+          1358114
+        ],
+        [
+          674,
+          340033
+        ],
+        [
+          1009,
+          2018
+        ],
+        [
+          2018,
+          1009
+        ],
+        [
+          340033,
+          674
+        ],
+        [
+          1358114,
+          673
+        ]
+      ],
+      "sums": [
+        1702521,
+        1702521
+      ],
+      "variation_note": "All five rows rename the two ordered coordinates."
+    }
+  },
+  {
+    "id": "2022_A1",
+    "scope": "original",
+    "frozen": {
+      "original": "2 \\ln\\left(2 - \\frac{2}{a}\\right) - 2"
+    },
+    "counterexample": "At a = 1/2 the log argument is −2. The expression is undefined. Even totalized logarithms fail the necessary reflection symmetry. At a = 3/5 the two stationary intercepts sum to log(100/9)−2.",
+    "proposed_fix": "Investigate log(4/a²)−2. Prove the two threshold inequalities and intersection counts before accepting a replacement.",
+    "review_only": true,
+    "lean": "lean/P32.lean",
+    "receipt": "logs/lean_gold_check/orig_numeric.json",
+    "arithmetic": {
+      "boxes": [
+        "2 \\ln\\left(2 - \\frac{2}{a}\\right) - 2"
+      ],
+      "outcome": "CONTRADICTED",
+      "slope": "1/2",
+      "log_argument": "-2",
+      "reference": "The expression is undefined for positive a in (0,1). At a=3/5 the two tangent intercepts sum to log(100/9)-2.",
+      "control": "Flipping the minus to plus gives a negative log argument at a=-1/2."
+    }
+  }
+]

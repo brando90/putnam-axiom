@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:58:38.145-06:00",
+ "end": "2026-12-17T13:58:38.263-06:00",
+ "elapsed_s": 0.118,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 report.py --write",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\n  File \"/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/report.py\", line 204, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/report.py\", line 191, in main\n    emit('REPORT.md',render(b,ledger,counts,interval,read))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/narrative.py\", line 75, in render\n    mm=re.fullmatch(r'box rows (\\d+) covered rows (\\d+) distinct (\\d+) covered (\\d+) missing (.+)',a)\n       ^^\nNameError: name 're' is not defined. Did you mean: 'r'?\n"
+}

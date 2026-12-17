@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:48:44.778-06:00",
+ "end": "2026-12-17T13:48:56.143-06:00",
+ "elapsed_s": 11.365,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "git -C ../../.. worktree add --detach /Users/brandomiranda/.codex/worktrees/pilot-replay-5e26407/putnam-axiom origin/main",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "HEAD is now at 5e26407 WIP: preserve 32 pilot proof audits and 11 fresh statements for clean replay\n",
+ "stderr": "Preparing worktree (detached HEAD 5e26407)\nUpdating files:  91% (1492/1624)\rUpdating files:  92% (1495/1624)\rUpdating files:  92% (1498/1624)\rUpdating files:  92% (1502/1624)\rUpdating files:  92% (1504/1624)\rUpdating files:  92% (1508/1624)\rUpdating files:  93% (1511/1624)\rUpdating files:  93% (1516/1624)\rUpdating files:  93% (1524/1624)\rUpdating files:  94% (1527/1624)\rUpdating files:  94% (1533/1624)\rUpdating files:  94% (1539/1624)\rUpdating files:  95% (1543/1624)\rUpdating files:  95% (1547/1624)\rUpdating files:  95% (1551/1624)\rUpdating files:  96% (1560/1624)\rUpdating files:  97% (1576/1624)\rUpdating files:  98% (1592/1624)\rUpdating files:  99% (1608/1624)\rUpdating files: 100% (1624/1624)\rUpdating files: 100% (1624/1624), done.\n"
+}

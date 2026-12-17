@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:49:08.547-06:00",
+ "end": "2026-12-17T13:57:30.590-06:00",
+ "elapsed_s": 502.041,
+ "cwd": "/Users/brandomiranda/.codex/worktrees/pilot-replay-5e26407/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 -u build.py",
+ "timeout_s": 1300,
+ "exit": 0,
+ "stdout": "generator, independent arithmetic and zero evidence reproduced\nZero 7 declarations passed\nP01 7 declarations passed\nP02 9 declarations passed\nP03 21 declarations passed\nP04 11 declarations passed\nP05 8 declarations passed\nP06 12 declarations passed\nP07 15 declarations passed\nP08 13 declarations passed\nP09 14 declarations passed\nP10 13 declarations passed\nP11 16 declarations passed\nP12 13 declarations passed\nP13 14 declarations passed\nP14 18 declarations passed\nP15 12 declarations passed\nP16 9 declarations passed\nP17 8 declarations passed\nP18 15 declarations passed\nP19 41 declarations passed\nP20 25 declarations passed\nP21 12 declarations passed\nP22 7 declarations passed\nP23 15 declarations passed\nP24 9 declarations passed\nP25 11 declarations passed\nP26 9 declarations passed\nP27 17 declarations passed\nP28 10 declarations passed\nP29 8 declarations passed\nP30 19 declarations passed\nP31 16 declarations passed\nP32 6 declarations passed\nDualO 89 declarations passed\nDualV 161 declarations passed\n/Users/brandomiranda/.codex/worktrees/pilot-replay-5e26407/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/logs/lean_gold_check/rebuild_20261217_134908\n",
+ "stderr": ""
+}

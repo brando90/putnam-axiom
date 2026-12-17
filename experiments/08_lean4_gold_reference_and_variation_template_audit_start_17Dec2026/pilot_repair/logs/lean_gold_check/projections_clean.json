@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:59:44.098-06:00",
+ "end": "2026-12-17T13:59:44.618-06:00",
+ "elapsed_s": 0.52,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "uv run --python 3.12 --with sympy==1.14.0 python projections.py rebuild_20261217_134908",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "{\"ambiguous\": 8, \"answer probe\": 462, \"infeasible\": 23, \"signed only\": 22, \"witness only\": 44}\n",
+ "stderr": ""
+}

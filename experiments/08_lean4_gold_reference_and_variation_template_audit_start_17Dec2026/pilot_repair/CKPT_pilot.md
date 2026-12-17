@@ -65,3 +65,29 @@ bundled checker is byte-identical to the [public checker at e803f62](https://git
 cd ~/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair
 python3 build.py
 ```
+
+## As of 12-17-2026 14:00 Central
+
+**Stopped at the pilot boundary. Check 4 fails.** The [report](REPORT.md),
+[ledger](results.csv) and [review proposals](corrections.json) replace all
+earlier status claims for the inherited 32 IDs. Historical files remain unchanged.
+There are 10 PROVED, 18 DISAGREES, one FORMALIZED_UNPROVED and three
+UNFORMALIZABLE. The linked original 1947_2 is separate evidence.
+No enrollment in later waves. No running job. No accepted reference change.
+
+The clean checkout of origin/main at 5e26407 recompiled 433 primary declarations,
+the linked counterexample and both secondary groups. All passed the core-axiom
+check. Thinking effort is n/a for deterministic checks and high for the fresh
+Opus 5.5 statement definitions. The full command and timing receipts are under
+[logs/lean_gold_check](logs/lean_gold_check). The dated primary command lines
+from the local historical log are archived in prior_times.json. The old partial
+build commands above are provenance only. Use [the public replay](REPORT.md#reproduction-from-github).
+
+The stopping reasons are the missing enclosed-area and arbitrary-polygon proofs,
+impossible and unbounded templates, and unresolved variable bindings. The
+report shows each disagreement and the out-of-scope changed identifiers.
+The next local check requires only the tracked audit receipts and Python.
+
+```sh
+python3 report.py
+```
