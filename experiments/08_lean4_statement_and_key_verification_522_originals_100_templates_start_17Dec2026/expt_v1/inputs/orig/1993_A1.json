@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1993_A1",
+ "index": 337,
+ "problem": "The horizontal line $y=c$ intersects the curve $y = 2x - 3x^3$ in the first quadrant as in the figure. Find $c$ so that the areas of the two shaded regions are equal. [Figure not included. The first region is bounded by the $y$-axis, the line $y=c$ and the curve; the other lies under the curve and above the line $y=c$ between their two points of intersection.]",
+ "solution": "Let $(b, c)$ denote the second intersection point. We wish to find $c$ so that\n\n\\[ \\int_0^b \\left( c - \\left(2x - 3x^3 \\right) \\right) dx = 0. \\]\n\nThis leads to $cb - b^2 + \\left(3/4\\right)b^4 = 0$. After substituting $c = 2b - 3b^3$ and solving, we find that $b = 2/3$ and the result follows. The value of $c$ is $\\boxed{4/9}$.",
+ "answer_type": "numerical",
+ "key": "4/9",
+ "problem_type": "Calculus Algebra",
+ "source_sha": "a4cf8946a02a6a25"
+}

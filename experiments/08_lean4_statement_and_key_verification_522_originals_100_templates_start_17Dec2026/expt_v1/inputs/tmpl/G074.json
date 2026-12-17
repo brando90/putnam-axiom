@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G074",
+ "group": 74,
+ "original_id": "2016_A2",
+ "original": {
+  "problem": "Given a positive integer $n$, let $M(n)$ be the largest integer $m$ such that  \\[ \\binom{m}{n-1} > \\binom{m-1}{n}. \\] Evaluate  \\[ \\lim_{n \\to \\infty} \\frac{M(n)}{n}. \\]",
+  "solution": "Note that for $m > n+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {m\\choose n-1}/{m-1\\choose n} &= \\frac{m!n!(m-n-1)!}{(m-1)!(n-1)!(m-n+1)!} \\\\ &= \\frac{mn}{(m-n+1)(m-n)}. \\end{align*} Thus the condition ${m\\choose{n-1}} > {{m-1}\\choose n}$ is equivalent to $(m-n+1)(m-n)-mn < 0$. The left hand side of this last inequality is a quadratic function of $m$ with roots \\begin{align*} \\alpha(n) &= \\frac{3n-1+\\sqrt{5n^2-2n+1}}{2}, \\\\ \\beta(n) &= \\frac{3n-1-\\sqrt{5n^2-2n+1}}{2}, \\end{align*} both of which are real since $5n^2-2n+1 = 4n^2+(n-1)^2 > 0$; it follows that $m$ satisfies the given inequality if and only if $\\beta(n) < m < \\alpha(n)$. (Note in particular that since $\\alpha(n)-\\beta(n) = \\sqrt{5n^2-2n+1} > 1$, there is always some integer $m$ between $\\beta(n)$ and $\\alpha(n)$.)   We conclude that $M(n)$ is the greatest integer strictly less than $\\alpha(n)$, and thus that  $\\alpha(n)-1 \\leq M(n) < \\alpha(n)$. Now \\[ \\lim_{n\\to\\infty} \\frac{\\alpha(n)}{n} = \\lim_{n\\to\\infty} \\frac{3-\\frac{1}{n}+\\sqrt{5-\\frac{2}{n}+\\frac{1}{n^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{n\\to\\infty} \\frac{\\alpha(n)-1}{n} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{n\\to\\infty} \\frac{M(n)}{n} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+  "key": "\\frac{3+\\sqrt{5}}{2}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 370,
+   "type": "variable",
+   "problem": "For a given positive integer $m$, define $P(m)$ as the maximum integer $e$ that satisfies the inequality \\[ \\binom{e}{m-1} > \\binom{e-1}{m}. \\] Find the value of  \\[ \\lim_{m \\to \\infty} \\frac{P(m)}{m}. \\]",
+   "solution": "Note that for $e > m+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {e\\choose m-1}/{e-1\\choose m} &= \\frac{e!m!(e-m-1)!}{(e-1)!(m-1)!(e-m+1)!} \\\\ &= \\frac{em}{(e-m+1)(e-m)}. \\end{align*} Thus the condition ${e\\choose{m-1}} > {{e-1}\\choose m}$ is equivalent to $(e-m+1)(e-m)-em < 0$. The left hand side of this last inequality is a quadratic function of $e$ with roots \\begin{align*} \\alpha(m) &= \\frac{3m-1+\\sqrt{5m^2-2m+1}}{2}, \\\\ \\beta(m) &= \\frac{3m-1-\\sqrt{5m^2-2m+1}}{2}, \\end{align*} both of which are real since $5m^2-2m+1 = 4m^2+(m-1)^2 > 0$; it follows that $e$ satisfies the given inequality if and only if $\\beta(m) < e < \\alpha(m)$. (Note in particular that since $\\alpha(m)-\\beta(m) = \\sqrt{5m^2-2m+1} > 1$, there is always some integer $e$ between $\\beta(m)$ and $\\alpha(m)$.)   We conclude that $P(m)$ is the greatest integer strictly less than $\\alpha(m)$, and thus that  $\\alpha(m)-1 \\leq P(m) < \\alpha(m)$. Now \\[ \\lim_{m\\to\\infty} \\frac{\\alpha(m)}{m} = \\lim_{m\\to\\infty} \\frac{3-\\frac{1}{m}+\\sqrt{5-\\frac{2}{m}+\\frac{1}{m^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{m\\to\\infty} \\frac{\\alpha(m)-1}{m} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{m\\to\\infty} \\frac{P(m)}{m} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "row": 371,
+   "type": "variable",
+   "problem": "For a given positive integer $l$, define $G(l)$ as the maximum integer $t$ that satisfies the inequality \\[ \\binom{t}{l-1} > \\binom{t-1}{l}. \\] Find the value of  \\[ \\lim_{l \\to \\infty} \\frac{G(l)}{l}. \\]",
+   "solution": "Note that for $t > l+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {t\\choose l-1}/{t-1\\choose l} &= \\frac{t!l!(t-l-1)!}{(t-1)!(l-1)!(t-l+1)!} \\\\ &= \\frac{tl}{(t-l+1)(t-l)}. \\end{align*} Thus the condition ${t\\choose{l-1}} > {{t-1}\\choose l}$ is equivalent to $(t-l+1)(t-l)-tl < 0$. The left hand side of this last inequality is a quadratic function of $t$ with roots \\begin{align*} \\alpha(l) &= \\frac{3l-1+\\sqrt{5l^2-2l+1}}{2}, \\\\ \\beta(l) &= \\frac{3l-1-\\sqrt{5l^2-2l+1}}{2}, \\end{align*} both of which are real since $5l^2-2l+1 = 4l^2+(l-1)^2 > 0$; it follows that $t$ satisfies the given inequality if and only if $\\beta(l) < t < \\alpha(l)$. (Note in particular that since $\\alpha(l)-\\beta(l) = \\sqrt{5l^2-2l+1} > 1$, there is always some integer $t$ between $\\beta(l)$ and $\\alpha(l)$.)   We conclude that $G(l)$ is the greatest integer strictly less than $\\alpha(l)$, and thus that  $\\alpha(l)-1 \\leq G(l) < \\alpha(l)$. Now \\[ \\lim_{l\\to\\infty} \\frac{\\alpha(l)}{l} = \\lim_{l\\to\\infty} \\frac{3-\\frac{1}{l}+\\sqrt{5-\\frac{2}{l}+\\frac{1}{l^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{l\\to\\infty} \\frac{\\alpha(l)-1}{l} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{l\\to\\infty} \\frac{G(l)}{l} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "row": 372,
+   "type": "variable",
+   "problem": "For a given positive integer $w$, define $F(w)$ as the maximum integer $q$ that satisfies the inequality \\[ \\binom{q}{w-1} > \\binom{q-1}{w}. \\] Find the value of  \\[ \\lim_{w \\to \\infty} \\frac{F(w)}{w}. \\]",
+   "solution": "Note that for $q > w+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {q\\choose w-1}/{q-1\\choose w} &= \\frac{q!w!(q-w-1)!}{(q-1)!(w-1)!(q-w+1)!} \\\\ &= \\frac{qw}{(q-w+1)(q-w)}. \\end{align*} Thus the condition ${q\\choose{w-1}} > {{q-1}\\choose w}$ is equivalent to $(q-w+1)(q-w)-qw < 0$. The left hand side of this last inequality is a quadratic function of $q$ with roots \\begin{align*} \\alpha(w) &= \\frac{3w-1+\\sqrt{5w^2-2w+1}}{2}, \\\\ \\beta(w) &= \\frac{3w-1-\\sqrt{5w^2-2w+1}}{2}, \\end{align*} both of which are real since $5w^2-2w+1 = 4w^2+(w-1)^2 > 0$; it follows that $q$ satisfies the given inequality if and only if $\\beta(w) < q < \\alpha(w)$. (Note in particular that since $\\alpha(w)-\\beta(w) = \\sqrt{5w^2-2w+1} > 1$, there is always some integer $q$ between $\\beta(w)$ and $\\alpha(w)$.)   We conclude that $F(w)$ is the greatest integer strictly less than $\\alpha(w)$, and thus that  $\\alpha(w)-1 \\leq F(w) < \\alpha(w)$. Now \\[ \\lim_{w\\to\\infty} \\frac{\\alpha(w)}{w} = \\lim_{w\\to\\infty} \\frac{3-\\frac{1}{w}+\\sqrt{5-\\frac{2}{w}+\\frac{1}{w^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{w\\to\\infty} \\frac{\\alpha(w)-1}{w} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{w\\to\\infty} \\frac{F(w)}{w} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "row": 373,
+   "type": "variable",
+   "problem": "For a given positive integer $p$, define $M(p)$ as the maximum integer $w$ that satisfies the inequality \\[ \\binom{w}{p-1} > \\binom{w-1}{p}. \\] Find the value of  \\[ \\lim_{p \\to \\infty} \\frac{M(p)}{p}. \\]",
+   "solution": "Note that for $w > p+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {w\\choose p-1}/{w-1\\choose p} &= \\frac{w!p!(w-p-1)!}{(w-1)!(p-1)!(w-p+1)!} \\\\ &= \\frac{wp}{(w-p+1)(w-p)}. \\end{align*} Thus the condition ${w\\choose{p-1}} > {{w-1}\\choose p}$ is equivalent to $(w-p+1)(w-p)-wp < 0$. The left hand side of this last inequality is a quadratic function of $w$ with roots \\begin{align*} \\alpha(p) &= \\frac{3p-1+\\sqrt{5p^2-2p+1}}{2}, \\\\ \\beta(p) &= \\frac{3p-1-\\sqrt{5p^2-2p+1}}{2}, \\end{align*} both of which are real since $5p^2-2p+1 = 4p^2+(p-1)^2 > 0$; it follows that $w$ satisfies the given inequality if and only if $\\beta(p) < w < \\alpha(p)$. (Note in particular that since $\\alpha(p)-\\beta(p) = \\sqrt{5p^2-2p+1} > 1$, there is always some integer $w$ between $\\beta(p)$ and $\\alpha(p)$.)   We conclude that $M(p)$ is the greatest integer strictly less than $\\alpha(p)$, and thus that  $\\alpha(p)-1 \\leq M(p) < \\alpha(p)$. Now \\[ \\lim_{p\\to\\infty} \\frac{\\alpha(p)}{p} = \\lim_{p\\to\\infty} \\frac{3-\\frac{1}{p}+\\sqrt{5-\\frac{2}{p}+\\frac{1}{p^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{p\\to\\infty} \\frac{\\alpha(p)-1}{p} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{p\\to\\infty} \\frac{M(p)}{p} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "row": 374,
+   "type": "variable",
+   "problem": "For a given positive integer $c$, define $J(c)$ as the maximum integer $o$ that satisfies the inequality \\[ \\binom{o}{c-1} > \\binom{o-1}{c}. \\] Find the value of  \\[ \\lim_{c \\to \\infty} \\frac{J(c)}{c}. \\]",
+   "solution": "Note that for $o > c+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {o\\choose c-1}/{o-1\\choose c} &= \\frac{o!c!(o-c-1)!}{(o-1)!(c-1)!(o-c+1)!} \\\\ &= \\frac{oc}{(o-c+1)(o-c)}. \\end{align*} Thus the condition ${o\\choose{c-1}} > {{o-1}\\choose c}$ is equivalent to $(o-c+1)(o-c)-oc < 0$. The left hand side of this last inequality is a quadratic function of $o$ with roots \\begin{align*} \\alpha(c) &= \\frac{3c-1+\\sqrt{5c^2-2c+1}}{2}, \\\\ \\beta(c) &= \\frac{3c-1-\\sqrt{5c^2-2c+1}}{2}, \\end{align*} both of which are real since $5c^2-2c+1 = 4c^2+(c-1)^2 > 0$; it follows that $o$ satisfies the given inequality if and only if $\\beta(c) < o < \\alpha(c)$. (Note in particular that since $\\alpha(c)-\\beta(c) = \\sqrt{5c^2-2c+1} > 1$, there is always some integer $o$ between $\\beta(c)$ and $\\alpha(c)$.)   We conclude that $J(c)$ is the greatest integer strictly less than $\\alpha(c)$, and thus that  $\\alpha(c)-1 \\leq J(c) < \\alpha(c)$. Now \\[ \\lim_{c\\to\\infty} \\frac{\\alpha(c)}{c} = \\lim_{c\\to\\infty} \\frac{3-\\frac{1}{c}+\\sqrt{5-\\frac{2}{c}+\\frac{1}{c^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{c\\to\\infty} \\frac{\\alpha(c)-1}{c} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{c\\to\\infty} \\frac{J(c)}{c} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2016', id='A2',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'M': generators.RandomVariable('upper'),\n        'm': generators.RandomVariable('lower'),\n        'n': generators.RandomVariable('lower'),\n    },\n    original_params={\n        'M': 'M', 'm': 'm', 'n' : 'n'\n    }\n)\n\ndef putnam_2016a2(\n        M : str = 'M',\n        m : str = 'm',\n        n : str = 'n'\n) -> dict:\n\n    functional_q: str = replace_map(\n        (\n            \"For a given positive integer ${n}$, define ${M}({n})$ as the maximum integer ${m}$ that satisfies the inequality \\\\[ \\\\binom{{m}}{{n}-1} > \\\\binom{{m}-1}{{n}}. \\\\] Find the value of  \\\\[ \\\\lim_{{n} \\\\to \\\\infty} \\\\frac{{M}({n})}{{n}}. \\\\]\"\n        ),\n        {'{M}': M, '{m}' : m, '{n}' : n}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"Note that for ${m} > {n}+1$, both binomial coefficients are nonzero and their ratio is \\\\begin{align*} {{m}\\\\choose {n}-1}/{{m}-1\\\\choose {n}} &= \\\\frac{{m}!{n}!({m}-{n}-1)!}{({m}-1)!({n}-1)!({m}-{n}+1)!} \\\\\\\\\" \n            \" &= \\\\frac{{m}{n}}{({m}-{n}+1)({m}-{n})}. \\\\end{align*} Thus the condition ${{m}\\\\choose{{n}-1}} > {{{m}-1}\\\\choose {n}}$ is equivalent to $({m}-{n}+1)({m}-{n})-{m}{n} < 0$. The left hand side of this last inequality is a quadratic function of ${m}$ with roots\" \n            \" \\\\begin{align*} \\\\alpha({n}) &= \\\\frac{3{n}-1+\\\\sqrt{5{n}^2-2{n}+1}}{2}, \\\\\\\\ \\\\beta({n}) &= \\\\frac{3{n}-1-\\\\sqrt{5{n}^2-2{n}+1}}{2}, \\\\end{align*} both of which are real since $5{n}^2-2{n}+1 = 4{n}^2+({n}-1)^2 > 0$; it follows that ${m}$ satisfies the given\" \n            \" inequality if and only if $\\\\beta({n}) < {m} < \\\\alpha({n})$. (Note in particular that since $\\\\alpha({n})-\\\\beta({n}) = \\\\sqrt{5{n}^2-2{n}+1} > 1$, there is always some integer ${m}$ between $\\\\beta({n})$ and $\\\\alpha({n})$.)   We conclude that ${M}({n})$\" \n            \" is the greatest integer strictly less than $\\\\alpha({n})$, and thus that  $\\\\alpha({n})-1 \\\\leq {M}({n}) < \\\\alpha({n})$. Now \\\\[ \\\\lim_{{n}\\\\to\\\\infty} \\\\frac{\\\\alpha({n})}{{n}} = \\\\lim_{{n}\\\\to\\\\infty} \\\\frac{3-\\\\frac{1}{{n}}+\\\\sqrt{5-\\\\frac{2}{{n}}+\\\\frac{1}{{n}^2}}}{2} = \\\\frac{3+\\\\sqrt{5}}{2} \\\\]\" \n            \" and similarly $\\\\lim_{{n}\\\\to\\\\infty} \\\\frac{\\\\alpha({n})-1}{{n}} = \\\\frac{3+\\\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\\\lim_{{n}\\\\to\\\\infty} \\\\frac{{M}({n})}{{n}} = \\\\frac{3+\\\\sqrt{5}}{2}$. The answer is $\\\\boxed{\\\\frac{3+\\\\sqrt{5}}{2}}$.\"\n        ),\n        {'{M}': M, '{m}' : m, '{n}' : n}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "M": "M",
+   "m": "m",
+   "n": "n"
+  },
+  "domains": {
+   "M": [
+    "RandomVariable",
+    {}
+   ],
+   "m": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "M": "R",
+    "m": "o",
+    "n": "e"
+   },
+   "type": "variable",
+   "problem": "For a given positive integer $e$, define $R(e)$ as the maximum integer $o$ that satisfies the inequality \\[ \\binom{o}{e-1} > \\binom{o-1}{e}. \\] Find the value of  \\[ \\lim_{e \\to \\infty} \\frac{R(e)}{e}. \\]",
+   "solution": "Note that for $o > e+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {o\\choose e-1}/{o-1\\choose e} &= \\frac{o!e!(o-e-1)!}{(o-1)!(e-1)!(o-e+1)!} \\\\ &= \\frac{oe}{(o-e+1)(o-e)}. \\end{align*} Thus the condition ${o\\choose{e-1}} > {{o-1}\\choose e}$ is equivalent to $(o-e+1)(o-e)-oe < 0$. The left hand side of this last inequality is a quadratic function of $o$ with roots \\begin{align*} \\alpha(e) &= \\frac{3e-1+\\sqrt{5e^2-2e+1}}{2}, \\\\ \\beta(e) &= \\frac{3e-1-\\sqrt{5e^2-2e+1}}{2}, \\end{align*} both of which are real since $5e^2-2e+1 = 4e^2+(e-1)^2 > 0$; it follows that $o$ satisfies the given inequality if and only if $\\beta(e) < o < \\alpha(e)$. (Note in particular that since $\\alpha(e)-\\beta(e) = \\sqrt{5e^2-2e+1} > 1$, there is always some integer $o$ between $\\beta(e)$ and $\\alpha(e)$.)   We conclude that $R(e)$ is the greatest integer strictly less than $\\alpha(e)$, and thus that  $\\alpha(e)-1 \\leq R(e) < \\alpha(e)$. Now \\[ \\lim_{e\\to\\infty} \\frac{\\alpha(e)}{e} = \\lim_{e\\to\\infty} \\frac{3-\\frac{1}{e}+\\sqrt{5-\\frac{2}{e}+\\frac{1}{e^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{e\\to\\infty} \\frac{\\alpha(e)-1}{e} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{e\\to\\infty} \\frac{R(e)}{e} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "M": "W",
+    "m": "k",
+    "n": "o"
+   },
+   "type": "variable",
+   "problem": "For a given positive integer $o$, define $W(o)$ as the maximum integer $k$ that satisfies the inequality \\[ \\binom{k}{o-1} > \\binom{k-1}{o}. \\] Find the value of  \\[ \\lim_{o \\to \\infty} \\frac{W(o)}{o}. \\]",
+   "solution": "Note that for $k > o+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {k\\choose o-1}/{k-1\\choose o} &= \\frac{k!o!(k-o-1)!}{(k-1)!(o-1)!(k-o+1)!} \\\\ &= \\frac{ko}{(k-o+1)(k-o)}. \\end{align*} Thus the condition ${k\\choose{o-1}} > {{k-1}\\choose o}$ is equivalent to $(k-o+1)(k-o)-ko < 0$. The left hand side of this last inequality is a quadratic function of $k$ with roots \\begin{align*} \\alpha(o) &= \\frac{3o-1+\\sqrt{5o^2-2o+1}}{2}, \\\\ \\beta(o) &= \\frac{3o-1-\\sqrt{5o^2-2o+1}}{2}, \\end{align*} both of which are real since $5o^2-2o+1 = 4o^2+(o-1)^2 > 0$; it follows that $k$ satisfies the given inequality if and only if $\\beta(o) < k < \\alpha(o)$. (Note in particular that since $\\alpha(o)-\\beta(o) = \\sqrt{5o^2-2o+1} > 1$, there is always some integer $k$ between $\\beta(o)$ and $\\alpha(o)$.)   We conclude that $W(o)$ is the greatest integer strictly less than $\\alpha(o)$, and thus that  $\\alpha(o)-1 \\leq W(o) < \\alpha(o)$. Now \\[ \\lim_{o\\to\\infty} \\frac{\\alpha(o)}{o} = \\lim_{o\\to\\infty} \\frac{3-\\frac{1}{o}+\\sqrt{5-\\frac{2}{o}+\\frac{1}{o^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{o\\to\\infty} \\frac{\\alpha(o)-1}{o} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{o\\to\\infty} \\frac{W(o)}{o} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "M": "U",
+    "m": "l",
+    "n": "f"
+   },
+   "type": "variable",
+   "problem": "For a given positive integer $f$, define $U(f)$ as the maximum integer $l$ that satisfies the inequality \\[ \\binom{l}{f-1} > \\binom{l-1}{f}. \\] Find the value of  \\[ \\lim_{f \\to \\infty} \\frac{U(f)}{f}. \\]",
+   "solution": "Note that for $l > f+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {l\\choose f-1}/{l-1\\choose f} &= \\frac{l!f!(l-f-1)!}{(l-1)!(f-1)!(l-f+1)!} \\\\ &= \\frac{lf}{(l-f+1)(l-f)}. \\end{align*} Thus the condition ${l\\choose{f-1}} > {{l-1}\\choose f}$ is equivalent to $(l-f+1)(l-f)-lf < 0$. The left hand side of this last inequality is a quadratic function of $l$ with roots \\begin{align*} \\alpha(f) &= \\frac{3f-1+\\sqrt{5f^2-2f+1}}{2}, \\\\ \\beta(f) &= \\frac{3f-1-\\sqrt{5f^2-2f+1}}{2}, \\end{align*} both of which are real since $5f^2-2f+1 = 4f^2+(f-1)^2 > 0$; it follows that $l$ satisfies the given inequality if and only if $\\beta(f) < l < \\alpha(f)$. (Note in particular that since $\\alpha(f)-\\beta(f) = \\sqrt{5f^2-2f+1} > 1$, there is always some integer $l$ between $\\beta(f)$ and $\\alpha(f)$.)   We conclude that $U(f)$ is the greatest integer strictly less than $\\alpha(f)$, and thus that  $\\alpha(f)-1 \\leq U(f) < \\alpha(f)$. Now \\[ \\lim_{f\\to\\infty} \\frac{\\alpha(f)}{f} = \\lim_{f\\to\\infty} \\frac{3-\\frac{1}{f}+\\sqrt{5-\\frac{2}{f}+\\frac{1}{f^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{f\\to\\infty} \\frac{\\alpha(f)-1}{f} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{f\\to\\infty} \\frac{U(f)}{f} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "M": "P",
+    "m": "x",
+    "n": "e"
+   },
+   "type": "variable",
+   "problem": "For a given positive integer $e$, define $P(e)$ as the maximum integer $x$ that satisfies the inequality \\[ \\binom{x}{e-1} > \\binom{x-1}{e}. \\] Find the value of  \\[ \\lim_{e \\to \\infty} \\frac{P(e)}{e}. \\]",
+   "solution": "Note that for $x > e+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {x\\choose e-1}/{x-1\\choose e} &= \\frac{x!e!(x-e-1)!}{(x-1)!(e-1)!(x-e+1)!} \\\\ &= \\frac{xe}{(x-e+1)(x-e)}. \\end{align*} Thus the condition ${x\\choose{e-1}} > {{x-1}\\choose e}$ is equivalent to $(x-e+1)(x-e)-xe < 0$. The left hand side of this last inequality is a quadratic function of $x$ with roots \\begin{align*} \\alpha(e) &= \\frac{3e-1+\\sqrt{5e^2-2e+1}}{2}, \\\\ \\beta(e) &= \\frac{3e-1-\\sqrt{5e^2-2e+1}}{2}, \\end{align*} both of which are real since $5e^2-2e+1 = 4e^2+(e-1)^2 > 0$; it follows that $x$ satisfies the given inequality if and only if $\\beta(e) < x < \\alpha(e)$. (Note in particular that since $\\alpha(e)-\\beta(e) = \\sqrt{5e^2-2e+1} > 1$, there is always some integer $x$ between $\\beta(e)$ and $\\alpha(e)$.)   We conclude that $P(e)$ is the greatest integer strictly less than $\\alpha(e)$, and thus that  $\\alpha(e)-1 \\leq P(e) < \\alpha(e)$. Now \\[ \\lim_{e\\to\\infty} \\frac{\\alpha(e)}{e} = \\lim_{e\\to\\infty} \\frac{3-\\frac{1}{e}+\\sqrt{5-\\frac{2}{e}+\\frac{1}{e^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{e\\to\\infty} \\frac{\\alpha(e)-1}{e} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{e\\to\\infty} \\frac{P(e)}{e} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "M": "X",
+    "m": "z",
+    "n": "r"
+   },
+   "type": "variable",
+   "problem": "For a given positive integer $r$, define $X(r)$ as the maximum integer $z$ that satisfies the inequality \\[ \\binom{z}{r-1} > \\binom{z-1}{r}. \\] Find the value of  \\[ \\lim_{r \\to \\infty} \\frac{X(r)}{r}. \\]",
+   "solution": "Note that for $z > r+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {z\\choose r-1}/{z-1\\choose r} &= \\frac{z!r!(z-r-1)!}{(z-1)!(r-1)!(z-r+1)!} \\\\ &= \\frac{zr}{(z-r+1)(z-r)}. \\end{align*} Thus the condition ${z\\choose{r-1}} > {{z-1}\\choose r}$ is equivalent to $(z-r+1)(z-r)-zr < 0$. The left hand side of this last inequality is a quadratic function of $z$ with roots \\begin{align*} \\alpha(r) &= \\frac{3r-1+\\sqrt{5r^2-2r+1}}{2}, \\\\ \\beta(r) &= \\frac{3r-1-\\sqrt{5r^2-2r+1}}{2}, \\end{align*} both of which are real since $5r^2-2r+1 = 4r^2+(r-1)^2 > 0$; it follows that $z$ satisfies the given inequality if and only if $\\beta(r) < z < \\alpha(r)$. (Note in particular that since $\\alpha(r)-\\beta(r) = \\sqrt{5r^2-2r+1} > 1$, there is always some integer $z$ between $\\beta(r)$ and $\\alpha(r)$.)   We conclude that $X(r)$ is the greatest integer strictly less than $\\alpha(r)$, and thus that  $\\alpha(r)-1 \\leq X(r) < \\alpha(r)$. Now \\[ \\lim_{r\\to\\infty} \\frac{\\alpha(r)}{r} = \\lim_{r\\to\\infty} \\frac{3-\\frac{1}{r}+\\sqrt{5-\\frac{2}{r}+\\frac{1}{r^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{r\\to\\infty} \\frac{\\alpha(r)-1}{r} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{r\\to\\infty} \\frac{X(r)}{r} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "M": "W",
+    "m": "g",
+    "n": "x"
+   },
+   "type": "variable",
+   "problem": "For a given positive integer $x$, define $W(x)$ as the maximum integer $g$ that satisfies the inequality \\[ \\binom{g}{x-1} > \\binom{g-1}{x}. \\] Find the value of  \\[ \\lim_{x \\to \\infty} \\frac{W(x)}{x}. \\]",
+   "solution": "Note that for $g > x+1$, both binomial coefficients are nonzero and their ratio is \\begin{align*} {g\\choose x-1}/{g-1\\choose x} &= \\frac{g!x!(g-x-1)!}{(g-1)!(x-1)!(g-x+1)!} \\\\ &= \\frac{gx}{(g-x+1)(g-x)}. \\end{align*} Thus the condition ${g\\choose{x-1}} > {{g-1}\\choose x}$ is equivalent to $(g-x+1)(g-x)-gx < 0$. The left hand side of this last inequality is a quadratic function of $g$ with roots \\begin{align*} \\alpha(x) &= \\frac{3x-1+\\sqrt{5x^2-2x+1}}{2}, \\\\ \\beta(x) &= \\frac{3x-1-\\sqrt{5x^2-2x+1}}{2}, \\end{align*} both of which are real since $5x^2-2x+1 = 4x^2+(x-1)^2 > 0$; it follows that $g$ satisfies the given inequality if and only if $\\beta(x) < g < \\alpha(x)$. (Note in particular that since $\\alpha(x)-\\beta(x) = \\sqrt{5x^2-2x+1} > 1$, there is always some integer $g$ between $\\beta(x)$ and $\\alpha(x)$.)   We conclude that $W(x)$ is the greatest integer strictly less than $\\alpha(x)$, and thus that  $\\alpha(x)-1 \\leq W(x) < \\alpha(x)$. Now \\[ \\lim_{x\\to\\infty} \\frac{\\alpha(x)}{x} = \\lim_{x\\to\\infty} \\frac{3-\\frac{1}{x}+\\sqrt{5-\\frac{2}{x}+\\frac{1}{x^2}}}{2} = \\frac{3+\\sqrt{5}}{2} \\] and similarly $\\lim_{x\\to\\infty} \\frac{\\alpha(x)-1}{x} = \\frac{3+\\sqrt{5}}{2}$, and so by the sandwich theorem, $\\lim_{x\\to\\infty} \\frac{W(x)}{x} = \\frac{3+\\sqrt{5}}{2}$. The answer is $\\boxed{\\frac{3+\\sqrt{5}}{2}}$.",
+   "key": "\\frac{3+\\sqrt{5}}{2}"
+  }
+ ]
+}

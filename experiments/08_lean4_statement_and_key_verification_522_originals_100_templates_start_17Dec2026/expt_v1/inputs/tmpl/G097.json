@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G097",
+ "group": 97,
+ "original_id": "2023_B1",
+ "original": {
+  "problem": "Consider an $m$-by-$n$ grid of unit squares, indexed by $(i,j)$ with $1 \\leq i \\leq m$ and $1 \\leq j \\leq n$. There are $(m-1)(n-1)$ coins, which are initially placed in the squares $(i,j)$ with $1 \\leq i \\leq m-1$ and $1 \\leq j \\leq n-1$. If a coin occupies the square $(i,j)$ with $i \\leq m-1$ and $j \\leq n-1$ and the squares $(i+1,j), (i,j+1)$, and $(i+1,j+1)$ are unoccupied, then a legal move is to slide the coin from $(i,j)$ to $(i+1,j+1)$. How many distinct configurations of coins can be reached starting from the initial configuration by a (possibly empty) sequence of legal moves?",
+  "solution": "Initially the unoccupied squares form a path from $(1,n)$ to $(m,1)$ consisting of $m-1$ horizontal steps and $n-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{m+n-2}{m-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(i,j) \\to (i,j-1) \\to (i+1,j-1)$. In this case the square $(i+1,j)$ must be occupied, so we can undo a move by replacing this sequence with  $(i,j) \\to (i+1,j) \\to (i+1,j-1)$. The number of such configurations is $\\boxed{\\binom{m+n-2}{m-1}}$.",
+  "key": "\\binom{m+n-2}{m-1}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 485,
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $f$ rows and $x$ columns, where each cell is labeled $(m,b)$. Here, $m$ ranges from 1 to $f$, and $b$ from 1 to $x$. Initially, $(f-1)(x-1)$ coins are placed on the board, occupying all cells $(m,b)$ where $m$ is at most $f-1$ and $b$ is at most $x-1$. A valid move consists of sliding a coin diagonally from $(m,b)$ to $(m+1,b+1)$, but only if $m < f$, $b < x$, and the three cells $(m+1,b)$, $(m,b+1)$, and $(m+1,b+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,x)$ to $(f,1)$ consisting of $f-1$ horizontal steps and $x-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{f+x-2}{f-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(m,b) \\to (m,b-1) \\to (m+1,b-1)$. In this case the square $(m+1,b)$ must be occupied, so we can undo a move by replacing this sequence with  $(m,b) \\to (m+1,b) \\to (m+1,b-1)$. The number of such configurations is $\\boxed{\\binom{f+x-2}{f-1}}$.",
+   "key": "\\binom{f+x-2}{f-1}"
+  },
+  {
+   "row": 486,
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $m$ rows and $t$ columns, where each cell is labeled $(k,d)$. Here, $k$ ranges from 1 to $m$, and $d$ from 1 to $t$. Initially, $(m-1)(t-1)$ coins are placed on the board, occupying all cells $(k,d)$ where $k$ is at most $m-1$ and $d$ is at most $t-1$. A valid move consists of sliding a coin diagonally from $(k,d)$ to $(k+1,d+1)$, but only if $k < m$, $d < t$, and the three cells $(k+1,d)$, $(k,d+1)$, and $(k+1,d+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,t)$ to $(m,1)$ consisting of $m-1$ horizontal steps and $t-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{m+t-2}{m-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(k,d) \\to (k,d-1) \\to (k+1,d-1)$. In this case the square $(k+1,d)$ must be occupied, so we can undo a move by replacing this sequence with  $(k,d) \\to (k+1,d) \\to (k+1,d-1)$. The number of such configurations is $\\boxed{\\binom{m+t-2}{m-1}}$.",
+   "key": "\\binom{m+t-2}{m-1}"
+  },
+  {
+   "row": 487,
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $p$ rows and $w$ columns, where each cell is labeled $(a,z)$. Here, $a$ ranges from 1 to $p$, and $z$ from 1 to $w$. Initially, $(p-1)(w-1)$ coins are placed on the board, occupying all cells $(a,z)$ where $a$ is at most $p-1$ and $z$ is at most $w-1$. A valid move consists of sliding a coin diagonally from $(a,z)$ to $(a+1,z+1)$, but only if $a < p$, $z < w$, and the three cells $(a+1,z)$, $(a,z+1)$, and $(a+1,z+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,w)$ to $(p,1)$ consisting of $p-1$ horizontal steps and $w-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{p+w-2}{p-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(a,z) \\to (a,z-1) \\to (a+1,z-1)$. In this case the square $(a+1,z)$ must be occupied, so we can undo a move by replacing this sequence with  $(a,z) \\to (a+1,z) \\to (a+1,z-1)$. The number of such configurations is $\\boxed{\\binom{p+w-2}{p-1}}$.",
+   "key": "\\binom{p+w-2}{p-1}"
+  },
+  {
+   "row": 488,
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $p$ rows and $f$ columns, where each cell is labeled $(l,b)$. Here, $l$ ranges from 1 to $p$, and $b$ from 1 to $f$. Initially, $(p-1)(f-1)$ coins are placed on the board, occupying all cells $(l,b)$ where $l$ is at most $p-1$ and $b$ is at most $f-1$. A valid move consists of sliding a coin diagonally from $(l,b)$ to $(l+1,b+1)$, but only if $l < p$, $b < f$, and the three cells $(l+1,b)$, $(l,b+1)$, and $(l+1,b+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,f)$ to $(p,1)$ consisting of $p-1$ horizontal steps and $f-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{p+f-2}{p-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(l,b) \\to (l,b-1) \\to (l+1,b-1)$. In this case the square $(l+1,b)$ must be occupied, so we can undo a move by replacing this sequence with  $(l,b) \\to (l+1,b) \\to (l+1,b-1)$. The number of such configurations is $\\boxed{\\binom{p+f-2}{p-1}}$.",
+   "key": "\\binom{p+f-2}{p-1}"
+  },
+  {
+   "row": 489,
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $e$ rows and $j$ columns, where each cell is labeled $(d,l)$. Here, $d$ ranges from 1 to $e$, and $l$ from 1 to $j$. Initially, $(e-1)(j-1)$ coins are placed on the board, occupying all cells $(d,l)$ where $d$ is at most $e-1$ and $l$ is at most $j-1$. A valid move consists of sliding a coin diagonally from $(d,l)$ to $(d+1,l+1)$, but only if $d < e$, $l < j$, and the three cells $(d+1,l)$, $(d,l+1)$, and $(d+1,l+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,j)$ to $(e,1)$ consisting of $e-1$ horizontal steps and $j-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{e+j-2}{e-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(d,l) \\to (d,l-1) \\to (d+1,l-1)$. In this case the square $(d+1,l)$ must be occupied, so we can undo a move by replacing this sequence with  $(d,l) \\to (d+1,l) \\to (d+1,l-1)$. The number of such configurations is $\\boxed{\\binom{e+j-2}{e-1}}$.",
+   "key": "\\binom{e+j-2}{e-1}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2023', id='B1',\n    generators = {\n        'var_m' : generators.RandomVariable('lower'),\n        'var_n' : generators.RandomVariable('lower'),\n        'var_i' : generators.RandomVariable('lower'),\n        'var_j' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'var_m': 'm', 'var_n': 'n', 'var_i': 'i', 'var_j': 'j'\n    }\n)\ndef putnam_2023b1(\n        var_m: str = 'm', var_n: str = 'n', var_i: str = 'i', var_j: str = 'j',\n) -> dict:\n    '''\n    Consider an $m$-by-$n$ grid of unit squares, indexed by $(i,j)$ with $1 \\\\leq i \\\\leq m$ and $1 \\\\leq j \\\\leq n$. There are $(m-1)(n-1)$ coins, which are initially placed in the squares $(i,j)$ with $1 \\\\leq i \\\\leq m-1$ and $1 \\\\leq j \\\\leq n-1$. If a coin occupies the square $(i,j)$ with $i \\\\leq m-1$ and $j \\\\leq n-1$ and the squares $(i+1,j), (i,j+1)$, and $(i+1,j+1)$ are unoccupied, then a legal move is to slide the coin from $(i,j)$ to $(i+1,j+1)$. How many distinct configurations of coins can be reached starting from the initial configuration by a (possibly empty) sequence of legal moves?\n    '''\n\n    # -- question\n    original_q: str = 'Consider an $m$-by-$n$ grid of unit squares, indexed by $(i,j)$ with $1 \\\\leq i \\\\leq m$ and $1 \\\\leq j \\\\leq n$. There are $(m-1)(n-1)$ coins, which are initially placed in the squares $(i,j)$ with $1 \\\\leq i \\\\leq m-1$ and $1 \\\\leq j \\\\leq n-1$. If a coin occupies the square $(i,j)$ with $i \\\\leq m-1$ and $j \\\\leq n-1$ and the squares $(i+1,j), (i,j+1)$, and $(i+1,j+1)$ are unoccupied, then a legal move is to slide the coin from $(i,j)$ to $(i+1,j+1)$. How many distinct configurations of coins can be reached starting from the initial configuration by a (possibly empty) sequence of legal moves?'\n    functional_q: str = f'''Imagine a rectangular board with ${var_m}$ rows and ${var_n}$ columns, where each cell is labeled $({var_i},{var_j})$. Here, ${var_i}$ ranges from 1 to ${var_m}$, and ${var_j}$ from 1 to ${var_n}$. Initially, $({var_m}-1)({var_n}-1)$ coins are placed on the board, occupying all cells $({var_i},{var_j})$ where ${var_i}$ is at most ${var_m}-1$ and ${var_j}$ is at most ${var_n}-1$. A valid move consists of sliding a coin diagonally from $({var_i},{var_j})$ to $({var_i}+1,{var_j}+1)$, but only if ${var_i} < {var_m}$, ${var_j} < {var_n}$, and the three cells $({var_i}+1,{var_j})$, $({var_i},{var_j}+1)$, and $({var_i}+1,{var_j}+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?'''\n\n    original_ans: str = '''The number of such configurations is $\\\\boxed{\\\\binom{m+n-2}{m-1}}$.  Initially the unoccupied squares form a path from $(1,n)$ to $(m,1)$ consisting of $m-1$ horizontal steps and $n-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\\\binom{m+n-2}{m-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(i,j) \\\\to (i,j-1) \\\\to (i+1,j-1)$. In this case the square $(i+1,j)$ must be occupied, so we can undo a move by replacing this sequence with  $(i,j) \\\\to (i+1,j) \\\\to (i+1,j-1)$.'''\n    functional_ans: str = f'''Initially the unoccupied squares form a path from $(1,{var_n})$ to $({var_m},1)$ consisting of ${var_m}-1$ horizontal steps and ${var_n}-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\\\binom{{{var_m}+{var_n}-2}}{{{var_m}-1}}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $({var_i},{var_j}) \\\\to ({var_i},{var_j}-1) \\\\to ({var_i}+1,{var_j}-1)$. In this case the square $({var_i}+1,{var_j})$ must be occupied, so we can undo a move by replacing this sequence with  $({var_i},{var_j}) \\\\to ({var_i}+1,{var_j}) \\\\to ({var_i}+1,{var_j}-1)$. The number of such configurations is $\\\\boxed{{\\\\binom{{{var_m}+{var_n}-2}}{{{var_m}-1}}}}$.'''\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "var_m": "m",
+   "var_n": "n",
+   "var_i": "i",
+   "var_j": "j"
+  },
+  "domains": {
+   "var_m": [
+    "RandomVariable",
+    {}
+   ],
+   "var_n": [
+    "RandomVariable",
+    {}
+   ],
+   "var_i": [
+    "RandomVariable",
+    {}
+   ],
+   "var_j": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "var_m": "w",
+    "var_n": "h",
+    "var_i": "p",
+    "var_j": "c"
+   },
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $w$ rows and $h$ columns, where each cell is labeled $(p,c)$. Here, $p$ ranges from 1 to $w$, and $c$ from 1 to $h$. Initially, $(w-1)(h-1)$ coins are placed on the board, occupying all cells $(p,c)$ where $p$ is at most $w-1$ and $c$ is at most $h-1$. A valid move consists of sliding a coin diagonally from $(p,c)$ to $(p+1,c+1)$, but only if $p < w$, $c < h$, and the three cells $(p+1,c)$, $(p,c+1)$, and $(p+1,c+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,h)$ to $(w,1)$ consisting of $w-1$ horizontal steps and $h-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{w+h-2}{w-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(p,c) \\to (p,c-1) \\to (p+1,c-1)$. In this case the square $(p+1,c)$ must be occupied, so we can undo a move by replacing this sequence with  $(p,c) \\to (p+1,c) \\to (p+1,c-1)$. The number of such configurations is $\\boxed{\\binom{w+h-2}{w-1}}$.",
+   "key": "\\binom{w+h-2}{w-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_m": "l",
+    "var_n": "k",
+    "var_i": "e",
+    "var_j": "v"
+   },
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $l$ rows and $k$ columns, where each cell is labeled $(e,v)$. Here, $e$ ranges from 1 to $l$, and $v$ from 1 to $k$. Initially, $(l-1)(k-1)$ coins are placed on the board, occupying all cells $(e,v)$ where $e$ is at most $l-1$ and $v$ is at most $k-1$. A valid move consists of sliding a coin diagonally from $(e,v)$ to $(e+1,v+1)$, but only if $e < l$, $v < k$, and the three cells $(e+1,v)$, $(e,v+1)$, and $(e+1,v+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,k)$ to $(l,1)$ consisting of $l-1$ horizontal steps and $k-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{l+k-2}{l-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(e,v) \\to (e,v-1) \\to (e+1,v-1)$. In this case the square $(e+1,v)$ must be occupied, so we can undo a move by replacing this sequence with  $(e,v) \\to (e+1,v) \\to (e+1,v-1)$. The number of such configurations is $\\boxed{\\binom{l+k-2}{l-1}}$.",
+   "key": "\\binom{l+k-2}{l-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_m": "t",
+    "var_n": "l",
+    "var_i": "s",
+    "var_j": "y"
+   },
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $t$ rows and $l$ columns, where each cell is labeled $(s,y)$. Here, $s$ ranges from 1 to $t$, and $y$ from 1 to $l$. Initially, $(t-1)(l-1)$ coins are placed on the board, occupying all cells $(s,y)$ where $s$ is at most $t-1$ and $y$ is at most $l-1$. A valid move consists of sliding a coin diagonally from $(s,y)$ to $(s+1,y+1)$, but only if $s < t$, $y < l$, and the three cells $(s+1,y)$, $(s,y+1)$, and $(s+1,y+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,l)$ to $(t,1)$ consisting of $t-1$ horizontal steps and $l-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{t+l-2}{t-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(s,y) \\to (s,y-1) \\to (s+1,y-1)$. In this case the square $(s+1,y)$ must be occupied, so we can undo a move by replacing this sequence with  $(s,y) \\to (s+1,y) \\to (s+1,y-1)$. The number of such configurations is $\\boxed{\\binom{t+l-2}{t-1}}$.",
+   "key": "\\binom{t+l-2}{t-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_m": "s",
+    "var_n": "z",
+    "var_i": "c",
+    "var_j": "x"
+   },
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $s$ rows and $z$ columns, where each cell is labeled $(c,x)$. Here, $c$ ranges from 1 to $s$, and $x$ from 1 to $z$. Initially, $(s-1)(z-1)$ coins are placed on the board, occupying all cells $(c,x)$ where $c$ is at most $s-1$ and $x$ is at most $z-1$. A valid move consists of sliding a coin diagonally from $(c,x)$ to $(c+1,x+1)$, but only if $c < s$, $x < z$, and the three cells $(c+1,x)$, $(c,x+1)$, and $(c+1,x+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,z)$ to $(s,1)$ consisting of $s-1$ horizontal steps and $z-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{s+z-2}{s-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(c,x) \\to (c,x-1) \\to (c+1,x-1)$. In this case the square $(c+1,x)$ must be occupied, so we can undo a move by replacing this sequence with  $(c,x) \\to (c+1,x) \\to (c+1,x-1)$. The number of such configurations is $\\boxed{\\binom{s+z-2}{s-1}}$.",
+   "key": "\\binom{s+z-2}{s-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_m": "t",
+    "var_n": "f",
+    "var_i": "k",
+    "var_j": "p"
+   },
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $t$ rows and $f$ columns, where each cell is labeled $(k,p)$. Here, $k$ ranges from 1 to $t$, and $p$ from 1 to $f$. Initially, $(t-1)(f-1)$ coins are placed on the board, occupying all cells $(k,p)$ where $k$ is at most $t-1$ and $p$ is at most $f-1$. A valid move consists of sliding a coin diagonally from $(k,p)$ to $(k+1,p+1)$, but only if $k < t$, $p < f$, and the three cells $(k+1,p)$, $(k,p+1)$, and $(k+1,p+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,f)$ to $(t,1)$ consisting of $t-1$ horizontal steps and $f-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{t+f-2}{t-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(k,p) \\to (k,p-1) \\to (k+1,p-1)$. In this case the square $(k+1,p)$ must be occupied, so we can undo a move by replacing this sequence with  $(k,p) \\to (k+1,p) \\to (k+1,p-1)$. The number of such configurations is $\\boxed{\\binom{t+f-2}{t-1}}$.",
+   "key": "\\binom{t+f-2}{t-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_m": "x",
+    "var_n": "u",
+    "var_i": "c",
+    "var_j": "v"
+   },
+   "type": "variable",
+   "problem": "Imagine a rectangular board with $x$ rows and $u$ columns, where each cell is labeled $(c,v)$. Here, $c$ ranges from 1 to $x$, and $v$ from 1 to $u$. Initially, $(x-1)(u-1)$ coins are placed on the board, occupying all cells $(c,v)$ where $c$ is at most $x-1$ and $v$ is at most $u-1$. A valid move consists of sliding a coin diagonally from $(c,v)$ to $(c+1,v+1)$, but only if $c < x$, $v < u$, and the three cells $(c+1,v)$, $(c,v+1)$, and $(c+1,v+1)$ are empty. Starting from this initial setup, and using any number of valid moves (including zero), how many different coin arrangements are possible?",
+   "solution": "Initially the unoccupied squares form a path from $(1,u)$ to $(x,1)$ consisting of $x-1$ horizontal steps and $u-1$ vertical steps, and every move preserves this property. This yields an injective map from the set of reachable configurations to the set of paths of this form.  Since the number of such paths is evidently $\\binom{x+u-2}{x-1}$ (as one can arrange the horizontal and vertical steps in any order), it will suffice to show that the map we just wrote down is also surjective; that is, that one can reach any path of this form by a sequence of moves.   This is easiest to see by working backwards. Ending at a given path, if this path is not the initial path, then it contains at least one sequence of squares of the form $(c,v) \\to (c,v-1) \\to (c+1,v-1)$. In this case the square $(c+1,v)$ must be occupied, so we can undo a move by replacing this sequence with  $(c,v) \\to (c+1,v) \\to (c+1,v-1)$. The number of such configurations is $\\boxed{\\binom{x+u-2}{x-1}}$.",
+   "key": "\\binom{x+u-2}{x-1}"
+  }
+ ]
+}

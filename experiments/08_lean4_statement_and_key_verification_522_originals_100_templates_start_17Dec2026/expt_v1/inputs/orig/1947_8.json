@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1947_8",
+ "index": 56,
+ "problem": "Let $f(x)$ be a differentiable function defined in the closed interval $[0, 1]$ and such that\n\\[ |f'(x)| \\leq M, \\quad 0 < x < 1. \\]\nFind the least upper bound (over all such $f$) of \n\\[ \\left| \\int_0^1 f(x) \\, dx - \\frac{1}{n} \\sum_{k=1}^n f\\left(\\frac{k}{n}\\right) \\right| \\]\nin terms of $M$ and $n$.",
+ "solution": "Let\n\\[ E_k = \\int_{(k-1)/n}^{k/n} f(x)dx - \\frac{1}{n} f\\left(\\frac{k}{n}\\right) \\]\nfor $k = 1, 2, \\ldots, n$. Since $f$ is differentiable, it is continuous, and therefore by the mean value theorem for integrals there exists a number $\\eta_k$ such that\n\\[ \\frac{k-1}{n} < \\eta_k < \\frac{k}{n} \\]\nand\n\\[ \\int_{(k-1)/n}^{k/n} f(x)dx = \\frac{1}{n} f(\\eta_k). \\]\n\nBy the mean value theorem for derivatives there exists a number $\\xi_k$ such that $\\eta_k < \\xi_k < (k/n)$ and\n\\[ f(\\eta_k) - f\\left(\\frac{k}{n}\\right) = \\left(\\eta_k - \\frac{k}{n}\\right) f'(\\xi_k). \\]\n\nThen\n\\[ |E_k| = \\frac{1}{n} \\left| f(\\eta_k) - f\\left(\\frac{k}{n}\\right) \\right| \\]\n\\[ = \\frac{1}{n} \\left| \\eta_k - \\frac{k}{n} \\right| \\cdot |f'(\\xi_k)| \\leq \\frac{1}{n^2} M. \\]\n\nHence\n\\[ \\left| \\int_0^1 f(x)dx - \\frac{1}{n} \\sum_{k=1}^n f\\left(\\frac{k}{n}\\right) \\right| = \\left| \\sum_{k=1}^n E_k \\right| \\leq \\sum_{k=1}^n |E_k| \\leq \\frac{M}{n}. \\]\nThis can be sharpened: $|E_k| = \\left|\\int_{(k-1)/n}^{k/n} \\left(f(x) - f\\left(\\frac{k}{n}\\right)\\right)dx\\right| \\leq \\int_{(k-1)/n}^{k/n} M\\left(\\frac{k}{n} - x\\right)dx = \\frac{M}{2n^2}$, so the error is at most $\\frac{M}{2n}$, and $f(x) = Mx$ gives $\\int_0^1 Mx\\,dx - \\frac{1}{n}\\sum_{k=1}^n \\frac{Mk}{n} = -\\frac{M}{2n}$, so equality is attained. Hence the least upper bound is\n\\[ \\boxed{\\frac{M}{2n}}. \\]",
+ "answer_type": "algebraic",
+ "key": "\\frac{M}{2n}",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "eb768f3d55c186b6"
+}

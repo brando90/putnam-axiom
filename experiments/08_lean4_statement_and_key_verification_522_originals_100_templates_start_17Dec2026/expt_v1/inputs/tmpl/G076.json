@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G076",
+ "group": 76,
+ "original_id": "2017_B2",
+ "original": {
+  "problem": "Suppose that a positive integer $N$ can be expressed as the sum of $k$ consecutive positive integers \\[ N = a + (a+1) +(a+2) + \\cdots + (a+k-1) \\] for $k=2017$ but for no other values of $k>1$. Considering all positive integers $N$ with this property, what is the smallest positive integer $a$ that occurs in any of these expressions?",
+  "solution": "Note that the expression for $N$ can be rewritten as $k(2a+k-1)/2$, so that $2N = k(2a+k-1)$. In this expression, $k>1$ by requirement; $k < 2a+k-1$ because $a>1$; and obviously $k$ and $2a+k-1$ have opposite parity. Conversely, for any factorization $2N = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $N$ in the desired form by taking $k = m$, $a = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2N = 2017(2a+2016)$ not to have another expression of the specified form, it must be the case that $2a+2016$ has no odd divisor greater than 1; that is, $2a+2016$ must be a power of 2. This first occurs for $2a+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+  "key": "16",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 380,
+   "type": "variable",
+   "problem": "Assume a positive integer $L$ can be represented as the sum of $x$ consecutive positive integers: \\[ L = h + (h+1) + (h+2) + \\cdots + (h+x-1) \\] for $x=2017$ and for no other $x>1$. Among all such positive integers $L$, determine the smallest positive integer $h$ that appears in any of these representations.",
+   "solution": "Note that the expression for $L$ can be rewritten as $x(2h+x-1)/2$, so that $2L = k(2h+x-1)$. In this expression, $x>1$ by requirement; $x < 2h+x-1$ because $h>1$; and obviously $x$ and $2h+x-1$ have opposite parity. Conversely, for any factorization $2L = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $L$ in the desired form by taking $x = m$, $h = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2L = 2017(2h+2016)$ not to have another expression of the specified form, it must be the case that $2h+2016$ has no odd divisor greater than 1; that is, $2h+2016$ must be a power of 2. This first occurs for $2h+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "row": 381,
+   "type": "variable",
+   "problem": "Assume a positive integer $B$ can be represented as the sum of $r$ consecutive positive integers: \\[ B = l + (l+1) + (l+2) + \\cdots + (l+r-1) \\] for $r=2017$ and for no other $r>1$. Among all such positive integers $B$, determine the smallest positive integer $l$ that appears in any of these representations.",
+   "solution": "Note that the expression for $B$ can be rewritten as $r(2l+r-1)/2$, so that $2B = k(2l+r-1)$. In this expression, $r>1$ by requirement; $r < 2l+r-1$ because $l>1$; and obviously $r$ and $2l+r-1$ have opposite parity. Conversely, for any factorization $2B = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $B$ in the desired form by taking $r = m$, $l = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2B = 2017(2l+2016)$ not to have another expression of the specified form, it must be the case that $2l+2016$ has no odd divisor greater than 1; that is, $2l+2016$ must be a power of 2. This first occurs for $2l+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "row": 382,
+   "type": "variable",
+   "problem": "Assume a positive integer $V$ can be represented as the sum of $f$ consecutive positive integers: \\[ V = n + (n+1) + (n+2) + \\cdots + (n+f-1) \\] for $f=2017$ and for no other $f>1$. Among all such positive integers $V$, determine the smallest positive integer $n$ that appears in any of these representations.",
+   "solution": "Note that the expression for $V$ can be rewritten as $f(2n+f-1)/2$, so that $2V = k(2n+f-1)$. In this expression, $f>1$ by requirement; $f < 2n+f-1$ because $n>1$; and obviously $f$ and $2n+f-1$ have opposite parity. Conversely, for any factorization $2V = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $V$ in the desired form by taking $f = m$, $n = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2V = 2017(2n+2016)$ not to have another expression of the specified form, it must be the case that $2n+2016$ has no odd divisor greater than 1; that is, $2n+2016$ must be a power of 2. This first occurs for $2n+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "row": 383,
+   "type": "variable",
+   "problem": "Assume a positive integer $B$ can be represented as the sum of $y$ consecutive positive integers: \\[ B = d + (d+1) + (d+2) + \\cdots + (d+y-1) \\] for $y=2017$ and for no other $y>1$. Among all such positive integers $B$, determine the smallest positive integer $d$ that appears in any of these representations.",
+   "solution": "Note that the expression for $B$ can be rewritten as $y(2d+y-1)/2$, so that $2B = k(2d+y-1)$. In this expression, $y>1$ by requirement; $y < 2d+y-1$ because $d>1$; and obviously $y$ and $2d+y-1$ have opposite parity. Conversely, for any factorization $2B = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $B$ in the desired form by taking $y = m$, $d = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2B = 2017(2d+2016)$ not to have another expression of the specified form, it must be the case that $2d+2016$ has no odd divisor greater than 1; that is, $2d+2016$ must be a power of 2. This first occurs for $2d+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "row": 384,
+   "type": "variable",
+   "problem": "Assume a positive integer $L$ can be represented as the sum of $e$ consecutive positive integers: \\[ L = k + (k+1) + (k+2) + \\cdots + (k+e-1) \\] for $e=2017$ and for no other $e>1$. Among all such positive integers $L$, determine the smallest positive integer $k$ that appears in any of these representations.",
+   "solution": "Note that the expression for $L$ can be rewritten as $e(2k+e-1)/2$, so that $2L = k(2k+e-1)$. In this expression, $e>1$ by requirement; $e < 2k+e-1$ because $k>1$; and obviously $e$ and $2k+e-1$ have opposite parity. Conversely, for any factorization $2L = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $L$ in the desired form by taking $e = m$, $k = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2L = 2017(2k+2016)$ not to have another expression of the specified form, it must be the case that $2k+2016$ has no odd divisor greater than 1; that is, $2k+2016$ must be a power of 2. This first occurs for $2k+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2017', id='B2',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'N': generators.RandomVariable('upper'),\n        'k': generators.RandomVariable('lower'),\n        'a': generators.RandomVariable('lower')\n    },\n    original_params={\n        'N' : 'N', 'k' : 'k', 'a' : 'a'\n    }\n)\ndef putnam_2017b2(\n        N: str = 'N', k: str = 'k', a: str = 'a') -> dict:\n    functional_q: str = f'Assume a positive integer ${N}$ can be represented as the sum of ${k}$ consecutive positive integers: \\\\[ {N} = {a} + ({a}+1) + ({a}+2) + \\\\cdots + ({a}+{k}-1) \\\\] for ${k}=2017$ and for no other ${k}>1$. Among all such positive integers ${N}$, determine the smallest positive integer ${a}$ that appears in any of these representations.'\n\n    functional_ans: str = f'Note that the expression for ${N}$ can be rewritten as ${k}(2{a}+{k}-1)/2$, so that $2{N} = k(2{a}+{k}-1)$. In this expression, ${k}>1$ by requirement; ${k} < 2{a}+{k}-1$ because ${a}>1$; and obviously ${k}$ and $2{a}+{k}-1$ have opposite parity. Conversely, for any factorization $2{N} = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of ${N}$ in the desired form by taking ${k} = m$, ${a} = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2{N} = 2017(2{a}+2016)$ not to have another expression of the specified form, it must be the case that $2{a}+2016$ has no odd divisor greater than 1; that is, $2{a}+2016$ must be a power of 2. This first occurs for $2{a}+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\\\boxed{{16}}.'\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "N": "N",
+   "k": "k",
+   "a": "a"
+  },
+  "domains": {
+   "N": [
+    "RandomVariable",
+    {}
+   ],
+   "k": [
+    "RandomVariable",
+    {}
+   ],
+   "a": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "X",
+    "k": "p",
+    "a": "u"
+   },
+   "type": "variable",
+   "problem": "Assume a positive integer $X$ can be represented as the sum of $p$ consecutive positive integers: \\[ X = u + (u+1) + (u+2) + \\cdots + (u+p-1) \\] for $p=2017$ and for no other $p>1$. Among all such positive integers $X$, determine the smallest positive integer $u$ that appears in any of these representations.",
+   "solution": "Note that the expression for $X$ can be rewritten as $p(2u+p-1)/2$, so that $2X = k(2u+p-1)$. In this expression, $p>1$ by requirement; $p < 2u+p-1$ because $u>1$; and obviously $p$ and $2u+p-1$ have opposite parity. Conversely, for any factorization $2X = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $X$ in the desired form by taking $p = m$, $u = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2X = 2017(2u+2016)$ not to have another expression of the specified form, it must be the case that $2u+2016$ has no odd divisor greater than 1; that is, $2u+2016$ must be a power of 2. This first occurs for $2u+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "Y",
+    "k": "i",
+    "a": "c"
+   },
+   "type": "variable",
+   "problem": "Assume a positive integer $Y$ can be represented as the sum of $i$ consecutive positive integers: \\[ Y = c + (c+1) + (c+2) + \\cdots + (c+i-1) \\] for $i=2017$ and for no other $i>1$. Among all such positive integers $Y$, determine the smallest positive integer $c$ that appears in any of these representations.",
+   "solution": "Note that the expression for $Y$ can be rewritten as $i(2c+i-1)/2$, so that $2Y = k(2c+i-1)$. In this expression, $i>1$ by requirement; $i < 2c+i-1$ because $c>1$; and obviously $i$ and $2c+i-1$ have opposite parity. Conversely, for any factorization $2Y = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $Y$ in the desired form by taking $i = m$, $c = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2Y = 2017(2c+2016)$ not to have another expression of the specified form, it must be the case that $2c+2016$ has no odd divisor greater than 1; that is, $2c+2016$ must be a power of 2. This first occurs for $2c+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "O",
+    "k": "z",
+    "a": "g"
+   },
+   "type": "variable",
+   "problem": "Assume a positive integer $O$ can be represented as the sum of $z$ consecutive positive integers: \\[ O = g + (g+1) + (g+2) + \\cdots + (g+z-1) \\] for $z=2017$ and for no other $z>1$. Among all such positive integers $O$, determine the smallest positive integer $g$ that appears in any of these representations.",
+   "solution": "Note that the expression for $O$ can be rewritten as $z(2g+z-1)/2$, so that $2O = k(2g+z-1)$. In this expression, $z>1$ by requirement; $z < 2g+z-1$ because $g>1$; and obviously $z$ and $2g+z-1$ have opposite parity. Conversely, for any factorization $2O = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $O$ in the desired form by taking $z = m$, $g = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2O = 2017(2g+2016)$ not to have another expression of the specified form, it must be the case that $2g+2016$ has no odd divisor greater than 1; that is, $2g+2016$ must be a power of 2. This first occurs for $2g+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "I",
+    "k": "q",
+    "a": "s"
+   },
+   "type": "variable",
+   "problem": "Assume a positive integer $I$ can be represented as the sum of $q$ consecutive positive integers: \\[ I = s + (s+1) + (s+2) + \\cdots + (s+q-1) \\] for $q=2017$ and for no other $q>1$. Among all such positive integers $I$, determine the smallest positive integer $s$ that appears in any of these representations.",
+   "solution": "Note that the expression for $I$ can be rewritten as $q(2s+q-1)/2$, so that $2I = k(2s+q-1)$. In this expression, $q>1$ by requirement; $q < 2s+q-1$ because $s>1$; and obviously $q$ and $2s+q-1$ have opposite parity. Conversely, for any factorization $2I = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $I$ in the desired form by taking $q = m$, $s = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2I = 2017(2s+2016)$ not to have another expression of the specified form, it must be the case that $2s+2016$ has no odd divisor greater than 1; that is, $2s+2016$ must be a power of 2. This first occurs for $2s+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "D",
+    "k": "d",
+    "a": "h"
+   },
+   "type": "variable",
+   "problem": "Assume a positive integer $D$ can be represented as the sum of $d$ consecutive positive integers: \\[ D = h + (h+1) + (h+2) + \\cdots + (h+d-1) \\] for $d=2017$ and for no other $d>1$. Among all such positive integers $D$, determine the smallest positive integer $h$ that appears in any of these representations.",
+   "solution": "Note that the expression for $D$ can be rewritten as $d(2h+d-1)/2$, so that $2D = k(2h+d-1)$. In this expression, $d>1$ by requirement; $d < 2h+d-1$ because $h>1$; and obviously $d$ and $2h+d-1$ have opposite parity. Conversely, for any factorization $2D = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $D$ in the desired form by taking $d = m$, $h = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2D = 2017(2h+2016)$ not to have another expression of the specified form, it must be the case that $2h+2016$ has no odd divisor greater than 1; that is, $2h+2016$ must be a power of 2. This first occurs for $2h+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "F",
+    "k": "q",
+    "a": "w"
+   },
+   "type": "variable",
+   "problem": "Assume a positive integer $F$ can be represented as the sum of $q$ consecutive positive integers: \\[ F = w + (w+1) + (w+2) + \\cdots + (w+q-1) \\] for $q=2017$ and for no other $q>1$. Among all such positive integers $F$, determine the smallest positive integer $w$ that appears in any of these representations.",
+   "solution": "Note that the expression for $F$ can be rewritten as $q(2w+q-1)/2$, so that $2F = k(2w+q-1)$. In this expression, $q>1$ by requirement; $q < 2w+q-1$ because $w>1$; and obviously $q$ and $2w+q-1$ have opposite parity. Conversely, for any factorization $2F = mn$ with $1<m<n$ and $m,n$ of opposite parity, we obtain an expression of $F$ in the desired form by taking $q = m$, $w = (n+1-m)/2$.  We now note that $2017$ is prime. (On the exam, solvers would have had to verify this by hand. Since $2017 < 45^2$, this can be done by trial division by the primes up to 43.) For $2F = 2017(2w+2016)$ not to have another expression of the specified form, it must be the case that $2w+2016$ has no odd divisor greater than 1; that is, $2w+2016$ must be a power of 2. This first occurs for $2w+2016=2048$, yielding the claimed result. We prove that the smallest value of $a$ is \\boxed{16}.",
+   "key": "16"
+  }
+ ]
+}

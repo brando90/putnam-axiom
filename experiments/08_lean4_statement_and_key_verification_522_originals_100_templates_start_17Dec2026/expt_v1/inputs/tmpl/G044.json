@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G044",
+ "group": 44,
+ "original_id": "1972_B3",
+ "original": {
+  "problem": "Let $A$ and $B$ be two elements in a group such that $ABA = BA^2B$, $A^3 = 1$ and $B^{2n-1} = 1$ for some positive integer $n$. Find the value of $B$.",
+  "solution": "From $ABA = BA^2B = BA^{-1}B$, we have \\[ AB^2 = ABA \\cdot A^{-1}B = BA^{-1}BA^{-1}B = BA^{-1} \\cdot ABA = B^2A. \\] By induction, \\[ AB^{2r} = B^{2r}A \\] so that \\[ AB = AB^{2n} = B^{2n}A = BA. \\] Since $A$ and $B$ commute, $ABA = BA^2B$ implies \\[ A^2B = A^2B^2, \\] or \\[ B = B^2, \\] or \\[ B = \\boxed{1}. \\]",
+  "key": "1",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 220,
+   "type": "variable",
+   "problem": "Let $K$ and $I$ be two elements in a group such that $KIK = IK^2I$, $K^3 = 1$ and $I^{2n-1} = 1$ for some positive integer $n$. Find the value of $I$.",
+   "solution": "From $KIK = IK^2I = IK^-1I$, we have \\[ KI^2 = KIK \\cdot K^-1I = IK^-1IK^-1I = IK^-1 \\cdot KIK = I^2K. \\] By induction, \\[ KI^{2r} = I^{2r}K \\] so that \\[ KI = KI^{2n} = I^{2n}K = IK. \\] Since $K$ and $I$ commute, $KIK = IK^2I$ implies \\[ K^2I = K^2I^2, \\] or \\[ I = I^2, \\] or \\[ I = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "row": 221,
+   "type": "variable",
+   "problem": "Let $R$ and $L$ be two elements in a group such that $RLR = LR^2L$, $R^3 = 1$ and $L^{2n-1} = 1$ for some positive integer $n$. Find the value of $L$.",
+   "solution": "From $RLR = LR^2L = LR^-1L$, we have \\[ RL^2 = RLR \\cdot R^-1L = LR^-1LR^-1L = LR^-1 \\cdot RLR = L^2R. \\] By induction, \\[ RL^{2r} = L^{2r}R \\] so that \\[ RL = RL^{2n} = L^{2n}R = LR. \\] Since $R$ and $L$ commute, $RLR = LR^2L$ implies \\[ R^2L = R^2L^2, \\] or \\[ L = L^2, \\] or \\[ L = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "row": 222,
+   "type": "variable",
+   "problem": "Let $G$ and $I$ be two elements in a group such that $GIG = IG^2I$, $G^3 = 1$ and $I^{2n-1} = 1$ for some positive integer $n$. Find the value of $I$.",
+   "solution": "From $GIG = IG^2I = IG^-1I$, we have \\[ GI^2 = GIG \\cdot G^-1I = IG^-1IG^-1I = IG^-1 \\cdot GIG = I^2G. \\] By induction, \\[ GI^{2r} = I^{2r}G \\] so that \\[ GI = GI^{2n} = I^{2n}G = IG. \\] Since $G$ and $I$ commute, $GIG = IG^2I$ implies \\[ G^2I = G^2I^2, \\] or \\[ I = I^2, \\] or \\[ I = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "row": 223,
+   "type": "variable",
+   "problem": "Let $R$ and $K$ be two elements in a group such that $RKR = KR^2K$, $R^3 = 1$ and $K^{2n-1} = 1$ for some positive integer $n$. Find the value of $K$.",
+   "solution": "From $RKR = KR^2K = KR^-1K$, we have \\[ RK^2 = RKR \\cdot R^-1K = KR^-1KR^-1K = KR^-1 \\cdot RKR = K^2R. \\] By induction, \\[ RK^{2r} = K^{2r}R \\] so that \\[ RK = RK^{2n} = K^{2n}R = KR. \\] Since $R$ and $K$ commute, $RKR = KR^2K$ implies \\[ R^2K = R^2K^2, \\] or \\[ K = K^2, \\] or \\[ K = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "row": 224,
+   "type": "variable",
+   "problem": "Let $T$ and $G$ be two elements in a group such that $TGT = GT^2G$, $T^3 = 1$ and $G^{2n-1} = 1$ for some positive integer $n$. Find the value of $G$.",
+   "solution": "From $TGT = GT^2G = GT^-1G$, we have \\[ TG^2 = TGT \\cdot T^-1G = GT^-1GT^-1G = GT^-1 \\cdot TGT = G^2T. \\] By induction, \\[ TG^{2r} = G^{2r}T \\] so that \\[ TG = TG^{2n} = G^{2n}T = GT. \\] Since $T$ and $G$ commute, $TGT = GT^2G$ implies \\[ T^2G = T^2G^2, \\] or \\[ G = G^2, \\] or \\[ G = \\boxed{1}. \\]",
+   "key": "1"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1972', id='B3', \n    generators = {\n        'A' : generators.RandomVariable('upper'),\n        'B' : generators.RandomVariable('upper')\n    },\n    original_params={\n        'A' : 'A',\n        'B' : 'B'\n})\ndef putnam_1972b3(\n        A : str = 'A',\n        B : str = 'B'\n    ) -> dict:\n\n    functional_q : str = f'Let ${A}$ and ${B}$ be two elements in a group such that ${A}{B}{A} = {B}{A}^2{B}$, ${A}^3 = 1$ and ${B}^{{2n-1}} = 1$ for some positive integer $n$. Find the value of ${B}$.'\n    functional_ans : str = f'From ${A}{B}{A} = {B}{A}^2{B} = {B}{A}^{-1}{B}$, we have \\\\[ {A}{B}^2 = {A}{B}{A} \\\\cdot {A}^{-1}{B} = {B}{A}^{-1}{B}{A}^{-1}{B} = {B}{A}^{-1} \\\\cdot {A}{B}{A} = {B}^2{A}. \\\\] By induction, \\\\[ {A}{B}^{{2r}} = {B}^{{2r}}{A} \\\\] so that \\\\[ {A}{B} = {A}{B}^{{2n}} = {B}^{{2n}}{A} = {B}{A}. \\\\] Since ${A}$ and ${B}$ commute, ${A}{B}{A} = {B}{A}^2{B}$ implies \\\\[ {A}^2{B} = {A}^2{B}^2, \\\\] or \\\\[ {B} = {B}^2, \\\\] or \\\\[ {B} = \\\\boxed{{1}}. \\\\]'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "A": "A",
+   "B": "B"
+  },
+  "domains": {
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "B": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "W",
+    "B": "R"
+   },
+   "type": "variable",
+   "problem": "Let $W$ and $R$ be two elements in a group such that $WRW = RW^2R$, $W^3 = 1$ and $R^{2n-1} = 1$ for some positive integer $n$. Find the value of $R$.",
+   "solution": "From $WRW = RW^2R = RW^-1R$, we have \\[ WR^2 = WRW \\cdot W^-1R = RW^-1RW^-1R = RW^-1 \\cdot WRW = R^2W. \\] By induction, \\[ WR^{2r} = R^{2r}W \\] so that \\[ WR = WR^{2n} = R^{2n}W = RW. \\] Since $W$ and $R$ commute, $WRW = RW^2R$ implies \\[ W^2R = W^2R^2, \\] or \\[ R = R^2, \\] or \\[ R = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "W",
+    "B": "J"
+   },
+   "type": "variable",
+   "problem": "Let $W$ and $J$ be two elements in a group such that $WJW = JW^2J$, $W^3 = 1$ and $J^{2n-1} = 1$ for some positive integer $n$. Find the value of $J$.",
+   "solution": "From $WJW = JW^2J = JW^-1J$, we have \\[ WJ^2 = WJW \\cdot W^-1J = JW^-1JW^-1J = JW^-1 \\cdot WJW = J^2W. \\] By induction, \\[ WJ^{2r} = J^{2r}W \\] so that \\[ WJ = WJ^{2n} = J^{2n}W = JW. \\] Since $W$ and $J$ commute, $WJW = JW^2J$ implies \\[ W^2J = W^2J^2, \\] or \\[ J = J^2, \\] or \\[ J = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "C",
+    "B": "D"
+   },
+   "type": "variable",
+   "problem": "Let $C$ and $D$ be two elements in a group such that $CDC = DC^2D$, $C^3 = 1$ and $D^{2n-1} = 1$ for some positive integer $n$. Find the value of $D$.",
+   "solution": "From $CDC = DC^2D = DC^-1D$, we have \\[ CD^2 = CDC \\cdot C^-1D = DC^-1DC^-1D = DC^-1 \\cdot CDC = D^2C. \\] By induction, \\[ CD^{2r} = D^{2r}C \\] so that \\[ CD = CD^{2n} = D^{2n}C = DC. \\] Since $C$ and $D$ commute, $CDC = DC^2D$ implies \\[ C^2D = C^2D^2, \\] or \\[ D = D^2, \\] or \\[ D = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "L",
+    "B": "M"
+   },
+   "type": "variable",
+   "problem": "Let $L$ and $M$ be two elements in a group such that $LML = ML^2M$, $L^3 = 1$ and $M^{2n-1} = 1$ for some positive integer $n$. Find the value of $M$.",
+   "solution": "From $LML = ML^2M = ML^-1M$, we have \\[ LM^2 = LML \\cdot L^-1M = ML^-1ML^-1M = ML^-1 \\cdot LML = M^2L. \\] By induction, \\[ LM^{2r} = M^{2r}L \\] so that \\[ LM = LM^{2n} = M^{2n}L = ML. \\] Since $L$ and $M$ commute, $LML = ML^2M$ implies \\[ L^2M = L^2M^2, \\] or \\[ M = M^2, \\] or \\[ M = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "K",
+    "B": "D"
+   },
+   "type": "variable",
+   "problem": "Let $K$ and $D$ be two elements in a group such that $KDK = DK^2D$, $K^3 = 1$ and $D^{2n-1} = 1$ for some positive integer $n$. Find the value of $D$.",
+   "solution": "From $KDK = DK^2D = DK^-1D$, we have \\[ KD^2 = KDK \\cdot K^-1D = DK^-1DK^-1D = DK^-1 \\cdot KDK = D^2K. \\] By induction, \\[ KD^{2r} = D^{2r}K \\] so that \\[ KD = KD^{2n} = D^{2n}K = DK. \\] Since $K$ and $D$ commute, $KDK = DK^2D$ implies \\[ K^2D = K^2D^2, \\] or \\[ D = D^2, \\] or \\[ D = \\boxed{1}. \\]",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "O",
+    "B": "L"
+   },
+   "type": "variable",
+   "problem": "Let $O$ and $L$ be two elements in a group such that $OLO = LO^2L$, $O^3 = 1$ and $L^{2n-1} = 1$ for some positive integer $n$. Find the value of $L$.",
+   "solution": "From $OLO = LO^2L = LO^-1L$, we have \\[ OL^2 = OLO \\cdot O^-1L = LO^-1LO^-1L = LO^-1 \\cdot OLO = L^2O. \\] By induction, \\[ OL^{2r} = L^{2r}O \\] so that \\[ OL = OL^{2n} = L^{2n}O = LO. \\] Since $O$ and $L$ commute, $OLO = LO^2L$ implies \\[ O^2L = O^2L^2, \\] or \\[ L = L^2, \\] or \\[ L = \\boxed{1}. \\]",
+   "key": "1"
+  }
+ ]
+}

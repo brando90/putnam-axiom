@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2018_B6",
+ "index": 473,
+ "problem": "Let $S$ be the set of sequences of length $2018$ whose terms  are in the set $\\{1,2,3,4,5,6,10\\}$ and sum to $3860$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find $c$.",
+ "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=2018, n=3860$ yields the desired result with the bound being \\boxed{\\frac{1009}{1024}}.",
+ "answer_type": "numerical",
+ "key": "\\frac{1009}{1024}",
+ "problem_type": "Analysis Combinatorics",
+ "source_sha": "af1aebd09c1817dd"
+}

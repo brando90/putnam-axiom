@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1948_4",
+ "index": 63,
+ "problem": "Let \\(D\\) be a plane region bounded by a circle of radius \\(r\\). Let \\((x, y)\\) be a point of \\(D\\) and consider a circle of radius \\(\\delta\\) and center at \\((x, y)\\). Denote by \\(l(x, y)\\) the length of that arc of the circle which is outside \\(D\\). Find\n\\[ \\lim_{\\delta \\to 0} \\frac{1}{\\delta^2} \\iint_D l(x, y) \\, dx \\, dy. \\]",
+ "solution": "First convert the integral to polar coordinates, taking the origin at the center of the given circle. If a point \\((x, y)\\) has polar coordinates \\((\\rho, \\theta)\\), then \\(l(x, y) = L(\\rho)\\), where\n\\[\nL(\\rho) = 0 \\text{ if } 0 \\leq \\rho \\leq r - \\delta\n\\]\nand\n\\[\nL(\\rho) = 2\\delta \\phi = 2\\delta \\arccos \\left( \\frac{r^2 - \\rho^2 - \\delta^2}{2\\rho \\delta} \\right) \\text{ if } r - \\delta \\leq \\rho \\leq r, \\]\nas we see by applying the law of cosines to triangle \\(OPQ\\).\n\nHence we must find\n\\[ A = \\lim_{\\delta \\to 0} \\frac{1}{\\delta^2} \\int_0^{2\\pi} \\int_0^r L(\\rho) \\rho \\, d\\rho \\, d\\theta. \\]\n\nSimplifying:\n\\[\nA = \\lim_{\\delta \\to 0} \\frac{1}{\\delta^2} \\int_0^{2\\pi} \\int_{r-\\delta}^r 2\\delta \\arccos \\left( \\frac{r^2 - \\rho^2 - \\delta^2}{2\\rho \\delta} \\right) \\rho \\, d\\rho \\, d\\theta.\n\\]\nConverting and simplifying further using \\( \\rho = r - \\delta u \\):\n\\[\nA = 4\\pi \\int_0^1 r \\arccos u \\, du.\n\\]\nIntegrating by parts yields:\n\\[\nA = 4\\pi \\left[ u \\arccos u \\right]_0^1 + 4\\pi \\int_0^1 \\frac{u}{\\sqrt{1 - u^2}} \\, du = \\boxed{4\\pi r}.\n\\]",
+ "answer_type": "numerical",
+ "key": "4\\pi r",
+ "problem_type": "Analysis",
+ "source_sha": "04229a54b16c5514"
+}

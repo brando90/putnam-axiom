@@ -1,0 +1,147 @@
+{
+ "kind": "tmpl",
+ "item": "G052",
+ "group": 52,
+ "original_id": "1989_A1",
+ "original": {
+  "problem": "How many primes among the positive integers, written as usual in base 10, are alternating 1's and 0's, beginning and ending with 1?",
+  "solution": "Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+  "key": "1",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 260,
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 64, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 64. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, then $N_k = 101 = 64^2 + 1 = 4097 = 17 \\cdot 241$ (in decimal), which is composite. All other $N_k$'s are also composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Hence none of these numbers is prime, and the answer is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 261,
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 15, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 15. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, then $N_k = 101 = 15^2 + 1 = 226 = 2 \\cdot 113$ (in decimal), which is composite. All other $N_k$'s are also composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Hence none of these numbers is prime, and the answer is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 262,
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 57, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 57. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, then $N_k = 101 = 57^2 + 1 = 3250 = 2 \\cdot 5^3 \\cdot 13$ (in decimal), which is composite. All other $N_k$'s are also composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Hence none of these numbers is prime, and the answer is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 263,
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 48, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 48. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, then $N_k = 101 = 48^2 + 1 = 2305 = 5 \\cdot 461$ (in decimal), which is composite. All other $N_k$'s are also composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Hence none of these numbers is prime, and the answer is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 264,
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 83, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 83. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, then $N_k = 101 = 83^2 + 1 = 6890 = 2 \\cdot 5 \\cdot 13 \\cdot 53$ (in decimal), which is composite. All other $N_k$'s are also composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Hence none of these numbers is prime, and the answer is \\boxed{0}.",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1989', id='A1', \n    generators = {\n        'base': generators.RandomInt(2,100)\n    },\n    original_params={\n        'base' : 10\n})\ndef putnam_1989a1(\n        base = 10) -> dict:\n    if base == 10:\n        asUsual = 'as usual '\n        disclaimer = ''\n    else:\n        asUsual = ''\n        disclaimer = f'Assume all numbers written are in base {base}. We omit the base for convenience of notation. '\n    \n    functional_q : str = f'Consider all positive integers written {asUsual}in base {base}, are alternating 1\\'s and 0\\'s, beginning and ending with 1. How many of these numbers are prime?'\n    functional_ans : str = f'{disclaimer}Let $N_k$ be the number \\\\[ 101010 \\\\ldots 101 \\\\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$\\'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\\\[ 11N_k = R \\\\cdot S, \\\\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$\\'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\\\boxed{{1}}.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "base": 10
+  },
+  "domains": {
+   "base": [
+    "RandomInt",
+    {
+     "min": 2,
+     "max": 100
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "base": 4
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 4, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 4. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "base": 38
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 38, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 38. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "base": 22
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 22, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 22. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "base": 30
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 30, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 30. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "base": 100
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 100, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 100. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "base": 18
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 18, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 18. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "base": 2
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 2, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 2. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "base": 100
+   },
+   "type": "constant",
+   "problem": "Consider all positive integers written in base 100, are alternating 1's and 0's, beginning and ending with 1. How many of these numbers are prime?",
+   "solution": "Assume all numbers written are in base 100. We omit the base for convenience of notation. Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+   "key": "1"
+  }
+ ]
+}

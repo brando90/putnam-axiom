@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1954_8",
+ "index": 97,
+ "problem": "Given the equation $x^2 - y^2 = a^3$ find the least nonnegative integer value of $a$ for which it always has integral solutions for $x$ and $y$.",
+ "solution": "Let $x + y = a^2$, and $x - y = a$. Then $x^2 - y^2 = a^3$, and\n\\[ x = \\frac{1}{2}(a^2 + a) \\text{ and } y = \\frac{1}{2}(a^2 - a). \\]\nSince $a^2$ and $a$ are both even or both odd, $x$ and $y$ are both integers and a solution exists for every integer $a$ thus making the least value \\boxed{0}.",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Algebra Number Theory",
+ "source_sha": "2a104e26ea1fd512"
+}

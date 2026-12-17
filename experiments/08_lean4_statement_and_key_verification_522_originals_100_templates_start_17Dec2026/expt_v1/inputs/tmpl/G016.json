@@ -1,0 +1,147 @@
+{
+ "kind": "tmpl",
+ "item": "G016",
+ "group": 16,
+ "original_id": "1950_9",
+ "original": {
+  "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that Christmas falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+  "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which Christmas (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which Christmas falls on Wednesday gives $M = 57$, so the probability that Christmas falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{57}{400}}$",
+  "key": "\\frac{57}{400}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 80,
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 11 falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 11 (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which December 11 falls on Wednesday gives $M = 57$, so the probability that December 11 falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{57}{400}}$",
+   "key": "\\frac{57}{400}"
+  },
+  {
+   "row": 81,
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 3 falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 3 (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which December 3 falls on Wednesday gives $M = 57$, so the probability that December 3 falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{57}{400}}$",
+   "key": "\\frac{57}{400}"
+  },
+  {
+   "row": 82,
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 17 falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 17 (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which December 17 falls on Wednesday gives $M = 57$, so the probability that December 17 falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{57}{400}}$",
+   "key": "\\frac{57}{400}"
+  },
+  {
+   "row": 83,
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 8 falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 8 (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which December 8 falls on Wednesday gives $M = 56$, so the probability that December 8 falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{7}{50}}$",
+   "key": "\\frac{7}{50}"
+  },
+  {
+   "row": 84,
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 9 falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 9 (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which December 9 falls on Wednesday gives $M = 58$, so the probability that December 9 falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{29}{200}}$",
+   "key": "\\frac{29}{200}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1950', id='9', \n    generators = {\n        'day' : generators.RandomInt(1,31)\n    },\n    original_params={\n        'day' : 25\n})\ndef putnam_19509(\n        day : int = 25\n    ) -> dict:\n    dayname = 'Christmas' if day == 25 else f'December {day}'\n    functional_q : str = f'In the Gregorian calendar: \\\\begin{{enumerate}} \\\\item[(i)] years not divisible by 4 are common years; \\\\item[(ii)] years divisible by 4 but not by 100 are leap years; \\\\item[(iii)] years divisible by 100 but not by 400 are common years; \\\\item[(iv)] years divisible by 400 are leap years; \\\\item[(v)] a leap year contains 366 days; a common year 365 days. \\\\end{{enumerate}} Find the probability that {dayname} falls on a Wednesday given its calculated across $N$ years.'\n    functional_ans : str = f'According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\\\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\\\equiv 1, \\\\; 365 \\\\equiv 1, \\\\; 97 \\\\equiv -1 \\\\; \\\\text{{(mod 7)}}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which {dayname} (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which {dayname} falls on Wednesday, then the probability that {dayname} falls on Wednesday is $\\\\boxed{{N/400}}$. But $N/400 \\\\neq 1/7$ for any integer $N$.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "day": 25
+  },
+  "domains": {
+   "day": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 31
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "day": 5
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 5 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 5 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 5 falls on Wednesday, then the probability that December 5 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "day": 12
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 12 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 12 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 12 falls on Wednesday, then the probability that December 12 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "day": 22
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 22 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 22 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 22 falls on Wednesday, then the probability that December 22 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "day": 17
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 17 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 17 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 17 falls on Wednesday, then the probability that December 17 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "day": 2
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 2 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 2 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 2 falls on Wednesday, then the probability that December 2 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "day": 21
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 21 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 21 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 21 falls on Wednesday, then the probability that December 21 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "day": 1
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 1 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 1 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 1 falls on Wednesday, then the probability that December 1 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "day": 31
+   },
+   "type": "constant",
+   "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that December 31 falls on a Wednesday given its calculated across $N$ years.",
+   "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which December 31 (or any other calendar date) falls repeats in cycles of 400. If there are $N$ years in such a period on which December 31 falls on Wednesday, then the probability that December 31 falls on Wednesday is $\\boxed{N/400}$. But $N/400 \\neq 1/7$ for any integer $N$.",
+   "key": "N/400"
+  }
+ ]
+}

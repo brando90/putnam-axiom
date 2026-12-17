@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G073",
+ "group": 73,
+ "original_id": "2016_A1",
+ "original": {
+  "problem": "Find the smallest positive integer $j$ such that for every polynomial $p(x)$ with integer coefficients and for every integer $k$, the integer \\[ p^{(j)}(k) = \\left. \\frac{d^j}{dx^j} p(x) \\right|_{x=k}  \\]  (the $j$-th derivative of $p(x)$ at $k$) is divisible by 2016.",
+  "solution": "First suppose that $j$ satisfies the given condition. For $p(x) = x^j$, we have $p^{(j)}(x) = j!$ and thus $j!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $j \\geq 8$. Conversely, we claim that $j=8$ works. Indeed, let $p(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} p^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $p^{(8)}(k)$ is divisible by $2016$. The answer is $j=\\boxed{8}$.",
+  "key": "8",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 365,
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $t$ such that for any polynomial $q(x)$ with integer coefficients and any integer $k$, the value \\[ q^{(t)}(k) = \\left. \\frac{d^t}{dx^t} q(x) \\right|_{x=k}  \\]  (the $t$-th derivative of $q(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $t$ satisfies the given condition. For $q(x) = x^t$, we have $q^{(t)}(x) = t!$ and thus $t!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $t \\geq 8$. Conversely, we claim that $t=8$ works. Indeed, let $q(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} q^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $q^{(8)}(k)$ is divisible by $2016$. The answer is $t=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "row": 366,
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $e$ such that for any polynomial $o(x)$ with integer coefficients and any integer $k$, the value \\[ o^{(e)}(k) = \\left. \\frac{d^e}{dx^e} o(x) \\right|_{x=k}  \\]  (the $e$-th derivative of $o(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $e$ satisfies the given condition. For $o(x) = x^e$, we have $o^{(e)}(x) = e!$ and thus $e!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $e \\geq 8$. Conversely, we claim that $e=8$ works. Indeed, let $o(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} o^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $o^{(8)}(k)$ is divisible by $2016$. The answer is $e=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "row": 367,
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $g$ such that for any polynomial $o(x)$ with integer coefficients and any integer $k$, the value \\[ o^{(g)}(k) = \\left. \\frac{d^g}{dx^g} o(x) \\right|_{x=k}  \\]  (the $g$-th derivative of $o(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $g$ satisfies the given condition. For $o(x) = x^g$, we have $o^{(g)}(x) = g!$ and thus $g!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $g \\geq 8$. Conversely, we claim that $g=8$ works. Indeed, let $o(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} o^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $o^{(8)}(k)$ is divisible by $2016$. The answer is $g=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "row": 368,
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $w$ such that for any polynomial $y(x)$ with integer coefficients and any integer $k$, the value \\[ y^{(w)}(k) = \\left. \\frac{d^w}{dx^w} y(x) \\right|_{x=k}  \\]  (the $w$-th derivative of $y(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $w$ satisfies the given condition. For $y(x) = x^w$, we have $y^{(w)}(x) = w!$ and thus $w!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $w \\geq 8$. Conversely, we claim that $w=8$ works. Indeed, let $y(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} y^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $y^{(8)}(k)$ is divisible by $2016$. The answer is $w=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "row": 369,
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $j$ such that for any polynomial $q(x)$ with integer coefficients and any integer $k$, the value \\[ q^{(j)}(k) = \\left. \\frac{d^j}{dx^j} q(x) \\right|_{x=k}  \\]  (the $j$-th derivative of $q(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $j$ satisfies the given condition. For $q(x) = x^j$, we have $q^{(j)}(x) = j!$ and thus $j!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $j \\geq 8$. Conversely, we claim that $j=8$ works. Indeed, let $q(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} q^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $q^{(8)}(k)$ is divisible by $2016$. The answer is $j=\\boxed{8}$.",
+   "key": "8"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2016', id='A1',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'j': generators.RandomVariable('lower'),\n        'p': generators.RandomVariable('lower'),\n    },\n    original_params={\n        'j': 'j', 'p': 'p',\n    }\n)\ndef putnam_2016a1(\n        j : str = 'j',\n        p : str = 'p',\n) -> dict:\n\n    functional_q: str = replace_map(\n        (\n            \"Determine the smallest positive integer ${j}$ such that for any polynomial ${p}(x)$ with integer coefficients and any integer $k$,\" \n            \" the value \\\\[ {p}^{({j})}(k) = \\\\left. \\\\frac{d^{j}}{dx^{j}} {p}(x) \\\\right|_{x=k}  \\\\]  (the ${j}$-th derivative of ${p}(x)$ evaluated at $k$) is divisible by 2016.\"\n        ),\n        {'{j}': j, '{p}' : p}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"First suppose that ${j}$ satisfies the given condition. For ${p}(x) = x^{j}$, we have ${p}^{({j})}(x) = {j}!$ and thus ${j}!$ is divisible by $2016$.\" \n            \" Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that ${j} \\\\geq 8$. Conversely, we claim that ${j}=8$ works. Indeed, let ${p}(x) = \\\\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients;\" \n            \" then if $k$ is any integer,  \\\\begin{align*} {p}^{(8)}(k) &= \\\\sum_{m=8}^n m(m-1)\\\\cdots (m-7) a_m k^{m-8} \\\\\\\\ &= \\\\sum_{m=8}^n {m\\\\choose 8} 8! a_m k^{m-8} \\\\end{align*} is divisible by $8! = 20 \\\\cdot 2016$,\" \n            \" and so ${p}^{(8)}(k)$ is divisible by $2016$. The answer is ${j}=\\\\boxed{8}$.\"\n        ),\n        {'{j}': j, '{p}' : p}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "j": "j",
+   "p": "p"
+  },
+  "domains": {
+   "j": [
+    "RandomVariable",
+    {}
+   ],
+   "p": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "j": "f",
+    "p": "o"
+   },
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $f$ such that for any polynomial $o(x)$ with integer coefficients and any integer $k$, the value \\[ o^{(f)}(k) = \\left. \\frac{d^f}{dx^f} o(x) \\right|_{x=k}  \\]  (the $f$-th derivative of $o(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $f$ satisfies the given condition. For $o(x) = x^f$, we have $o^{(f)}(x) = f!$ and thus $f!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $f \\geq 8$. Conversely, we claim that $f=8$ works. Indeed, let $o(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} o^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $o^{(8)}(k)$ is divisible by $2016$. The answer is $f=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "j": "l",
+    "p": "w"
+   },
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $l$ such that for any polynomial $w(x)$ with integer coefficients and any integer $k$, the value \\[ w^{(l)}(k) = \\left. \\frac{d^l}{dx^l} w(x) \\right|_{x=k}  \\]  (the $l$-th derivative of $w(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $l$ satisfies the given condition. For $w(x) = x^l$, we have $w^{(l)}(x) = l!$ and thus $l!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $l \\geq 8$. Conversely, we claim that $l=8$ works. Indeed, let $w(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} w^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $w^{(8)}(k)$ is divisible by $2016$. The answer is $l=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "j": "t",
+    "p": "s"
+   },
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $t$ such that for any polynomial $s(x)$ with integer coefficients and any integer $k$, the value \\[ s^{(t)}(k) = \\left. \\frac{d^t}{dx^t} s(x) \\right|_{x=k}  \\]  (the $t$-th derivative of $s(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $t$ satisfies the given condition. For $s(x) = x^t$, we have $s^{(t)}(x) = t!$ and thus $t!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $t \\geq 8$. Conversely, we claim that $t=8$ works. Indeed, let $s(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} s^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $s^{(8)}(k)$ is divisible by $2016$. The answer is $t=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "j": "g",
+    "p": "f"
+   },
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $g$ such that for any polynomial $f(x)$ with integer coefficients and any integer $k$, the value \\[ f^{(g)}(k) = \\left. \\frac{d^g}{dx^g} f(x) \\right|_{x=k}  \\]  (the $g$-th derivative of $f(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $g$ satisfies the given condition. For $f(x) = x^g$, we have $f^{(g)}(x) = g!$ and thus $g!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $g \\geq 8$. Conversely, we claim that $g=8$ works. Indeed, let $f(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} f^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $f^{(8)}(k)$ is divisible by $2016$. The answer is $g=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "j": "r",
+    "p": "g"
+   },
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $r$ such that for any polynomial $g(x)$ with integer coefficients and any integer $k$, the value \\[ g^{(r)}(k) = \\left. \\frac{d^r}{dx^r} g(x) \\right|_{x=k}  \\]  (the $r$-th derivative of $g(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $r$ satisfies the given condition. For $g(x) = x^r$, we have $g^{(r)}(x) = r!$ and thus $r!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $r \\geq 8$. Conversely, we claim that $r=8$ works. Indeed, let $g(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} g^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $g^{(8)}(k)$ is divisible by $2016$. The answer is $r=\\boxed{8}$.",
+   "key": "8"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "j": "t",
+    "p": "g"
+   },
+   "type": "variable",
+   "problem": "Determine the smallest positive integer $t$ such that for any polynomial $g(x)$ with integer coefficients and any integer $k$, the value \\[ g^{(t)}(k) = \\left. \\frac{d^t}{dx^t} g(x) \\right|_{x=k}  \\]  (the $t$-th derivative of $g(x)$ evaluated at $k$) is divisible by 2016.",
+   "solution": "First suppose that $t$ satisfies the given condition. For $g(x) = x^t$, we have $g^{(t)}(x) = t!$ and thus $t!$ is divisible by $2016$. Since $2016$ is divisible by $2^5$ and $7!$ is not, it follows that $t \\geq 8$. Conversely, we claim that $t=8$ works. Indeed, let $g(x) = \\sum_{m=0}^n a_m x^m$ be a polynomial with integer coefficients; then if $k$ is any integer,  \\begin{align*} g^{(8)}(k) &= \\sum_{m=8}^n m(m-1)\\cdots (m-7) a_m k^{m-8} \\\\ &= \\sum_{m=8}^n {m\\choose 8} 8! a_m k^{m-8} \\end{align*} is divisible by $8! = 20 \\cdot 2016$, and so $g^{(8)}(k)$ is divisible by $2016$. The answer is $t=\\boxed{8}$.",
+   "key": "8"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1958_3_Sp",
+ "index": 126,
+ "problem": "Under the assumption that the following set of relations has a unique solution for $u(t)$, determine it. \n\\[ \\frac{du(t)}{dt} = u(t) + \\int_0^1 u(s) \\, ds, \\quad u(0) = 1. \\]",
+ "solution": "Put \n\\[ b = \\int_0^1 u(s) \\, ds. \\] \nThen $b$ is a constant and the given equation becomes the familiar linear differential equation \n\\[ u'(t) = u(t) + b \\] \nwith the general solution \n\\[ u(t) = -b + ce^t. \\] \nThere remains the problem of determining $b$ and $c$. We have \n\\[ b = \\int_0^1 (-b + ce^s) \\, ds = -b + c(e - 1) \\] \nand \n\\[ u(0) = -b + c = 1. \\] \nThese two equations imply that \n\\[ b = \\frac{e - 1}{3 - e} \\quad \\text{and} \\quad c = \\frac{2}{3 - e} \\] \nso \n\\[ u(t) = \\boxed{\\frac{1}{3 - e} (2e^t - e + 1)}. \\] \nIt is readily checked that this function is indeed a solution. \n\nThe above derivation proves the uniqueness of the solution function $u$, so this assumption in the statement of the problem is unnecessary.",
+ "answer_type": "algebraic",
+ "key": "\\frac{1}{3 - e} (2e^t - e + 1)",
+ "problem_type": "Differential Equations Analysis",
+ "source_sha": "cca0b3f150ccbf30"
+}

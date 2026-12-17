@@ -1,0 +1,190 @@
+{
+ "kind": "tmpl",
+ "item": "G082",
+ "group": 82,
+ "original_id": "2019_A2",
+ "original": {
+  "problem": "In the triangle $\\triangle ABC$, let $G$ be the centroid, and let $I$ be the center of the inscribed circle. Let $\\alpha$ and $\\beta$ be the angles at the vertices $A$ and $B$, respectively. Suppose that the segment $IG$ is parallel to $AB$ and that $\\beta = 2 \\tan^{-1} (1/3)$. Find $\\alpha$.",
+  "solution": "Let $M$ and $D$ denote the midpoint of $AB$ and the foot of the altitude from $C$ to $AB$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $C,G,M$ are collinear with $CM = 3GM$, the distance from $C$ to line $AB$ is $3$ times the distance from $G$ to $AB$, and the latter is $r$ since $IG \\parallel AB$; hence the altitude $CD$ has length $3r$. By the double angle formula for tangent, $\\frac{CD}{DB} = \\tan\\beta = \\frac{3}{4}$, and so $DB = 4r$. Let $E$ be the point where the incircle meets $AB$; then $EB = r/\\tan(\\frac{\\beta}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $CD$. This implies that $D=A$, $ABC$ is a right triangle, and $\\alpha = \\boxed{\\frac{\\pi}{2}}$.",
+  "key": "\\frac{\\pi}{2}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 410,
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle JBR$. The centroid is denoted by $T$, while $Y$ represents the incenter. The angles at vertices $J$ and $B$ are labeled as $L$ and $E$ respectively. Given that the line segment $YT$ runs parallel to side $JB$, and $E$ is equal to $2 \\arctan (1/3)$, determine the value of $L$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $JB$ and the foot of the altitude from $R$ to $JB$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $R,T,M$ are collinear with $RM = 3TM$, the distance from $R$ to line $JB$ is $3$ times the distance from $T$ to $JB$, and the latter is $r$ since $YT \\parallel JB$; hence the altitude $RD$ has length $3r$. By the double angle formula for tangent, $\\frac{RD}{DB} = \\tanE = \\frac{3}{4}$, and so $DB = 4r$. Let $E$ be the point where the incircle meets $JB$; then $EB = r/\\tan(\\frac{E}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $RD$. This implies that $D=J$, $JBR$ is a right triangle, and $L = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "row": 411,
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle PEF$. The centroid is denoted by $Y$, while $T$ represents the incenter. The angles at vertices $P$ and $E$ are labeled as $p$ and $W$ respectively. Given that the line segment $TY$ runs parallel to side $PE$, and $W$ is equal to $2 \\arctan (1/3)$, determine the value of $p$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $PE$ and the foot of the altitude from $F$ to $PE$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $F,Y,M$ are collinear with $FM = 3YM$, the distance from $F$ to line $PE$ is $3$ times the distance from $Y$ to $PE$, and the latter is $r$ since $TY \\parallel PE$; hence the altitude $FD$ has length $3r$. By the double angle formula for tangent, $\\frac{FD}{DE} = \\tanW = \\frac{3}{4}$, and so $DE = 4r$. Let $E$ be the point where the incircle meets $PE$; then $EE = r/\\tan(\\frac{W}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $FD$. This implies that $D=P$, $PEF$ is a right triangle, and $p = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "row": 412,
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle NAD$. The centroid is denoted by $J$, while $Q$ represents the incenter. The angles at vertices $N$ and $A$ are labeled as $o$ and $c$ respectively. Given that the line segment $QJ$ runs parallel to side $NA$, and $c$ is equal to $2 \\arctan (1/3)$, determine the value of $o$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $NA$ and the foot of the altitude from $D$ to $NA$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $D,J,M$ are collinear with $DM = 3JM$, the distance from $D$ to line $NA$ is $3$ times the distance from $J$ to $NA$, and the latter is $r$ since $QJ \\parallel NA$; hence the altitude $DD$ has length $3r$. By the double angle formula for tangent, $\\frac{DD}{DA} = \\tanc = \\frac{3}{4}$, and so $DA = 4r$. Let $E$ be the point where the incircle meets $NA$; then $EA = r/\\tan(\\frac{c}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $DD$. This implies that $D=N$, $NAD$ is a right triangle, and $o = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "row": 413,
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle BTQ$. The centroid is denoted by $W$, while $G$ represents the incenter. The angles at vertices $B$ and $T$ are labeled as $o$ and $d$ respectively. Given that the line segment $GW$ runs parallel to side $BT$, and $d$ is equal to $2 \\arctan (1/3)$, determine the value of $o$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $BT$ and the foot of the altitude from $Q$ to $BT$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $Q,W,M$ are collinear with $QM = 3WM$, the distance from $Q$ to line $BT$ is $3$ times the distance from $W$ to $BT$, and the latter is $r$ since $GW \\parallel BT$; hence the altitude $QD$ has length $3r$. By the double angle formula for tangent, $\\frac{QD}{DT} = \\tand = \\frac{3}{4}$, and so $DT = 4r$. Let $E$ be the point where the incircle meets $BT$; then $ET = r/\\tan(\\frac{d}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $QD$. This implies that $D=B$, $BTQ$ is a right triangle, and $o = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "row": 414,
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle XSP$. The centroid is denoted by $F$, while $A$ represents the incenter. The angles at vertices $X$ and $S$ are labeled as $K$ and $p$ respectively. Given that the line segment $AF$ runs parallel to side $XS$, and $p$ is equal to $2 \\arctan (1/3)$, determine the value of $K$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $XS$ and the foot of the altitude from $P$ to $XS$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $P,F,M$ are collinear with $PM = 3FM$, the distance from $P$ to line $XS$ is $3$ times the distance from $F$ to $XS$, and the latter is $r$ since $AF \\parallel XS$; hence the altitude $PD$ has length $3r$. By the double angle formula for tangent, $\\frac{PD}{DS} = \\tanp = \\frac{3}{4}$, and so $DS = 4r$. Let $E$ be the point where the incircle meets $XS$; then $ES = r/\\tan(\\frac{p}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $PD$. This implies that $D=X$, $XSP$ is a right triangle, and $K = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2019', id='A2',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'A': generators.RandomVariable('upper'),\n        'B': generators.RandomVariable('upper'),\n        'C': generators.RandomVariable('upper'),\n        'G': generators.RandomVariable('upper'),\n        'I': generators.RandomVariable('upper'),\n        'alpha': generators.RandomVariable('both'),\n        'beta': generators.RandomVariable('both')\n    },\n    original_params={\n        'A': 'A', 'B': 'B', 'C': 'C', 'G': 'G', 'I': 'I', 'alpha': '\\\\alpha', 'beta': '\\\\beta', \n    }\n)\ndef putnam_2019a2(\n        A: str = 'A', B: str = 'B', C: str = 'C', G: str = 'G', I: str = 'I', alpha: str = '\\\\alpha', beta: str = '\\\\beta'\n) -> dict:\n\n    functional_q: str = replace_map(\n        (\n        \"Consider a triangle $\\\\triangle {A}{B}{C}$. The centroid is denoted by ${G}$, while ${I}$ represents the incenter. \" \n        \"The angles at vertices ${A}$ and ${B}$ are labeled as ${alpha}$ and ${beta}$ respectively. Given that the line segment ${I}{G}$ \" \n        \"runs parallel to side ${A}{B}$, and ${beta}$ is equal to $2 \\\\arctan (1/3)$, determine the value of ${alpha}$.\"\n        ),\n        {'{A}': A, '{B}': B, '{C}': C, '{G}': G, '{I}': I, '{alpha}': alpha, '{beta}': beta}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"Let $M$ and $D$ denote the midpoint of ${A}{B}$ and the foot of the altitude from ${C}$ to ${A}{B}$, respectively, and let $r$ be the inradius of $\\\\bigtriangleup ABC$. Since ${C},{G},M$ are collinear with ${C}M = 3{G}M$, the distance from ${C}$ to line ${A}{B}$ is $3$ times the distance from ${G}$ to ${A}{B}$, and the latter is $r$ since ${I}{G} \\\\parallel {A}{B}$; hence the altitude ${C}D$ has length $3r$. By the double angle formula for tangent, $\\\\frac{{C}D}{D{B}} = \\\\tan{beta} = \\\\frac{3}{4}$, and so $D{B} = 4r$. Let $E$ be the point where the incircle meets ${A}{B}$; then $E{B} = r/\\\\tan(\\\\frac{{beta}}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude ${C}D$. This implies that $D={A}$, ${A}{B}{C}$ is a right triangle, and ${alpha} = \\\\boxed{\\\\frac{\\\\pi}{2}}$.\"\n        ),\n        {'{A}': A, '{B}': B, '{C}': C, '{G}': G, '{I}': I, '{alpha}': alpha, '{beta}': beta}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "A": "A",
+   "B": "B",
+   "C": "C",
+   "G": "G",
+   "I": "I",
+   "alpha": "\\alpha",
+   "beta": "\\beta"
+  },
+  "domains": {
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "B": [
+    "RandomVariable",
+    {}
+   ],
+   "C": [
+    "RandomVariable",
+    {}
+   ],
+   "G": [
+    "RandomVariable",
+    {}
+   ],
+   "I": [
+    "RandomVariable",
+    {}
+   ],
+   "alpha": [
+    "RandomVariable",
+    {}
+   ],
+   "beta": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "F",
+    "B": "O",
+    "C": "Y",
+    "G": "N",
+    "I": "S",
+    "alpha": "g",
+    "beta": "v"
+   },
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle FOY$. The centroid is denoted by $N$, while $S$ represents the incenter. The angles at vertices $F$ and $O$ are labeled as $g$ and $v$ respectively. Given that the line segment $SN$ runs parallel to side $FO$, and $v$ is equal to $2 \\arctan (1/3)$, determine the value of $g$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $FO$ and the foot of the altitude from $Y$ to $FO$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $Y,N,M$ are collinear with $YM = 3NM$, the distance from $Y$ to line $FO$ is $3$ times the distance from $N$ to $FO$, and the latter is $r$ since $SN \\parallel FO$; hence the altitude $YD$ has length $3r$. By the double angle formula for tangent, $\\frac{YD}{DO} = \\tanv = \\frac{3}{4}$, and so $DO = 4r$. Let $E$ be the point where the incircle meets $FO$; then $EO = r/\\tan(\\frac{v}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $YD$. This implies that $D=F$, $FOY$ is a right triangle, and $g = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "U",
+    "B": "Z",
+    "C": "V",
+    "G": "J",
+    "I": "O",
+    "alpha": "R",
+    "beta": "L"
+   },
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle UZV$. The centroid is denoted by $J$, while $O$ represents the incenter. The angles at vertices $U$ and $Z$ are labeled as $R$ and $L$ respectively. Given that the line segment $OJ$ runs parallel to side $UZ$, and $L$ is equal to $2 \\arctan (1/3)$, determine the value of $R$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $UZ$ and the foot of the altitude from $V$ to $UZ$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $V,J,M$ are collinear with $VM = 3JM$, the distance from $V$ to line $UZ$ is $3$ times the distance from $J$ to $UZ$, and the latter is $r$ since $OJ \\parallel UZ$; hence the altitude $VD$ has length $3r$. By the double angle formula for tangent, $\\frac{VD}{DZ} = \\tanL = \\frac{3}{4}$, and so $DZ = 4r$. Let $E$ be the point where the incircle meets $UZ$; then $EZ = r/\\tan(\\frac{L}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $VD$. This implies that $D=U$, $UZV$ is a right triangle, and $R = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "P",
+    "B": "H",
+    "C": "V",
+    "G": "U",
+    "I": "F",
+    "alpha": "g",
+    "beta": "O"
+   },
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle PHV$. The centroid is denoted by $U$, while $F$ represents the incenter. The angles at vertices $P$ and $H$ are labeled as $g$ and $O$ respectively. Given that the line segment $FU$ runs parallel to side $PH$, and $O$ is equal to $2 \\arctan (1/3)$, determine the value of $g$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $PH$ and the foot of the altitude from $V$ to $PH$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $V,U,M$ are collinear with $VM = 3UM$, the distance from $V$ to line $PH$ is $3$ times the distance from $U$ to $PH$, and the latter is $r$ since $FU \\parallel PH$; hence the altitude $VD$ has length $3r$. By the double angle formula for tangent, $\\frac{VD}{DH} = \\tanO = \\frac{3}{4}$, and so $DH = 4r$. Let $E$ be the point where the incircle meets $PH$; then $EH = r/\\tan(\\frac{O}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $VD$. This implies that $D=P$, $PHV$ is a right triangle, and $g = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "O",
+    "B": "X",
+    "C": "S",
+    "G": "U",
+    "I": "Z",
+    "alpha": "w",
+    "beta": "l"
+   },
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle OXS$. The centroid is denoted by $U$, while $Z$ represents the incenter. The angles at vertices $O$ and $X$ are labeled as $w$ and $l$ respectively. Given that the line segment $ZU$ runs parallel to side $OX$, and $l$ is equal to $2 \\arctan (1/3)$, determine the value of $w$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $OX$ and the foot of the altitude from $S$ to $OX$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $S,U,M$ are collinear with $SM = 3UM$, the distance from $S$ to line $OX$ is $3$ times the distance from $U$ to $OX$, and the latter is $r$ since $ZU \\parallel OX$; hence the altitude $SD$ has length $3r$. By the double angle formula for tangent, $\\frac{SD}{DX} = \\tanl = \\frac{3}{4}$, and so $DX = 4r$. Let $E$ be the point where the incircle meets $OX$; then $EX = r/\\tan(\\frac{l}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $SD$. This implies that $D=O$, $OXS$ is a right triangle, and $w = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "K",
+    "B": "N",
+    "C": "F",
+    "G": "J",
+    "I": "Y",
+    "alpha": "w",
+    "beta": "O"
+   },
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle KNF$. The centroid is denoted by $J$, while $Y$ represents the incenter. The angles at vertices $K$ and $N$ are labeled as $w$ and $O$ respectively. Given that the line segment $YJ$ runs parallel to side $KN$, and $O$ is equal to $2 \\arctan (1/3)$, determine the value of $w$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $KN$ and the foot of the altitude from $F$ to $KN$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $F,J,M$ are collinear with $FM = 3JM$, the distance from $F$ to line $KN$ is $3$ times the distance from $J$ to $KN$, and the latter is $r$ since $YJ \\parallel KN$; hence the altitude $FD$ has length $3r$. By the double angle formula for tangent, $\\frac{FD}{DN} = \\tanO = \\frac{3}{4}$, and so $DN = 4r$. Let $E$ be the point where the incircle meets $KN$; then $EN = r/\\tan(\\frac{O}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $FD$. This implies that $D=K$, $KNF$ is a right triangle, and $w = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "J",
+    "B": "Y",
+    "C": "R",
+    "G": "P",
+    "I": "L",
+    "alpha": "N",
+    "beta": "Q"
+   },
+   "type": "variable",
+   "problem": "Consider a triangle $\\triangle JYR$. The centroid is denoted by $P$, while $L$ represents the incenter. The angles at vertices $J$ and $Y$ are labeled as $N$ and $Q$ respectively. Given that the line segment $LP$ runs parallel to side $JY$, and $Q$ is equal to $2 \\arctan (1/3)$, determine the value of $N$.",
+   "solution": "Let $M$ and $D$ denote the midpoint of $JY$ and the foot of the altitude from $R$ to $JY$, respectively, and let $r$ be the inradius of $\\bigtriangleup ABC$. Since $R,P,M$ are collinear with $RM = 3PM$, the distance from $R$ to line $JY$ is $3$ times the distance from $P$ to $JY$, and the latter is $r$ since $LP \\parallel JY$; hence the altitude $RD$ has length $3r$. By the double angle formula for tangent, $\\frac{RD}{DY} = \\tanQ = \\frac{3}{4}$, and so $DY = 4r$. Let $E$ be the point where the incircle meets $JY$; then $EY = r/\\tan(\\frac{Q}{2}) = 3r$. It follows that $ED = r$, whence the incircle is tangent to the altitude $RD$. This implies that $D=J$, $JYR$ is a right triangle, and $N = \\boxed{\\frac{\\pi}{2}}$.",
+   "key": "\\frac{\\pi}{2}"
+  }
+ ]
+}

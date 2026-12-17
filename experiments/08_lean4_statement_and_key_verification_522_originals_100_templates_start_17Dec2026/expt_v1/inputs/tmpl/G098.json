@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G098",
+ "group": 98,
+ "original_id": "2023_B2",
+ "original": {
+  "problem": "For each positive integer $n$, let $k(n)$ be the number of ones in the binary representation of $2023 \\cdot n$. What is the minimum value of $k(n)$?",
+  "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $k(n)=1$ and $k(n)=2$. If $k(n)=1$, then $2023n = 2^a$ for some $a$, which clearly cannot happen. If $k(n)=2$, then $2023n=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $k(n)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+  "key": "3",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 490,
+   "type": "variable",
+   "problem": "Consider the function $n(s)$ defined for all positive integers $s$. This function counts the number of 1's that appear when you write $2023 \\cdot s$ in binary notation. What is the smallest possible output of $n(s)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $n(s)=1$ and $n(s)=2$. If $n(s)=1$, then $2023s = 2^a$ for some $a$, which clearly cannot happen. If $n(s)=2$, then $2023s=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $n(s)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 491,
+   "type": "variable",
+   "problem": "Consider the function $x(g)$ defined for all positive integers $g$. This function counts the number of 1's that appear when you write $2023 \\cdot g$ in binary notation. What is the smallest possible output of $x(g)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $x(g)=1$ and $x(g)=2$. If $x(g)=1$, then $2023g = 2^a$ for some $a$, which clearly cannot happen. If $x(g)=2$, then $2023g=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $x(g)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 492,
+   "type": "variable",
+   "problem": "Consider the function $o(q)$ defined for all positive integers $q$. This function counts the number of 1's that appear when you write $2023 \\cdot q$ in binary notation. What is the smallest possible output of $o(q)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $o(q)=1$ and $o(q)=2$. If $o(q)=1$, then $2023q = 2^a$ for some $a$, which clearly cannot happen. If $o(q)=2$, then $2023q=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $o(q)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 493,
+   "type": "variable",
+   "problem": "Consider the function $w(z)$ defined for all positive integers $z$. This function counts the number of 1's that appear when you write $2023 \\cdot z$ in binary notation. What is the smallest possible output of $w(z)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $w(z)=1$ and $w(z)=2$. If $w(z)=1$, then $2023z = 2^a$ for some $a$, which clearly cannot happen. If $w(z)=2$, then $2023z=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $w(z)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 494,
+   "type": "variable",
+   "problem": "Consider the function $t(v)$ defined for all positive integers $v$. This function counts the number of 1's that appear when you write $2023 \\cdot v$ in binary notation. What is the smallest possible output of $t(v)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $t(v)=1$ and $t(v)=2$. If $t(v)=1$, then $2023v = 2^a$ for some $a$, which clearly cannot happen. If $t(v)=2$, then $2023v=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $t(v)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2023', id='B2',\n    generators = {\n        'var_k' : generators.RandomVariable('lower'),\n        'var_n' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'var_k': 'k', 'var_n': 'n'\n    }\n)\ndef putnam_2023b2(\n        var_k: str = 'k', var_n: str = 'n'\n) -> dict:\n    '''\n    For each positive integer $n$, let $k(n)$ be the number of ones in the binary representation of $2023 \\\\cdot n$. What is the minimum value of $k(n)$?\n    '''\n    # IS POSSIBLE TO VARY c_2023. HOWEVER, WILL ALSO HAVE TO DO A MAJOR REWRITE OF THE SOLUTION.\n\n    # -- question\n    c_2023 = 2023\n    original_q: str = 'For each positive integer $n$, let $k(n)$ be the number of ones in the binary representation of $2023 \\\\cdot n$. What is the minimum value of $k(n)$?'\n    functional_q: str = f'''Consider the function ${var_k}({var_n})$ defined for all positive integers ${var_n}$. This function counts the number of 1's that appear when you write ${c_2023} \\\\cdot {var_n}$ in binary notation. What is the smallest possible output of ${var_k}({var_n})$?'''\n\n    original_ans: str = '''The minimum is $\\\\boxed{3}$.   \\\\noindent   We record the factorization $2023 = 7\\\\cdot 17^2$. We first rule out $k(n)=1$ and $k(n)=2$. If $k(n)=1$, then $2023n = 2^a$ for some $a$, which clearly cannot happen. If $k(n)=2$, then $2023n=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\\\equiv 0\\\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\\\pmod{7}$.  We now show that there is an $n$ such that $k(n)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\\\equiv 1 \\\\pmod{7}$; thus if $a \\\\equiv 2\\\\pmod{3}$ and $b\\\\equiv 1\\\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\\\cdot 17} \\\\equiv 1 \\\\pmod{17^2}$ by Euler's Theorem; thus if $a \\\\equiv 8 \\\\pmod{16\\\\cdot 17}$ and $b\\\\equiv 5 \\\\pmod{16\\\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\\\equiv 2\\\\pmod{3}$, $a\\\\equiv 8\\\\pmod{16\\\\cdot 17}$, $b\\\\equiv 1\\\\pmod{3}$, $b\\\\equiv 5\\\\pmod{16\\\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\\\cdot 16\\\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\\\cdot 16\\\\cdot 17$, we can also ensure that $a>b>1$.  \\\\noindent'''\n    functional_ans: str = f'''We record the factorization ${c_2023} = 7\\\\cdot 17^2$. We first rule out ${var_k}({var_n})=1$ and ${var_k}({var_n})=2$. If ${var_k}({var_n})=1$, then ${c_2023}{var_n} = 2^a$ for some $a$, which clearly cannot happen. If ${var_k}({var_n})=2$, then ${c_2023}{var_n}=2^a+2^b=2^b(1+2^{{a-b}})$ for some $a>b$. Then $1+2^{{a-b}} \\\\equiv 0\\\\pmod{{7}}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\\\pmod{{7}}$.  We now show that there is an $n$ such that ${var_k}({var_n})=3$. It suffices to find $a>b>0$ such that ${c_2023}$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\\\equiv 1 \\\\pmod{{7}}$; thus if $a \\\\equiv 2\\\\pmod{{3}}$ and $b\\\\equiv 1\\\\pmod{{3}}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{{16\\\\cdot 17}} \\\\equiv 1 \\\\pmod{{17^2}}$ by Euler's Theorem; thus if $a \\\\equiv 8 \\\\pmod{{16\\\\cdot 17}}$ and $b\\\\equiv 5 \\\\pmod{{16\\\\cdot 17}}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\\\equiv 2\\\\pmod{{3}}$, $a\\\\equiv 8\\\\pmod{{16\\\\cdot 17}}$, $b\\\\equiv 1\\\\pmod{{3}}$, $b\\\\equiv 5\\\\pmod{{16\\\\cdot 17}}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\\\cdot 16\\\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\\\cdot 16\\\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\\\boxed{{3}}$.'''\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "var_k": "k",
+   "var_n": "n"
+  },
+  "domains": {
+   "var_k": [
+    "RandomVariable",
+    {}
+   ],
+   "var_n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "var_k": "d",
+    "var_n": "g"
+   },
+   "type": "variable",
+   "problem": "Consider the function $d(g)$ defined for all positive integers $g$. This function counts the number of 1's that appear when you write $2023 \\cdot g$ in binary notation. What is the smallest possible output of $d(g)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $d(g)=1$ and $d(g)=2$. If $d(g)=1$, then $2023g = 2^a$ for some $a$, which clearly cannot happen. If $d(g)=2$, then $2023g=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $d(g)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_k": "h",
+    "var_n": "c"
+   },
+   "type": "variable",
+   "problem": "Consider the function $h(c)$ defined for all positive integers $c$. This function counts the number of 1's that appear when you write $2023 \\cdot c$ in binary notation. What is the smallest possible output of $h(c)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $h(c)=1$ and $h(c)=2$. If $h(c)=1$, then $2023c = 2^a$ for some $a$, which clearly cannot happen. If $h(c)=2$, then $2023c=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $h(c)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_k": "r",
+    "var_n": "g"
+   },
+   "type": "variable",
+   "problem": "Consider the function $r(g)$ defined for all positive integers $g$. This function counts the number of 1's that appear when you write $2023 \\cdot g$ in binary notation. What is the smallest possible output of $r(g)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $r(g)=1$ and $r(g)=2$. If $r(g)=1$, then $2023g = 2^a$ for some $a$, which clearly cannot happen. If $r(g)=2$, then $2023g=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $r(g)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_k": "f",
+    "var_n": "h"
+   },
+   "type": "variable",
+   "problem": "Consider the function $f(h)$ defined for all positive integers $h$. This function counts the number of 1's that appear when you write $2023 \\cdot h$ in binary notation. What is the smallest possible output of $f(h)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $f(h)=1$ and $f(h)=2$. If $f(h)=1$, then $2023h = 2^a$ for some $a$, which clearly cannot happen. If $f(h)=2$, then $2023h=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $f(h)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_k": "j",
+    "var_n": "l"
+   },
+   "type": "variable",
+   "problem": "Consider the function $j(l)$ defined for all positive integers $l$. This function counts the number of 1's that appear when you write $2023 \\cdot l$ in binary notation. What is the smallest possible output of $j(l)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $j(l)=1$ and $j(l)=2$. If $j(l)=1$, then $2023l = 2^a$ for some $a$, which clearly cannot happen. If $j(l)=2$, then $2023l=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $j(l)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_k": "h",
+    "var_n": "q"
+   },
+   "type": "variable",
+   "problem": "Consider the function $h(q)$ defined for all positive integers $q$. This function counts the number of 1's that appear when you write $2023 \\cdot q$ in binary notation. What is the smallest possible output of $h(q)$?",
+   "solution": "We record the factorization $2023 = 7\\cdot 17^2$. We first rule out $h(q)=1$ and $h(q)=2$. If $h(q)=1$, then $2023q = 2^a$ for some $a$, which clearly cannot happen. If $h(q)=2$, then $2023q=2^a+2^b=2^b(1+2^{a-b})$ for some $a>b$. Then $1+2^{a-b} \\equiv 0\\pmod{7}$; but $-1$ is not a power of $2$ mod $7$ since every power of $2$ is congruent to either $1$, $2$, or $4 \\pmod{7}$.  We now show that there is an $n$ such that $h(q)=3$. It suffices to find $a>b>0$ such that $2023$ divides $2^a+2^b+1$. First note that $2^2+2^1+1=7$ and $2^3 \\equiv 1 \\pmod{7}$; thus if $a \\equiv 2\\pmod{3}$ and $b\\equiv 1\\pmod{3}$ then $7$ divides $2^a+2^b+1$. Next, $2^8+2^5+1 = 17^2$ and $2^{16\\cdot 17} \\equiv 1 \\pmod{17^2}$ by Euler's Theorem; thus if $a \\equiv 8 \\pmod{16\\cdot 17}$ and $b\\equiv 5 \\pmod{16\\cdot 17}$ then $17^2$ divides $2^a+2^b+1$.  We have reduced the problem to finding $a,b$ such that $a\\equiv 2\\pmod{3}$, $a\\equiv 8\\pmod{16\\cdot 17}$, $b\\equiv 1\\pmod{3}$, $b\\equiv 5\\pmod{16\\cdot 17}$. But by the Chinese Remainder Theorem, integers $a$ and $b$ solving these equations exist and are unique mod $3\\cdot 16\\cdot 17$. Thus we can find $a,b$ satisfying these congruences; by adding appropriate multiples of $3\\cdot 16\\cdot 17$, we can also ensure that $a>b>1$. The minimum is $\\boxed{3}$.",
+   "key": "3"
+  }
+ ]
+}

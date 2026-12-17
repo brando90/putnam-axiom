@@ -1,0 +1,186 @@
+{
+ "kind": "tmpl",
+ "item": "G056",
+ "group": 56,
+ "original_id": "1993_B1",
+ "original": {
+  "problem": "Find the smallest positive integer $n$ such that for every integer $m$ with $0 < m < 1993$, there exists an integer $k$ for which \\[ \\frac{m}{1993} < \\frac{k}{n} < \\frac{m+1}{1994}. \\]",
+  "solution": "First, it is easily verified that\n\n\\[ \\frac{m}{1993} < \\frac{2m + 1}{1993 + 1994} < \\frac{m + 1}{1994}, \\]\n\nso $n = 1993 + 1994 = 3987$ suffices. Now consider $m = 1992$ and suppose\n\n\\[ \\frac{1992}{1993} < \\frac{k}{n} < \\frac{1993}{1994}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $k \\leq n - 2$ (note: $n > 1994$). However,\n\n\\[ \\frac{1992}{1993} < \\frac{n - 2}{n} \\]\n\nimplies $3986 < n$, so $n \\geq \\boxed{3987}$, completing the proof.",
+  "key": "3987",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 280,
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $q$ such that for every integer $r$ with $0 < r < 2050$, there exists an integer $c$ for which satisfies the expression \\[ \\frac{r}{2050} < \\frac{c}{q} < \\frac{r+1}{2051}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{r}{2050} < \\frac{2r + 1}{2050 + 2051} < \\frac{r + 1}{2051}, \\]\n\nso $q = 2050 + 2051 = 4101$ suffices. Now consider $r = 2049$ and suppose\n\n\\[ \\frac{2049}{2050} < \\frac{c}{q} < \\frac{2050}{2051}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $c \\leq q - 2$ (note: $q > 2051$). However,\n\n\\[ \\frac{2049}{2050} < \\frac{q - 2}{q} \\]\n\nimplies $4100 < q$, so $q \\geq \\boxed{4101}$, completing the proof.",
+   "key": "4101"
+  },
+  {
+   "row": 281,
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $c$ such that for every integer $j$ with $0 < j < 1935$, there exists an integer $o$ for which satisfies the expression \\[ \\frac{j}{1935} < \\frac{o}{c} < \\frac{j+1}{1936}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{j}{1935} < \\frac{2j + 1}{1935 + 1936} < \\frac{j + 1}{1936}, \\]\n\nso $c = 1935 + 1936 = 3871$ suffices. Now consider $j = 1934$ and suppose\n\n\\[ \\frac{1934}{1935} < \\frac{o}{c} < \\frac{1935}{1936}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $o \\leq c - 2$ (note: $c > 1936$). However,\n\n\\[ \\frac{1934}{1935} < \\frac{c - 2}{c} \\]\n\nimplies $3870 < c$, so $c \\geq \\boxed{3871}$, completing the proof.",
+   "key": "3871"
+  },
+  {
+   "row": 282,
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $y$ such that for every integer $f$ with $0 < f < 1305$, there exists an integer $w$ for which satisfies the expression \\[ \\frac{f}{1305} < \\frac{w}{y} < \\frac{f+1}{1306}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{f}{1305} < \\frac{2f + 1}{1305 + 1306} < \\frac{f + 1}{1306}, \\]\n\nso $y = 1305 + 1306 = 2611$ suffices. Now consider $f = 1304$ and suppose\n\n\\[ \\frac{1304}{1305} < \\frac{w}{y} < \\frac{1305}{1306}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $w \\leq y - 2$ (note: $y > 1306$). However,\n\n\\[ \\frac{1304}{1305} < \\frac{y - 2}{y} \\]\n\nimplies $2610 < y$, so $y \\geq \\boxed{2611}$, completing the proof.",
+   "key": "2611"
+  },
+  {
+   "row": 283,
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $l$ such that for every integer $q$ with $0 < q < 1096$, there exists an integer $r$ for which satisfies the expression \\[ \\frac{q}{1096} < \\frac{r}{l} < \\frac{q+1}{1097}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{q}{1096} < \\frac{2q + 1}{1096 + 1097} < \\frac{q + 1}{1097}, \\]\n\nso $l = 1096 + 1097 = 2193$ suffices. Now consider $q = 1095$ and suppose\n\n\\[ \\frac{1095}{1096} < \\frac{r}{l} < \\frac{1096}{1097}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $r \\leq l - 2$ (note: $l > 1097$). However,\n\n\\[ \\frac{1095}{1096} < \\frac{l - 2}{l} \\]\n\nimplies $2192 < l$, so $l \\geq \\boxed{2193}$, completing the proof.",
+   "key": "2193"
+  },
+  {
+   "row": 284,
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $g$ such that for every integer $e$ with $0 < e < 1611$, there exists an integer $k$ for which satisfies the expression \\[ \\frac{e}{1611} < \\frac{k}{g} < \\frac{e+1}{1612}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{e}{1611} < \\frac{2e + 1}{1611 + 1612} < \\frac{e + 1}{1612}, \\]\n\nso $g = 1611 + 1612 = 3223$ suffices. Now consider $e = 1610$ and suppose\n\n\\[ \\frac{1610}{1611} < \\frac{k}{g} < \\frac{1611}{1612}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $k \\leq g - 2$ (note: $g > 1612$). However,\n\n\\[ \\frac{1610}{1611} < \\frac{g - 2}{g} \\]\n\nimplies $3222 < g$, so $g \\geq \\boxed{3223}$, completing the proof.",
+   "key": "3223"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1993', id='B1',\n    generators={\n        'm': generators.RandomVariable(\"lower\"),\n        'n': generators.RandomVariable(\"lower\"),\n        'k': generators.RandomVariable(\"lower\"),\n        'a': generators.RandomInt(100, 3000)\n    },\n    original_params={\n        'm': 'm', 'n': 'n', 'k' : 'k', 'a': 1993\n    }\n)\ndef putnam_1993b1(\n        m : str = 'm',\n        n : str = 'n',\n        k : str = 'k',\n        a : int = 1993\n) -> dict:\n    \n    a_plus = a + 1\n\n    functional_q: str = replace_map(\n        (\n            \"Identify the smallest natural number (positive integer) ${n}$ such that for every integer ${m}$ with $0 < {m} < {a}$, there exists an integer ${k}$ for which satisfies the expression \\\\[ \\\\frac{{m}}{{a}} < \\\\frac{{k}}{{n}} < \\\\frac{{m}+1}{{a_plus}}. \\\\]\"\n        ),\n        {'{m}': m, '{n}' : n, '{k}' : k, '{a}' : a, '{a_plus}' : a_plus}\n    )\n\n    ans = 2 * a + 1\n    a_minus = a - 1\n    two_a = 2 * a\n\n    functional_ans: str = replace_map(\n        (\n            \"First, it is easily verified that\\n\\n\\\\[ \\\\frac{{m}}{{a}} < \\\\frac{2{m} + 1}{{a} + {a_plus}} < \\\\frac{{m} + 1}{{a_plus}}, \\\\]\\n\\nso ${n} = {a} + {a_plus} = {ans}$ suffices. Now consider ${m} = {a_minus}$ and \"\n            \"suppose\\n\\n\\\\[ \\\\frac{{a_minus}}{{a}} < \\\\frac{{k}}{{n}} < \\\\frac{{a}}{{a_plus}}. \\\\]\\n\\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have ${k} \\\\leq {n} - 2$ (note: ${n} > {a_plus}$). However,\\n\\n\\\\[ \\\\frac{{a_minus}}{{a}} < \\\\frac{{n} - 2}{{n}} \\\\]\\n\\nimplies ${two_a} < n$, \"\n            \"so $n \\\\geq \\\\boxed{{ans}}$, completing the proof.\"\n        ),\n        {'{m}': m, '{n}' : n, '{k}' : k, '{a}' : a, '{a_plus}' : a_plus, '{a_minus}' : a_minus, '{ans}' : ans, '{two_a}' : two_a}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "m": "m",
+   "n": "n",
+   "k": "k",
+   "a": 1993
+  },
+  "domains": {
+   "m": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "k": [
+    "RandomVariable",
+    {}
+   ],
+   "a": [
+    "RandomInt",
+    {
+     "min": 100,
+     "max": 3000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "m": "r",
+    "n": "u",
+    "k": "e",
+    "a": 1000
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $u$ such that for every integer $r$ with $0 < r < 1000$, there exists an integer $e$ for which satisfies the expression \\[ \\frac{r}{1000} < \\frac{e}{u} < \\frac{r+1}{1001}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{r}{1000} < \\frac{2r + 1}{1000 + 1001} < \\frac{r + 1}{1001}, \\]\n\nso $u = 1000 + 1001 = 2001$ suffices. Now consider $r = 999$ and suppose\n\n\\[ \\frac{999}{1000} < \\frac{e}{u} < \\frac{1000}{1001}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $e \\leq u - 2$ (note: $u > 1001$). However,\n\n\\[ \\frac{999}{1000} < \\frac{u - 2}{u} \\]\n\nimplies $2000 < n$, so $n \\geq \\boxed{2001}$, completing the proof.",
+   "key": "2001"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "m": "t",
+    "n": "j",
+    "k": "v",
+    "a": 1022
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $j$ such that for every integer $t$ with $0 < t < 1022$, there exists an integer $v$ for which satisfies the expression \\[ \\frac{t}{1022} < \\frac{v}{j} < \\frac{t+1}{1023}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{t}{1022} < \\frac{2t + 1}{1022 + 1023} < \\frac{t + 1}{1023}, \\]\n\nso $j = 1022 + 1023 = 2045$ suffices. Now consider $t = 1021$ and suppose\n\n\\[ \\frac{1021}{1022} < \\frac{v}{j} < \\frac{1022}{1023}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $v \\leq j - 2$ (note: $j > 1023$). However,\n\n\\[ \\frac{1021}{1022} < \\frac{j - 2}{j} \\]\n\nimplies $2044 < n$, so $n \\geq \\boxed{2045}$, completing the proof.",
+   "key": "2045"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "m": "r",
+    "n": "a",
+    "k": "b",
+    "a": 2036
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $a$ such that for every integer $r$ with $0 < r < 2036$, there exists an integer $b$ for which satisfies the expression \\[ \\frac{r}{2036} < \\frac{b}2036 < \\frac{r+1}{2037}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{r}{2036} < \\frac{2r + 1}{2036 + 2037} < \\frac{r + 1}{2037}, \\]\n\nso $a = 2036 + 2037 = 4073$ suffices. Now consider $r = 2035$ and suppose\n\n\\[ \\frac{2035}{2036} < \\frac{b}2036 < \\frac{2036}{2037}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $b \\leq a - 2$ (note: $a > 2037$). However,\n\n\\[ \\frac{2035}{2036} < \\frac{a - 2}2036 \\]\n\nimplies $4072 < n$, so $n \\geq \\boxed{4073}$, completing the proof.",
+   "key": "4073"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "m": "e",
+    "n": "z",
+    "k": "j",
+    "a": 1487
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $z$ such that for every integer $e$ with $0 < e < 1487$, there exists an integer $j$ for which satisfies the expression \\[ \\frac{e}{1487} < \\frac{j}{z} < \\frac{e+1}{1488}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{e}{1487} < \\frac{2e + 1}{1487 + 1488} < \\frac{e + 1}{1488}, \\]\n\nso $z = 1487 + 1488 = 2975$ suffices. Now consider $e = 1486$ and suppose\n\n\\[ \\frac{1486}{1487} < \\frac{j}{z} < \\frac{1487}{1488}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $j \\leq z - 2$ (note: $z > 1488$). However,\n\n\\[ \\frac{1486}{1487} < \\frac{z - 2}{z} \\]\n\nimplies $2974 < n$, so $n \\geq \\boxed{2975}$, completing the proof.",
+   "key": "2975"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "m": "f",
+    "n": "u",
+    "k": "b",
+    "a": 454
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $u$ such that for every integer $f$ with $0 < f < 454$, there exists an integer $b$ for which satisfies the expression \\[ \\frac{f}{454} < \\frac{b}{u} < \\frac{f+1}{455}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{f}{454} < \\frac{2f + 1}{454 + 455} < \\frac{f + 1}{455}, \\]\n\nso $u = 454 + 455 = 909$ suffices. Now consider $f = 453$ and suppose\n\n\\[ \\frac{453}{454} < \\frac{b}{u} < \\frac{454}{455}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $b \\leq u - 2$ (note: $u > 455$). However,\n\n\\[ \\frac{453}{454} < \\frac{u - 2}{u} \\]\n\nimplies $908 < n$, so $n \\geq \\boxed{909}$, completing the proof.",
+   "key": "909"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "m": "c",
+    "n": "v",
+    "k": "r",
+    "a": 2073
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $v$ such that for every integer $c$ with $0 < c < 2073$, there exists an integer $r$ for which satisfies the expression \\[ \\frac{c}{2073} < \\frac{r}{v} < \\frac{c+1}{2074}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{c}{2073} < \\frac{2c + 1}{2073 + 2074} < \\frac{c + 1}{2074}, \\]\n\nso $v = 2073 + 2074 = 4147$ suffices. Now consider $c = 2072$ and suppose\n\n\\[ \\frac{2072}{2073} < \\frac{r}{v} < \\frac{2073}{2074}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $r \\leq v - 2$ (note: $v > 2074$). However,\n\n\\[ \\frac{2072}{2073} < \\frac{v - 2}{v} \\]\n\nimplies $4146 < n$, so $n \\geq \\boxed{4147}$, completing the proof.",
+   "key": "4147"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "a": 100,
+    "m": "j",
+    "n": "p",
+    "k": "c"
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $p$ such that for every integer $j$ with $0 < j < 100$, there exists an integer $c$ for which satisfies the expression \\[ \\frac{j}{100} < \\frac{c}{p} < \\frac{j+1}{101}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{j}{100} < \\frac{2j + 1}{100 + 101} < \\frac{j + 1}{101}, \\]\n\nso $p = 100 + 101 = 201$ suffices. Now consider $j = 99$ and suppose\n\n\\[ \\frac{99}{100} < \\frac{c}{p} < \\frac{100}{101}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $c \\leq p - 2$ (note: $p > 101$). However,\n\n\\[ \\frac{99}{100} < \\frac{p - 2}{p} \\]\n\nimplies $200 < n$, so $n \\geq \\boxed{201}$, completing the proof.",
+   "key": "201"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "a": 3000,
+    "m": "r",
+    "n": "i",
+    "k": "y"
+   },
+   "type": "constant",
+   "problem": "Identify the smallest natural number (positive integer) $i$ such that for every integer $r$ with $0 < r < 3000$, there exists an integer $y$ for which satisfies the expression \\[ \\frac{r}{3000} < \\frac{y}{i} < \\frac{r+1}{3001}. \\]",
+   "solution": "First, it is easily verified that\n\n\\[ \\frac{r}{3000} < \\frac{2r + 1}{3000 + 3001} < \\frac{r + 1}{3001}, \\]\n\nso $i = 3000 + 3001 = 6001$ suffices. Now consider $r = 2999$ and suppose\n\n\\[ \\frac{2999}{3000} < \\frac{y}{i} < \\frac{3000}{3001}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $y \\leq i - 2$ (note: $i > 3001$). However,\n\n\\[ \\frac{2999}{3000} < \\frac{i - 2}{i} \\]\n\nimplies $6000 < n$, so $n \\geq \\boxed{6001}$, completing the proof.",
+   "key": "6001"
+  }
+ ]
+}

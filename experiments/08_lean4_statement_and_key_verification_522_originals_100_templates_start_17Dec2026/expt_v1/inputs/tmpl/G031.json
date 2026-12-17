@@ -1,0 +1,124 @@
+{
+ "kind": "tmpl",
+ "item": "G031",
+ "group": 31,
+ "original_id": "1967_B5",
+ "original": {
+  "problem": "Find the sum of the first $n$ terms in the binomial expansion of $(2 - 1)^{-n}$ where $n$ is a positive integer.",
+  "solution": "Let $A_n$ be the sum of the first $n$ terms in the binomial expansion of $(2 - 1)^{-n}$.\\n\\[ A_n = \\sum_{i=0}^{n-1} \\binom{n+i-1}{i} 2^{-n-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_n = 2^{-n} + \\sum_{i=1}^{n-1} \\left( \\binom{n+i-2}{i} + \\binom{n+i-2}{i-1} \\right) 2^{-n-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_n = \\frac{1}{2} A_{n-1} + \\frac{1}{2} A_{n-1} + 2^{-2n}, \\]\\nwhich simplifies to:\\n\\[ A_n = \\frac{1}{2} A_n + \\frac{1}{2}, \\]\\nso \\( A_n = \\boxed{\\frac{1}{2}} \\).",
+  "key": "\\frac{1}{2}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 155,
+   "type": "variable",
+   "problem": "Find the sum of the first $l$ terms in the binomial expansion of $(2 - 1)^{-l}$ where $l$ is a positive integer.",
+   "solution": "Let $A_l$ be the sum of the first $l$ terms in the binomial expansion of $(2 - 1)^{-l}$.\\n\\[ A_l = \\sum_{i=0}^{l-1} \\binom{l+i-1}{i} 2^{-l-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_l = 2^{-l} + \\sum_{i=1}^{l-1} \\left( \\binom{l+i-2}{i} + \\binom{l+i-2}{i-1} \\right) 2^{-l-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_l = \\frac{1}{2} A_{l-1} + \\frac{1}{2} A_{l-1} + 2^{-2l}, \\]\\nwhich simplifies to:\\n\\[ A_l = \\frac{1}{2} A_l + \\frac{1}{2}, \\]\\nso \\( A_l = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 156,
+   "type": "variable",
+   "problem": "Find the sum of the first $v$ terms in the binomial expansion of $(2 - 1)^{-v}$ where $v$ is a positive integer.",
+   "solution": "Let $A_v$ be the sum of the first $v$ terms in the binomial expansion of $(2 - 1)^{-v}$.\\n\\[ A_v = \\sum_{i=0}^{v-1} \\binom{v+i-1}{i} 2^{-v-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_v = 2^{-v} + \\sum_{i=1}^{v-1} \\left( \\binom{v+i-2}{i} + \\binom{v+i-2}{i-1} \\right) 2^{-v-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_v = \\frac{1}{2} A_{v-1} + \\frac{1}{2} A_{v-1} + 2^{-2v}, \\]\\nwhich simplifies to:\\n\\[ A_v = \\frac{1}{2} A_v + \\frac{1}{2}, \\]\\nso \\( A_v = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 157,
+   "type": "variable",
+   "problem": "Find the sum of the first $c$ terms in the binomial expansion of $(2 - 1)^{-c}$ where $c$ is a positive integer.",
+   "solution": "Let $A_c$ be the sum of the first $c$ terms in the binomial expansion of $(2 - 1)^{-c}$.\\n\\[ A_c = \\sum_{i=0}^{c-1} \\binom{c+i-1}{i} 2^{-c-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_c = 2^{-c} + \\sum_{i=1}^{c-1} \\left( \\binom{c+i-2}{i} + \\binom{c+i-2}{i-1} \\right) 2^{-c-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_c = \\frac{1}{2} A_{c-1} + \\frac{1}{2} A_{c-1} + 2^{-2c}, \\]\\nwhich simplifies to:\\n\\[ A_c = \\frac{1}{2} A_c + \\frac{1}{2}, \\]\\nso \\( A_c = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 158,
+   "type": "variable",
+   "problem": "Find the sum of the first $f$ terms in the binomial expansion of $(2 - 1)^{-f}$ where $f$ is a positive integer.",
+   "solution": "Let $A_f$ be the sum of the first $f$ terms in the binomial expansion of $(2 - 1)^{-f}$.\\n\\[ A_f = \\sum_{i=0}^{f-1} \\binom{f+i-1}{i} 2^{-f-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_f = 2^{-f} + \\sum_{i=1}^{f-1} \\left( \\binom{f+i-2}{i} + \\binom{f+i-2}{i-1} \\right) 2^{-f-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_f = \\frac{1}{2} A_{f-1} + \\frac{1}{2} A_{f-1} + 2^{-2f}, \\]\\nwhich simplifies to:\\n\\[ A_f = \\frac{1}{2} A_f + \\frac{1}{2}, \\]\\nso \\( A_f = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 159,
+   "type": "variable",
+   "problem": "Find the sum of the first $d$ terms in the binomial expansion of $(2 - 1)^{-d}$ where $d$ is a positive integer.",
+   "solution": "Let $A_d$ be the sum of the first $d$ terms in the binomial expansion of $(2 - 1)^{-d}$.\\n\\[ A_d = \\sum_{i=0}^{d-1} \\binom{d+i-1}{i} 2^{-d-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_d = 2^{-d} + \\sum_{i=1}^{d-1} \\left( \\binom{d+i-2}{i} + \\binom{d+i-2}{i-1} \\right) 2^{-d-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_d = \\frac{1}{2} A_{d-1} + \\frac{1}{2} A_{d-1} + 2^{-2d}, \\]\\nwhich simplifies to:\\n\\[ A_d = \\frac{1}{2} A_d + \\frac{1}{2}, \\]\\nso \\( A_d = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1967', id='B5', \n    generators = {\n        'n' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n' : 'n'\n})\ndef putnam_1967b5(\n        n : str = 'n'\n    ) -> dict:\n\n    functional_q : str = f'Find the sum of the first ${n}$ terms in the binomial expansion of $(2 - 1)^{{-{n}}}$ where ${n}$ is a positive integer.'\n    functional_ans : str = f'Let $A_{n}$ be the sum of the first ${n}$ terms in the binomial expansion of $(2 - 1)^{{-{n}}}$.\\\\n\\\\[ A_{n} = \\\\sum_{{i=0}}^{{{n}-1}} \\\\binom{{{n}+i-1}}{{i}} 2^{{-{n}-i}}. \\\\]\\\\n\\\\nRewriting, we use recursive summation to evaluate:\\\\n\\\\[ A_{n} = 2^{{-{n}}} + \\\\sum_{{i=1}}^{{{n}-1}} \\\\left( \\\\binom{{{n}+i-2}}{{i}} + \\\\binom{{{n}+i-2}}{{i-1}} \\\\right) 2^{{-{n}-i}}. \\\\]\\\\n\\\\nAfter manipulation and combining terms:\\\\n\\\\[ A_{n} = \\\\frac{{1}}{{2}} A_{{{n}-1}} + \\\\frac{{1}}{{2}} A_{{{n}-1}} + 2^{{-2{n}}}, \\\\]\\\\nwhich simplifies to:\\\\n\\\\[ A_{n} = \\\\frac{{1}}{{2}} A_{n} + \\\\frac{{1}}{{2}}, \\\\]\\\\nso \\\\( A_{n} = \\\\boxed{{\\\\frac{{1}}{{2}}}} \\\\).'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "m"
+   },
+   "type": "variable",
+   "problem": "Find the sum of the first $m$ terms in the binomial expansion of $(2 - 1)^{-m}$ where $m$ is a positive integer.",
+   "solution": "Let $A_m$ be the sum of the first $m$ terms in the binomial expansion of $(2 - 1)^{-m}$.\\n\\[ A_m = \\sum_{i=0}^{m-1} \\binom{m+i-1}{i} 2^{-m-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_m = 2^{-m} + \\sum_{i=1}^{m-1} \\left( \\binom{m+i-2}{i} + \\binom{m+i-2}{i-1} \\right) 2^{-m-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_m = \\frac{1}{2} A_{m-1} + \\frac{1}{2} A_{m-1} + 2^{-2m}, \\]\\nwhich simplifies to:\\n\\[ A_m = \\frac{1}{2} A_m + \\frac{1}{2}, \\]\\nso \\( A_m = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "z"
+   },
+   "type": "variable",
+   "problem": "Find the sum of the first $z$ terms in the binomial expansion of $(2 - 1)^{-z}$ where $z$ is a positive integer.",
+   "solution": "Let $A_z$ be the sum of the first $z$ terms in the binomial expansion of $(2 - 1)^{-z}$.\\n\\[ A_z = \\sum_{i=0}^{z-1} \\binom{z+i-1}{i} 2^{-z-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_z = 2^{-z} + \\sum_{i=1}^{z-1} \\left( \\binom{z+i-2}{i} + \\binom{z+i-2}{i-1} \\right) 2^{-z-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_z = \\frac{1}{2} A_{z-1} + \\frac{1}{2} A_{z-1} + 2^{-2z}, \\]\\nwhich simplifies to:\\n\\[ A_z = \\frac{1}{2} A_z + \\frac{1}{2}, \\]\\nso \\( A_z = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "l"
+   },
+   "type": "variable",
+   "problem": "Find the sum of the first $l$ terms in the binomial expansion of $(2 - 1)^{-l}$ where $l$ is a positive integer.",
+   "solution": "Let $A_l$ be the sum of the first $l$ terms in the binomial expansion of $(2 - 1)^{-l}$.\\n\\[ A_l = \\sum_{i=0}^{l-1} \\binom{l+i-1}{i} 2^{-l-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_l = 2^{-l} + \\sum_{i=1}^{l-1} \\left( \\binom{l+i-2}{i} + \\binom{l+i-2}{i-1} \\right) 2^{-l-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_l = \\frac{1}{2} A_{l-1} + \\frac{1}{2} A_{l-1} + 2^{-2l}, \\]\\nwhich simplifies to:\\n\\[ A_l = \\frac{1}{2} A_l + \\frac{1}{2}, \\]\\nso \\( A_l = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "o"
+   },
+   "type": "variable",
+   "problem": "Find the sum of the first $o$ terms in the binomial expansion of $(2 - 1)^{-o}$ where $o$ is a positive integer.",
+   "solution": "Let $A_o$ be the sum of the first $o$ terms in the binomial expansion of $(2 - 1)^{-o}$.\\n\\[ A_o = \\sum_{i=0}^{o-1} \\binom{o+i-1}{i} 2^{-o-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_o = 2^{-o} + \\sum_{i=1}^{o-1} \\left( \\binom{o+i-2}{i} + \\binom{o+i-2}{i-1} \\right) 2^{-o-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_o = \\frac{1}{2} A_{o-1} + \\frac{1}{2} A_{o-1} + 2^{-2o}, \\]\\nwhich simplifies to:\\n\\[ A_o = \\frac{1}{2} A_o + \\frac{1}{2}, \\]\\nso \\( A_o = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "l"
+   },
+   "type": "variable",
+   "problem": "Find the sum of the first $l$ terms in the binomial expansion of $(2 - 1)^{-l}$ where $l$ is a positive integer.",
+   "solution": "Let $A_l$ be the sum of the first $l$ terms in the binomial expansion of $(2 - 1)^{-l}$.\\n\\[ A_l = \\sum_{i=0}^{l-1} \\binom{l+i-1}{i} 2^{-l-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_l = 2^{-l} + \\sum_{i=1}^{l-1} \\left( \\binom{l+i-2}{i} + \\binom{l+i-2}{i-1} \\right) 2^{-l-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_l = \\frac{1}{2} A_{l-1} + \\frac{1}{2} A_{l-1} + 2^{-2l}, \\]\\nwhich simplifies to:\\n\\[ A_l = \\frac{1}{2} A_l + \\frac{1}{2}, \\]\\nso \\( A_l = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "g"
+   },
+   "type": "variable",
+   "problem": "Find the sum of the first $g$ terms in the binomial expansion of $(2 - 1)^{-g}$ where $g$ is a positive integer.",
+   "solution": "Let $A_g$ be the sum of the first $g$ terms in the binomial expansion of $(2 - 1)^{-g}$.\\n\\[ A_g = \\sum_{i=0}^{g-1} \\binom{g+i-1}{i} 2^{-g-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_g = 2^{-g} + \\sum_{i=1}^{g-1} \\left( \\binom{g+i-2}{i} + \\binom{g+i-2}{i-1} \\right) 2^{-g-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_g = \\frac{1}{2} A_{g-1} + \\frac{1}{2} A_{g-1} + 2^{-2g}, \\]\\nwhich simplifies to:\\n\\[ A_g = \\frac{1}{2} A_g + \\frac{1}{2}, \\]\\nso \\( A_g = \\boxed{\\frac{1}{2}} \\).",
+   "key": "\\frac{1}{2}"
+  }
+ ]
+}

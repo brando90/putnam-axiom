@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G024",
+ "group": 24,
+ "original_id": "1965_A1",
+ "original": {
+  "problem": "Let $ABC$ be a triangle with angle $A < \\angle C < 90^\\circ < \\angle B$. Consider the bisectors of the external angles at $A$ and $B$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $AB$. Compute the angle $A$.",
+  "solution": "Suppose the bisector of the exterior angle at $A$ intersects line $BC$ at $X$ and the bisector of the exterior angle at $B$ meets the line $AC$ at $Y$. The assumption that $C$ is between $B$ and $X$ contradicts the fact that $\\angle B > \\angle C$, so we may assume that $B$ is between $X$ and $C$. Similarly, we conclude that $C$ is between $A$ and $Y$ because $\\angle A < \\angle C$.\n\nIf $Z$ is a point on line $AB$ with $B$ between $A$ and $Z$, we have from triangle $ABY$ that $\\angle ZBY = 2A$. Hence, $\\angle BXA = \\angle ABX = \\angle ZBC = 2 \\angle ZBY = 4A$, and the angle sum of triangle $ABX$ is $90^\\circ - \\frac{1}{2}A + 8A$. Thus, $A = \\boxed{12}^\\circ$.",
+  "key": "12",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 120,
+   "type": "variable",
+   "problem": "Let $BUH$ be a triangle with angle $B < \\angle H < 90^\\circ < \\angle U$. Consider the bisectors of the external angles at $B$ and $U$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $BU$. Compute the angle $B$.",
+   "solution": "Suppose the bisector of the exterior angle at $B$ intersects line $UH$ at $X$ and the bisector of the exterior angle at $U$ meets the line $BH$ at $Y$. The assumption that $H$ is between $U$ and $X$ contradicts the fact that $\\angle U > \\angle H$, so we may assume that $U$ is between $X$ and $H$. Similarly, we conclude that $H$ is between $B$ and $Y$ because $\\angle B < \\angle H$.\n\nIf $Z$ is a point on line $BU$ with $U$ between $B$ and $Z$, we have from triangle $BUY$ that $\\angle ZUY = 2B$. Hence, $\\angle UXB = \\angle BUX = \\angle ZUH = 2 \\angle ZUY = 4B$, and the angle sum of triangle $BUX$ is $90^\\circ - \\frac{1}{2}B + 8B$. Thus, $B = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "row": 121,
+   "type": "variable",
+   "problem": "Let $DZB$ be a triangle with angle $D < \\angle B < 90^\\circ < \\angle Z$. Consider the bisectors of the external angles at $D$ and $Z$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $DZ$. Compute the angle $D$.",
+   "solution": "Suppose the bisector of the exterior angle at $D$ intersects line $ZB$ at $X$ and the bisector of the exterior angle at $Z$ meets the line $DB$ at $Y$. The assumption that $B$ is between $Z$ and $X$ contradicts the fact that $\\angle Z > \\angle B$, so we may assume that $Z$ is between $X$ and $B$. Similarly, we conclude that $B$ is between $D$ and $Y$ because $\\angle D < \\angle B$.\n\nIf $Z$ is a point on line $DZ$ with $Z$ between $D$ and $Z$, we have from triangle $DZY$ that $\\angle ZZY = 2D$. Hence, $\\angle ZXD = \\angle DZX = \\angle ZZB = 2 \\angle ZZY = 4D$, and the angle sum of triangle $DZX$ is $90^\\circ - \\frac{1}{2}D + 8D$. Thus, $D = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "row": 122,
+   "type": "variable",
+   "problem": "Let $UGK$ be a triangle with angle $U < \\angle K < 90^\\circ < \\angle G$. Consider the bisectors of the external angles at $U$ and $G$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $UG$. Compute the angle $U$.",
+   "solution": "Suppose the bisector of the exterior angle at $U$ intersects line $GK$ at $X$ and the bisector of the exterior angle at $G$ meets the line $UK$ at $Y$. The assumption that $K$ is between $G$ and $X$ contradicts the fact that $\\angle G > \\angle K$, so we may assume that $G$ is between $X$ and $K$. Similarly, we conclude that $K$ is between $U$ and $Y$ because $\\angle U < \\angle K$.\n\nIf $Z$ is a point on line $UG$ with $G$ between $U$ and $Z$, we have from triangle $UGY$ that $\\angle ZGY = 2U$. Hence, $\\angle GXU = \\angle UGX = \\angle ZGK = 2 \\angle ZGY = 4U$, and the angle sum of triangle $UGX$ is $90^\\circ - \\frac{1}{2}U + 8U$. Thus, $U = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "row": 123,
+   "type": "variable",
+   "problem": "Let $WJX$ be a triangle with angle $W < \\angle X < 90^\\circ < \\angle J$. Consider the bisectors of the external angles at $W$ and $J$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $WJ$. Compute the angle $W$.",
+   "solution": "Suppose the bisector of the exterior angle at $W$ intersects line $JX$ at $X$ and the bisector of the exterior angle at $J$ meets the line $WX$ at $Y$. The assumption that $X$ is between $J$ and $X$ contradicts the fact that $\\angle J > \\angle X$, so we may assume that $J$ is between $X$ and $X$. Similarly, we conclude that $X$ is between $W$ and $Y$ because $\\angle W < \\angle X$.\n\nIf $Z$ is a point on line $WJ$ with $J$ between $W$ and $Z$, we have from triangle $WJY$ that $\\angle ZJY = 2W$. Hence, $\\angle JXW = \\angle WJX = \\angle ZJX = 2 \\angle ZJY = 4W$, and the angle sum of triangle $WJX$ is $90^\\circ - \\frac{1}{2}W + 8W$. Thus, $W = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "row": 124,
+   "type": "variable",
+   "problem": "Let $BPI$ be a triangle with angle $B < \\angle I < 90^\\circ < \\angle P$. Consider the bisectors of the external angles at $B$ and $P$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $BP$. Compute the angle $B$.",
+   "solution": "Suppose the bisector of the exterior angle at $B$ intersects line $PI$ at $X$ and the bisector of the exterior angle at $P$ meets the line $BI$ at $Y$. The assumption that $I$ is between $P$ and $X$ contradicts the fact that $\\angle P > \\angle I$, so we may assume that $P$ is between $X$ and $I$. Similarly, we conclude that $I$ is between $B$ and $Y$ because $\\angle B < \\angle I$.\n\nIf $Z$ is a point on line $BP$ with $P$ between $B$ and $Z$, we have from triangle $BPY$ that $\\angle ZPY = 2B$. Hence, $\\angle PXB = \\angle BPX = \\angle ZPI = 2 \\angle ZPY = 4B$, and the angle sum of triangle $BPX$ is $90^\\circ - \\frac{1}{2}B + 8B$. Thus, $B = \\boxed{12}^\\circ$.",
+   "key": "12"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1965', id='A1', \n    generators = {\n        'A' : generators.RandomVariable('upper'),\n        'B' : generators.RandomVariable('upper'),\n        'C' : generators.RandomVariable('upper')\n    },\n    original_params={\n        'A' : 'A',\n        'B' : 'B',\n        'C' : 'C'\n})\ndef putnam_1965a1(\n        A : str = 'A',\n        B : str = 'B',\n        C : str = 'C'\n    ) -> dict:\n\n    functional_q : str = f'Let ${A}{B}{C}$ be a triangle with angle ${A} < \\\\angle {C} < 90^\\\\circ < \\\\angle {B}$. Consider the bisectors of the external angles at ${A}$ and ${B}$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to ${A}{B}$. Compute the angle ${A}$.'\n    functional_ans : str = f'Suppose the bisector of the exterior angle at ${A}$ intersects line ${B}{C}$ at $X$ and the bisector of the exterior angle at ${B}$ meets the line ${A}{C}$ at $Y$. The assumption that ${C}$ is between ${B}$ and $X$ contradicts the fact that $\\\\angle {B} > \\\\angle {C}$, so we may assume that ${B}$ is between $X$ and ${C}$. Similarly, we conclude that ${C}$ is between ${A}$ and $Y$ because $\\\\angle {A} < \\\\angle {C}$.\\n\\nIf $Z$ is a point on line ${A}{B}$ with ${B}$ between ${A}$ and $Z$, we have from triangle ${A}{B}Y$ that $\\\\angle Z{B}Y = 2{A}$. Hence, $\\\\angle {B}X{A} = \\\\angle {A}{B}X = \\\\angle Z{B}{C} = 2 \\\\angle Z{B}Y = 4{A}$, and the angle sum of triangle ${A}{B}X$ is $90^\\\\circ - \\\\frac{{1}}{{2}}{A} + 8{A}$. Thus, ${A} = \\\\boxed{{12}}^\\\\circ$.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "A": "A",
+   "B": "B",
+   "C": "C"
+  },
+  "domains": {
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "B": [
+    "RandomVariable",
+    {}
+   ],
+   "C": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "P",
+    "B": "E",
+    "C": "N"
+   },
+   "type": "variable",
+   "problem": "Let $PEN$ be a triangle with angle $P < \\angle N < 90^\\circ < \\angle E$. Consider the bisectors of the external angles at $P$ and $E$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $PE$. Compute the angle $P$.",
+   "solution": "Suppose the bisector of the exterior angle at $P$ intersects line $EN$ at $X$ and the bisector of the exterior angle at $E$ meets the line $PN$ at $Y$. The assumption that $N$ is between $E$ and $X$ contradicts the fact that $\\angle E > \\angle N$, so we may assume that $E$ is between $X$ and $N$. Similarly, we conclude that $N$ is between $P$ and $Y$ because $\\angle P < \\angle N$.\n\nIf $Z$ is a point on line $PE$ with $E$ between $P$ and $Z$, we have from triangle $PEY$ that $\\angle ZEY = 2P$. Hence, $\\angle EXP = \\angle PEX = \\angle ZEN = 2 \\angle ZEY = 4P$, and the angle sum of triangle $PEX$ is $90^\\circ - \\frac{1}{2}P + 8P$. Thus, $P = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "N",
+    "B": "V",
+    "C": "I"
+   },
+   "type": "variable",
+   "problem": "Let $NVI$ be a triangle with angle $N < \\angle I < 90^\\circ < \\angle V$. Consider the bisectors of the external angles at $N$ and $V$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $NV$. Compute the angle $N$.",
+   "solution": "Suppose the bisector of the exterior angle at $N$ intersects line $VI$ at $X$ and the bisector of the exterior angle at $V$ meets the line $NI$ at $Y$. The assumption that $I$ is between $V$ and $X$ contradicts the fact that $\\angle V > \\angle I$, so we may assume that $V$ is between $X$ and $I$. Similarly, we conclude that $I$ is between $N$ and $Y$ because $\\angle N < \\angle I$.\n\nIf $Z$ is a point on line $NV$ with $V$ between $N$ and $Z$, we have from triangle $NVY$ that $\\angle ZVY = 2N$. Hence, $\\angle VXN = \\angle NVX = \\angle ZVI = 2 \\angle ZVY = 4N$, and the angle sum of triangle $NVX$ is $90^\\circ - \\frac{1}{2}N + 8N$. Thus, $N = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "W",
+    "B": "T",
+    "C": "N"
+   },
+   "type": "variable",
+   "problem": "Let $WTN$ be a triangle with angle $W < \\angle N < 90^\\circ < \\angle T$. Consider the bisectors of the external angles at $W$ and $T$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $WT$. Compute the angle $W$.",
+   "solution": "Suppose the bisector of the exterior angle at $W$ intersects line $TN$ at $X$ and the bisector of the exterior angle at $T$ meets the line $WN$ at $Y$. The assumption that $N$ is between $T$ and $X$ contradicts the fact that $\\angle T > \\angle N$, so we may assume that $T$ is between $X$ and $N$. Similarly, we conclude that $N$ is between $W$ and $Y$ because $\\angle W < \\angle N$.\n\nIf $Z$ is a point on line $WT$ with $T$ between $W$ and $Z$, we have from triangle $WTY$ that $\\angle ZTY = 2W$. Hence, $\\angle TXW = \\angle WTX = \\angle ZTN = 2 \\angle ZTY = 4W$, and the angle sum of triangle $WTX$ is $90^\\circ - \\frac{1}{2}W + 8W$. Thus, $W = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "K",
+    "B": "I",
+    "C": "Q"
+   },
+   "type": "variable",
+   "problem": "Let $KIQ$ be a triangle with angle $K < \\angle Q < 90^\\circ < \\angle I$. Consider the bisectors of the external angles at $K$ and $I$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $KI$. Compute the angle $K$.",
+   "solution": "Suppose the bisector of the exterior angle at $K$ intersects line $IQ$ at $X$ and the bisector of the exterior angle at $I$ meets the line $KQ$ at $Y$. The assumption that $Q$ is between $I$ and $X$ contradicts the fact that $\\angle I > \\angle Q$, so we may assume that $I$ is between $X$ and $Q$. Similarly, we conclude that $Q$ is between $K$ and $Y$ because $\\angle K < \\angle Q$.\n\nIf $Z$ is a point on line $KI$ with $I$ between $K$ and $Z$, we have from triangle $KIY$ that $\\angle ZIY = 2K$. Hence, $\\angle IXK = \\angle KIX = \\angle ZIQ = 2 \\angle ZIY = 4K$, and the angle sum of triangle $KIX$ is $90^\\circ - \\frac{1}{2}K + 8K$. Thus, $K = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "R",
+    "B": "J",
+    "C": "O"
+   },
+   "type": "variable",
+   "problem": "Let $RJO$ be a triangle with angle $R < \\angle O < 90^\\circ < \\angle J$. Consider the bisectors of the external angles at $R$ and $J$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $RJ$. Compute the angle $R$.",
+   "solution": "Suppose the bisector of the exterior angle at $R$ intersects line $JO$ at $X$ and the bisector of the exterior angle at $J$ meets the line $RO$ at $Y$. The assumption that $O$ is between $J$ and $X$ contradicts the fact that $\\angle J > \\angle O$, so we may assume that $J$ is between $X$ and $O$. Similarly, we conclude that $O$ is between $R$ and $Y$ because $\\angle R < \\angle O$.\n\nIf $Z$ is a point on line $RJ$ with $J$ between $R$ and $Z$, we have from triangle $RJY$ that $\\angle ZJY = 2R$. Hence, $\\angle JXR = \\angle RJX = \\angle ZJO = 2 \\angle ZJY = 4R$, and the angle sum of triangle $RJX$ is $90^\\circ - \\frac{1}{2}R + 8R$. Thus, $R = \\boxed{12}^\\circ$.",
+   "key": "12"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "M",
+    "B": "G",
+    "C": "H"
+   },
+   "type": "variable",
+   "problem": "Let $MGH$ be a triangle with angle $M < \\angle H < 90^\\circ < \\angle G$. Consider the bisectors of the external angles at $M$ and $G$, each measured from the vertex to the opposite side (extended). Suppose both of these line-segments are equal to $MG$. Compute the angle $M$.",
+   "solution": "Suppose the bisector of the exterior angle at $M$ intersects line $GH$ at $X$ and the bisector of the exterior angle at $G$ meets the line $MH$ at $Y$. The assumption that $H$ is between $G$ and $X$ contradicts the fact that $\\angle G > \\angle H$, so we may assume that $G$ is between $X$ and $H$. Similarly, we conclude that $H$ is between $M$ and $Y$ because $\\angle M < \\angle H$.\n\nIf $Z$ is a point on line $MG$ with $G$ between $M$ and $Z$, we have from triangle $MGY$ that $\\angle ZGY = 2M$. Hence, $\\angle GXM = \\angle MGX = \\angle ZGH = 2 \\angle ZGY = 4M$, and the angle sum of triangle $MGX$ is $90^\\circ - \\frac{1}{2}M + 8M$. Thus, $M = \\boxed{12}^\\circ$.",
+   "key": "12"
+  }
+ ]
+}

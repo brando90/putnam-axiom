@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1973_A4",
+ "index": 212,
+ "problem": "How many zeros does the function $f(x) = 2^x - 1 - x^2$ have on the real line? [By a \"zero\" of a function $f$, we mean a value $x_0$ in the domain of $f$ (here the set of all real numbers) such that $f(x_0) = 0.]",
+ "solution": "Three; at $0$, $1$, and some $x > 1$. The first two are clear and the other follows from $f(4) < 0$ and $f(5) > 0$ or from $f'(1) < 0$ while $f(x) \\to +\\infty$ as $x \\to +\\infty$. There are no more zeros since four zeros of $f$ would imply a zero of $f''$ using an extension of Rolle's Theorem; but $f''(x) = (\\log 2)^3 2^x \\neq 0$ for all $x$. Thus making the number \\boxed{3}.",
+ "answer_type": "numerical",
+ "key": "3",
+ "problem_type": "Analysis",
+ "source_sha": "03fd4f377df390ed"
+}

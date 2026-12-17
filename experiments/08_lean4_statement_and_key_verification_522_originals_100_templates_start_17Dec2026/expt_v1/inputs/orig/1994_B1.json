@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1994_B1",
+ "index": 345,
+ "problem": "Find the sum of all positive integers $n$ that are within 250 of exactly 15 perfect squares.",
+ "solution": "Assume $N > 0$ is within 250 of the 15 squares $m^2, (m + 1)^2, \\ldots, (m + 14)^2$, where we can take $m \\geq 0$. In fact, $m$ will then be positive, otherwise $N$ would be within 250 of the additional square 225. We have the necessary and sufficient conditions \\[(m + 14)^2 \\leq N + 250 \\leq (m + 15)^2 - 1,\\] \\[(m - 1)^2 + 1 \\leq N - 250 \\leq m^2.\\] Subtracting (reversing inequalities in the second line), we get \\[28m + 196 \\leq 500 \\leq 32m + 222,\\] which implies $m = 9$ or $10$. If $m = 9$, \\[23^2 \\leq N + 250 \\leq 24^2 - 1,\\] \\[8^2 + 1 \\leq N - 250 \\leq 9^2,\\] or $315 \\leq N \\leq 325$. If $m = 10$, \\[24^2 \\leq N + 250 \\leq 25^2 - 1,\\] \\[9^2 + 1 \\leq N - 250 \\leq 10^2,\\] or $332 \\leq N \\leq 350$. This gives us the final sum to be \\boxed{9999}.",
+ "answer_type": "numerical",
+ "key": "9999",
+ "problem_type": "Number Theory",
+ "source_sha": "6d955ec3e53c8606"
+}

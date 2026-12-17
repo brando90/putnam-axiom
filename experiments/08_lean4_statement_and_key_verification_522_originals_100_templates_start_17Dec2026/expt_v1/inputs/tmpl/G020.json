@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G020",
+ "group": 20,
+ "original_id": "1955_6",
+ "original": {
+  "problem": "Determine a necessary and sufficient condition on the positive integer \\(n\\) such that the equation \\(x^n + (2+x)^n + (2-x)^n = 0\\) has a rational root.",
+  "solution": "There can be no real root if \\(n\\) is even, since for real \\(x\\), each term is non-negative and they cannot vanish simultaneously. If \\(n = 1\\), there is obviously a unique root \\(x = -4\\). Suppose \\(n\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{n+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(x = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(x = -2\\), we find \\((-2)^n + 0 + 4^n \\neq 0\\), so \\(-2\\) is not a root. If we put \\(x = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^n \\left[-2^{pn} + 2\\left(1 + \\binom{n}{2} 2^{2p} + \\binom{n}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(n \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(n > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{n = 1}\\).",
+  "key": "n = 1",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 100,
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(d\\) such that the equation \\(b^d + (2+b)^d + (2-b)^d = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(d\\) is even, since for real \\(b\\), each term is non-negative and they cannot vanish simultaneously. If \\(d = 1\\), there is obviously a unique root \\(b = -4\\). Suppose \\(d\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{d+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(b = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(b = -2\\), we find \\((-2)^d + 0 + 4^d \\neq 0\\), so \\(-2\\) is not a root. If we put \\(b = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^d \\left[-2^{pd} + 2\\left(1 + \\binom{d}{2} 2^{2p} + \\binom{d}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(d \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(d > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{d = 1}\\).",
+   "key": "d = 1"
+  },
+  {
+   "row": 101,
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(b\\) such that the equation \\(k^b + (2+k)^b + (2-k)^b = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(b\\) is even, since for real \\(k\\), each term is non-negative and they cannot vanish simultaneously. If \\(b = 1\\), there is obviously a unique root \\(k = -4\\). Suppose \\(b\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{b+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(k = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(k = -2\\), we find \\((-2)^b + 0 + 4^b \\neq 0\\), so \\(-2\\) is not a root. If we put \\(k = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^b \\left[-2^{pb} + 2\\left(1 + \\binom{b}{2} 2^{2p} + \\binom{b}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(b \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(b > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{b = 1}\\).",
+   "key": "b = 1"
+  },
+  {
+   "row": 102,
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(o\\) such that the equation \\(t^o + (2+t)^o + (2-t)^o = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(o\\) is even, since for real \\(t\\), each term is non-negative and they cannot vanish simultaneously. If \\(o = 1\\), there is obviously a unique root \\(t = -4\\). Suppose \\(o\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{o+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(t = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(t = -2\\), we find \\((-2)^o + 0 + 4^o \\neq 0\\), so \\(-2\\) is not a root. If we put \\(t = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^o \\left[-2^{po} + 2\\left(1 + \\binom{o}{2} 2^{2p} + \\binom{o}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(o \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(o > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{o = 1}\\).",
+   "key": "o = 1"
+  },
+  {
+   "row": 103,
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(n\\) such that the equation \\(u^n + (2+u)^n + (2-u)^n = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(n\\) is even, since for real \\(u\\), each term is non-negative and they cannot vanish simultaneously. If \\(n = 1\\), there is obviously a unique root \\(u = -4\\). Suppose \\(n\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{n+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(u = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(u = -2\\), we find \\((-2)^n + 0 + 4^n \\neq 0\\), so \\(-2\\) is not a root. If we put \\(u = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^n \\left[-2^{pn} + 2\\left(1 + \\binom{n}{2} 2^{2p} + \\binom{n}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(n \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(n > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{n = 1}\\).",
+   "key": "n = 1"
+  },
+  {
+   "row": 104,
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(b\\) such that the equation \\(t^b + (2+t)^b + (2-t)^b = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(b\\) is even, since for real \\(t\\), each term is non-negative and they cannot vanish simultaneously. If \\(b = 1\\), there is obviously a unique root \\(t = -4\\). Suppose \\(b\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{b+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(t = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(t = -2\\), we find \\((-2)^b + 0 + 4^b \\neq 0\\), so \\(-2\\) is not a root. If we put \\(t = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^b \\left[-2^{pb} + 2\\left(1 + \\binom{b}{2} 2^{2p} + \\binom{b}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(b \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(b > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{b = 1}\\).",
+   "key": "b = 1"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1955', id='6', \n    generators = {\n        'n' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower'),\n    },\n    original_params={\n        'n' : 'n',\n        'x' : 'x'\n})\ndef putnam_19556(\n        n : str = 'n',\n        x : str = 'x'\n    ) -> dict:\n\n    functional_q : str = f'Determine a necessary and sufficient condition on the positive integer \\\\({n}\\\\) such that the equation \\\\({x}^{n} + (2+{x})^{n} + (2-{x})^{n} = 0\\\\) has a rational root.'\n    functional_ans : str = f'There can be no real root if \\\\({n}\\\\) is even, since for real \\\\({x}\\\\), each term is non-negative and they cannot vanish simultaneously. If \\\\({n} = 1\\\\), there is obviously a unique root \\\\({x} = -4\\\\). Suppose \\\\({n}\\\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\\\(2^{{{n}+1}}\\\\). The only possible roots, therefore, are of the form \\\\(-2^p\\\\). For \\\\({x} = -1\\\\), all three terms of the given expression are odd, so \\\\(-1\\\\) is not a root. Putting \\\\({x} = -2\\\\), we find \\\\((-2)^{n} + 0 + 4^{n} \\\\neq 0\\\\), so \\\\(-2\\\\) is not a root. If we put \\\\({x} = -2^{{p+1}}\\\\) where \\\\(p \\\\geq 1\\\\), the left member of \\\\(1\\\\) becomes:\\n\\n\\\\[\\n2^{n} \\\\left[-2^{{p{n}}} + 2\\\\left(1 + \\\\binom{{{n}}}{{2}} 2^{{2p}} + \\\\binom{{{n}}}{{4}} 2^{{4p}} + \\\\ldots \\\\right)\\\\right]\\n\\\\]\\n\\nThe expression in the brackets is \\\\(\\\\equiv 2 \\\\pmod{{4}}\\\\) (recall \\\\({n} \\\\geq 3\\\\)), so \\\\(-2^{{p+1}}\\\\) is not a root for \\\\(p \\\\geq 1\\\\). Therefore, there are no roots if \\\\({n} > 1\\\\). Summarizing, relation \\\\(1\\\\) has a rational root if and only if \\\\(\\\\boxed{{{n} = 1}}\\\\).'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "x": "x"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "s",
+    "x": "e"
+   },
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(s\\) such that the equation \\(e^s + (2+e)^s + (2-e)^s = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(s\\) is even, since for real \\(e\\), each term is non-negative and they cannot vanish simultaneously. If \\(s = 1\\), there is obviously a unique root \\(e = -4\\). Suppose \\(s\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{s+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(e = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(e = -2\\), we find \\((-2)^s + 0 + 4^s \\neq 0\\), so \\(-2\\) is not a root. If we put \\(e = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^s \\left[-2^{ps} + 2\\left(1 + \\binom{s}{2} 2^{2p} + \\binom{s}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(s \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(s > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{s = 1}\\).",
+   "key": "s = 1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "e",
+    "x": "d"
+   },
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(e\\) such that the equation \\(d^e + (2+d)^e + (2-d)^e = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(e\\) is even, since for real \\(d\\), each term is non-negative and they cannot vanish simultaneously. If \\(e = 1\\), there is obviously a unique root \\(d = -4\\). Suppose \\(e\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{e+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(d = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(d = -2\\), we find \\((-2)^e + 0 + 4^e \\neq 0\\), so \\(-2\\) is not a root. If we put \\(d = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^e \\left[-2^{pe} + 2\\left(1 + \\binom{e}{2} 2^{2p} + \\binom{e}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(e \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(e > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{e = 1}\\).",
+   "key": "e = 1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "l",
+    "x": "y"
+   },
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(l\\) such that the equation \\(y^l + (2+y)^l + (2-y)^l = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(l\\) is even, since for real \\(y\\), each term is non-negative and they cannot vanish simultaneously. If \\(l = 1\\), there is obviously a unique root \\(y = -4\\). Suppose \\(l\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{l+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(y = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(y = -2\\), we find \\((-2)^l + 0 + 4^l \\neq 0\\), so \\(-2\\) is not a root. If we put \\(y = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^l \\left[-2^{pl} + 2\\left(1 + \\binom{l}{2} 2^{2p} + \\binom{l}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(l \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(l > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{l = 1}\\).",
+   "key": "l = 1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "s",
+    "x": "r"
+   },
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(s\\) such that the equation \\(r^s + (2+r)^s + (2-r)^s = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(s\\) is even, since for real \\(r\\), each term is non-negative and they cannot vanish simultaneously. If \\(s = 1\\), there is obviously a unique root \\(r = -4\\). Suppose \\(s\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{s+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(r = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(r = -2\\), we find \\((-2)^s + 0 + 4^s \\neq 0\\), so \\(-2\\) is not a root. If we put \\(r = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^s \\left[-2^{ps} + 2\\left(1 + \\binom{s}{2} 2^{2p} + \\binom{s}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(s \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(s > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{s = 1}\\).",
+   "key": "s = 1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "j",
+    "x": "v"
+   },
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(j\\) such that the equation \\(v^j + (2+v)^j + (2-v)^j = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(j\\) is even, since for real \\(v\\), each term is non-negative and they cannot vanish simultaneously. If \\(j = 1\\), there is obviously a unique root \\(v = -4\\). Suppose \\(j\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{j+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(v = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(v = -2\\), we find \\((-2)^j + 0 + 4^j \\neq 0\\), so \\(-2\\) is not a root. If we put \\(v = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^j \\left[-2^{pj} + 2\\left(1 + \\binom{j}{2} 2^{2p} + \\binom{j}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(j \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(j > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{j = 1}\\).",
+   "key": "j = 1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "b",
+    "x": "s"
+   },
+   "type": "variable",
+   "problem": "Determine a necessary and sufficient condition on the positive integer \\(b\\) such that the equation \\(s^b + (2+s)^b + (2-s)^b = 0\\) has a rational root.",
+   "solution": "There can be no real root if \\(b\\) is even, since for real \\(s\\), each term is non-negative and they cannot vanish simultaneously. If \\(b = 1\\), there is obviously a unique root \\(s = -4\\). Suppose \\(b\\) is odd and at least 3. When the terms of the equation are expanded and collected, the result is monic with all coefficients non-negative integers and constant term \\(2^{b+1}\\). The only possible roots, therefore, are of the form \\(-2^p\\). For \\(s = -1\\), all three terms of the given expression are odd, so \\(-1\\) is not a root. Putting \\(s = -2\\), we find \\((-2)^b + 0 + 4^b \\neq 0\\), so \\(-2\\) is not a root. If we put \\(s = -2^{p+1}\\) where \\(p \\geq 1\\), the left member of \\(1\\) becomes:\n\n\\[\n2^b \\left[-2^{pb} + 2\\left(1 + \\binom{b}{2} 2^{2p} + \\binom{b}{4} 2^{4p} + \\ldots \\right)\\right]\n\\]\n\nThe expression in the brackets is \\(\\equiv 2 \\pmod{4}\\) (recall \\(b \\geq 3\\)), so \\(-2^{p+1}\\) is not a root for \\(p \\geq 1\\). Therefore, there are no roots if \\(b > 1\\). Summarizing, relation \\(1\\) has a rational root if and only if \\(\\boxed{b = 1}\\).",
+   "key": "b = 1"
+  }
+ ]
+}

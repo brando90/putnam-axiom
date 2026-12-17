@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1959_8",
+ "index": 135,
+ "problem": "Let each of $m$ distinct points on the positive part of the $X$-axis be joined to $n$ distinct points on the positive part of the $Y$-axis. Obtain a formula for the number of intersection points of these segments (exclusive of endpoints), assuming that no three of the segments are concurrent.",
+ "solution": "Each pair of points on the $X$-axis together with each pair of points on the $Y$-axis determine a convex quadrilateral whose diagonals meet somewhere in the first quadrant. Conversely, each intersection point arises in this way. Since no three segments are concurrent, except at the endpoints, each intersection point arises uniquely. There are, therefore, \\[ \\binom{m}{2} \\binom{n}{2} = \\boxed{\\frac{mn(m-1)(n-1)}{4}} \\] points of intersection. (Compare Problem A.M. 4 of the Fifteenth Competition.)",
+ "answer_type": "algebraic",
+ "key": "\\frac{mn(m-1)(n-1)}{4}",
+ "problem_type": "Combinatorics Geometry",
+ "source_sha": "7a5f2c3945f18b15"
+}

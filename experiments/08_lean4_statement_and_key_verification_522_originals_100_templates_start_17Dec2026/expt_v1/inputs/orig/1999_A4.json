@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1999_A4",
+ "index": 371,
+ "problem": "Sum the series \\[\\sum_{m=1}^\\infty \\sum_{n=1}^\\infty \\frac{m^2 n}{3^m(n3^m+m3^n)}.\\]",
+ "solution": "Denote the series by $S$, and let $a_n = 3^n/n$.  Note that \\begin{align*} S &= \\sum_{m=1}^\\infty \\sum_{n=1}^\\infty \\frac{1} {a_m(a_m+a_n)} \\\\ &= \\sum_{m=1}^\\infty \\sum_{n=1}^\\infty \\frac{1}{a_n(a_m+a_n)}, \\end{align*} where the second equality follows by interchanging $m$ and $n$. Thus \\begin{align*} 2S &= \\sum_m \\sum_n \\left( \\frac{1}{a_m(a_m+a_n)} + \\frac{1}{a_n(a_m+a_n)}\\right) \\\\ &= \\sum_m \\sum_n \\frac{1}{a_m a_n} \\\\ &= \\left( \\sum_{n=1}^\\infty \\frac{n}{3^n} \\right)^2. \\end{align*} But \\[ \\sum_{n=1}^\\infty \\frac{n}{3^n} = \\frac34 \\] since, e.g., it's $f'(1)$, where \\[ f(x) = \\sum_{n=0}^\\infty \\frac{x^n}{3^n} = \\frac{3}{3-x}, \\] and we conclude that $S = \\boxed{9/32}$.",
+ "answer_type": "numerical",
+ "key": "9/32",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "c04611bdfa668306"
+}

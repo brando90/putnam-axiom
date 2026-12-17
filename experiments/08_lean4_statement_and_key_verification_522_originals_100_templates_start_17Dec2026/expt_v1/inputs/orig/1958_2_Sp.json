@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1958_2_Sp",
+ "index": 125,
+ "problem": "Let \\[ R_1 = 1, \\quad R_{n+1} = 1 + \\frac{n}{R_n}, \\quad n \\geq 1. \\] Given $n \\geq 1$, let $\\sqrt{n}+c_1 \\leq R_n \\leq \\sqrt{n}+c_2$ hold for all $n \\geq 1$, where $c_1$ is the largest such integer and $c_2$ is the smallest such integer. Find the sum of the lower and upper bounds $\\sqrt{n}+c_1$ and $\\sqrt{n}+c_2$.",
+ "solution": "We shall use induction on $n$. Evidently $\\sqrt{1} = 1 = R_1 \\leq \\sqrt{1} + 1$, so the given formula is true for $n = 1$. Suppose we know that it is true for $n = k$, i.e., for $k$ a positive integer, \\[ \\sqrt{k} \\leq R_k \\leq \\sqrt{k} + 1. \\] Then \\[ \\sqrt{k+1} - 1 = \\frac{k}{\\sqrt{k+1} + 1} < \\frac{k}{\\sqrt{k+1}} \\leq \\frac{k}{R_k} \\leq \\frac{k}{\\sqrt{k}} = \\sqrt{k} < \\sqrt{k+1}. \\] Hence \\[ \\sqrt{k+1} < 1 + \\frac{k}{R_k} = R_{k+1} < \\sqrt{k+1} + 1, \\] and the induction is complete. \n\nNote that the proof shows that the inequalities are strict for all integers $n > 1$. Thus the final answer is \\boxed{2\\sqrt{n}+1}.",
+ "answer_type": "algebraic",
+ "key": "2\\sqrt{n}+1",
+ "problem_type": "Analysis Inequalities",
+ "source_sha": "f3abd958912dcc0b"
+}

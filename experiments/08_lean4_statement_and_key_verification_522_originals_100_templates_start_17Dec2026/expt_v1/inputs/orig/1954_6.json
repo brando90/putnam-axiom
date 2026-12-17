@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1954_6",
+ "index": 96,
+ "problem": "Suppose that $u_0, u_1, u_2, \\dots$ is a sequence of real numbers such that\n\\[ u_n = \\sum_{k=1}^\\infty u_{n+k}^2 \\text{ for } n = 0, 1, 2, \\dots. \\]\nFf $\\sum u_n$ converges, find the maximum value value of $u_k$ for all $k$.",
+ "solution": "It is obvious from $(1)$ that the terms $u_n$ are non-increasing and non-negative. Thus, if any one term is zero, so are all its successors, and by induction using $(1)$ so are all its predecessors.\n\nSuppose $\\sum u_n$ converges. Let $p$ be chosen so that $\\sum_{n > p} u_n < 1$. Then, from $(1)$,\n\\[ u_p = \\sum_{n > p} u_n^2 \\leq \\sum_{n > p} u_p u_n = u_p \\sum_{n > p} u_n \\leq u_p \\]\n\nwith equality at the last step only if $u_p = 0$. But, looking at the first member and the last member, we see that equality must hold throughout. Thus $u_p = \\boxed{0}$ and hence all the $u$'s are zero, as we have shown above.",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Analysis",
+ "source_sha": "646a0b158450bfb1"
+}

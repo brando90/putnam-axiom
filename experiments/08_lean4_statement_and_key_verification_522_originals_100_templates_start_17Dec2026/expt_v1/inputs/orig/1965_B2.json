@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1965_B2",
+ "index": 172,
+ "problem": "In a round-robin tournament with $n$ players $P_1, P_2, \\ldots, P_n$ (where $n > 1$), each player plays one game with each of the other players and the rules are such that no ties can occur. Let $\\omega_r$ and $l_r$ be the number of games won and lost, respectively, by $P_r$. Find the difference between \n\\[\n\\sum_{r=1}^n \\omega_r^2] & [\\sum_{r=1}^n l_r^2.\n\\].",
+ "solution": "Clearly $\\omega_r + l_r = n-1$ for $r=1, 2, \\ldots, n$ and $\\sum_{i=1}^n \\omega_r = \\sum_{i=1}^n l_r$. Hence, \n\\[\n\\sum_{r=1}^n \\omega_r^2 - \\sum_{r=1}^n l_r^2 = \\sum_{r=1}^n (\\omega_r - l_r)(\\omega_r + l_r) = (n-1)\\sum_{r=1}^n (\\omega_r - l_r) = (n-1) \\cdot 0 = \\boxed{0}.\n\\]",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Algebra",
+ "source_sha": "67c9323838220a4e"
+}

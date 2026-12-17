@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1987_B1",
+ "index": 305,
+ "problem": "Evaluate \\[ \\int_2^4 \\frac{\\sqrt{\\ln(9-x)}\\,dx}{\\sqrt{\\ln(9-x)}+\\sqrt{\\ln(x+3)}}. \\]",
+ "solution": "Let $I$ denote the value of the integral. The substitution $9 - x = y + 3$ gives \\[ I = \\int_2^4 \\frac{\\sqrt{\\ln(y+3)}\\,dy}{\\sqrt{\\ln(y+3)}+\\sqrt{\\ln(9-y)}}. \\] So, \\[ 2I = \\int_2^4 \\frac{\\sqrt{\\ln(x+3)} + \\sqrt{\\ln(9-x)}}{\\sqrt{\\ln(x+3)} + \\sqrt{\\ln(9-x)}}\\,dx = 2, \\] and $I = \\boxed{1}$.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Calculus",
+ "source_sha": "a8b6b96984442bdf"
+}

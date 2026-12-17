@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1947_10",
+ "index": 57,
+ "problem": "Given $P(z) = z^2 + az + b$, a quadratic polynomial of the complex variable $z$ with complex coefficients $a, b$. Suppose that $|P(z)| = 1$ for every $z$ such that $|z| = 1$. Find the values of $a$ and $b$ and give their sum.",
+ "solution": "In particular, \\( |p(1)| = |p(-1)| = 1 \\), so \\( 1 + a + b \\) and \\( 1 - a + b \\) lie on the unit circle. Hence their midpoint \\( 1 + b \\) lies in the unit disk. Similarly, \\( |p(i)| = |p(-i)| = 1 \\), so \\( -1 + ia + b \\) and \\( -1 - ia + b \\) lie on the unit circle and hence their midpoint \\( -1 + b \\) lies in the unit disk. But \\( 1 + b \\) and \\( -1 + b \\) are a distance 2 apart, so they must lie at either end of a diameter of the unit circle and hence \\( b = 0 \\). Now \\( 1 + a \\) and \\( 1 - a \\) lie on the unit circle, as does their midpoint \\( 1 \\). Hence they must coincide and so \\( a = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Complex Numbers Algebra",
+ "source_sha": "521b94e7f80297eb"
+}

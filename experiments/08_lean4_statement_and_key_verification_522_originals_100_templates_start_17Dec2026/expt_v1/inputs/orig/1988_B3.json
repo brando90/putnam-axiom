@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1988_B3",
+ "index": 308,
+ "problem": "For every $n$ in the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers, let $r_n$ be the minimum value of $|c-d\\sqrt{3}|$ for all nonnegative integers $c$ and $d$ with $c+d=n$. Find, with proof, the smallest positive real number $g$ with $r_n \\leq g$ for all $n \\in \\mathrm{N}$.",
+ "solution": "Let $g = (1 + \\sqrt{3})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{3}, n - 2 - 2\\sqrt{3}, \\dots, -n\\sqrt{3}\\] is an arithmetic progression with $-2g$ as common difference, there is a unique term $x_n$ in it with $-g < x_n < g$. Clearly $r_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $r_t, r_{2t}, r_{3t}, \\dots$, there is an $r_{kt}$ such that $g - \\varepsilon < r_{kt} \\leq g$. Hence $g = \\boxed{(1 + \\sqrt{3})/2}$ is the desired least upper bound of the $r_n$.",
+ "answer_type": "numerical",
+ "key": "(1 + \\sqrt{3})/2",
+ "problem_type": "Number Theory Analysis",
+ "source_sha": "d392e456e261d5a5"
+}

@@ -1,0 +1,176 @@
+{
+ "kind": "tmpl",
+ "item": "G081",
+ "group": 81,
+ "original_id": "2018_B6",
+ "original": {
+  "problem": "Let $S$ be the set of sequences of length $2018$ whose terms  are in the set $\\{1,2,3,4,5,6,10\\}$ and sum to $3860$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find $c$.",
+  "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=2018, n=3860$ yields the desired result with the bound being \\boxed{\\frac{1009}{1024}}.",
+  "key": "\\frac{1009}{1024}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 405,
+   "type": "constant",
+   "problem": "Consider the set $U$ consisting of sequences of length $1221$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $5167$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find the resulting upper bound $2^{5167}c^{1221}$ on the cardinality of $U$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=1221, n=5167$ yields the desired result with the bound being \\boxed{2^{5167} \\cdot \\left(\\frac{2018}{2048}\\right)^{1221}}.",
+   "key": "2^{5167} \\cdot \\left(\\frac{2018}{2048}\\right)^{1221}"
+  },
+  {
+   "row": 406,
+   "type": "constant",
+   "problem": "Consider the set $D$ consisting of sequences of length $4808$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $8635$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find the resulting upper bound $2^{8635}c^{4808}$ on the cardinality of $D$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=4808, n=8635$ yields the desired result with the bound being \\boxed{2^{8635} \\cdot \\left(\\frac{2018}{2048}\\right)^{4808}}.",
+   "key": "2^{8635} \\cdot \\left(\\frac{2018}{2048}\\right)^{4808}"
+  },
+  {
+   "row": 407,
+   "type": "constant",
+   "problem": "Consider the set $L$ consisting of sequences of length $1580$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $8790$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find the resulting upper bound $2^{8790}c^{1580}$ on the cardinality of $L$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=1580, n=8790$ yields the desired result with the bound being \\boxed{2^{8790} \\cdot \\left(\\frac{2018}{2048}\\right)^{1580}}.",
+   "key": "2^{8790} \\cdot \\left(\\frac{2018}{2048}\\right)^{1580}"
+  },
+  {
+   "row": 408,
+   "type": "constant",
+   "problem": "Consider the set $H$ consisting of sequences of length $1746$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $9115$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find the resulting upper bound $2^{9115}c^{1746}$ on the cardinality of $H$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=1746, n=9115$ yields the desired result with the bound being \\boxed{2^{9115} \\cdot \\left(\\frac{2018}{2048}\\right)^{1746}}.",
+   "key": "2^{9115} \\cdot \\left(\\frac{2018}{2048}\\right)^{1746}"
+  },
+  {
+   "row": 409,
+   "type": "constant",
+   "problem": "Consider the set $P$ consisting of sequences of length $5006$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $5580$. Let $c$ be the smallest real number such that, for all positive integers $k$ and $m$, the number of sequences of length $k$ with terms in $\\{1,2,3,4,5,6,10\\}$ and sum $m$ is at most $2^{m}c^{k}$. Find the resulting upper bound $2^{5580}c^{5006}$ on the cardinality of $P$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. Conversely, $\\sum_m a(k,m)2^{-m}=\\left(\\frac{1009}{1024}\\right)^k$ and at most $9k+1$ values of $m$ occur, so some $m$ has $a(k,m)\\ge 2^m\\left(\\frac{1009}{1024}\\right)^k/(9k+1)$; taking $k$-th roots and letting $k\\to\\infty$ shows no smaller constant works, so $c=\\frac{1009}{1024}=\\frac{2018}{2048}$. The case $k=5006, n=5580$ yields the desired result with the bound being \\boxed{2^{5580} \\cdot \\left(\\frac{2018}{2048}\\right)^{5006}}.",
+   "key": "2^{5580} \\cdot \\left(\\frac{2018}{2048}\\right)^{5006}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2018', id='B6',\n    generators={\n        'S' : generators.RandomVariable('upper'),\n        'length' : generators.RandomInt(100, 10000),\n        'total_sum' : generators.RandomInt(100, 10000) #NOTE: THIS MUST BE LARGER THAN LEN. HOW DO WE IMPLEMENT THIS RESTRICTION??\n    },\n    original_params={\n        'S' : 'S', 'length' : 2018, 'total_sum' : 1842\n    }\n)\ndef putnam_2018b6(\n    S: str = 'S', length: int = 2018, total_sum: int = 1842\n) -> dict:\n    total_sum = total_sum + length ### NOTE: This change forces total_sum to be larger than the length.\n    assert length > 0, f'Error: length = {length} must be a positive integer.'\n    assert total_sum > length, f'Error: sum = {total_sum} must be greater than length.'\n\n    # -- Formulate the question.\n    functional_q: str = f'Consider the set ${S}$ consisting of sequences of length ${length}$, where each term is an element of $\\\\{{1,2,3,4,5,6,10\\\\}}$ and the sum of the terms equals ${total_sum}$. Determine the maximum possible cardinality of $S$.'\n\n    # -- Generate answer string\n    functional_ans : str = f'Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\\\{{1,2,3,4,5,6,10\\\\}}$ and having sum $n$. We prove that  \\\\[ a(k,n) < 2^n \\\\left( \\\\frac{{2018}}{{2048}} \\\\right)^k \\\\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\\\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\\\begin{{align*}} a(k,n) &= a(k-1,n-1) + \\\\cdots \\\\\\\\ &\\\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\\\\\ &< (  2^{{n-1}} + \\\\cdots +   2^{{n-6}}  +  2^{{n-10}} ) \\\\left( \\\\frac{{2018}}{{2048}} \\\\right)^{{k-1}} \\\\\\\\ &= 2^n \\\\left( \\\\frac{{1}}{{2}} + \\\\cdots + \\\\frac{{1}}{{64}} + \\\\frac{{1}}{{1024}} \\\\right) \\\\left( \\\\frac{{2018}}{{2048}} \\\\right)^{{k-1}} \\\\\\\\ &= 2^n \\\\left( \\\\frac{{1009}}{{1024}} \\\\right) \\\\left( \\\\frac{{2018}}{{2048}} \\\\right)^{{k-1}} \\\\\\\\ &= 2^n \\\\left( \\\\frac{{2018}}{{2048}} \\\\right)^{{k}} \\\\end{{align*}} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k={length}, n={total_sum}$ yields the desired result with the maximum value being \\\\boxed{{2^{{{total_sum}}} \\\\cdot \\\\left(\\\\frac{{2018}}{{2048}}\\\\right)^{{{length}}}}}.'\n\n    # Answer generated inside the f string.\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "S": "S",
+   "length": 2018,
+   "total_sum": 1842
+  },
+  "domains": {
+   "S": [
+    "RandomVariable",
+    {}
+   ],
+   "length": [
+    "RandomInt",
+    {
+     "min": 100,
+     "max": 10000
+    }
+   ],
+   "total_sum": [
+    "RandomInt",
+    {
+     "min": 100,
+     "max": 10000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "Z",
+    "length": 3982,
+    "total_sum": 3708
+   },
+   "type": "constant",
+   "problem": "Consider the set $Z$ consisting of sequences of length $3982$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $7690$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=3982, n=7690$ yields the desired result with the maximum value being \\boxed{2^{7690} \\cdot \\left(\\frac{2018}{2048}\\right)^{3982}}.",
+   "key": "2^{7690} \\cdot \\left(\\frac{2018}{2048}\\right)^{3982}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "I",
+    "length": 6469,
+    "total_sum": 2061
+   },
+   "type": "constant",
+   "problem": "Consider the set $I$ consisting of sequences of length $6469$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $8530$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=6469, n=8530$ yields the desired result with the maximum value being \\boxed{2^{8530} \\cdot \\left(\\frac{2018}{2048}\\right)^{6469}}.",
+   "key": "2^{8530} \\cdot \\left(\\frac{2018}{2048}\\right)^{6469}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "Z",
+    "length": 3153,
+    "total_sum": 3311
+   },
+   "type": "constant",
+   "problem": "Consider the set $Z$ consisting of sequences of length $3153$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $6464$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=3153, n=6464$ yields the desired result with the maximum value being \\boxed{2^{6464} \\cdot \\left(\\frac{2018}{2048}\\right)^{3153}}.",
+   "key": "2^{6464} \\cdot \\left(\\frac{2018}{2048}\\right)^{3153}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "V",
+    "length": 9147,
+    "total_sum": 8041
+   },
+   "type": "constant",
+   "problem": "Consider the set $V$ consisting of sequences of length $9147$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $17188$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=9147, n=17188$ yields the desired result with the maximum value being \\boxed{2^{17188} \\cdot \\left(\\frac{2018}{2048}\\right)^{9147}}.",
+   "key": "2^{17188} \\cdot \\left(\\frac{2018}{2048}\\right)^{9147}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "W",
+    "length": 5458,
+    "total_sum": 435
+   },
+   "type": "constant",
+   "problem": "Consider the set $W$ consisting of sequences of length $5458$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $5893$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=5458, n=5893$ yields the desired result with the maximum value being \\boxed{2^{5893} \\cdot \\left(\\frac{2018}{2048}\\right)^{5458}}.",
+   "key": "2^{5893} \\cdot \\left(\\frac{2018}{2048}\\right)^{5458}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "J",
+    "length": 1573,
+    "total_sum": 3096
+   },
+   "type": "constant",
+   "problem": "Consider the set $J$ consisting of sequences of length $1573$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $4669$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=1573, n=4669$ yields the desired result with the maximum value being \\boxed{2^{4669} \\cdot \\left(\\frac{2018}{2048}\\right)^{1573}}.",
+   "key": "2^{4669} \\cdot \\left(\\frac{2018}{2048}\\right)^{1573}"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "length": 100,
+    "total_sum": 100,
+    "S": "T"
+   },
+   "type": "constant",
+   "problem": "Consider the set $T$ consisting of sequences of length $100$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $200$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=100, n=200$ yields the desired result with the maximum value being \\boxed{2^{200} \\cdot \\left(\\frac{2018}{2048}\\right)^{100}}.",
+   "key": "2^{200} \\cdot \\left(\\frac{2018}{2048}\\right)^{100}"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "length": 10000,
+    "total_sum": 10000,
+    "S": "T"
+   },
+   "type": "constant",
+   "problem": "Consider the set $T$ consisting of sequences of length $10000$, where each term is an element of $\\{1,2,3,4,5,6,10\\}$ and the sum of the terms equals $20000$. Determine the maximum possible cardinality of $S$.",
+   "solution": "Let $a(k,n)$ denote the number of sequences of length $k$ taken from the set $\\{1,2,3,4,5,6,10\\}$ and having sum $n$. We prove that  \\[ a(k,n) < 2^n \\left( \\frac{2018}{2048} \\right)^k \\] by double induction on $n+k$ and $n-k$.  The claim is clearly true when $n-k \\leq 0$ and in particular when $n=k=1$, the smallest case for $n+k$.  We categorize the sequences counted by $a(k,n)$ by whether they end in $1,2,3,4,5,6,10$; removing the last term of such a sequence yields a sequence counted by $a(k-1,n-1), a(k-1,n-2), a(k-1,n-3), a(k-1,n-4), a(k-1,n-5), a(k-1,n-6), a(k-1,n-10)$, respectively.  Therefore, \\begin{align*} a(k,n) &= a(k-1,n-1) + \\cdots \\\\ &\\quad + a(k-1,n-6) + a(k-1,n-10) \\\\ &< (  2^{n-1} + \\cdots +   2^{n-6}  +  2^{n-10} ) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1}{2} + \\cdots + \\frac{1}{64} + \\frac{1}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{1009}{1024} \\right) \\left( \\frac{2018}{2048} \\right)^{k-1} \\\\ &= 2^n \\left( \\frac{2018}{2048} \\right)^{k} \\end{align*} where we used directly the induction hypothesis to obtain the inequality on the second line. The case $k=10000, n=20000$ yields the desired result with the maximum value being \\boxed{2^{20000} \\cdot \\left(\\frac{2018}{2048}\\right)^{10000}}.",
+   "key": "2^{20000} \\cdot \\left(\\frac{2018}{2048}\\right)^{10000}"
+  }
+ ]
+}

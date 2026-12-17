@@ -1,0 +1,160 @@
+{
+ "kind": "tmpl",
+ "item": "G029",
+ "group": 29,
+ "original_id": "1966_B1",
+ "original": {
+  "problem": "Let a convex polygon $P$ be contained in a square of side 1. Find the upper bound of the sum of the squares of the sides of $P$.",
+  "solution": "Let $P_1, P_2, \\dots, P_n$ be the vertices of $P$. Let $P'_1, P'_2, \\dots, P'_n$ be the projections of $P_1, P_2, \\dots, P_n$ upon one of the sides of the squares, and let $P''_1, P''_2, \\dots, P''_n$ be the projections of $P_1, P_2, \\dots, P_n$ upon a side that is orthogonal to the previous one. Since $P$ is convex, the first side will be covered at most twice by the segments $P'_1P'_2, \\dots, P'_{n-1}P'_n, P'_nP'_1$. We thus deduce the inequality \\[ P'_1P'_2^2 + \\dots + P'_nP'_1^2 \\leq 2. \\] Similarly \\[ P''_1P''_2^2 + \\dots + P''_nP''_1^2 \\leq 2. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{4}.",
+  "key": "4",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 145,
+   "type": "constant",
+   "problem": "Let a convex polygon $Q$ be contained in a square of side 46. Find the upper bound of the sum of the squares of the sides of $Q$.",
+   "solution": "Let $Q_1, Q_2, \\dots, Q_n$ be the vertices of $Q$. Let $Q'_1, Q'_2, \\dots, Q'_n$ be the projections of $Q_1, Q_2, \\dots, Q_n$ upon one of the sides of the squares, and let $Q''_1, Q''_2, \\dots, Q''_n$ be the projections of $Q_1, Q_2, \\dots, Q_n$ upon a side that is orthogonal to the previous one. Since $Q$ is convex, the first side will be covered at most twice by the segments $Q'_1Q'_2, \\dots, Q'_{n-1}Q'_n, Q'_nQ'_1$. We thus deduce the inequality \\[ Q'_1Q'_2^2 + \\dots + Q'_nQ'_1^2 \\leq 4232. \\] Similarly \\[ Q''_1Q''_2^2 + \\dots + Q''_nQ''_1^2 \\leq 4232. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{8464}.",
+   "key": "8464"
+  },
+  {
+   "row": 146,
+   "type": "constant",
+   "problem": "Let a convex polygon $N$ be contained in a square of side 31. Find the upper bound of the sum of the squares of the sides of $N$.",
+   "solution": "Let $N_1, N_2, \\dots, N_n$ be the vertices of $N$. Let $N'_1, N'_2, \\dots, N'_n$ be the projections of $N_1, N_2, \\dots, N_n$ upon one of the sides of the squares, and let $N''_1, N''_2, \\dots, N''_n$ be the projections of $N_1, N_2, \\dots, N_n$ upon a side that is orthogonal to the previous one. Since $N$ is convex, the first side will be covered at most twice by the segments $N'_1N'_2, \\dots, N'_{n-1}N'_n, N'_nN'_1$. We thus deduce the inequality \\[ N'_1N'_2^2 + \\dots + N'_nN'_1^2 \\leq 1922. \\] Similarly \\[ N''_1N''_2^2 + \\dots + N''_nN''_1^2 \\leq 1922. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{3844}.",
+   "key": "3844"
+  },
+  {
+   "row": 147,
+   "type": "constant",
+   "problem": "Let a convex polygon $X$ be contained in a square of side 5. Find the upper bound of the sum of the squares of the sides of $X$.",
+   "solution": "Let $X_1, X_2, \\dots, X_n$ be the vertices of $X$. Let $X'_1, X'_2, \\dots, X'_n$ be the projections of $X_1, X_2, \\dots, X_n$ upon one of the sides of the squares, and let $X''_1, X''_2, \\dots, X''_n$ be the projections of $X_1, X_2, \\dots, X_n$ upon a side that is orthogonal to the previous one. Since $X$ is convex, the first side will be covered at most twice by the segments $X'_1X'_2, \\dots, X'_{n-1}X'_n, X'_nX'_1$. We thus deduce the inequality \\[ X'_1X'_2^2 + \\dots + X'_nX'_1^2 \\leq 50. \\] Similarly \\[ X''_1X''_2^2 + \\dots + X''_nX''_1^2 \\leq 50. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{100}.",
+   "key": "100"
+  },
+  {
+   "row": 148,
+   "type": "constant",
+   "problem": "Let a convex polygon $K$ be contained in a square of side 26. Find the upper bound of the sum of the squares of the sides of $K$.",
+   "solution": "Let $K_1, K_2, \\dots, K_n$ be the vertices of $K$. Let $K'_1, K'_2, \\dots, K'_n$ be the projections of $K_1, K_2, \\dots, K_n$ upon one of the sides of the squares, and let $K''_1, K''_2, \\dots, K''_n$ be the projections of $K_1, K_2, \\dots, K_n$ upon a side that is orthogonal to the previous one. Since $K$ is convex, the first side will be covered at most twice by the segments $K'_1K'_2, \\dots, K'_{n-1}K'_n, K'_nK'_1$. We thus deduce the inequality \\[ K'_1K'_2^2 + \\dots + K'_nK'_1^2 \\leq 1352. \\] Similarly \\[ K''_1K''_2^2 + \\dots + K''_nK''_1^2 \\leq 1352. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{2704}.",
+   "key": "2704"
+  },
+  {
+   "row": 149,
+   "type": "constant",
+   "problem": "Let a convex polygon $B$ be contained in a square of side 44. Find the upper bound of the sum of the squares of the sides of $B$.",
+   "solution": "Let $B_1, B_2, \\dots, B_n$ be the vertices of $B$. Let $B'_1, B'_2, \\dots, B'_n$ be the projections of $B_1, B_2, \\dots, B_n$ upon one of the sides of the squares, and let $B''_1, B''_2, \\dots, B''_n$ be the projections of $B_1, B_2, \\dots, B_n$ upon a side that is orthogonal to the previous one. Since $B$ is convex, the first side will be covered at most twice by the segments $B'_1B'_2, \\dots, B'_{n-1}B'_n, B'_nB'_1$. We thus deduce the inequality \\[ B'_1B'_2^2 + \\dots + B'_nB'_1^2 \\leq 3872. \\] Similarly \\[ B''_1B''_2^2 + \\dots + B''_nB''_1^2 \\leq 3872. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{7744}.",
+   "key": "7744"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1966', id='B1', \n    generators = {\n        'x' : generators.RandomInt(2,100),\n        'P' : generators.RandomVariable('upper')\n    },\n    original_params={\n        'x' : 1,\n        'P' : 'P'\n})\ndef putnam_1966b1(\n        x : 1,\n        P: str = 'P'\n    ) -> dict:\n\n    partial = 2 * x\n    ans = 4 * x\n    functional_q : str = f'Let a convex polygon ${P}$ be contained in a square of side {x}. Find the upper bound of the sum of the squares of the sides of ${P}$.'\n    functional_ans : str = f'Let ${P}_1, {P}_2, \\\\dots, {P}_n$ be the vertices of ${P}$. Let ${P}\\'_1, {P}\\'_2, \\\\dots, {P}\\'_n$ be the projections of ${P}_1, {P}_2, \\\\dots, {P}_n$ upon one of the sides of the squares, and let ${P}\\'\\'_1, {P}\\'\\'_2, \\\\dots, {P}\\'\\'_n$ be the projections of ${P}_1, {P}_2, \\\\dots, {P}_n$ upon a side that is orthogonal to the previous one. Since ${P}$ is convex, the first side will be covered at most twice by the segments ${P}\\'_1{P}\\'_2, \\\\dots, {P}\\'_{{n-1}}{P}\\'_n, {P}\\'_n{P}\\'_1$. We thus deduce the inequality \\\\[ {P}\\'_1{P}\\'_2^2 + \\\\dots + {P}\\'_n{P}\\'_1^2 \\\\leq {partial}. \\\\] Similarly \\\\[ {P}\\'\\'_1{P}\\'\\'_2^2 + \\\\dots + {P}\\'\\'_n{P}\\'\\'_1^2 \\\\leq {partial}. \\\\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\\\boxed{{{ans}}}.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "x": 1,
+   "P": "P"
+  },
+  "domains": {
+   "x": [
+    "RandomInt",
+    {
+     "min": 2,
+     "max": 100
+    }
+   ],
+   "P": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": 44,
+    "P": "M"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $M$ be contained in a square of side 44. Find the upper bound of the sum of the squares of the sides of $M$.",
+   "solution": "Let $M_1, M_2, \\dots, M_n$ be the vertices of $M$. Let $M'_1, M'_2, \\dots, M'_n$ be the projections of $M_1, M_2, \\dots, M_n$ upon one of the sides of the squares, and let $M''_1, M''_2, \\dots, M''_n$ be the projections of $M_1, M_2, \\dots, M_n$ upon a side that is orthogonal to the previous one. Since $M$ is convex, the first side will be covered at most twice by the segments $M'_1M'_2, \\dots, M'_{n-1}M'_n, M'_nM'_1$. We thus deduce the inequality \\[ M'_1M'_2^2 + \\dots + M'_nM'_1^2 \\leq 88. \\] Similarly \\[ M''_1M''_2^2 + \\dots + M''_nM''_1^2 \\leq 88. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{176}.",
+   "key": "176"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": 22,
+    "P": "R"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $R$ be contained in a square of side 22. Find the upper bound of the sum of the squares of the sides of $R$.",
+   "solution": "Let $R_1, R_2, \\dots, R_n$ be the vertices of $R$. Let $R'_1, R'_2, \\dots, R'_n$ be the projections of $R_1, R_2, \\dots, R_n$ upon one of the sides of the squares, and let $R''_1, R''_2, \\dots, R''_n$ be the projections of $R_1, R_2, \\dots, R_n$ upon a side that is orthogonal to the previous one. Since $R$ is convex, the first side will be covered at most twice by the segments $R'_1R'_2, \\dots, R'_{n-1}R'_n, R'_nR'_1$. We thus deduce the inequality \\[ R'_1R'_2^2 + \\dots + R'_nR'_1^2 \\leq 44. \\] Similarly \\[ R''_1R''_2^2 + \\dots + R''_nR''_1^2 \\leq 44. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{88}.",
+   "key": "88"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": 24,
+    "P": "C"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $C$ be contained in a square of side 24. Find the upper bound of the sum of the squares of the sides of $C$.",
+   "solution": "Let $C_1, C_2, \\dots, C_n$ be the vertices of $C$. Let $C'_1, C'_2, \\dots, C'_n$ be the projections of $C_1, C_2, \\dots, C_n$ upon one of the sides of the squares, and let $C''_1, C''_2, \\dots, C''_n$ be the projections of $C_1, C_2, \\dots, C_n$ upon a side that is orthogonal to the previous one. Since $C$ is convex, the first side will be covered at most twice by the segments $C'_1C'_2, \\dots, C'_{n-1}C'_n, C'_nC'_1$. We thus deduce the inequality \\[ C'_1C'_2^2 + \\dots + C'_nC'_1^2 \\leq 48. \\] Similarly \\[ C''_1C''_2^2 + \\dots + C''_nC''_1^2 \\leq 48. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{96}.",
+   "key": "96"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": 32,
+    "P": "S"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $S$ be contained in a square of side 32. Find the upper bound of the sum of the squares of the sides of $S$.",
+   "solution": "Let $S_1, S_2, \\dots, S_n$ be the vertices of $S$. Let $S'_1, S'_2, \\dots, S'_n$ be the projections of $S_1, S_2, \\dots, S_n$ upon one of the sides of the squares, and let $S''_1, S''_2, \\dots, S''_n$ be the projections of $S_1, S_2, \\dots, S_n$ upon a side that is orthogonal to the previous one. Since $S$ is convex, the first side will be covered at most twice by the segments $S'_1S'_2, \\dots, S'_{n-1}S'_n, S'_nS'_1$. We thus deduce the inequality \\[ S'_1S'_2^2 + \\dots + S'_nS'_1^2 \\leq 64. \\] Similarly \\[ S''_1S''_2^2 + \\dots + S''_nS''_1^2 \\leq 64. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{128}.",
+   "key": "128"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": 66,
+    "P": "M"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $M$ be contained in a square of side 66. Find the upper bound of the sum of the squares of the sides of $M$.",
+   "solution": "Let $M_1, M_2, \\dots, M_n$ be the vertices of $M$. Let $M'_1, M'_2, \\dots, M'_n$ be the projections of $M_1, M_2, \\dots, M_n$ upon one of the sides of the squares, and let $M''_1, M''_2, \\dots, M''_n$ be the projections of $M_1, M_2, \\dots, M_n$ upon a side that is orthogonal to the previous one. Since $M$ is convex, the first side will be covered at most twice by the segments $M'_1M'_2, \\dots, M'_{n-1}M'_n, M'_nM'_1$. We thus deduce the inequality \\[ M'_1M'_2^2 + \\dots + M'_nM'_1^2 \\leq 132. \\] Similarly \\[ M''_1M''_2^2 + \\dots + M''_nM''_1^2 \\leq 132. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{264}.",
+   "key": "264"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": 40,
+    "P": "S"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $S$ be contained in a square of side 40. Find the upper bound of the sum of the squares of the sides of $S$.",
+   "solution": "Let $S_1, S_2, \\dots, S_n$ be the vertices of $S$. Let $S'_1, S'_2, \\dots, S'_n$ be the projections of $S_1, S_2, \\dots, S_n$ upon one of the sides of the squares, and let $S''_1, S''_2, \\dots, S''_n$ be the projections of $S_1, S_2, \\dots, S_n$ upon a side that is orthogonal to the previous one. Since $S$ is convex, the first side will be covered at most twice by the segments $S'_1S'_2, \\dots, S'_{n-1}S'_n, S'_nS'_1$. We thus deduce the inequality \\[ S'_1S'_2^2 + \\dots + S'_nS'_1^2 \\leq 80. \\] Similarly \\[ S''_1S''_2^2 + \\dots + S''_nS''_1^2 \\leq 80. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{160}.",
+   "key": "160"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "x": 2,
+    "P": "D"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $D$ be contained in a square of side 2. Find the upper bound of the sum of the squares of the sides of $D$.",
+   "solution": "Let $D_1, D_2, \\dots, D_n$ be the vertices of $D$. Let $D'_1, D'_2, \\dots, D'_n$ be the projections of $D_1, D_2, \\dots, D_n$ upon one of the sides of the squares, and let $D''_1, D''_2, \\dots, D''_n$ be the projections of $D_1, D_2, \\dots, D_n$ upon a side that is orthogonal to the previous one. Since $D$ is convex, the first side will be covered at most twice by the segments $D'_1D'_2, \\dots, D'_{n-1}D'_n, D'_nD'_1$. We thus deduce the inequality \\[ D'_1D'_2^2 + \\dots + D'_nD'_1^2 \\leq 4. \\] Similarly \\[ D''_1D''_2^2 + \\dots + D''_nD''_1^2 \\leq 4. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{8}.",
+   "key": "8"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "x": 100,
+    "P": "N"
+   },
+   "type": "constant",
+   "problem": "Let a convex polygon $N$ be contained in a square of side 100. Find the upper bound of the sum of the squares of the sides of $N$.",
+   "solution": "Let $N_1, N_2, \\dots, N_n$ be the vertices of $N$. Let $N'_1, N'_2, \\dots, N'_n$ be the projections of $N_1, N_2, \\dots, N_n$ upon one of the sides of the squares, and let $N''_1, N''_2, \\dots, N''_n$ be the projections of $N_1, N_2, \\dots, N_n$ upon a side that is orthogonal to the previous one. Since $N$ is convex, the first side will be covered at most twice by the segments $N'_1N'_2, \\dots, N'_{n-1}N'_n, N'_nN'_1$. We thus deduce the inequality \\[ N'_1N'_2^2 + \\dots + N'_nN'_1^2 \\leq 200. \\] Similarly \\[ N''_1N''_2^2 + \\dots + N''_nN''_1^2 \\leq 200. \\] Adding these two inequalities and using the Pythagorean theorem the assertion follows. Thus the upper bound is \\boxed{400}.",
+   "key": "400"
+  }
+ ]
+}

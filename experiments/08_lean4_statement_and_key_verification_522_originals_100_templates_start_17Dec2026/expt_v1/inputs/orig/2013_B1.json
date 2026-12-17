@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2013_B1",
+ "index": 433,
+ "problem": "For positive integers $n$, let the numbers $c(n)$ be determined by  the rules $c(1) = 1$, $c(2n) = c(n)$, and $c(2n+1) = (-1)^n c(n)$. Find the value of  \\[ \\sum_{n=1}^{2013} c(n) c(n+2). \\]",
+ "solution": "Note that  \\begin{align*} c(2k+1)c(2k+3) &= (-1)^k c(k) (-1)^{k+1} c(k+1) \\\\ &= -c(k)c(k+1) \\\\  &= -c(2k)c(2k+2). \\end{align*} It follows that $\\sum_{n=2}^{2013} c(n)c(n+2) = \\sum_{k=1}^{1006} (c(2k)c(2k+2)+c(2k+1)c(2k+3)) = 0$, and so the desired sum is $c(1)c(3) = \\boxed{-1}$.",
+ "answer_type": "numerical",
+ "key": "-1",
+ "problem_type": "Combinatorics Number Theory",
+ "source_sha": "645ca05ba4dc3476"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1994_A4",
+ "index": 343,
+ "problem": "Let $A$ and $B$ be $2 \\times 2$ matrices with integer entries such that $A, A+B, A+2B, A+3B$, and $A+4B$ are all invertible matrices whose inverses have integer entries. Find the maximum possible value of $\\det(A + 5B)$.",
+ "solution": "A matrix $C$ with integer entries has an inverse with integer entries if and only if $\\det C = \\pm 1$. Therefore, if we consider the function $f$ defined by $f(x) = \\det(A + xB)$, we know that the five values $f(0)$, $f(1)$, $f(2)$, $f(3)$, and $f(4)$ must all be 1 or $-1$, so $f$ takes on at least one of those values three or more times. However, $f(x)$ is a polynomial of degree $\\leq 2$ in $x$, and so $f$ can only take on a value more than twice if $f$ is constant. Thus $f(x)$ is one of the constants 1 and $-1$; in particular, $\\det(A + 5B) = \\pm 1$, so $A + 5B$ has an inverse with integer entries giving us the final answer as \\boxed{1}.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Linear Algebra Number Theory",
+ "source_sha": "2453c4f072f91166"
+}

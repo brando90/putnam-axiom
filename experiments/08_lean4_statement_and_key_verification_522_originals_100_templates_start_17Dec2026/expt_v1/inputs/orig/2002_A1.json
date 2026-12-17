@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2002_A1",
+ "index": 382,
+ "problem": "Let $k$ be a fixed positive integer. The $n$-th derivative of $\\frac{1}{x^k - 1}$ has the form $\\frac{P_n(x)}{(x^k - 1)^{n+1}}$ where $P_n(x)$ is a polynomial. Find $P_n(1)$.",
+ "solution": "By differentiating $P_n(x)/(x^k-1)^{n+1}$, we find that $P_{n+1}(x) = (x^k-1)P_n'(x)-(n+1)kx^{k-1}P_n(x)$; substituting $x=1$ yields $P_{n+1}(1) = -(n+1)k P_n(1)$.  Since $P_0(1)=1$, an easy induction gives $P_n(1) = \\boxed{(-k)^n n!}$ for all $n \\geq 0$.",
+ "answer_type": "algebraic",
+ "key": "(-k)^n n!",
+ "problem_type": "Algebra Calculus Number Theory",
+ "source_sha": "071e8dd5408f225a"
+}

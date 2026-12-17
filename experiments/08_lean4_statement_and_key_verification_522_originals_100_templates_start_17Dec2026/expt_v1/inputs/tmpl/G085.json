@@ -1,0 +1,176 @@
+{
+ "kind": "tmpl",
+ "item": "G085",
+ "group": 85,
+ "original_id": "2020_A1",
+ "original": {
+  "problem": "How many positive integers $N$ satisfy all of the following three conditions? \\begin{enumerate} \\item[(i)] $N$ is divisible by 2020. \\item[(ii)] $N$ has at most 2020 decimal digits. \\item[(iii)] The decimal digits of $N$ are a string of consecutive ones followed by a string of consecutive zeros. \\end{enumerate}",
+  "solution": "The values of $N$ that satisfy (ii) and (iii) are precisely the numbers of the form $N = (10^a-10^b)/9$ for $0\\leq b<a\\leq 2020$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $N$ of this form is divisible by $2020 = 2^2 \\cdot 5 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^2\\cdot 5$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^2\\cdot 5$ occurs if and only if $b \\geq 2$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $2\\leq b<a\\leq 2020$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{2020-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 504+504+504+503+503+503+503+\\cdots+1+1+1+1  \\\\ &\\quad = 4(504+503+\\cdots+1)-504 = 504\\cdot 1009 = \\boxed{508536}. \\end{align*}",
+  "key": "508536",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 425,
+   "type": "constant",
+   "problem": "Determine the count of positive integers $E$ that fulfill all of these criteria: \\begin{enumerate} \\item[(i)] $E$ is a multiple of 3156250000. \\item[(ii)] The number of decimal digits in $E$ does not exceed 3156250000. \\item[(iii)] When written in decimal notation, $E$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{enumerate}",
+   "solution": "The values of $E$ that satisfy (ii) and (iii) are precisely the numbers of the form $E = (10^a-10^b)/9$ for $0\\leq b<a\\leq 3156250000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $E$ of this form is divisible by $3156250000 = 2^4 \\cdot 5^9 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^4\\cdot 5^9$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^4\\cdot 5^9$ occurs if and only if $b \\geq 9$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $9\\leq b<a\\leq 3156250000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{3156250000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 789062497+789062497+789062497+789062497+789062496+789062496+789062496+789062496+\\cdots+1+1+1+1 \\\\ &\\quad = 4(789062497+789062496+\\cdots+1) = 789062497\\cdot 1578124996 = \\boxed{1245239249921875012}. \\end{align*}",
+   "key": "1245239249921875012"
+  },
+  {
+   "row": 426,
+   "type": "constant",
+   "problem": "Determine the count of positive integers $O$ that fulfill all of these criteria: \\begin{enumerate} \\item[(i)] $O$ is a multiple of 202000000000. \\item[(ii)] The number of decimal digits in $O$ does not exceed 202000000000. \\item[(iii)] When written in decimal notation, $O$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{enumerate}",
+   "solution": "The values of $O$ that satisfy (ii) and (iii) are precisely the numbers of the form $O = (10^a-10^b)/9$ for $0\\leq b<a\\leq 202000000000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $O$ of this form is divisible by $202000000000 = 2^{10} \\cdot 5^9 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^{10}\\cdot 5^9$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^{10}\\cdot 5^9$ occurs if and only if $b \\geq 10$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $10\\leq b<a\\leq 202000000000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{202000000000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 50499999997+50499999997+50499999997+50499999996+50499999996+50499999996+50499999996+\\cdots+1+1+1+1 \\\\ &\\quad = 4(50499999997+50499999996+\\cdots+1)-50499999997 = 50499999997\\cdot 100999999995 = \\boxed{5100499999444500000015}. \\end{align*}",
+   "key": "5100499999444500000015"
+  },
+  {
+   "row": 427,
+   "type": "constant",
+   "problem": "Determine the count of positive integers $B$ that fulfill all of these criteria: \\begin{enumerate} \\item[(i)] $B$ is a multiple of 5050000. \\item[(ii)] The number of decimal digits in $B$ does not exceed 5050000. \\item[(iii)] When written in decimal notation, $B$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{enumerate}",
+   "solution": "The values of $B$ that satisfy (ii) and (iii) are precisely the numbers of the form $B = (10^a-10^b)/9$ for $0\\leq b<a\\leq 5050000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $B$ of this form is divisible by $5050000 = 2^4 \\cdot 5^5 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^4\\cdot 5^5$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^4\\cdot 5^5$ occurs if and only if $b \\geq 5$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $5\\leq b<a\\leq 5050000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{5050000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 1262498+1262498+1262498+1262498+1262497+1262497+1262497+1262497+\\cdots+1+1+1+1 \\\\ &\\quad = 4(1262498+1262497+\\cdots+1) = 1262498\\cdot 2524998 = \\boxed{3187804925004}. \\end{align*}",
+   "key": "3187804925004"
+  },
+  {
+   "row": 428,
+   "type": "constant",
+   "problem": "Determine the count of positive integers $T$ that fulfill all of these criteria: \\begin{enumerate} \\item[(i)] $T$ is a multiple of 101000000. \\item[(ii)] The number of decimal digits in $T$ does not exceed 101000000. \\item[(iii)] When written in decimal notation, $T$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{enumerate}",
+   "solution": "The values of $T$ that satisfy (ii) and (iii) are precisely the numbers of the form $T = (10^a-10^b)/9$ for $0\\leq b<a\\leq 101000000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $T$ of this form is divisible by $101000000 = 2^6 \\cdot 5^6 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^6\\cdot 5^6$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^6\\cdot 5^6$ occurs if and only if $b \\geq 6$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $6\\leq b<a\\leq 101000000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{101000000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 25249998+25249998+25249998+25249997+25249997+25249997+25249997+\\cdots+1+1+1+1 \\\\ &\\quad = 4(25249998+25249997+\\cdots+1)-25249998 = 25249998\\cdot 50499997 = \\boxed{1275124823250006}. \\end{align*}",
+   "key": "1275124823250006"
+  },
+  {
+   "row": 429,
+   "type": "constant",
+   "problem": "Determine the count of positive integers $I$ that fulfill all of these criteria: \\begin{enumerate} \\item[(i)] $I$ is a multiple of 315625000. \\item[(ii)] The number of decimal digits in $I$ does not exceed 315625000. \\item[(iii)] When written in decimal notation, $I$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{enumerate}",
+   "solution": "The values of $I$ that satisfy (ii) and (iii) are precisely the numbers of the form $I = (10^a-10^b)/9$ for $0\\leq b<a\\leq 315625000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $I$ of this form is divisible by $315625000 = 2^3 \\cdot 5^8 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^3\\cdot 5^8$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^3\\cdot 5^8$ occurs if and only if $b \\geq 8$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $8\\leq b<a\\leq 315625000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{315625000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 78906248+78906247+78906247+78906247+78906247+\\cdots+1+1+1+1 \\\\ &\\quad = 78906248+4(78906247+78906246+\\cdots+1) = 78906248\\cdot 157812495 = \\boxed{12452391867968760}. \\end{align*}",
+   "key": "12452391867968760"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(year='2020', id='A1', \n    generators = {\n        'N' : generators.RandomVariable('upper'),\n        'x' : generators.RandomInt(2,10),\n        'y' : generators.RandomInt(1,10)\n    },\n    original_params={\n    'N' : 'N', 'x' : 2, 'y' : 1\n})\ndef putnam_2020a1(\n        N: str = 'N', x: int = 2, y : int = 1) -> dict:\n    ''' \n    How many positive integers $N$ satisfy all of the following three conditions? \\\\begin{enumerate} \\\\item[(i)] $N$ is divisible by 2020. \\\\item[(ii)] $N$ has at most 2020 decimal digits. \\\\item[(iii)] The decimal digits of $N$ are a string of consecutive ones followed by a string of consecutive zeros. \\\\end{enumerate}\n    '''\n    k = (2**x) * (5**y) * 101\n    functional_q: str = replace_map(\n        (\n            \"Determine the count of positive integers ${N}$ that fulfill all of these criteria: \\\\begin{{enumerate}} \\\\item[(i)] ${N}$ is a multiple of {k}. \\\\item[(ii)] The number of decimal digits in ${N}$ does not exceed {k}. \\\\item[(iii)] When written in decimal notation, ${N}$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\\\end{{enumerate}}\"\n        ),\n        {'{N}': N, '{k}': k}\n    )\n\n    m = max(x, y)\n    d = math.floor((k - m) / 4)\n    d_minus = d - 1\n    total = 2 * (d+1) - 1\n    r = (k - m) - 4*d\n    first_sum = f\"{d}+{d}+{d}+{d_minus}+{d_minus}+{d_minus}+{d_minus}+\\\\cdots+1+1+1+1\"\n    second_sum = f\"4({d}+{d_minus}+\\\\cdots+1)-{d} = {d}\\\\cdot {total}\"\n    answer = d * total\n    \n    if y == 1:\n        functional_ans: str = replace_map(\n        (\n            \"The values of ${N}$ that satisfy (ii) and (iii) are precisely the numbers of the form ${N} = (10^a-10^b)/9$ for $0\\\\leq b<a\\\\leq {k}$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s.\" \n            \" A value ${N}$ of this form is divisible by ${k} = 2^{x} \\\\cdot 5 \\\\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^{x}\\\\cdot 5$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\\\equiv 1 \\\\pmod{9}$.\" \n            \" Since $10^{a-b}-1$ is odd, divisibility by $2^{x}\\\\cdot 5$ occurs if and only if $b \\\\geq {m}$. Finally, since $10^2 \\\\equiv -1 \\\\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\\\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\\\pmod{4}$;\" \n            \" thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with ${m}\\\\leq b<a\\\\leq {k}$ with $4\\\\,|\\\\,a-b$. For given $b$, there are $\\\\lfloor \\\\frac{{k}-b}{4} \\\\rfloor$ possible values of $a$. Thus the answer is \\\\begin{align*} & {first_sum} \\\\\\\\ &\\\\quad = {second_sum} = \\\\boxed{{answer}}. \\\\end{align*}\"\n        ),\n        {'{N}': N, '{k}': k, '{m}': m, '{d}': d, '{r}': r, '{x}' : x, '{y}' : y, '{first_sum}' : first_sum, '{second_sum}' : second_sum, '{answer}' : answer}\n    )\n    else:\n        functional_ans: str = replace_map(\n            (\n                \"The values of ${N}$ that satisfy (ii) and (iii) are precisely the numbers of the form ${N} = (10^a-10^b)/9$ for $0\\\\leq b<a\\\\leq {k}$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s.\" \n                \" A value ${N}$ of this form is divisible by ${k} = 2^{x} \\\\cdot 5^{y} \\\\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^{x}\\\\cdot 5^{y}$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\\\equiv 1 \\\\pmod{9}$.\" \n                \" Since $10^{a-b}-1$ is odd, divisibility by $2^{x}\\\\cdot 5^{y}$ occurs if and only if $b \\\\geq {m}$. Finally, since $10^2 \\\\equiv -1 \\\\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\\\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\\\pmod{4}$;\" \n                \" thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with ${m}\\\\leq b<a\\\\leq {k}$ with $4\\\\,|\\\\,a-b$. For given $b$, there are $\\\\lfloor \\\\frac{{k}-b}{4} \\\\rfloor$ possible values of $a$. Thus the answer is \\\\begin{align*} & {first_sum} \\\\\\\\ &\\\\quad = {second_sum} = \\\\boxed{{answer}}. \\\\end{align*}\"\n            ),\n            {'{N}': N, '{k}': k, '{m}': m, '{d}': d, '{r}': r, '{x}' : x, '{y}' : y, '{first_sum}' : first_sum, '{second_sum}' : second_sum, '{answer}' : answer}\n        )\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "N": "N",
+   "x": 2,
+   "y": 1
+  },
+  "domains": {
+   "N": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomInt",
+    {
+     "min": 2,
+     "max": 10
+    }
+   ],
+   "y": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 10
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "P",
+    "x": 3,
+    "y": 4
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $P$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $P$ is a multiple of 505000. \\item[(ii)] The number of decimal digits in $P$ does not exceed 505000. \\item[(iii)] When written in decimal notation, $P$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $P$ that satisfy (ii) and (iii) are precisely the numbers of the form $P = (10^a-10^b)/9$ for $0\\leq b<a\\leq 505000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $P$ of this form is divisible by $505000 = 2^3 \\cdot 5^4 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^3\\cdot 5^4$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^3\\cdot 5^4$ occurs if and only if $b \\geq 4$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $4\\leq b<a\\leq 505000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{505000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 126249+126249+126249+126248+126248+126248+126248+\\cdots+1+1+1+1 \\\\ &\\quad = 4(126249+126248+\\cdots+1)-126249 = 126249\\cdot 252499 = \\boxed{31877746251}. \\end{align*}",
+   "key": "31877746251"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "M",
+    "x": 3,
+    "y": 4
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $M$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $M$ is a multiple of 505000. \\item[(ii)] The number of decimal digits in $M$ does not exceed 505000. \\item[(iii)] When written in decimal notation, $M$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $M$ that satisfy (ii) and (iii) are precisely the numbers of the form $M = (10^a-10^b)/9$ for $0\\leq b<a\\leq 505000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $M$ of this form is divisible by $505000 = 2^3 \\cdot 5^4 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^3\\cdot 5^4$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^3\\cdot 5^4$ occurs if and only if $b \\geq 4$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $4\\leq b<a\\leq 505000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{505000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 126249+126249+126249+126248+126248+126248+126248+\\cdots+1+1+1+1 \\\\ &\\quad = 4(126249+126248+\\cdots+1)-126249 = 126249\\cdot 252499 = \\boxed{31877746251}. \\end{align*}",
+   "key": "31877746251"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "H",
+    "x": 8,
+    "y": 8
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $H$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $H$ is a multiple of 10100000000. \\item[(ii)] The number of decimal digits in $H$ does not exceed 10100000000. \\item[(iii)] When written in decimal notation, $H$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $H$ that satisfy (ii) and (iii) are precisely the numbers of the form $H = (10^a-10^b)/9$ for $0\\leq b<a\\leq 10100000000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $H$ of this form is divisible by $10100000000 = 2^8 \\cdot 5^8 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^8\\cdot 5^8$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^8\\cdot 5^8$ occurs if and only if $b \\geq 8$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $8\\leq b<a\\leq 10100000000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{10100000000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 2524999998+2524999998+2524999998+2524999997+2524999997+2524999997+2524999997+\\cdots+1+1+1+1 \\\\ &\\quad = 4(2524999998+2524999997+\\cdots+1)-2524999998 = 2524999998\\cdot 5049999997 = \\boxed{12751249982325000006}. \\end{align*}",
+   "key": "12751249982325000006"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "P",
+    "x": 9,
+    "y": 10
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $P$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $P$ is a multiple of 505000000000. \\item[(ii)] The number of decimal digits in $P$ does not exceed 505000000000. \\item[(iii)] When written in decimal notation, $P$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $P$ that satisfy (ii) and (iii) are precisely the numbers of the form $P = (10^a-10^b)/9$ for $0\\leq b<a\\leq 505000000000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $P$ of this form is divisible by $505000000000 = 2^9 \\cdot 5^10 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^9\\cdot 5^10$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^9\\cdot 5^10$ occurs if and only if $b \\geq 10$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $10\\leq b<a\\leq 505000000000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{505000000000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 126249999997+126249999997+126249999997+126249999996+126249999996+126249999996+126249999996+\\cdots+1+1+1+1 \\\\ &\\quad = 4(126249999997+126249999996+\\cdots+1)-126249999997 = 126249999997\\cdot 252499999995 = \\boxed{31878124998611250000015}. \\end{align*}",
+   "key": "31878124998611250000015"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "Z",
+    "x": 7,
+    "y": 8
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $Z$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $Z$ is a multiple of 5050000000. \\item[(ii)] The number of decimal digits in $Z$ does not exceed 5050000000. \\item[(iii)] When written in decimal notation, $Z$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $Z$ that satisfy (ii) and (iii) are precisely the numbers of the form $Z = (10^a-10^b)/9$ for $0\\leq b<a\\leq 5050000000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $Z$ of this form is divisible by $5050000000 = 2^7 \\cdot 5^8 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^7\\cdot 5^8$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^7\\cdot 5^8$ occurs if and only if $b \\geq 8$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $8\\leq b<a\\leq 5050000000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{5050000000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 1262499998+1262499998+1262499998+1262499997+1262499997+1262499997+1262499997+\\cdots+1+1+1+1 \\\\ &\\quad = 4(1262499998+1262499997+\\cdots+1)-1262499998 = 1262499998\\cdot 2524999997 = \\boxed{3187812491162500006}. \\end{align*}",
+   "key": "3187812491162500006"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "D",
+    "x": 6,
+    "y": 2
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $D$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $D$ is a multiple of 161600. \\item[(ii)] The number of decimal digits in $D$ does not exceed 161600. \\item[(iii)] When written in decimal notation, $D$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $D$ that satisfy (ii) and (iii) are precisely the numbers of the form $D = (10^a-10^b)/9$ for $0\\leq b<a\\leq 161600$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $D$ of this form is divisible by $161600 = 2^6 \\cdot 5^2 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^6\\cdot 5^2$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^6\\cdot 5^2$ occurs if and only if $b \\geq 6$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $6\\leq b<a\\leq 161600$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{161600-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 40398+40398+40398+40397+40397+40397+40397+\\cdots+1+1+1+1 \\\\ &\\quad = 4(40398+40397+\\cdots+1)-40398 = 40398\\cdot 80797 = \\boxed{3264037206}. \\end{align*}",
+   "key": "3264037206"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "x": 2,
+    "y": 1,
+    "N": "J"
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $J$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $J$ is a multiple of 2020. \\item[(ii)] The number of decimal digits in $J$ does not exceed 2020. \\item[(iii)] When written in decimal notation, $J$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $J$ that satisfy (ii) and (iii) are precisely the numbers of the form $J = (10^a-10^b)/9$ for $0\\leq b<a\\leq 2020$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $J$ of this form is divisible by $2020 = 2^2 \\cdot 5 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^2\\cdot 5$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^2\\cdot 5$ occurs if and only if $b \\geq 2$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $2\\leq b<a\\leq 2020$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{2020-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 504+504+504+503+503+503+503+\\cdots+1+1+1+1 \\\\ &\\quad = 4(504+503+\\cdots+1)-504 = 504\\cdot 1009 = \\boxed{508536}. \\end{align*}",
+   "key": "508536"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "x": 10,
+    "y": 10,
+    "N": "O"
+   },
+   "type": "constant",
+   "problem": "Determine the count of positive integers $O$ that fulfill all of these criteria: \\begin{{enumerate}} \\item[(i)] $O$ is a multiple of 1010000000000. \\item[(ii)] The number of decimal digits in $O$ does not exceed 1010000000000. \\item[(iii)] When written in decimal notation, $O$ consists of a sequence of ones immediately followed by a sequence of zeros (either sequence may be empty). \\end{{enumerate}}",
+   "solution": "The values of $O$ that satisfy (ii) and (iii) are precisely the numbers of the form $O = (10^a-10^b)/9$ for $0\\leq b<a\\leq 1010000000000$; this expression represents the integer with $a$ digits beginning with a string of $1$'s and ending with $b$ $0$'s. A value $O$ of this form is divisible by $1010000000000 = 2^10 \\cdot 5^10 \\cdot 101$ if and only if $10^b(10^{a-b}-1)$ is divisible by each of $3^2$, $2^10\\cdot 5^10$, and $101$. Divisibility by $3^2$ is a trivial condition since $10 \\equiv 1 \\pmod{9}$. Since $10^{a-b}-1$ is odd, divisibility by $2^10\\cdot 5^10$ occurs if and only if $b \\geq 10$. Finally, since $10^2 \\equiv -1 \\pmod{101}$, we see that $10^{a-b}$ is congruent to $10$, $-1$, $-10$, or $1 \\pmod{101}$ depending on whether $a-b$ is congruent to $1$, $2$, $3$, or $0 \\pmod{4}$; thus $10^{a-b}-1$ is divisible by $101$ if and only if $a-b$ is divisible by $4$.  It follows that we need to count the number of $(a,b)$ with $10\\leq b<a\\leq 1010000000000$ with $4\\,|\\,a-b$. For given $b$, there are $\\lfloor \\frac{1010000000000-b}{4} \\rfloor$ possible values of $a$. Thus the answer is \\begin{align*} & 252499999997+252499999997+252499999997+252499999996+252499999996+252499999996+252499999996+\\cdots+1+1+1+1 \\\\ &\\quad = 4(252499999997+252499999996+\\cdots+1)-252499999997 = 252499999997\\cdot 504999999995 = \\boxed{127512499997222500000015}. \\end{align*}",
+   "key": "127512499997222500000015"
+  }
+ ]
+}

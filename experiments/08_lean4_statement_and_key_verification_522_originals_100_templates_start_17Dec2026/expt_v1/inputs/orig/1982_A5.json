@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1982_A5",
+ "index": 267,
+ "problem": "Let $a, b, c,$ and $d$ be positive integers and \n\\[r = 1 - \\frac{a}{b} - \\frac{c}{d}.\\]\nGiven that $a + c \\leq 1982$ and $r > 0$, find the lowerbound of r.\\]",
+ "solution": "We are given that \n\\[r = 1 - \\frac{a}{b} - \\frac{c}{d} = \\frac{bd - ad - bc}{bd} > 0.\\]\nThus $bd - ad - bc$ is a positive integer and so $r \\geq 1/bd$. We may assume without loss of generality that $b \\leq d$. If $b \\leq d \\leq 1983$, $r \\geq 1983^{-2} > 1983^{-3}$. Since $a + c \\leq 1982$, if $1983 \\leq b \\leq d$, one has \n\\[r \\geq 1 - \\frac{a}{1983} - \\frac{c}{1983} > 1 - \\frac{1982}{1983} = \\frac{1}{1983} > \\frac{1}{1983^3}.\\]\nThe remaining case is that with $b < 1983 < d$. Then the $d$ that minimizes $r$ for fixed $a, b, c$ is \n\\[1 + \\frac{bc}{\\lfloor b - a \\rfloor},\\]\nwhere $\\lfloor x \\rfloor$ is the greatest integer in $x$. This $d$ is at most $1983b$ since $b - a \\geq 1$ and $c < 1982$ and thus \n\\[r \\geq \\frac{1}{bd} \\geq \\frac{1}{1983b^2} > \\boxed{\\frac{1}{1983^3}}.\\]\nHence we have the desired inequality in all cases.",
+ "answer_type": "numerical",
+ "key": "\\frac{1}{1983^3}",
+ "problem_type": "Algebra",
+ "source_sha": "fc1b3164b053cff0"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1997_A3",
+ "index": 359,
+ "problem": "Evaluate \\begin{gather*} \\int_0^\\infty \\left(x-\\frac{x^3}{2}+\\frac{x^5}{2\\cdot 4}-\\frac{x^7}{2\\cdot 4\\cdot 6}+\\cdots\\right) \\\\ \\left(1+\\frac{x^2}{2^2}+ \\frac{x^4}{2^2\\cdot 4^2}+\\frac{x^6}{2^2\\cdot 4^2 \\cdot 6^2}+\\cdots\\right)\\,dx. \\end{gather*}",
+ "solution": "Note that the series on the left is simply $x \\exp (-x^2/2)$.  By integration by parts, \\[ \\int_0^\\infty x^{2n+1} e^{-x^2/2} dx = 2n \\int_0^\\infty x^{2n-1} e^{-x^2/2} dx \\] and so by induction, \\[ \\int_0^\\infty x^{2n+1} e^{-x^2/2} dx = 2 \\times 4 \\times \\cdots \\times 2n. \\] Thus the desired integral is simply \\[ \\sum_{n=0}^\\infty \\frac{1}{2^n n!} = \\boxed{\\sqrt{e}}. \\]",
+ "answer_type": "numerical",
+ "key": "\\sqrt{e}",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "6ef563ed8028ca75"
+}

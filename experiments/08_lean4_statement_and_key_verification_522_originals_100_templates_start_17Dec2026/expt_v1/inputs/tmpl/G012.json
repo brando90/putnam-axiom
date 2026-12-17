@@ -1,0 +1,179 @@
+{
+ "kind": "tmpl",
+ "item": "G012",
+ "group": 12,
+ "original_id": "1947_11",
+ "original": {
+  "problem": "a, b, c, d are distinct integers such that\n\\[ (x - a)(x - b)(x - c)(x - d) - 4 = 0 \\]\nhas an integral root $r$. Find the value of $4r$.",
+  "solution": "Since $r$ is a root,\n\\[ (r - a)(r - b)(r - c)(r - d) = 4, \\]\nand since $a, b, c, d$ are distinct integers, $r - a, r - b, r - c, r - d$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (r - a) + (r - b) + (r - c) + (r - d) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4r = \\boxed{a + b + c + d}. \\]",
+  "key": "a + b + c + d",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 60,
+   "type": "variable",
+   "problem": "j, n, p, s are distinct integers such that\n\\[ (x - j)(x - n)(x - p)(x - s) - 4 = 0 \\]\nhas an integral root $l$. Find the value of $4l$.",
+   "solution": "Since $l$ is a root,\n\\[ (l - j)(l - n)(l - p)(l - s) = 4, \\]\nand since $j, n, p, s$ are distinct integers, $l - j, l - n, l - p, l - s$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (l - j) + (l - n) + (l - p) + (l - s) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4l = \\boxed{j + n + p + s}. \\]",
+   "key": "j + n + p + s"
+  },
+  {
+   "row": 61,
+   "type": "variable",
+   "problem": "r, u, m, t are distinct integers such that\n\\[ (y - r)(y - u)(y - m)(y - t) - 4 = 0 \\]\nhas an integral root $c$. Find the value of $4c$.",
+   "solution": "Since $c$ is a root,\n\\[ (c - r)(c - u)(c - m)(c - t) = 4, \\]\nand since $r, u, m, t$ are distinct integers, $c - r, c - u, c - m, c - t$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (c - r) + (c - u) + (c - m) + (c - t) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4c = \\boxed{r + u + m + t}. \\]",
+   "key": "r + u + m + t"
+  },
+  {
+   "row": 62,
+   "type": "variable",
+   "problem": "d, n, y, x are distinct integers such that\n\\[ (a - d)(a - n)(a - y)(a - x) - 4 = 0 \\]\nhas an integral root $z$. Find the value of $4z$.",
+   "solution": "Since $z$ is a root,\n\\[ (z - d)(z - n)(z - y)(z - x) = 4, \\]\nand since $d, n, y, x$ are distinct integers, $z - d, z - n, z - y, z - x$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (z - d) + (z - n) + (z - y) + (z - x) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4z = \\boxed{d + n + y + x}. \\]",
+   "key": "d + n + y + x"
+  },
+  {
+   "row": 63,
+   "type": "variable",
+   "problem": "q, b, g, p are distinct integers such that\n\\[ (w - q)(w - b)(w - g)(w - p) - 4 = 0 \\]\nhas an integral root $w$. Find the value of $4w$.",
+   "solution": "Since $x$ is a root,\n\\[ (x - q)(x - b)(x - g)(x - p) = 4, \\]\nand since $q, b, g, p$ are distinct integers, $x - q, x - b, x - g, x - p$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (x - q) + (x - b) + (x - g) + (x - p) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4x = \\boxed{q + b + g + p}. \\]",
+   "key": "q + b + g + p"
+  },
+  {
+   "row": 64,
+   "type": "variable",
+   "problem": "c, o, h, k are distinct integers such that\n\\[ (u - c)(u - o)(u - h)(u - k) - 4 = 0 \\]\nhas an integral root $s$. Find the value of $4s$.",
+   "solution": "Since $s$ is a root,\n\\[ (s - c)(s - o)(s - h)(s - k) = 4, \\]\nand since $c, o, h, k$ are distinct integers, $s - c, s - o, s - h, s - k$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (s - c) + (s - o) + (s - h) + (s - k) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4s = \\boxed{c + o + h + k}. \\]",
+   "key": "c + o + h + k"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1947', id='11', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        'c' : generators.RandomVariable('lower'),\n        'd' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower'),\n        'r' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n        'c' : 'c',\n        'd' : 'd',\n        'x' : 'x',\n        'r' : 'r'\n})\ndef putnam_1947b5(\n        a : str = 'a',\n        b : str = 'b',\n        c : str = 'c',\n        d : str = 'd',\n        x : str = 'x',\n        r : str = 'r'\n    ) -> dict:\n\n    functional_q : str = f\"{a}, {b}, {c}, {d} are distinct integers such that\\n\\\\[ ({x} - {a})({x} - {b})({x} - {c})({x} - {d}) - 4 = 0 \\\\]\\nhas an integral root ${r}$. Find the value of $4{r}$.\"\n    functional_ans : str = f'Since ${r}$ is a root,\\n\\\\[ ({r} - {a})({r} - {b})({r} - {c})({r} - {d}) = 4, \\\\]\\nand since ${a}, {b}, {c}, {d}$ are distinct integers, ${r} - {a}, {r} - {b}, {r} - {c}, {r} - {d}$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\\\{{1, -1, 2, -2\\\\}}. Hence\\n\\\\[ ({r} - {a}) + ({r} - {b}) + ({r} - {c}) + ({r} - {d}) = 1 - 1 + 2 - 2 = 0, \\\\]\\nso\\n\\\\[ 4{r} = \\\\boxed{{a + b + c + d}}. \\\\]'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b",
+   "c": "c",
+   "d": "d",
+   "x": "x",
+   "r": "r"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "c": [
+    "RandomVariable",
+    {}
+   ],
+   "d": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "r": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "i",
+    "b": "q",
+    "c": "w",
+    "d": "k",
+    "x": "v",
+    "r": "y"
+   },
+   "type": "variable",
+   "problem": "i, q, w, k are distinct integers such that\n\\[ (v - i)(v - q)(v - w)(v - k) - 4 = 0 \\]\nhas an integral root $y$. Find the value of $4y$.",
+   "solution": "Since $y$ is a root,\n\\[ (y - i)(y - q)(y - w)(y - k) = 4, \\]\nand since $i, q, w, k$ are distinct integers, $y - i, y - q, y - w, y - k$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (y - i) + (y - q) + (y - w) + (y - k) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4y = \\boxed{a + b + c + d}. \\]",
+   "key": "a + b + c + d"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "m",
+    "b": "h",
+    "c": "j",
+    "d": "z",
+    "x": "o",
+    "r": "t"
+   },
+   "type": "variable",
+   "problem": "m, h, j, z are distinct integers such that\n\\[ (o - m)(o - h)(o - j)(o - z) - 4 = 0 \\]\nhas an integral root $t$. Find the value of $4t$.",
+   "solution": "Since $t$ is a root,\n\\[ (t - m)(t - h)(t - j)(t - z) = 4, \\]\nand since $m, h, j, z$ are distinct integers, $t - m, t - h, t - j, t - z$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (t - m) + (t - h) + (t - j) + (t - z) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4t = \\boxed{a + b + c + d}. \\]",
+   "key": "a + b + c + d"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "v",
+    "b": "g",
+    "c": "m",
+    "d": "z",
+    "x": "w",
+    "r": "k"
+   },
+   "type": "variable",
+   "problem": "v, g, m, z are distinct integers such that\n\\[ (w - v)(w - g)(w - m)(w - z) - 4 = 0 \\]\nhas an integral root $k$. Find the value of $4k$.",
+   "solution": "Since $k$ is a root,\n\\[ (k - v)(k - g)(k - m)(k - z) = 4, \\]\nand since $v, g, m, z$ are distinct integers, $k - v, k - g, k - m, k - z$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (k - v) + (k - g) + (k - m) + (k - z) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4k = \\boxed{a + b + c + d}. \\]",
+   "key": "a + b + c + d"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "e",
+    "b": "z",
+    "c": "s",
+    "d": "k",
+    "x": "g",
+    "r": "h"
+   },
+   "type": "variable",
+   "problem": "e, z, s, k are distinct integers such that\n\\[ (g - e)(g - z)(g - s)(g - k) - 4 = 0 \\]\nhas an integral root $h$. Find the value of $4h$.",
+   "solution": "Since $h$ is a root,\n\\[ (h - e)(h - z)(h - s)(h - k) = 4, \\]\nand since $e, z, s, k$ are distinct integers, $h - e, h - z, h - s, h - k$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (h - e) + (h - z) + (h - s) + (h - k) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4h = \\boxed{a + b + c + d}. \\]",
+   "key": "a + b + c + d"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "l",
+    "b": "e",
+    "c": "u",
+    "d": "p",
+    "x": "g",
+    "r": "q"
+   },
+   "type": "variable",
+   "problem": "l, e, u, p are distinct integers such that\n\\[ (g - l)(g - e)(g - u)(g - p) - 4 = 0 \\]\nhas an integral root $q$. Find the value of $4q$.",
+   "solution": "Since $q$ is a root,\n\\[ (q - l)(q - e)(q - u)(q - p) = 4, \\]\nand since $l, e, u, p$ are distinct integers, $q - l, q - e, q - u, q - p$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (q - l) + (q - e) + (q - u) + (q - p) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4q = \\boxed{a + b + c + d}. \\]",
+   "key": "a + b + c + d"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "z",
+    "b": "k",
+    "c": "q",
+    "d": "v",
+    "x": "o",
+    "r": "y"
+   },
+   "type": "variable",
+   "problem": "z, k, q, v are distinct integers such that\n\\[ (o - z)(o - k)(o - q)(o - v) - 4 = 0 \\]\nhas an integral root $y$. Find the value of $4y$.",
+   "solution": "Since $y$ is a root,\n\\[ (y - z)(y - k)(y - q)(y - v) = 4, \\]\nand since $z, k, q, v$ are distinct integers, $y - z, y - k, y - q, y - v$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (y - z) + (y - k) + (y - q) + (y - v) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4y = \\boxed{a + b + c + d}. \\]",
+   "key": "a + b + c + d"
+  }
+ ]
+}

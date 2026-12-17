@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G030",
+ "group": 30,
+ "original_id": "1967_A3",
+ "original": {
+  "problem": "Consider polynomial forms $ax^2 - bx + c$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $a$ for which such a polynomial exists.",
+  "solution": "Let $f(x) = ax^2 - bx + c = a(x - r)(x - s)$. Then $f(0) \\cdot f(1) = a^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < a^2 / 16$. The coefficients $a, b, c$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $a^2 > 16$, i.e., $a \\geq 5$.\\n\\nThe discriminant $b^2 - 4ac$ shows that the minimum possible value for $b$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of a is \\boxed{5}.",
+  "key": "5",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 150,
+   "type": "variable",
+   "problem": "Consider polynomial forms $vx^2 - px + t$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $v$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = vx^2 - px + t = v(x - r)(x - s)$. Then $f(0) \\cdot f(1) = v^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < v^2 / 16$. The coefficients $v, p, t$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $v^2 > 16$, i.e., $v \\geq 5$.\\n\\nThe discriminant $p^2 - 4vt$ shows that the minimum possible value for $p$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of v is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "row": 151,
+   "type": "variable",
+   "problem": "Consider polynomial forms $zx^2 - gx + m$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $z$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = zx^2 - gx + m = z(x - r)(x - s)$. Then $f(0) \\cdot f(1) = z^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < z^2 / 16$. The coefficients $z, g, m$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $z^2 > 16$, i.e., $z \\geq 5$.\\n\\nThe discriminant $g^2 - 4zm$ shows that the minimum possible value for $g$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of z is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "row": 152,
+   "type": "variable",
+   "problem": "Consider polynomial forms $dx^2 - yx + w$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $d$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = dx^2 - yx + w = d(x - r)(x - s)$. Then $f(0) \\cdot f(1) = d^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < d^2 / 16$. The coefficients $d, y, w$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $d^2 > 16$, i.e., $d \\geq 5$.\\n\\nThe discriminant $y^2 - 4dw$ shows that the minimum possible value for $y$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of d is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "row": 153,
+   "type": "variable",
+   "problem": "Consider polynomial forms $ix^2 - ux + j$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $i$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = ix^2 - ux + j = i(x - r)(x - s)$. Then $f(0) \\cdot f(1) = i^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < i^2 / 16$. The coefficients $i, u, j$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $i^2 > 16$, i.e., $i \\geq 5$.\\n\\nThe discriminant $u^2 - 4ij$ shows that the minimum possible value for $u$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of i is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "row": 154,
+   "type": "variable",
+   "problem": "Consider polynomial forms $ix^2 - bx + w$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $i$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = ix^2 - bx + w = i(x - r)(x - s)$. Then $f(0) \\cdot f(1) = i^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < i^2 / 16$. The coefficients $i, b, w$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $i^2 > 16$, i.e., $i \\geq 5$.\\n\\nThe discriminant $b^2 - 4iw$ shows that the minimum possible value for $b$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of i is \\boxed{5}.",
+   "key": "5"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1967', id='A3', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        'c' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n        'c' : 'c'\n})\ndef putnam_1967a2(\n        a : str = 'a',\n        b : str = 'b',\n        c : str = 'c'\n    ) -> dict:\n\n    functional_q : str = f'Consider polynomial forms ${a}x^2 - {b}x + {c}$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of ${a}$ for which such a polynomial exists.'\n    functional_ans : str = f'Let $f(x) = {a}x^2 - {b}x + {c} = {a}(x - r)(x - s)$. Then $f(0) \\\\cdot f(1) = {a}^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\\\leq \\\\frac{{1}}{{4}}$, with equality if and only if $r = \\\\frac{{1}}{{2}}$. Similarly, $0 < s(s - 1) \\\\leq \\\\frac{{1}}{{4}}$. Since $r \\\\neq s$, $r(r - 1)s(s - 1) < \\\\frac{{1}}{{16}}$ and $0 < f(0) \\\\cdot f(1) < {a}^2 / 16$. The coefficients ${a}, {b}, {c}$ are integers and thus $1 \\\\leq f(0) \\\\cdot f(1)$. Consequently ${a}^2 > 16$, i.e., ${a} \\\\geq 5$.\\\\n\\\\nThe discriminant ${b}^2 - 4{a}{c}$ shows that the minimum possible value for ${b}$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of {a} is \\\\boxed{{5}}.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b",
+   "c": "c"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "c": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "o",
+    "b": "l",
+    "c": "z"
+   },
+   "type": "variable",
+   "problem": "Consider polynomial forms $ox^2 - lx + z$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $o$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = ox^2 - lx + z = o(x - r)(x - s)$. Then $f(0) \\cdot f(1) = o^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < o^2 / 16$. The coefficients $o, l, z$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $o^2 > 16$, i.e., $o \\geq 5$.\\n\\nThe discriminant $l^2 - 4oz$ shows that the minimum possible value for $l$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of o is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "l",
+    "b": "k",
+    "c": "p"
+   },
+   "type": "variable",
+   "problem": "Consider polynomial forms $lx^2 - kx + p$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $l$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = lx^2 - kx + p = l(x - r)(x - s)$. Then $f(0) \\cdot f(1) = l^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < l^2 / 16$. The coefficients $l, k, p$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $l^2 > 16$, i.e., $l \\geq 5$.\\n\\nThe discriminant $k^2 - 4lp$ shows that the minimum possible value for $k$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of l is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "t",
+    "b": "v",
+    "c": "q"
+   },
+   "type": "variable",
+   "problem": "Consider polynomial forms $tx^2 - vx + q$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $t$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = tx^2 - vx + q = t(x - r)(x - s)$. Then $f(0) \\cdot f(1) = t^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < t^2 / 16$. The coefficients $t, v, q$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $t^2 > 16$, i.e., $t \\geq 5$.\\n\\nThe discriminant $v^2 - 4tq$ shows that the minimum possible value for $v$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of t is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "g",
+    "b": "p",
+    "c": "v"
+   },
+   "type": "variable",
+   "problem": "Consider polynomial forms $gx^2 - px + v$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $g$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = gx^2 - px + v = g(x - r)(x - s)$. Then $f(0) \\cdot f(1) = g^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < g^2 / 16$. The coefficients $g, p, v$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $g^2 > 16$, i.e., $g \\geq 5$.\\n\\nThe discriminant $p^2 - 4gv$ shows that the minimum possible value for $p$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of g is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "d",
+    "b": "k",
+    "c": "n"
+   },
+   "type": "variable",
+   "problem": "Consider polynomial forms $dx^2 - kx + n$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $d$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = dx^2 - kx + n = d(x - r)(x - s)$. Then $f(0) \\cdot f(1) = d^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < d^2 / 16$. The coefficients $d, k, n$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $d^2 > 16$, i.e., $d \\geq 5$.\\n\\nThe discriminant $k^2 - 4dn$ shows that the minimum possible value for $k$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of d is \\boxed{5}.",
+   "key": "5"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "d",
+    "b": "j",
+    "c": "z"
+   },
+   "type": "variable",
+   "problem": "Consider polynomial forms $dx^2 - jx + z$ with integer coefficients which have two distinct zeros in the open interval $0 < x < 1$. Exhibit with a proof the least positive integer value of $d$ for which such a polynomial exists.",
+   "solution": "Let $f(x) = dx^2 - jx + z = d(x - r)(x - s)$. Then $f(0) \\cdot f(1) = d^2 r(r - 1)s(s - 1)$. The graph of $r(r - 1)$ shows that $0 < r < 1$ implies $0 < r(r - 1) \\leq \\frac{1}{4}$, with equality if and only if $r = \\frac{1}{2}$. Similarly, $0 < s(s - 1) \\leq \\frac{1}{4}$. Since $r \\neq s$, $r(r - 1)s(s - 1) < \\frac{1}{16}$ and $0 < f(0) \\cdot f(1) < d^2 / 16$. The coefficients $d, j, z$ are integers and thus $1 \\leq f(0) \\cdot f(1)$. Consequently $d^2 > 16$, i.e., $d \\geq 5$.\\n\\nThe discriminant $j^2 - 4dz$ shows that the minimum possible value for $j$ is $5$. Furthermore, $5x^2 - 5x + 1$ has two distinct roots between 0 and 1. Thus the minimum value of d is \\boxed{5}.",
+   "key": "5"
+  }
+ ]
+}

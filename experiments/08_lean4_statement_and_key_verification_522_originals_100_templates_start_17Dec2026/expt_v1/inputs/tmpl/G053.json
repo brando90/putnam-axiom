@@ -1,0 +1,160 @@
+{
+ "kind": "tmpl",
+ "item": "G053",
+ "group": 53,
+ "original_id": "1990_B1",
+ "original": {
+  "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $x$, \\[ (f(x))^2 = \\int_0^x [(f(t))^2 + (f'(t))^2]\\,dt + 1990. \\]",
+  "solution": "There are two such functions, namely $f(x) = \\sqrt{1990} e^x$, and $f(x) = -\\sqrt{1990} e^x$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(x)f'(x) = (f(x))^2 + (f'(x))^2, \\]\nor equivalently,\n\\[ (f(x) - f'(x))^2 = 0, \\quad f'(x) = f(x), \\]\n\\[ \\log|f(x)| = x + C, \\quad |f(x)| = e^C e^x. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{1990}$, and this implies that $f(x) = \\pm \\sqrt{1990} e^x$ giving us the sum to be \\boxed{0}.",
+  "key": "0",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 265,
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $l$, \\[ (f(l))^2 = \\int_0^l [(f(t))^2 + (f'(t))^2]\\,dt + 2507. \\]",
+   "solution": "There are two such functions, namely $f(l) = \\sqrt{2507} e^l$, and $f(l) = -\\sqrt{2507} e^l$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(l)f'(l) = (f(l))^2 + (f'(l))^2, \\]\nor equivalently,\n\\[ (f(l) - f'(l))^2 = 0, \\quad f'(l) = f(l), \\]\n\\[ \\log|f(l)| = l + C, \\quad |f(l)| = e^C e^l. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{2507}$, and this implies that $f(l) = \\pm \\sqrt{2507} e^l$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 266,
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $c$, \\[ (f(c))^2 = \\int_0^c [(f(t))^2 + (f'(t))^2]\\,dt + 2886. \\]",
+   "solution": "There are two such functions, namely $f(c) = \\sqrt{2886} e^c$, and $f(c) = -\\sqrt{2886} e^c$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(c)f'(c) = (f(c))^2 + (f'(c))^2, \\]\nor equivalently,\n\\[ (f(c) - f'(c))^2 = 0, \\quad f'(c) = f(c), \\]\n\\[ \\log|f(c)| = c + C, \\quad |f(c)| = e^C e^c. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{2886}$, and this implies that $f(c) = \\pm \\sqrt{2886} e^c$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 267,
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $j$, \\[ (f(j))^2 = \\int_0^j [(f(t))^2 + (f'(t))^2]\\,dt + 8549. \\]",
+   "solution": "There are two such functions, namely $f(j) = \\sqrt{8549} e^j$, and $f(j) = -\\sqrt{8549} e^j$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(j)f'(j) = (f(j))^2 + (f'(j))^2, \\]\nor equivalently,\n\\[ (f(j) - f'(j))^2 = 0, \\quad f'(j) = f(j), \\]\n\\[ \\log|f(j)| = j + C, \\quad |f(j)| = e^C e^j. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{8549}$, and this implies that $f(j) = \\pm \\sqrt{8549} e^j$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 268,
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $k$, \\[ (f(k))^2 = \\int_0^k [(f(t))^2 + (f'(t))^2]\\,dt + 4426. \\]",
+   "solution": "There are two such functions, namely $f(k) = \\sqrt{4426} e^k$, and $f(k) = -\\sqrt{4426} e^k$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(k)f'(k) = (f(k))^2 + (f'(k))^2, \\]\nor equivalently,\n\\[ (f(k) - f'(k))^2 = 0, \\quad f'(k) = f(k), \\]\n\\[ \\log|f(k)| = k + C, \\quad |f(k)| = e^C e^k. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{4426}$, and this implies that $f(k) = \\pm \\sqrt{4426} e^k$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 269,
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $r$, \\[ (f(r))^2 = \\int_0^r [(f(t))^2 + (f'(t))^2]\\,dt + 8818. \\]",
+   "solution": "There are two such functions, namely $f(r) = \\sqrt{8818} e^r$, and $f(r) = -\\sqrt{8818} e^r$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(r)f'(r) = (f(r))^2 + (f'(r))^2, \\]\nor equivalently,\n\\[ (f(r) - f'(r))^2 = 0, \\quad f'(r) = f(r), \\]\n\\[ \\log|f(r)| = r + C, \\quad |f(r)| = e^C e^r. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{8818}$, and this implies that $f(r) = \\pm \\sqrt{8818} e^r$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1990', id='B1', \n    generators = {\n        'c' : generators.RandomInt(1, 10000),\n        'x' : generators.RandomVariable('lower')\n    },\n    original_params={\n    'c' : 1990, 'x' : 'x'\n})\ndef putnam_1990b1(\n        c : int = 1990, x : str = 'x') -> dict:\n    \n    functional_q: str = f'Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all ${x}$, \\\\[ (f(x))^2 = \\\\int_0^{x} [(f(t))^2 + (f\\'(t))^2]\\\\,dt + {c}. \\\\]'\n    functional_ans: str = f'There are two such functions, namely $f({x}) = \\\\sqrt{{{c}}} e^{x}$, and $f({x}) = -\\\\sqrt{{{c}}} e^{x}$. To see this, suppose that the identity holds. Differentiating each side gives\\n\\\\[ 2f({x})f\\'({x}) = (f({x}))^2 + (f\\'({x}))^2, \\\\]\\nor equivalently,\\n\\\\[ (f({x}) - f\\'({x}))^2 = 0, \\\\quad f\\'({x}) = f({x}), \\\\]\\n\\\\[ \\\\log|f({x})| = {x} + C, \\\\quad |f(x)| = e^C e^{x}. \\\\]\\nBut $f$ is continuous and $f(0) = \\\\pm \\\\sqrt{{{c}}}$, and this implies that $f(x) = \\\\pm \\\\sqrt{{{c}}} e^{x}$ giving us the sum to be \\\\boxed{{0}}.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "c": 1990,
+   "x": "x"
+  },
+  "domains": {
+   "c": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 10000
+    }
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "c": 7354,
+    "x": "n"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $n$, \\[ (f(x))^2 = \\int_0^n [(f(t))^2 + (f'(t))^2]\\,dt + 7354. \\]",
+   "solution": "There are two such functions, namely $f(n) = \\sqrt{7354} e^n$, and $f(n) = -\\sqrt{7354} e^n$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(n)f'(n) = (f(n))^2 + (f'(n))^2, \\]\nor equivalently,\n\\[ (f(n) - f'(n))^2 = 0, \\quad f'(n) = f(n), \\]\n\\[ \\log|f(n)| = n + C, \\quad |f(x)| = e^C e^n. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{7354}$, and this implies that $f(x) = \\pm \\sqrt{7354} e^n$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": 6302,
+    "x": "j"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $j$, \\[ (f(x))^2 = \\int_0^j [(f(t))^2 + (f'(t))^2]\\,dt + 6302. \\]",
+   "solution": "There are two such functions, namely $f(j) = \\sqrt{6302} e^j$, and $f(j) = -\\sqrt{6302} e^j$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(j)f'(j) = (f(j))^2 + (f'(j))^2, \\]\nor equivalently,\n\\[ (f(j) - f'(j))^2 = 0, \\quad f'(j) = f(j), \\]\n\\[ \\log|f(j)| = j + C, \\quad |f(x)| = e^C e^j. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{6302}$, and this implies that $f(x) = \\pm \\sqrt{6302} e^j$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": 483,
+    "x": "v"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $v$, \\[ (f(x))^2 = \\int_0^v [(f(t))^2 + (f'(t))^2]\\,dt + 483. \\]",
+   "solution": "There are two such functions, namely $f(v) = \\sqrt{483} e^v$, and $f(v) = -\\sqrt{483} e^v$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(v)f'(v) = (f(v))^2 + (f'(v))^2, \\]\nor equivalently,\n\\[ (f(v) - f'(v))^2 = 0, \\quad f'(v) = f(v), \\]\n\\[ \\log|f(v)| = v + C, \\quad |f(x)| = e^C e^v. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{483}$, and this implies that $f(x) = \\pm \\sqrt{483} e^v$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": 533,
+    "x": "w"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $w$, \\[ (f(x))^2 = \\int_0^w [(f(t))^2 + (f'(t))^2]\\,dt + 533. \\]",
+   "solution": "There are two such functions, namely $f(w) = \\sqrt{533} e^w$, and $f(w) = -\\sqrt{533} e^w$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(w)f'(w) = (f(w))^2 + (f'(w))^2, \\]\nor equivalently,\n\\[ (f(w) - f'(w))^2 = 0, \\quad f'(w) = f(w), \\]\n\\[ \\log|f(w)| = w + C, \\quad |f(x)| = e^C e^w. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{533}$, and this implies that $f(x) = \\pm \\sqrt{533} e^w$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": 2639,
+    "x": "g"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $g$, \\[ (f(x))^2 = \\int_0^g [(f(t))^2 + (f'(t))^2]\\,dt + 2639. \\]",
+   "solution": "There are two such functions, namely $f(g) = \\sqrt{2639} e^g$, and $f(g) = -\\sqrt{2639} e^g$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(g)f'(g) = (f(g))^2 + (f'(g))^2, \\]\nor equivalently,\n\\[ (f(g) - f'(g))^2 = 0, \\quad f'(g) = f(g), \\]\n\\[ \\log|f(g)| = g + C, \\quad |f(x)| = e^C e^g. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{2639}$, and this implies that $f(x) = \\pm \\sqrt{2639} e^g$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": 2807,
+    "x": "u"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $u$, \\[ (f(x))^2 = \\int_0^u [(f(t))^2 + (f'(t))^2]\\,dt + 2807. \\]",
+   "solution": "There are two such functions, namely $f(u) = \\sqrt{2807} e^u$, and $f(u) = -\\sqrt{2807} e^u$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(u)f'(u) = (f(u))^2 + (f'(u))^2, \\]\nor equivalently,\n\\[ (f(u) - f'(u))^2 = 0, \\quad f'(u) = f(u), \\]\n\\[ \\log|f(u)| = u + C, \\quad |f(x)| = e^C e^u. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{2807}$, and this implies that $f(x) = \\pm \\sqrt{2807} e^u$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "c": 1,
+    "x": "b"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $b$, \\[ (f(x))^2 = \\int_0^b [(f(t))^2 + (f'(t))^2]\\,dt + 1. \\]",
+   "solution": "There are two such functions, namely $f(b) = \\sqrt{1} e^b$, and $f(b) = -\\sqrt{1} e^b$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(b)f'(b) = (f(b))^2 + (f'(b))^2, \\]\nor equivalently,\n\\[ (f(b) - f'(b))^2 = 0, \\quad f'(b) = f(b), \\]\n\\[ \\log|f(b)| = b + C, \\quad |f(x)| = e^C e^b. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{1}$, and this implies that $f(x) = \\pm \\sqrt{1} e^b$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "c": 10000,
+    "x": "p"
+   },
+   "type": "constant",
+   "problem": "Find the sum of all real-valued continuously differentiable functions $f$ on the real line such that for all $p$, \\[ (f(x))^2 = \\int_0^p [(f(t))^2 + (f'(t))^2]\\,dt + 10000. \\]",
+   "solution": "There are two such functions, namely $f(p) = \\sqrt{10000} e^p$, and $f(p) = -\\sqrt{10000} e^p$. To see this, suppose that the identity holds. Differentiating each side gives\n\\[ 2f(p)f'(p) = (f(p))^2 + (f'(p))^2, \\]\nor equivalently,\n\\[ (f(p) - f'(p))^2 = 0, \\quad f'(p) = f(p), \\]\n\\[ \\log|f(p)| = p + C, \\quad |f(x)| = e^C e^p. \\]\nBut $f$ is continuous and $f(0) = \\pm \\sqrt{10000}$, and this implies that $f(x) = \\pm \\sqrt{10000} e^p$ giving us the sum to be \\boxed{0}.",
+   "key": "0"
+  }
+ ]
+}

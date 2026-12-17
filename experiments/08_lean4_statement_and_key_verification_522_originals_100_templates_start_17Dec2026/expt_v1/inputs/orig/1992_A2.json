@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1992_A2",
+ "index": 329,
+ "problem": "Define $C(\\alpha)$ to be the coefficient of $x^{1992}$ in the power series about $x=0$ of $(1 + x)^\\alpha$. Evaluate \\[ \\int_0^1 \\left( C(-y-1) \\sum_{k=1}^{1992} \\frac{1}{y+k} \\right)\\,dy. \\]",
+ "solution": "From the binomial series, we see that\n\n\\[ C(-y - 1) = \\frac{(-y - 1)(-y - 2) \\cdots (-y - 1992)}{1992!} = \\frac{(y + 1)(y + 2) \\cdots (y + 1992)}{1992!}. \\]\n\nTherefore,\n\n\\[ C(-y - 1) \\left( \\frac{1}{y + 1} + \\frac{1}{y + 2} + \\cdots + \\frac{1}{y + 1992} \\right) = \\frac{d}{dy} \\left( \\frac{(y + 1)(y + 2) \\cdots (y + 1992)}{1992!} \\right). \\]\n\nHence the integral in question is\n\n\\[ \\int_0^1 \\frac{d}{dy} \\left( \\frac{(y + 1)(y + 2) \\cdots (y + 1992)}{1992!} \\right) dy = \\frac{(y + 1)(y + 2) \\cdots (y + 1992)}{1992!} \\Big|_0^1 = 1993 - 1 = \\boxed{1992}. \\]",
+ "answer_type": "numerical",
+ "key": "1992",
+ "problem_type": "Calculus Algebra",
+ "source_sha": "20e499f3350eba46"
+}

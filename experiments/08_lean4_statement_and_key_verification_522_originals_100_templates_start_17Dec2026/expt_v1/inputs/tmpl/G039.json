@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G039",
+ "group": 39,
+ "original_id": "1970_A5",
+ "original": {
+  "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1 \\] \\( (a > b > c) \\).",
+  "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1 \\). Hence the radius of the circle is at most \\( b \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( b \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( b \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( b \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( a^2(b^2 - c^2)z^2 = c^2(a^2 - b^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+  "key": "b",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 195,
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{n^2} + \\frac{y^2}{a^2} + \\frac{z^2}{b^2} = 1 \\] \\( (n > a > b) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{a^2} + \\frac{z^2}{b^2} = 1 \\). Hence the radius of the circle is at most \\( a \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( a \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( a \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( a \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( n^2(a^2 - b^2)z^2 = b^2(n^2 - a^2)x^2 \\) give circular cross sections of radius \\( \\boxed{a} \\).",
+   "key": "a"
+  },
+  {
+   "row": 196,
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{t^2} + \\frac{y^2}{q^2} + \\frac{z^2}{w^2} = 1 \\] \\( (t > q > w) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{q^2} + \\frac{z^2}{w^2} = 1 \\). Hence the radius of the circle is at most \\( q \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( q \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( q \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( q \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( t^2(q^2 - w^2)z^2 = w^2(t^2 - q^2)x^2 \\) give circular cross sections of radius \\( \\boxed{q} \\).",
+   "key": "q"
+  },
+  {
+   "row": 197,
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{a^2} + \\frac{y^2}{s^2} + \\frac{z^2}{n^2} = 1 \\] \\( (a > s > n) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{s^2} + \\frac{z^2}{n^2} = 1 \\). Hence the radius of the circle is at most \\( s \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( s \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( s \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( s \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( a^2(s^2 - n^2)z^2 = n^2(a^2 - s^2)x^2 \\) give circular cross sections of radius \\( \\boxed{s} \\).",
+   "key": "s"
+  },
+  {
+   "row": 198,
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{p^2} + \\frac{y^2}{n^2} + \\frac{z^2}{m^2} = 1 \\] \\( (p > n > m) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{n^2} + \\frac{z^2}{m^2} = 1 \\). Hence the radius of the circle is at most \\( n \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( n \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( n \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( n \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( p^2(n^2 - m^2)z^2 = m^2(p^2 - n^2)x^2 \\) give circular cross sections of radius \\( \\boxed{n} \\).",
+   "key": "n"
+  },
+  {
+   "row": 199,
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{k^2} + \\frac{y^2}{d^2} + \\frac{z^2}{o^2} = 1 \\] \\( (k > d > o) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{d^2} + \\frac{z^2}{o^2} = 1 \\). Hence the radius of the circle is at most \\( d \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( d \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( d \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( d \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( k^2(d^2 - o^2)z^2 = o^2(k^2 - d^2)x^2 \\) give circular cross sections of radius \\( \\boxed{d} \\).",
+   "key": "d"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1970', id='A5', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        'c' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n        'c' : 'c'\n})\ndef putnam_1970a5(\n        a : str = 'a',\n        b : str = 'b',\n        c : str = 'c'\n    ) -> dict:\n\n    functional_q : str = f'Determine the radius of the largest circle which can lie on the ellipsoid \\\\[ \\\\frac{{x^2}}{{{a}^2}} + \\\\frac{{y^2}}{{{b}^2}} + \\\\frac{{z^2}}{{{c}^2}} = 1 \\\\] \\\\( ({a} > {b} > {c}) \\\\).'\n    functional_ans : str = f'Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\\\( (0, 0, 0) \\\\) which makes a circular cross section must intersect the \\\\( y-z \\\\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\\\( x = 0, \\\\frac{{y^2}}{{{b}^2}} + \\\\frac{{z^2}}{{{c}^2}} = 1 \\\\). Hence the radius of the circle is at most \\\\( {b} \\\\). Similar reasoning with the \\\\( x-y \\\\) plane shows that the radius of the circle is at least \\\\( {b} \\\\), so that any circular cross section formed by a plane through \\\\( (0, 0, 0) \\\\) must have radius \\\\( {b} \\\\), and this will be the required maximum radius. To show that circular cross sections of radius \\\\( {b} \\\\) actually exist, consider all planes through the \\\\( y \\\\)-axis. It can be verified that the two planes given by \\\\( {a}^2({b}^2 - {c}^2)z^2 = {c}^2({a}^2 - {b}^2)x^2 \\\\) give circular cross sections of radius \\\\( \\\\boxed{{b}} \\\\).'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b",
+   "c": "c"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "c": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "h",
+    "b": "p",
+    "c": "m"
+   },
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{h^2} + \\frac{y^2}{p^2} + \\frac{z^2}{m^2} = 1 \\] \\( (h > p > m) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{p^2} + \\frac{z^2}{m^2} = 1 \\). Hence the radius of the circle is at most \\( p \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( p \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( p \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( p \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( h^2(p^2 - m^2)z^2 = m^2(h^2 - p^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+   "key": "b"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "t",
+    "b": "g",
+    "c": "v"
+   },
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{t^2} + \\frac{y^2}{g^2} + \\frac{z^2}{v^2} = 1 \\] \\( (t > g > v) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{g^2} + \\frac{z^2}{v^2} = 1 \\). Hence the radius of the circle is at most \\( g \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( g \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( g \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( g \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( t^2(g^2 - v^2)z^2 = v^2(t^2 - g^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+   "key": "b"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "h",
+    "b": "j",
+    "c": "q"
+   },
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{h^2} + \\frac{y^2}{j^2} + \\frac{z^2}{q^2} = 1 \\] \\( (h > j > q) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{j^2} + \\frac{z^2}{q^2} = 1 \\). Hence the radius of the circle is at most \\( j \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( j \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( j \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( j \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( h^2(j^2 - q^2)z^2 = q^2(h^2 - j^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+   "key": "b"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "e",
+    "b": "w",
+    "c": "k"
+   },
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{e^2} + \\frac{y^2}{w^2} + \\frac{z^2}{k^2} = 1 \\] \\( (e > w > k) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{w^2} + \\frac{z^2}{k^2} = 1 \\). Hence the radius of the circle is at most \\( w \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( w \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( w \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( w \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( e^2(w^2 - k^2)z^2 = k^2(e^2 - w^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+   "key": "b"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "h",
+    "b": "d",
+    "c": "v"
+   },
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{h^2} + \\frac{y^2}{d^2} + \\frac{z^2}{v^2} = 1 \\] \\( (h > d > v) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{d^2} + \\frac{z^2}{v^2} = 1 \\). Hence the radius of the circle is at most \\( d \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( d \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( d \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( d \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( h^2(d^2 - v^2)z^2 = v^2(h^2 - d^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+   "key": "b"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "t",
+    "b": "h",
+    "c": "k"
+   },
+   "type": "variable",
+   "problem": "Determine the radius of the largest circle which can lie on the ellipsoid \\[ \\frac{x^2}{t^2} + \\frac{y^2}{h^2} + \\frac{z^2}{k^2} = 1 \\] \\( (t > h > k) \\).",
+   "solution": "Since parallel cross sections of the ellipsoid are always similar ellipses, any circular cross section can be increased in size by taking a parallel cutting plane passing through the center. Every plane through \\( (0, 0, 0) \\) which makes a circular cross section must intersect the \\( y-z \\) plane. But this means that a diameter of the circular cross section must be a diameter of the ellipse \\( x = 0, \\frac{y^2}{h^2} + \\frac{z^2}{k^2} = 1 \\). Hence the radius of the circle is at most \\( h \\). Similar reasoning with the \\( x-y \\) plane shows that the radius of the circle is at least \\( h \\), so that any circular cross section formed by a plane through \\( (0, 0, 0) \\) must have radius \\( h \\), and this will be the required maximum radius. To show that circular cross sections of radius \\( h \\) actually exist, consider all planes through the \\( y \\)-axis. It can be verified that the two planes given by \\( t^2(h^2 - k^2)z^2 = k^2(t^2 - h^2)x^2 \\) give circular cross sections of radius \\( \\boxed{b} \\).",
+   "key": "b"
+  }
+ ]
+}

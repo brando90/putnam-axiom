@@ -1,0 +1,228 @@
+{
+ "kind": "tmpl",
+ "item": "G083",
+ "group": 83,
+ "original_id": "2019_B5",
+ "original": {
+  "problem": "Let $F_m$ be the $m$th Fibonacci number, defined by $F_1 = F_2 = 1$ and $F_m = F_{m-1} + F_{m-2}$ for all $m \\geq 3$. Let $p(x)$ be the polynomial of degree $1008$ such that $p(2n+1) = F_{2n+1}$ for $n=0,1,2,\\dots,1008$. Find integers $j$ and $k$ such that $p(2019) = F_j - F_k$ and give the answer in the form $j/k$.",
+  "solution": "More generally, let $p(x)$ be the polynomial of degree $N$ such that $p(2n+1) = F_{2n+1}$ for $0 \\leq n \\leq N$. We will show that $p(2N+3) = F_{2N+3}-F_{N+2}$.   Define a sequence of polynomials $p_0(x),\\ldots,p_N(x)$ by $p_0(x) = p(x)$ and $p_k(x) = p_{k-1}(x)-p_{k-1}(x+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $p_k(2n+1) = F_{2n+1+k}$ for $0 \\leq n \\leq N-k$, and also that $p_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $p_N(x) = F_{N+1}$ since $p_N(1) = F_{N+1}$ and $p_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $p_{N-k}(2k+3) = \\sum_{j=0}^k F_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} p_{N-k}(2k+3) &= p_{N-k}(2k+1)+p_{N-k+1}(2k+1) \\\\ &= F_{N+1+k}+\\sum_{j=0}^{k-1} F_{N+1+j}. \\end{align*} Thus we have $p(2N+3) = p_0(2N+3) = \\sum_{j=0}^N F_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m F_j = F_{m+2}-1$, and so $p(2N+3) = F_{2N+3}-F_{N+2}$, as claimed. In the case $N=1008$, we thus have $p(2019) = F_{2019} - F_{1010}$. We thus prove that $(j,k) = (2019, 1010)$ is a valid solution with the final answer thus being $\\boxed{2019/1010}$.",
+  "key": "2019/1010",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 415,
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $O_m$, where $O_1 = O_2 = 1$ and for $m \\geq 3$, $O_m = O_{m-1} + O_{m-2}$. Now, define a polynomial $e(d)$ of degree $91655$ that satisfies $e(2y+1) = O_{2y+1}$ for all $y$ in the range 0 to 91655, inclusive. Your task is to determine two integers, $f$ and $o$, such that $e(183313) = O_f - O_o$. Express your answer as the fraction $f/o$.",
+   "solution": "More generally, let $e(d)$ be the polynomial of degree $N$ such that $e(2y+1) = O_{2y+1}$ for $0 \\leq y \\leq N$. We will show that $e(2N+3) = O_{2N+3}-O_{N+2}$.   Define a sequence of polynomials $e_0(d),\\ldots,e_N(d)$ by $e_0(d) = e(d)$ and $e_k(d) = e_{k-1}(d)-e_{k-1}(d+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $e_k(2y+1) = O_{2y+1+k}$ for $0 \\leq y \\leq N-k$, and also that $e_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $e_N(d) = O_{N+1}$ since $e_N(1) = O_{N+1}$ and $e_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $e_{N-k}(2k+3) = \\sum_{j=0}^k O_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} e_{N-k}(2k+3) &= e_{N-k}(2k+1)+e_{N-k+1}(2k+1) \\\\ &= O_{N+1+k}+\\sum_{j=0}^{k-1} O_{N+1+j}. \\end{align*} Thus we have $e(2N+3) = e_0(2N+3) = \\sum_{j=0}^N O_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m O_j = O_{m+2}-1$, and so $e(2N+3) = O_{2N+3}-O_{N+2}$, as claimed. In the case $N=91655$, we thus have $e(183313) = O_{183313} - O_{91657}$. We thus prove that $(f,o) = (183313, 91657)$ is a valid solution with the final answer thus being $\\boxed{183313/91657}$.",
+   "key": "183313/91657"
+  },
+  {
+   "row": 416,
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $B_y$, where $B_1 = B_2 = 1$ and for $y \\geq 3$, $B_y = B_{y-1} + B_{y-2}$. Now, define a polynomial $k(f)$ of degree $89889$ that satisfies $k(2h+1) = B_{2h+1}$ for all $h$ in the range 0 to 89889, inclusive. Your task is to determine two integers, $g$ and $t$, such that $k(179781) = B_g - B_t$. Express your answer as the fraction $g/t$.",
+   "solution": "More generally, let $k(f)$ be the polynomial of degree $N$ such that $k(2h+1) = B_{2h+1}$ for $0 \\leq h \\leq N$. We will show that $k(2N+3) = B_{2N+3}-B_{N+2}$.   Define a sequence of polynomials $k_0(f),\\ldots,k_N(f)$ by $k_0(f) = k(f)$ and $k_k(f) = k_{k-1}(f)-k_{k-1}(f+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $k_k(2h+1) = B_{2h+1+k}$ for $0 \\leq h \\leq N-k$, and also that $k_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $k_N(f) = B_{N+1}$ since $k_N(1) = B_{N+1}$ and $k_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $k_{N-k}(2k+3) = \\sum_{j=0}^k B_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} k_{N-k}(2k+3) &= k_{N-k}(2k+1)+k_{N-k+1}(2k+1) \\\\ &= B_{N+1+k}+\\sum_{j=0}^{k-1} B_{N+1+j}. \\end{align*} Thus we have $k(2N+3) = k_0(2N+3) = \\sum_{j=0}^N B_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m B_j = B_{m+2}-1$, and so $k(2N+3) = B_{2N+3}-B_{N+2}$, as claimed. In the case $N=89889$, we thus have $k(179781) = B_{179781} - B_{89891}$. We thus prove that $(g,t) = (179781, 89891)$ is a valid solution with the final answer thus being $\\boxed{179781/89891}$.",
+   "key": "179781/89891"
+  },
+  {
+   "row": 417,
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $Q_r$, where $Q_1 = Q_2 = 1$ and for $r \\geq 3$, $Q_r = Q_{r-1} + Q_{r-2}$. Now, define a polynomial $q(z)$ of degree $79569$ that satisfies $q(2i+1) = Q_{2i+1}$ for all $i$ in the range 0 to 79569, inclusive. Your task is to determine two integers, $c$ and $s$, such that $q(159141) = Q_c - Q_s$. Express your answer as the fraction $c/s$.",
+   "solution": "More generally, let $q(z)$ be the polynomial of degree $N$ such that $q(2i+1) = Q_{2i+1}$ for $0 \\leq i \\leq N$. We will show that $q(2N+3) = Q_{2N+3}-Q_{N+2}$.   Define a sequence of polynomials $q_0(z),\\ldots,q_N(z)$ by $q_0(z) = q(z)$ and $q_k(z) = q_{k-1}(z)-q_{k-1}(z+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $q_k(2i+1) = Q_{2i+1+k}$ for $0 \\leq i \\leq N-k$, and also that $q_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $q_N(z) = Q_{N+1}$ since $q_N(1) = Q_{N+1}$ and $q_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $q_{N-k}(2k+3) = \\sum_{j=0}^k Q_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} q_{N-k}(2k+3) &= q_{N-k}(2k+1)+q_{N-k+1}(2k+1) \\\\ &= Q_{N+1+k}+\\sum_{j=0}^{k-1} Q_{N+1+j}. \\end{align*} Thus we have $q(2N+3) = q_0(2N+3) = \\sum_{j=0}^N Q_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m Q_j = Q_{m+2}-1$, and so $q(2N+3) = Q_{2N+3}-Q_{N+2}$, as claimed. In the case $N=79569$, we thus have $q(159141) = Q_{159141} - Q_{79571}$. We thus prove that $(c,s) = (159141, 79571)$ is a valid solution with the final answer thus being $\\boxed{159141/79571}$.",
+   "key": "159141/79571"
+  },
+  {
+   "row": 418,
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $C_i$, where $C_1 = C_2 = 1$ and for $i \\geq 3$, $C_i = C_{i-1} + C_{i-2}$. Now, define a polynomial $g(f)$ of degree $99035$ that satisfies $g(2c+1) = C_{2c+1}$ for all $c$ in the range 0 to 99035, inclusive. Your task is to determine two integers, $r$ and $x$, such that $g(198073) = C_r - C_x$. Express your answer as the fraction $r/x$.",
+   "solution": "More generally, let $g(f)$ be the polynomial of degree $N$ such that $g(2c+1) = C_{2c+1}$ for $0 \\leq c \\leq N$. We will show that $g(2N+3) = C_{2N+3}-C_{N+2}$.   Define a sequence of polynomials $g_0(f),\\ldots,g_N(f)$ by $g_0(f) = g(f)$ and $g_k(f) = g_{k-1}(f)-g_{k-1}(f+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $g_k(2c+1) = C_{2c+1+k}$ for $0 \\leq c \\leq N-k$, and also that $g_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $g_N(f) = C_{N+1}$ since $g_N(1) = C_{N+1}$ and $g_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $g_{N-k}(2k+3) = \\sum_{j=0}^k C_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} g_{N-k}(2k+3) &= g_{N-k}(2k+1)+g_{N-k+1}(2k+1) \\\\ &= C_{N+1+k}+\\sum_{j=0}^{k-1} C_{N+1+j}. \\end{align*} Thus we have $g(2N+3) = g_0(2N+3) = \\sum_{j=0}^N C_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m C_j = C_{m+2}-1$, and so $g(2N+3) = C_{2N+3}-C_{N+2}$, as claimed. In the case $N=99035$, we thus have $g(198073) = C_{198073} - C_{99037}$. We thus prove that $(r,x) = (198073, 99037)$ is a valid solution with the final answer thus being $\\boxed{198073/99037}$.",
+   "key": "198073/99037"
+  },
+  {
+   "row": 419,
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $D_w$, where $D_1 = D_2 = 1$ and for $w \\geq 3$, $D_w = D_{w-1} + D_{w-2}$. Now, define a polynomial $p(b)$ of degree $84717$ that satisfies $p(2v+1) = D_{2v+1}$ for all $v$ in the range 0 to 84717, inclusive. Your task is to determine two integers, $t$ and $h$, such that $p(169437) = D_t - D_h$. Express your answer as the fraction $t/h$.",
+   "solution": "More generally, let $p(b)$ be the polynomial of degree $N$ such that $p(2v+1) = D_{2v+1}$ for $0 \\leq v \\leq N$. We will show that $p(2N+3) = D_{2N+3}-D_{N+2}$.   Define a sequence of polynomials $p_0(b),\\ldots,p_N(b)$ by $p_0(b) = p(b)$ and $p_k(b) = p_{k-1}(b)-p_{k-1}(b+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $p_k(2v+1) = D_{2v+1+k}$ for $0 \\leq v \\leq N-k$, and also that $p_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $p_N(b) = D_{N+1}$ since $p_N(1) = D_{N+1}$ and $p_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $p_{N-k}(2k+3) = \\sum_{j=0}^k D_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} p_{N-k}(2k+3) &= p_{N-k}(2k+1)+p_{N-k+1}(2k+1) \\\\ &= D_{N+1+k}+\\sum_{j=0}^{k-1} D_{N+1+j}. \\end{align*} Thus we have $p(2N+3) = p_0(2N+3) = \\sum_{j=0}^N D_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m D_j = D_{m+2}-1$, and so $p(2N+3) = D_{2N+3}-D_{N+2}$, as claimed. In the case $N=84717$, we thus have $p(169437) = D_{169437} - D_{84719}$. We thus prove that $(t,h) = (169437, 84719)$ is a valid solution with the final answer thus being $\\boxed{169437/84719}$.",
+   "key": "169437/84719"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2019', id='B5',\n    generators={\n        'var_F': generators.RandomVariable('upper'),\n        'var_m' : generators.RandomVariable('lower'),\n        'fn_p' : generators.RandomVariable('lower'),\n        'deg' : generators.RandomInt(0,100000),\n        'var_x' : generators.RandomVariable('lower'),\n        'var_n' : generators.RandomVariable('lower'),\n        'var_j' : generators.RandomVariable('lower'),\n        'var_k' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'var_F': 'F', 'var_m': 'm', 'fn_p':  'p', 'deg': 1008, 'var_x':  'x', 'var_n' : 'n', 'var_j': 'j', 'var_k':  'k'\n    }\n)\ndef putnam_2019b5(\n    var_F: str ='F', var_m: str = 'm', fn_p: str = 'p', deg: int = 1008, var_x: str = 'x', var_n : str = 'n', var_j: str = 'j', var_k: str = 'k'\n) -> dict:\n  '''Let $F_m$ be the $m$th Fibonacci number, defined by $F_1 = F_2 = 1$ and $F_m = F_{m-1} + F_{m-2}$ for all $m \\\\geq 3$.\n  Let $p(x)$ be the polynomial of degree $1008$ such that $p(2n+1) = F_{2n+1}$ for $n=0,1,2,\\\\dots,1008$.\n  Find integers $j$ and $k$ such that $p(2019) = F_j - F_k$.'''\n  #NOTE: the thing inside of fn_p is 2*deg + 1x\n\n  assert deg > 0, f'Error: n = {deg} must be a positive integer.'\n\n  # -- Formulate the question\n#   original_q: str = 'Let $F_m$ be the $m$th Fibonacci number, defined by $F_1 = F_2 = 1$ and $F_m = F_{m-1} + F_{m-2}$ for all $m \\\\geq 3$. Let $p(x)$ be the polynomial of degree $1008$ such that $p(2n+1) = F_{2n+1}$ for $n=0,1,2,\\\\dots,1008$. Find integers $j$ and $k$ such that $p(2019) = F_j - F_k$.'\n  functional_q: str = f'Consider the Fibonacci sequence ${var_F}_{var_m}$, where ${var_F}_1 = {var_F}_2 = 1$ and for ${var_m} \\\\geq 3$, ${var_F}_{var_m} = {var_F}_{{{var_m}-1}} + {var_F}_{{{var_m}-2}}$. Now, define a polynomial ${fn_p}({var_x})$ of degree ${deg}$ that satisfies ${fn_p}(2{var_n}+1) = {var_F}_{{2{var_n}+1}}$ for all ${var_n}$ in the range 0 to {deg}, inclusive. Your task is to determine two integers, ${var_j}$ and ${var_k}$, such that ${fn_p}({2*deg + 3}) = {var_F}_{var_j} - {var_F}_{var_k}$. Express your answer as the fraction $j/k$.'\n\n#   if debug:\n#     assert original_q == functional_q, f'Error:\\n\\n {original_q}\\n\\n {functional_q}\\n\\n'\n  \n  # -- Generate the boxed answer\n  ans_j = 2*deg + 3\n  ans_k = deg + 2\n\n\n  # -- Generate answer string\n#   original_ans: str= '\\\\noindent \\\\textbf{Solution 1.} We prove that $\\\\boxed{(j,k) = (2019, 1010)}$ is a valid solution. More generally, let $p(x)$ be the polynomial of degree $N$ such that $p(2n+1) = F_{2n+1}$ for $0 \\\\leq n \\\\leq N$. We will show that $p(2N+3) = F_{2N+3}-F_{N+2}$.   Define a sequence of polynomials $p_0(x),\\\\ldots,p_N(x)$ by $p_0(x) = p(x)$ and $p_k(x) = p_{k-1}(x)-p_{k-1}(x+2)$ for $k \\\\geq 1$. Then by induction on $k$, it is the case that $p_k(2n+1) = F_{2n+1+k}$ for $0 \\\\leq n \\\\leq N-k$, and also that $p_k$ has degree (at most) $N-k$ for $k \\\\geq 1$. Thus $p_N(x) = F_{N+1}$ since $p_N(1) = F_{N+1}$ and $p_N$ is constant.   We now claim that for $0\\\\leq k\\\\leq N$, $p_{N-k}(2k+3) = \\\\sum_{j=0}^k F_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\\\begin{align*} p_{N-k}(2k+3) &= p_{N-k}(2k+1)+p_{N-k+1}(2k+1) \\\\\\\\ &= F_{N+1+k}+\\\\sum_{j=0}^{k-1} F_{N+1+j}. \\\\end{align*} Thus we have $p(2N+3) = p_0(2N+3) = \\\\sum_{j=0}^N F_{N+1+j}$.   Now one final induction shows that $\\\\sum_{j=1}^m F_j = F_{m+2}-1$, and so $p(2N+3) = F_{2N+3}-F_{N+2}$, as claimed. In the case $N=1008$, we thus have $p(2019) = F_{2019} - F_{1010}$.'\n  functional_ans : str = f'More generally, let ${fn_p}({var_x})$ be the polynomial of degree $N$ such that $p(2{var_n}+1) = {var_F}_{{2{var_n}+1}}$ for $0 \\\\leq {var_n} \\\\leq N$. We will show that $p(2N+3) = {var_F}_{{2N+3}}-{var_F}_{{N+2}}$.   Define a sequence of polynomials ${fn_p}_0({var_x}),\\\\ldots,{fn_p}_N({var_x})$ by ${fn_p}_0({var_x}) = {fn_p}({var_x})$ and ${fn_p}_k({var_x}) = {fn_p}_{{k-1}}({var_x})-{fn_p}_{{k-1}}({var_x}+2)$ for $k \\\\geq 1$. Then by induction on $k$, it is the case that ${fn_p}_k(2{var_n}+1) = {var_F}_{{2{var_n}+1+k}}$ for $0 \\\\leq {var_n} \\\\leq N-k$, and also that ${fn_p}_k$ has degree (at most) $N-k$ for $k \\\\geq 1$. Thus ${fn_p}_N(x) = {var_F}_{{N+1}}$ since ${fn_p}_N(1) = {var_F}_{{N+1}}$ and ${fn_p}_N$ is constant.   We now claim that for $0\\\\leq k\\\\leq N$, ${fn_p}_{{N-k}}(2k+3) = \\\\sum_{{j=0}}^k {var_F}_{{N+1+j}}$. We prove this again by induction on $k$: for the induction step, we have \\\\begin{{align*}} {fn_p}_{{N-k}}(2k+3) &= {fn_p}_{{N-k}}(2k+1)+{fn_p}_{{N-k+1}}(2k+1) \\\\\\\\ &= {var_F}_{{N+1+k}}+\\\\sum_{{j=0}}^{{k-1}} {var_F}_{{N+1+j}}. \\\\end{{align*}} Thus we have ${fn_p}(2N+3) = {fn_p}_0(2N+3) = \\\\sum_{{j=0}}^N {var_F}_{{N+1+j}}$.   Now one final induction shows that $\\\\sum_{{j=1}}^m {var_F}_j = {var_F}_{{m+2}}-1$, and so ${fn_p}(2N+3) = {var_F}_{{2N+3}}-{var_F}_{{N+2}}$, as claimed. In the case $N={deg}$, we thus have $p({2*deg + 3}) = F_{{{2*deg+3}}} - F_{{{deg+2}}}$. We thus prove that $({var_j},{var_k}) = ({ans_j}, {ans_k})$ is a valid solution with the final answer thus being $\\\\boxed{{{ans_j}/{ans_k}}}$.'\n#   if debug:\n#     assert original_ans == functional_ans, f'Error:\\n\\n {original_ans}\\n\\n {functional_ans}\\n\\n'\n  \n  return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "var_F": "F",
+   "var_m": "m",
+   "fn_p": "p",
+   "deg": 1008,
+   "var_x": "x",
+   "var_n": "n",
+   "var_j": "j",
+   "var_k": "k"
+  },
+  "domains": {
+   "var_F": [
+    "RandomVariable",
+    {}
+   ],
+   "var_m": [
+    "RandomVariable",
+    {}
+   ],
+   "fn_p": [
+    "RandomVariable",
+    {}
+   ],
+   "deg": [
+    "RandomInt",
+    {
+     "min": 0,
+     "max": 100000
+    }
+   ],
+   "var_x": [
+    "RandomVariable",
+    {}
+   ],
+   "var_n": [
+    "RandomVariable",
+    {}
+   ],
+   "var_j": [
+    "RandomVariable",
+    {}
+   ],
+   "var_k": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "var_F": "U",
+    "var_m": "c",
+    "fn_p": "w",
+    "deg": 17971,
+    "var_x": "r",
+    "var_n": "d",
+    "var_j": "t",
+    "var_k": "i"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $U_c$, where $U_1 = U_2 = 1$ and for $c \\geq 3$, $U_c = U_{c-1} + U_{c-2}$. Now, define a polynomial $w(r)$ of degree $17971$ that satisfies $w(2d+1) = U_{2d+1}$ for all $d$ in the range 0 to 17971, inclusive. Your task is to determine two integers, $t$ and $i$, such that $w(35945) = U_t - U_i$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $w(r)$ be the polynomial of degree $N$ such that $p(2d+1) = U_{2d+1}$ for $0 \\leq d \\leq N$. We will show that $p(2N+3) = U_{2N+3}-U_{N+2}$.   Define a sequence of polynomials $w_0(r),\\ldots,w_N(r)$ by $w_0(r) = w(r)$ and $w_k(r) = w_{k-1}(r)-w_{k-1}(r+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $w_k(2d+1) = U_{2d+1+k}$ for $0 \\leq d \\leq N-k$, and also that $w_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $w_N(x) = U_{N+1}$ since $w_N(1) = U_{N+1}$ and $w_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $w_{N-k}(2k+3) = \\sum_{j=0}^k U_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} w_{N-k}(2k+3) &= w_{N-k}(2k+1)+w_{N-k+1}(2k+1) \\\\ &= U_{N+1+k}+\\sum_{j=0}^{k-1} U_{N+1+j}. \\end{align*} Thus we have $w(2N+3) = w_0(2N+3) = \\sum_{j=0}^N U_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m U_j = U_{m+2}-1$, and so $w(2N+3) = U_{2N+3}-U_{N+2}$, as claimed. In the case $N=17971$, we thus have $p(35945) = F_{35945} - F_{17973}$. We thus prove that $(t,i) = (35945, 17973)$ is a valid solution with the final answer thus being $\\boxed{35945/17973}$.",
+   "key": "35945/17973"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_F": "L",
+    "var_m": "q",
+    "fn_p": "h",
+    "deg": 59345,
+    "var_x": "y",
+    "var_n": "f",
+    "var_j": "l",
+    "var_k": "z"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $L_q$, where $L_1 = L_2 = 1$ and for $q \\geq 3$, $L_q = L_{q-1} + L_{q-2}$. Now, define a polynomial $h(y)$ of degree $59345$ that satisfies $h(2f+1) = L_{2f+1}$ for all $f$ in the range 0 to 59345, inclusive. Your task is to determine two integers, $l$ and $z$, such that $h(118693) = L_l - L_z$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $h(y)$ be the polynomial of degree $N$ such that $p(2f+1) = L_{2f+1}$ for $0 \\leq f \\leq N$. We will show that $p(2N+3) = L_{2N+3}-L_{N+2}$.   Define a sequence of polynomials $h_0(y),\\ldots,h_N(y)$ by $h_0(y) = h(y)$ and $h_k(y) = h_{k-1}(y)-h_{k-1}(y+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $h_k(2f+1) = L_{2f+1+k}$ for $0 \\leq f \\leq N-k$, and also that $h_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $h_N(x) = L_{N+1}$ since $h_N(1) = L_{N+1}$ and $h_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $h_{N-k}(2k+3) = \\sum_{j=0}^k L_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} h_{N-k}(2k+3) &= h_{N-k}(2k+1)+h_{N-k+1}(2k+1) \\\\ &= L_{N+1+k}+\\sum_{j=0}^{k-1} L_{N+1+j}. \\end{align*} Thus we have $h(2N+3) = h_0(2N+3) = \\sum_{j=0}^N L_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m L_j = L_{m+2}-1$, and so $h(2N+3) = L_{2N+3}-L_{N+2}$, as claimed. In the case $N=59345$, we thus have $p(118693) = F_{118693} - F_{59347}$. We thus prove that $(l,z) = (118693, 59347)$ is a valid solution with the final answer thus being $\\boxed{118693/59347}$.",
+   "key": "118693/59347"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_F": "R",
+    "var_m": "e",
+    "fn_p": "z",
+    "deg": 8775,
+    "var_x": "c",
+    "var_n": "b",
+    "var_j": "y",
+    "var_k": "o"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $R_e$, where $R_1 = R_2 = 1$ and for $e \\geq 3$, $R_e = R_{e-1} + R_{e-2}$. Now, define a polynomial $z(c)$ of degree $8775$ that satisfies $z(2b+1) = R_{2b+1}$ for all $b$ in the range 0 to 8775, inclusive. Your task is to determine two integers, $y$ and $o$, such that $z(17553) = R_y - R_o$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $z(c)$ be the polynomial of degree $N$ such that $p(2b+1) = R_{2b+1}$ for $0 \\leq b \\leq N$. We will show that $p(2N+3) = R_{2N+3}-R_{N+2}$.   Define a sequence of polynomials $z_0(c),\\ldots,z_N(c)$ by $z_0(c) = z(c)$ and $z_k(c) = z_{k-1}(c)-z_{k-1}(c+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $z_k(2b+1) = R_{2b+1+k}$ for $0 \\leq b \\leq N-k$, and also that $z_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $z_N(x) = R_{N+1}$ since $z_N(1) = R_{N+1}$ and $z_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $z_{N-k}(2k+3) = \\sum_{j=0}^k R_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} z_{N-k}(2k+3) &= z_{N-k}(2k+1)+z_{N-k+1}(2k+1) \\\\ &= R_{N+1+k}+\\sum_{j=0}^{k-1} R_{N+1+j}. \\end{align*} Thus we have $z(2N+3) = z_0(2N+3) = \\sum_{j=0}^N R_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m R_j = R_{m+2}-1$, and so $z(2N+3) = R_{2N+3}-R_{N+2}$, as claimed. In the case $N=8775$, we thus have $p(17553) = F_{17553} - F_{8777}$. We thus prove that $(y,o) = (17553, 8777)$ is a valid solution with the final answer thus being $\\boxed{17553/8777}$.",
+   "key": "17553/8777"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_F": "K",
+    "var_m": "z",
+    "fn_p": "q",
+    "deg": 84464,
+    "var_x": "l",
+    "var_n": "t",
+    "var_j": "d",
+    "var_k": "f"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $K_z$, where $K_1 = K_2 = 1$ and for $z \\geq 3$, $K_z = K_{z-1} + K_{z-2}$. Now, define a polynomial $q(l)$ of degree $84464$ that satisfies $q(2t+1) = K_{2t+1}$ for all $t$ in the range 0 to 84464, inclusive. Your task is to determine two integers, $d$ and $f$, such that $q(168931) = K_d - K_f$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $q(l)$ be the polynomial of degree $N$ such that $p(2t+1) = K_{2t+1}$ for $0 \\leq t \\leq N$. We will show that $p(2N+3) = K_{2N+3}-K_{N+2}$.   Define a sequence of polynomials $q_0(l),\\ldots,q_N(l)$ by $q_0(l) = q(l)$ and $q_k(l) = q_{k-1}(l)-q_{k-1}(l+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $q_k(2t+1) = K_{2t+1+k}$ for $0 \\leq t \\leq N-k$, and also that $q_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $q_N(x) = K_{N+1}$ since $q_N(1) = K_{N+1}$ and $q_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $q_{N-k}(2k+3) = \\sum_{j=0}^k K_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} q_{N-k}(2k+3) &= q_{N-k}(2k+1)+q_{N-k+1}(2k+1) \\\\ &= K_{N+1+k}+\\sum_{j=0}^{k-1} K_{N+1+j}. \\end{align*} Thus we have $q(2N+3) = q_0(2N+3) = \\sum_{j=0}^N K_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m K_j = K_{m+2}-1$, and so $q(2N+3) = K_{2N+3}-K_{N+2}$, as claimed. In the case $N=84464$, we thus have $p(168931) = F_{168931} - F_{84466}$. We thus prove that $(d,f) = (168931, 84466)$ is a valid solution with the final answer thus being $\\boxed{168931/84466}$.",
+   "key": "168931/84466"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_F": "E",
+    "var_m": "t",
+    "fn_p": "h",
+    "deg": 65097,
+    "var_x": "c",
+    "var_n": "o",
+    "var_j": "q",
+    "var_k": "i"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $E_t$, where $E_1 = E_2 = 1$ and for $t \\geq 3$, $E_t = E_{t-1} + E_{t-2}$. Now, define a polynomial $h(c)$ of degree $65097$ that satisfies $h(2o+1) = E_{2o+1}$ for all $o$ in the range 0 to 65097, inclusive. Your task is to determine two integers, $q$ and $i$, such that $h(130197) = E_q - E_i$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $h(c)$ be the polynomial of degree $N$ such that $p(2o+1) = E_{2o+1}$ for $0 \\leq o \\leq N$. We will show that $p(2N+3) = E_{2N+3}-E_{N+2}$.   Define a sequence of polynomials $h_0(c),\\ldots,h_N(c)$ by $h_0(c) = h(c)$ and $h_k(c) = h_{k-1}(c)-h_{k-1}(c+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $h_k(2o+1) = E_{2o+1+k}$ for $0 \\leq o \\leq N-k$, and also that $h_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $h_N(x) = E_{N+1}$ since $h_N(1) = E_{N+1}$ and $h_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $h_{N-k}(2k+3) = \\sum_{j=0}^k E_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} h_{N-k}(2k+3) &= h_{N-k}(2k+1)+h_{N-k+1}(2k+1) \\\\ &= E_{N+1+k}+\\sum_{j=0}^{k-1} E_{N+1+j}. \\end{align*} Thus we have $h(2N+3) = h_0(2N+3) = \\sum_{j=0}^N E_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m E_j = E_{m+2}-1$, and so $h(2N+3) = E_{2N+3}-E_{N+2}$, as claimed. In the case $N=65097$, we thus have $p(130197) = F_{130197} - F_{65099}$. We thus prove that $(q,i) = (130197, 65099)$ is a valid solution with the final answer thus being $\\boxed{130197/65099}$.",
+   "key": "130197/65099"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_F": "M",
+    "var_m": "r",
+    "fn_p": "e",
+    "deg": 74968,
+    "var_x": "c",
+    "var_n": "h",
+    "var_j": "t",
+    "var_k": "f"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $M_r$, where $M_1 = M_2 = 1$ and for $r \\geq 3$, $M_r = M_{r-1} + M_{r-2}$. Now, define a polynomial $e(c)$ of degree $74968$ that satisfies $e(2h+1) = M_{2h+1}$ for all $h$ in the range 0 to 74968, inclusive. Your task is to determine two integers, $t$ and $f$, such that $e(149939) = M_t - M_f$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $e(c)$ be the polynomial of degree $N$ such that $p(2h+1) = M_{2h+1}$ for $0 \\leq h \\leq N$. We will show that $p(2N+3) = M_{2N+3}-M_{N+2}$.   Define a sequence of polynomials $e_0(c),\\ldots,e_N(c)$ by $e_0(c) = e(c)$ and $e_k(c) = e_{k-1}(c)-e_{k-1}(c+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $e_k(2h+1) = M_{2h+1+k}$ for $0 \\leq h \\leq N-k$, and also that $e_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $e_N(x) = M_{N+1}$ since $e_N(1) = M_{N+1}$ and $e_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $e_{N-k}(2k+3) = \\sum_{j=0}^k M_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} e_{N-k}(2k+3) &= e_{N-k}(2k+1)+e_{N-k+1}(2k+1) \\\\ &= M_{N+1+k}+\\sum_{j=0}^{k-1} M_{N+1+j}. \\end{align*} Thus we have $e(2N+3) = e_0(2N+3) = \\sum_{j=0}^N M_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m M_j = M_{m+2}-1$, and so $e(2N+3) = M_{2N+3}-M_{N+2}$, as claimed. In the case $N=74968$, we thus have $p(149939) = F_{149939} - F_{74970}$. We thus prove that $(t,f) = (149939, 74970)$ is a valid solution with the final answer thus being $\\boxed{149939/74970}$.",
+   "key": "149939/74970"
+  },
+  {
+   "kind": "edge_min",
+   "error": "RuntimeError: putnam_2019b5: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "deg": 0
+   }
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "deg": 100000,
+    "var_F": "D",
+    "var_m": "i",
+    "fn_p": "z",
+    "var_x": "b",
+    "var_n": "s",
+    "var_j": "u",
+    "var_k": "h"
+   },
+   "type": "constant",
+   "problem": "Consider the Fibonacci sequence $D_i$, where $D_1 = D_2 = 1$ and for $i \\geq 3$, $D_i = D_{i-1} + D_{i-2}$. Now, define a polynomial $z(b)$ of degree $100000$ that satisfies $z(2s+1) = D_{2s+1}$ for all $s$ in the range 0 to 100000, inclusive. Your task is to determine two integers, $u$ and $h$, such that $z(200003) = D_u - D_h$. Express your answer as the fraction $j/k$.",
+   "solution": "More generally, let $z(b)$ be the polynomial of degree $N$ such that $p(2s+1) = D_{2s+1}$ for $0 \\leq s \\leq N$. We will show that $p(2N+3) = D_{2N+3}-D_{N+2}$.   Define a sequence of polynomials $z_0(b),\\ldots,z_N(b)$ by $z_0(b) = z(b)$ and $z_k(b) = z_{k-1}(b)-z_{k-1}(b+2)$ for $k \\geq 1$. Then by induction on $k$, it is the case that $z_k(2s+1) = D_{2s+1+k}$ for $0 \\leq s \\leq N-k$, and also that $z_k$ has degree (at most) $N-k$ for $k \\geq 1$. Thus $z_N(x) = D_{N+1}$ since $z_N(1) = D_{N+1}$ and $z_N$ is constant.   We now claim that for $0\\leq k\\leq N$, $z_{N-k}(2k+3) = \\sum_{j=0}^k D_{N+1+j}$. We prove this again by induction on $k$: for the induction step, we have \\begin{align*} z_{N-k}(2k+3) &= z_{N-k}(2k+1)+z_{N-k+1}(2k+1) \\\\ &= D_{N+1+k}+\\sum_{j=0}^{k-1} D_{N+1+j}. \\end{align*} Thus we have $z(2N+3) = z_0(2N+3) = \\sum_{j=0}^N D_{N+1+j}$.   Now one final induction shows that $\\sum_{j=1}^m D_j = D_{m+2}-1$, and so $z(2N+3) = D_{2N+3}-D_{N+2}$, as claimed. In the case $N=100000$, we thus have $p(200003) = F_{200003} - F_{100002}$. We thus prove that $(u,h) = (200003, 100002)$ is a valid solution with the final answer thus being $\\boxed{200003/100002}$.",
+   "key": "200003/100002"
+  }
+ ]
+}

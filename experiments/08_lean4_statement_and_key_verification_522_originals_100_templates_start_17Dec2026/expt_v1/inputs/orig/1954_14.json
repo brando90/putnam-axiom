@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1954_14",
+ "index": 99,
+ "problem": "Evaluate the following limit: \n\\[\n\\lim_{n \\to \\infty} \\sum_{s=1}^n \\left( \\frac{a + s}{n} \\right)^n \\quad (a > 0)\n\\].",
+ "solution": "We shall evaluate the limit exactly using the facts:\n\\[\n\\left( 1 + \\frac{x}{n} \\right)^n \\leq e^x\n\\]\nif $n > 0$ and $1 + x/n > 0$, and\n\\[\n\\lim_{n \\to \\infty} \\left( 1 + \\frac{x}{n} \\right)^n = e^x\n\\]\nfor all real $x$.\n\nLet\n\\[\nS_n = \\sum_{s=1}^n \\left( \\frac{a + s}{n} \\right)^n = \\sum_{r=0}^{n-1} \\left( 1 + \\frac{a - r}{n} \\right)^n.\n\\]\nRecalling that $a > 0$ and using $(1)$, we have\n\\[\nS_n \\leq \\sum_{r=0}^{n-1} \\exp(a - r) < \\sum_{r=0}^{\\infty} \\exp(a - r) = \\frac{e^{a+1}}{e - 1}.\n\\]\nTherefore,\n\\[\n\\limsup_{n \\to \\infty} S_n \\leq \\frac{e^{a+1}}{e - 1}.\n\\]\nAlso, for fixed $k$ and $n > k$,\n\\[\nS_n \\geq \\sum_{r=0}^k \\left( 1 + \\frac{a - r}{n} \\right)^n.\n\\]\nThe limit on the right exists as $n \\to \\infty$ by $(2)$, so\n\\[\n\\liminf_{n \\to \\infty} S_n \\geq \\sum_{r=0}^k \\exp(a - r).\n\\]\nSince $k$ is arbitrary, we get\n\\[\n\\liminf_{n \\to \\infty} S_n \\geq \\sum_{r=0}^{\\infty} \\exp(a - r) = \\frac{e^{a+1}}{e - 1}.\n\\]\nComparing $(3)$ and $(4)$, we obtain\n\\[\n\\lim_{n \\to \\infty} S_n = \\frac{e^{a+1}}{e - 1}.\n\\]\nEvidently,\n\\[\n1 < \\frac{e}{e - 1} < e, \\quad \\text{so} \\quad e^a < \\lim S_n < e^{a+1},\n\\]\nas required. Thus the final answer is $\\boxed{\\frac{e^{a+1}}{e-1}}$.",
+ "answer_type": "algebraic",
+ "key": "\\frac{e^{a+1}}{e-1}",
+ "problem_type": "Analysis",
+ "source_sha": "d31e40544b058789"
+}

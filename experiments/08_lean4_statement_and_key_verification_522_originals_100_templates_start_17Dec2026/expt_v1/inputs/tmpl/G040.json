@@ -1,0 +1,124 @@
+{
+ "kind": "tmpl",
+ "item": "G040",
+ "group": 40,
+ "original_id": "1970_A6",
+ "original": {
+  "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, L_i]$ $(i=1, 2, 3)$, where $0 < L_1 \\leq L_2 \\leq L_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+  "solution": "Let $x$ be selected from $[0, L_1]$, $y$ from $[0, L_2]$, and $z$ from $[0, L_3]$, and assume $L_3 \\geq L_2 \\geq L_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{L_1 L_2 L_3}\\int_0^{L_1} \\int_0^{L_2} \\int_0^{L_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ L_1 L_2 L_3 E[X] = \\int_0^{L_1} \\int_0^{L_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{L_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{L_1} \\int_0^{L_2} \\{ L_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4. \\] Dividing by $L_1 L_2 L_3$, the expected value is \\[ \\boxed{\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}}. \\]",
+  "key": "\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 200,
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, L_i]$ $(i=1, 2, 3)$, where $0 < L_1 \\leq L_2 \\leq L_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, L_1]$, $y$ from $[0, L_2]$, and $z$ from $[0, L_3]$, and assume $L_3 \\geq L_2 \\geq L_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{L_1 L_2 L_3}\\int_0^{L_1} \\int_0^{L_2} \\int_0^{L_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ L_1 L_2 L_3 E[X] = \\int_0^{L_1} \\int_0^{L_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{L_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{L_1} \\int_0^{L_2} \\{L_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4. \\] Dividing by $L_1 L_2 L_3$, the expected value is \\[ \\boxed{\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}}. \\]",
+   "key": "\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}"
+  },
+  {
+   "row": 201,
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, A_i]$ $(i=1, 2, 3)$, where $0 < A_1 \\leq A_2 \\leq A_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, A_1]$, $y$ from $[0, A_2]$, and $z$ from $[0, A_3]$, and assume $A_3 \\geq A_2 \\geq A_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{A_1 A_2 A_3}\\int_0^{A_1} \\int_0^{A_2} \\int_0^{A_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ A_1 A_2 A_3 E[X] = \\int_0^{A_1} \\int_0^{A_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{A_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{A_1} \\int_0^{A_2} \\{A_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} A_1^2 A_2 A_3 - \\frac{1}{6} A_1^3 (A_2 + A_3) + \\frac{1}{12} A_1^4. \\] Dividing by $A_1 A_2 A_3$, the expected value is \\[ \\boxed{\\frac{A_1}{2} - \\frac{A_1^2 (A_2 + A_3)}{6 A_2 A_3} + \\frac{A_1^3}{12 A_2 A_3}}. \\]",
+   "key": "\\frac{A_1}{2} - \\frac{A_1^2 (A_2 + A_3)}{6 A_2 A_3} + \\frac{A_1^3}{12 A_2 A_3}"
+  },
+  {
+   "row": 202,
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, Z_i]$ $(i=1, 2, 3)$, where $0 < Z_1 \\leq Z_2 \\leq Z_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, Z_1]$, $y$ from $[0, Z_2]$, and $z$ from $[0, Z_3]$, and assume $Z_3 \\geq Z_2 \\geq Z_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{Z_1 Z_2 Z_3}\\int_0^{Z_1} \\int_0^{Z_2} \\int_0^{Z_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ Z_1 Z_2 Z_3 E[X] = \\int_0^{Z_1} \\int_0^{Z_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{Z_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{Z_1} \\int_0^{Z_2} \\{Z_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4. \\] Dividing by $Z_1 Z_2 Z_3$, the expected value is \\[ \\boxed{\\frac{Z_1}{2} - \\frac{Z_1^2 (Z_2 + Z_3)}{6 Z_2 Z_3} + \\frac{Z_1^3}{12 Z_2 Z_3}}. \\]",
+   "key": "\\frac{Z_1}{2} - \\frac{Z_1^2 (Z_2 + Z_3)}{6 Z_2 Z_3} + \\frac{Z_1^3}{12 Z_2 Z_3}"
+  },
+  {
+   "row": 203,
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, S_i]$ $(i=1, 2, 3)$, where $0 < S_1 \\leq S_2 \\leq S_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, S_1]$, $y$ from $[0, S_2]$, and $z$ from $[0, S_3]$, and assume $S_3 \\geq S_2 \\geq S_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{S_1 S_2 S_3}\\int_0^{S_1} \\int_0^{S_2} \\int_0^{S_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ S_1 S_2 S_3 E[X] = \\int_0^{S_1} \\int_0^{S_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{S_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{S_1} \\int_0^{S_2} \\{S_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4. \\] Dividing by $S_1 S_2 S_3$, the expected value is \\[ \\boxed{\\frac{S_1}{2} - \\frac{S_1^2 (S_2 + S_3)}{6 S_2 S_3} + \\frac{S_1^3}{12 S_2 S_3}}. \\]",
+   "key": "\\frac{S_1}{2} - \\frac{S_1^2 (S_2 + S_3)}{6 S_2 S_3} + \\frac{S_1^3}{12 S_2 S_3}"
+  },
+  {
+   "row": 204,
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, M_i]$ $(i=1, 2, 3)$, where $0 < M_1 \\leq M_2 \\leq M_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, M_1]$, $y$ from $[0, M_2]$, and $z$ from $[0, M_3]$, and assume $M_3 \\geq M_2 \\geq M_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{M_1 M_2 M_3}\\int_0^{M_1} \\int_0^{M_2} \\int_0^{M_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ M_1 M_2 M_3 E[X] = \\int_0^{M_1} \\int_0^{M_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{M_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{M_1} \\int_0^{M_2} \\{M_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} M_1^2 M_2 M_3 - \\frac{1}{6} M_1^3 (M_2 + M_3) + \\frac{1}{12} M_1^4. \\] Dividing by $M_1 M_2 M_3$, the expected value is \\[ \\boxed{\\frac{M_1}{2} - \\frac{M_1^2 (M_2 + M_3)}{6 M_2 M_3} + \\frac{M_1^3}{12 M_2 M_3}}. \\]",
+   "key": "\\frac{M_1}{2} - \\frac{M_1^2 (M_2 + M_3)}{6 M_2 M_3} + \\frac{M_1^3}{12 M_2 M_3}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1970', id='A6', \n    generators = {\n        'L' : generators.RandomVariable('upper')\n    },\n    original_params={\n        'L' : 'L'\n})\ndef putnam_1970a6(\n        L : str = 'L'\n    ) -> dict:\n\n    functional_q : str = f'Three numbers are chosen independently at random, one from each of the three intervals $[0, {L}_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.'\n    functional_ans : str = f'Let $x$ be selected from $[0, {L}_1]$, $y$ from $[0, {L}_2]$, and $z$ from $[0, {L}_3]$, and assume ${L}_3 \\\\geq {L}_2 \\\\geq {L}_1$. Let $X = \\\\min(x, y, z)$. The expected value is given by \\\\[ E[X] = \\\\int_0^{{{L}_1}} \\\\int_0^{{{L}_2}} \\\\int_0^{{{L}_3}} X \\\\; dz \\\\; dy \\\\; dx. \\\\] Breaking this into components, we compute the integral \\\\[ {L}_1 {L}_2 {L}_3 E[X] = \\\\int_0^{{{L}_1}} \\\\int_0^{{{L}_2}} \\\\left( \\\\int_0^\\\\mu z \\\\; dz + \\\\int_\\\\mu^{{{L}_3}} \\\\mu \\\\; dz \\\\right) dy \\\\; dx, \\\\] where $\\\\mu = \\\\min(x, y)$. This evaluates to \\\\[ \\\\int_0^{{{L}_1}} \\\\int_0^{{{L}_2}} \\\\{{{L}_3 \\\\mu - \\\\frac{{1}}{{2}} \\\\mu^2 \\\\}} dy \\\\; dx. \\\\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\\\[ \\\\frac{{1}}{{2}} {L}_1^2 {L}_2 {L}_3 - \\\\frac{{1}}{{6}} {L}_1^3 ({L}_2 + {L}_3) + \\\\frac{{1}}{{12}} {L}_1^4. \\\\] Hence, the expected value is \\\\[ \\\\boxed{{\\\\frac{{1}}{{2}} {L}_1^2 {L}_2 {L}_3 - \\\\frac{{1}}{{6}} {L}_1^3 ({L}_2 + {L}_3) + \\\\frac{{1}}{{12}} {L}_1^4}}. \\\\]'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "L": "L"
+  },
+  "domains": {
+   "L": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "L": "R"
+   },
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, R_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, R_1]$, $y$ from $[0, R_2]$, and $z$ from $[0, R_3]$, and assume $R_3 \\geq R_2 \\geq R_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\int_0^{R_1} \\int_0^{R_2} \\int_0^{R_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ R_1 R_2 R_3 E[X] = \\int_0^{R_1} \\int_0^{R_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{R_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{R_1} \\int_0^{R_2} \\{R_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} R_1^2 R_2 R_3 - \\frac{1}{6} R_1^3 (R_2 + R_3) + \\frac{1}{12} R_1^4. \\] Hence, the expected value is \\[ \\boxed{\\frac{1}{2} R_1^2 R_2 R_3 - \\frac{1}{6} R_1^3 (R_2 + R_3) + \\frac{1}{12} R_1^4}. \\]",
+   "key": "\\frac{1}{2} R_1^2 R_2 R_3 - \\frac{1}{6} R_1^3 (R_2 + R_3) + \\frac{1}{12} R_1^4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "L": "Z"
+   },
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, Z_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, Z_1]$, $y$ from $[0, Z_2]$, and $z$ from $[0, Z_3]$, and assume $Z_3 \\geq Z_2 \\geq Z_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\int_0^{Z_1} \\int_0^{Z_2} \\int_0^{Z_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ Z_1 Z_2 Z_3 E[X] = \\int_0^{Z_1} \\int_0^{Z_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{Z_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{Z_1} \\int_0^{Z_2} \\{Z_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4. \\] Hence, the expected value is \\[ \\boxed{\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4}. \\]",
+   "key": "\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "L": "F"
+   },
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, F_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, F_1]$, $y$ from $[0, F_2]$, and $z$ from $[0, F_3]$, and assume $F_3 \\geq F_2 \\geq F_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\int_0^{F_1} \\int_0^{F_2} \\int_0^{F_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ F_1 F_2 F_3 E[X] = \\int_0^{F_1} \\int_0^{F_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{F_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{F_1} \\int_0^{F_2} \\{F_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} F_1^2 F_2 F_3 - \\frac{1}{6} F_1^3 (F_2 + F_3) + \\frac{1}{12} F_1^4. \\] Hence, the expected value is \\[ \\boxed{\\frac{1}{2} F_1^2 F_2 F_3 - \\frac{1}{6} F_1^3 (F_2 + F_3) + \\frac{1}{12} F_1^4}. \\]",
+   "key": "\\frac{1}{2} F_1^2 F_2 F_3 - \\frac{1}{6} F_1^3 (F_2 + F_3) + \\frac{1}{12} F_1^4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "L": "B"
+   },
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, B_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, B_1]$, $y$ from $[0, B_2]$, and $z$ from $[0, B_3]$, and assume $B_3 \\geq B_2 \\geq B_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\int_0^{B_1} \\int_0^{B_2} \\int_0^{B_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ B_1 B_2 B_3 E[X] = \\int_0^{B_1} \\int_0^{B_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{B_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{B_1} \\int_0^{B_2} \\{B_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} B_1^2 B_2 B_3 - \\frac{1}{6} B_1^3 (B_2 + B_3) + \\frac{1}{12} B_1^4. \\] Hence, the expected value is \\[ \\boxed{\\frac{1}{2} B_1^2 B_2 B_3 - \\frac{1}{6} B_1^3 (B_2 + B_3) + \\frac{1}{12} B_1^4}. \\]",
+   "key": "\\frac{1}{2} B_1^2 B_2 B_3 - \\frac{1}{6} B_1^3 (B_2 + B_3) + \\frac{1}{12} B_1^4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "L": "S"
+   },
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, S_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, S_1]$, $y$ from $[0, S_2]$, and $z$ from $[0, S_3]$, and assume $S_3 \\geq S_2 \\geq S_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\int_0^{S_1} \\int_0^{S_2} \\int_0^{S_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ S_1 S_2 S_3 E[X] = \\int_0^{S_1} \\int_0^{S_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{S_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{S_1} \\int_0^{S_2} \\{S_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4. \\] Hence, the expected value is \\[ \\boxed{\\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4}. \\]",
+   "key": "\\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "L": "T"
+   },
+   "type": "variable",
+   "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, T_i]$ $(i=1, 2, 3)$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+   "solution": "Let $x$ be selected from $[0, T_1]$, $y$ from $[0, T_2]$, and $z$ from $[0, T_3]$, and assume $T_3 \\geq T_2 \\geq T_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\int_0^{T_1} \\int_0^{T_2} \\int_0^{T_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ T_1 T_2 T_3 E[X] = \\int_0^{T_1} \\int_0^{T_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{T_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{T_1} \\int_0^{T_2} \\{T_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} T_1^2 T_2 T_3 - \\frac{1}{6} T_1^3 (T_2 + T_3) + \\frac{1}{12} T_1^4. \\] Hence, the expected value is \\[ \\boxed{\\frac{1}{2} T_1^2 T_2 T_3 - \\frac{1}{6} T_1^3 (T_2 + T_3) + \\frac{1}{12} T_1^4}. \\]",
+   "key": "\\frac{1}{2} T_1^2 T_2 T_3 - \\frac{1}{6} T_1^3 (T_2 + T_3) + \\frac{1}{12} T_1^4"
+  }
+ ]
+}

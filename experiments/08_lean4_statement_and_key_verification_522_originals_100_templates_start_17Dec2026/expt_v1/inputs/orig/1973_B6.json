@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1973_B6",
+ "index": 214,
+ "problem": "On the domain $0 \\leq \\theta \\leq 2\\pi$ given that \\[ \\left| \\sin^2\\theta \\{ \\sin^3(2\\theta) \\cdot \\sin^3(4\\theta) \\cdots \\sin^3(2^{n-1}\\theta) \\} \\sin(2^n\\theta) \\right| \\] find the minimum positive $\\theta$ value at which the value is maximized. (The maximum may also be attained at other points.)",
+ "solution": "By induction: The case $n = 1$ is just simple calculus. Now the ratio of the expression for $n+1$ to the expression for $n$ is equal to: \\[ \\left| \\sin^2(2^n\\theta) \\cdot \\sin(2^{n+1}\\theta) \\right|. \\] Since $\\theta = \\pi/3$ gives $2^n\\theta \\equiv 2\\pi/3$ or $4\\pi/3 \\pmod{2\\pi}$, this ratio is maximized at $\\theta = \\boxed{\\pi/3}$, and by induction, then, the whole expression is maximized.",
+ "answer_type": "numerical",
+ "key": "\\pi/3",
+ "problem_type": "Trigonometry Analysis",
+ "source_sha": "2813070d7bf4928c"
+}

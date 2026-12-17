@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1986_A2",
+ "index": 297,
+ "problem": "What is the units (i.e., rightmost) digit of \\[ \\left\\lfloor \\frac{10^{20000}}{10^{100}+3}\\right\\rfloor ? \\] %Here $\\lfloor x \\rfloor$ is the greatest integer less than or equal to %$x$.",
+ "solution": "The greatest integer is \\[ I = \\frac{10^{20000} - 3^{200}}{10^{100} + 3} \\] since the remainder is \\[ \\frac{3^{200}}{10^{100} + 3} < 1. \\] We have \\[ I \\equiv \\frac{-3^{200}}{3} \\pmod{10} \\equiv -3^{199} \\pmod{10} \\equiv -3^3(3^4)^{49} \\pmod{10} \\equiv -27 \\pmod{10} \\equiv 3 \\pmod{10}. \\] The last digit is \\boxed{3}.",
+ "answer_type": "numerical",
+ "key": "3",
+ "problem_type": "Number Theory",
+ "source_sha": "e44c33b560c30ce9"
+}

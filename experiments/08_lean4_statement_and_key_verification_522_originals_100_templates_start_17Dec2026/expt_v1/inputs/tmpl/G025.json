@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G025",
+ "group": 25,
+ "original_id": "1965_A2",
+ "original": {
+  "problem": "Given any positive integer $n$ find the value of \\n\\[ \\sum_{r=0}^{\\lfloor (n-1)/2 \\rfloor} \\left\\{\\frac{n - 2r}{n}\\binom{n}{r}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{n}{r}$ is the binomial coefficient \"$n$ choose $r$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+  "solution": "Substituting $s=n-r$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{r=0}^n \\left(\\frac{n-2r}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{r}{n}\\right)^2 \\binom{n}{r}^2 = \\sum \\binom{n}{r}^2 - 4\\sum \\frac{r}{n} \\binom{n}{r}^2 + 4\\sum \\left(\\frac{r}{n}\\right)^2 \\binom{n}{r}^2.\n\\]\n\\[\n= \\binom{2n}{n} - 4 \\sum_{r=1}^n \\binom{n-1}{r-1} \\binom{n}{r} + 4 \\sum_{r=1}^n \\binom{n-1}{r-1}^2.\n\\]\n\\[\n= \\binom{2n}{n} - 4\\binom{2n-1}{n-1} + 4\\binom{2n-2}{n-1}.\n\\]\n\\[\n= \\frac{2n(2n-1)}{n^2} - \\frac{4(n-1)}{n}\\binom{2n-2}{n-1} = \\boxed{\\frac{1}{n}\\binom{2n-2}{n-1}}.\\n\\]",
+  "key": "\\frac{1}{n}\\binom{2n-2}{n-1}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 125,
+   "type": "variable",
+   "problem": "Given any positive integer $g$ find the value of \\n\\[ \\sum_{l=0}^{\\lfloor (g-1)/2 \\rfloor} \\left\\{\\frac{g - 2l}{g}\\binom{g}{l}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{g}{l}$ is the binomial coefficient \"$g$ choose $l$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=g-l$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{l=0}^g \\left(\\frac{g-2l}{g} \\binom{g}{l}\\right)^2 = \\sum \\left(1 - 2\\frac{l}{g}\\right)^2 \\binom{g}{l}^2 = \\sum \\binom{g}{l}^2 - 4\\sum \\frac{l}{g} \\binom{g}{l}^2 + 4\\sum \\left(\\frac{l}{g}\\right)^2 \\binom{g}{l}^2.\n\\]\n\\[\n= \\binom{2g}{g} - 4 \\sum_{l=1}^g \\binom{g-1}{l-1} \\binom{g}{l} + 4 \\sum_{l=1}^g \\binom{g-1}{l-1}^2.\n\\]\n\\[\n= \\binom{2g}{g} - 4\\binom{2g-1}{g-1} + 4\\binom{2g-2}{g-1}.\n\\]\n\\[\n= \\frac{2g(2g-1)}{g^2}\\binom{2g-2}{g-1} - \\frac{4(g-1)}{g}\\binom{2g-2}{g-1} = \\boxed{\\frac{1}{g}\\binom{2g-2}{g-1}}.\\n\\]",
+   "key": "\\frac{1}{g}\\binom{2g-2}{g-1}"
+  },
+  {
+   "row": 126,
+   "type": "variable",
+   "problem": "Given any positive integer $t$ find the value of \\n\\[ \\sum_{y=0}^{\\lfloor (t-1)/2 \\rfloor} \\left\\{\\frac{t - 2y}{t}\\binom{t}{y}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{t}{y}$ is the binomial coefficient \"$t$ choose $y$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=t-y$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{y=0}^t \\left(\\frac{t-2y}{t} \\binom{t}{y}\\right)^2 = \\sum \\left(1 - 2\\frac{y}{t}\\right)^2 \\binom{t}{y}^2 = \\sum \\binom{t}{y}^2 - 4\\sum \\frac{y}{t} \\binom{t}{y}^2 + 4\\sum \\left(\\frac{y}{t}\\right)^2 \\binom{t}{y}^2.\n\\]\n\\[\n= \\binom{2t}{t} - 4 \\sum_{y=1}^t \\binom{t-1}{y-1} \\binom{t}{y} + 4 \\sum_{y=1}^t \\binom{t-1}{y-1}^2.\n\\]\n\\[\n= \\binom{2t}{t} - 4\\binom{2t-1}{t-1} + 4\\binom{2t-2}{t-1}.\n\\]\n\\[\n= \\frac{2t(2t-1)}{t^2}\\binom{2t-2}{t-1} - \\frac{4(t-1)}{t}\\binom{2t-2}{t-1} = \\boxed{\\frac{1}{t}\\binom{2t-2}{t-1}}.\\n\\]",
+   "key": "\\frac{1}{t}\\binom{2t-2}{t-1}"
+  },
+  {
+   "row": 127,
+   "type": "variable",
+   "problem": "Given any positive integer $w$ find the value of \\n\\[ \\sum_{h=0}^{\\lfloor (w-1)/2 \\rfloor} \\left\\{\\frac{w - 2h}{w}\\binom{w}{h}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{w}{h}$ is the binomial coefficient \"$w$ choose $h$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=w-h$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{h=0}^w \\left(\\frac{w-2h}{w} \\binom{w}{h}\\right)^2 = \\sum \\left(1 - 2\\frac{h}{w}\\right)^2 \\binom{w}{h}^2 = \\sum \\binom{w}{h}^2 - 4\\sum \\frac{h}{w} \\binom{w}{h}^2 + 4\\sum \\left(\\frac{h}{w}\\right)^2 \\binom{w}{h}^2.\n\\]\n\\[\n= \\binom{2w}{w} - 4 \\sum_{h=1}^w \\binom{w-1}{h-1} \\binom{w}{h} + 4 \\sum_{h=1}^w \\binom{w-1}{h-1}^2.\n\\]\n\\[\n= \\binom{2w}{w} - 4\\binom{2w-1}{w-1} + 4\\binom{2w-2}{w-1}.\n\\]\n\\[\n= \\frac{2w(2w-1)}{w^2}\\binom{2w-2}{w-1} - \\frac{4(w-1)}{w}\\binom{2w-2}{w-1} = \\boxed{\\frac{1}{w}\\binom{2w-2}{w-1}}.\\n\\]",
+   "key": "\\frac{1}{w}\\binom{2w-2}{w-1}"
+  },
+  {
+   "row": 128,
+   "type": "variable",
+   "problem": "Given any positive integer $g$ find the value of \\n\\[ \\sum_{x=0}^{\\lfloor (g-1)/2 \\rfloor} \\left\\{\\frac{g - 2x}{g}\\binom{g}{x}\\right\\}^2, \\]\\n where $\\lfloor u \\rfloor$ means the greatest integer not exceeding $u$, and $\\binom{g}{x}$ is the binomial coefficient \"$g$ choose $x$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=g-x$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{x=0}^g \\left(\\frac{g-2x}{g} \\binom{g}{x}\\right)^2 = \\sum \\left(1 - 2\\frac{x}{g}\\right)^2 \\binom{g}{x}^2 = \\sum \\binom{g}{x}^2 - 4\\sum \\frac{x}{g} \\binom{g}{x}^2 + 4\\sum \\left(\\frac{x}{g}\\right)^2 \\binom{g}{x}^2.\n\\]\n\\[\n= \\binom{2g}{g} - 4 \\sum_{x=1}^g \\binom{g-1}{x-1} \\binom{g}{x} + 4 \\sum_{x=1}^g \\binom{g-1}{x-1}^2.\n\\]\n\\[\n= \\binom{2g}{g} - 4\\binom{2g-1}{g-1} + 4\\binom{2g-2}{g-1}.\n\\]\n\\[\n= \\frac{2g(2g-1)}{g^2}\\binom{2g-2}{g-1} - \\frac{4(g-1)}{g}\\binom{2g-2}{g-1} = \\boxed{\\frac{1}{g}\\binom{2g-2}{g-1}}.\\n\\]",
+   "key": "\\frac{1}{g}\\binom{2g-2}{g-1}"
+  },
+  {
+   "row": 129,
+   "type": "variable",
+   "problem": "Given any positive integer $t$ find the value of \\n\\[ \\sum_{b=0}^{\\lfloor (t-1)/2 \\rfloor} \\left\\{\\frac{t - 2b}{t}\\binom{t}{b}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{t}{b}$ is the binomial coefficient \"$t$ choose $b$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=t-b$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{b=0}^t \\left(\\frac{t-2b}{t} \\binom{t}{b}\\right)^2 = \\sum \\left(1 - 2\\frac{b}{t}\\right)^2 \\binom{t}{b}^2 = \\sum \\binom{t}{b}^2 - 4\\sum \\frac{b}{t} \\binom{t}{b}^2 + 4\\sum \\left(\\frac{b}{t}\\right)^2 \\binom{t}{b}^2.\n\\]\n\\[\n= \\binom{2t}{t} - 4 \\sum_{b=1}^t \\binom{t-1}{b-1} \\binom{t}{b} + 4 \\sum_{b=1}^t \\binom{t-1}{b-1}^2.\n\\]\n\\[\n= \\binom{2t}{t} - 4\\binom{2t-1}{t-1} + 4\\binom{2t-2}{t-1}.\n\\]\n\\[\n= \\frac{2t(2t-1)}{t^2}\\binom{2t-2}{t-1} - \\frac{4(t-1)}{t}\\binom{2t-2}{t-1} = \\boxed{\\frac{1}{t}\\binom{2t-2}{t-1}}.\\n\\]",
+   "key": "\\frac{1}{t}\\binom{2t-2}{t-1}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1965', id='A2', \n    generators = {\n        'n' : generators.RandomVariable('lower'),\n        'r' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n' : 'n',\n        'r' : 'r'\n})\ndef putnam_1965a1(\n        n : str = 'n',\n        r : str = 'r'\n    ) -> dict:\n\n    functional_q: str = f'Given any positive integer ${n}$ find the value of \\\\n\\\\[ \\\\sum_{{{r}=0}}^{{\\\\lfloor ({n}-1)/2 \\\\rfloor}} \\\\left\\\\{{\\\\frac{{{n} - 2{r}}}{{{n}}}\\\\binom{{{n}}}{{{r}}}\\\\right\\\\}}^2, \\\\]\\\\n where $\\\\lfloor x \\\\rfloor$ means the greatest integer not exceeding $x$, and $\\\\binom{{{n}}}{{{r}}}$ is the binomial coefficient \\\"${n}$ choose ${r}$,\\\" with the convention $\\\\binom{{0}}{{0}} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.'\n    functional_ans: str = f'Substituting $s={n}-{r}$ in the given summation reveals that twice this sum is equal to:\\n\\\\[\\n\\\\sum_{{{r}=0}}^{n} \\\\left(\\\\frac{{{n}-2{r}}}{{n}} \\\\binom{{n}}{{r}}\\\\right)^2 = \\\\sum \\\\left(1 - 2\\\\frac{{{r}}}{{{n}}}\\\\right)^2 \\\\binom{{{n}}}{{{r}}}^2 = \\\\sum \\\\binom{{{n}}}{{{r}}}^2 - 4\\\\sum \\\\frac{{{r}}}{{{n}}} \\\\binom{{{n}}}{{{r}}}^2 + 4\\\\sum \\\\left(\\\\frac{{{r}}}{{{n}}}\\\\right)^2 \\\\binom{{{n}}}{{{r}}}^2.\\n\\\\]\\n\\\\[\\n= \\\\binom{{2{n}}}{{{n}}} - 4 \\\\sum_{{{r}=1}}^{n} \\\\binom{{{n}-1}}{{{r}-1}} \\\\binom{{{n}}}{{{r}}} + 4 \\\\sum_{{{r}=1}}^{n} \\\\binom{{{n}-1}}{{{r}-1}}^2.\\n\\\\]\\n\\\\[\\n= \\\\binom{{2{n}}}{{{n}}} - 4\\\\binom{{2{n}-1}}{{{n}-1}} + 4\\\\binom{{2{n}-2}}{{{n}-1}}.\\n\\\\]\\n\\\\[\\n= \\\\frac{{2{n}(2{n}-1)}}{{{n}^2}} - \\\\frac{{4({n}-1)}}{{{n}}}\\\\binom{{2{n}-2}}{{{n}-1}} = \\\\boxed{{\\\\frac{{1}}{{{n}}}\\\\binom{{2{n}-2}}{{{n}-1}}}}.\\\\n\\\\]'\n   \n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "r": "r"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "r": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "c",
+    "r": "g"
+   },
+   "type": "variable",
+   "problem": "Given any positive integer $c$ find the value of \\n\\[ \\sum_{g=0}^{\\lfloor (c-1)/2 \\rfloor} \\left\\{\\frac{c - 2g}{c}\\binom{c}{g}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{c}{g}$ is the binomial coefficient \"$c$ choose $g$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=c-g$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{g=0}^c \\left(\\frac{c-2g}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{g}{c}\\right)^2 \\binom{c}{g}^2 = \\sum \\binom{c}{g}^2 - 4\\sum \\frac{g}{c} \\binom{c}{g}^2 + 4\\sum \\left(\\frac{g}{c}\\right)^2 \\binom{c}{g}^2.\n\\]\n\\[\n= \\binom{2c}{c} - 4 \\sum_{g=1}^c \\binom{c-1}{g-1} \\binom{c}{g} + 4 \\sum_{g=1}^c \\binom{c-1}{g-1}^2.\n\\]\n\\[\n= \\binom{2c}{c} - 4\\binom{2c-1}{c-1} + 4\\binom{2c-2}{c-1}.\n\\]\n\\[\n= \\frac{2c(2c-1)}{c^2} - \\frac{4(c-1)}{c}\\binom{2c-2}{c-1} = \\boxed{\\frac{1}{c}\\binom{2c-2}{c-1}}.\\n\\]",
+   "key": "\\frac{1}{c}\\binom{2c-2}{c-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "z",
+    "r": "u"
+   },
+   "type": "variable",
+   "problem": "Given any positive integer $z$ find the value of \\n\\[ \\sum_{u=0}^{\\lfloor (z-1)/2 \\rfloor} \\left\\{\\frac{z - 2u}{z}\\binom{z}{u}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{z}{u}$ is the binomial coefficient \"$z$ choose $u$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=z-u$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{u=0}^z \\left(\\frac{z-2u}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{u}{z}\\right)^2 \\binom{z}{u}^2 = \\sum \\binom{z}{u}^2 - 4\\sum \\frac{u}{z} \\binom{z}{u}^2 + 4\\sum \\left(\\frac{u}{z}\\right)^2 \\binom{z}{u}^2.\n\\]\n\\[\n= \\binom{2z}{z} - 4 \\sum_{u=1}^z \\binom{z-1}{u-1} \\binom{z}{u} + 4 \\sum_{u=1}^z \\binom{z-1}{u-1}^2.\n\\]\n\\[\n= \\binom{2z}{z} - 4\\binom{2z-1}{z-1} + 4\\binom{2z-2}{z-1}.\n\\]\n\\[\n= \\frac{2z(2z-1)}{z^2} - \\frac{4(z-1)}{z}\\binom{2z-2}{z-1} = \\boxed{\\frac{1}{z}\\binom{2z-2}{z-1}}.\\n\\]",
+   "key": "\\frac{1}{z}\\binom{2z-2}{z-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "w",
+    "r": "u"
+   },
+   "type": "variable",
+   "problem": "Given any positive integer $w$ find the value of \\n\\[ \\sum_{u=0}^{\\lfloor (w-1)/2 \\rfloor} \\left\\{\\frac{w - 2u}{w}\\binom{w}{u}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{w}{u}$ is the binomial coefficient \"$w$ choose $u$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=w-u$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{u=0}^w \\left(\\frac{w-2u}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{u}{w}\\right)^2 \\binom{w}{u}^2 = \\sum \\binom{w}{u}^2 - 4\\sum \\frac{u}{w} \\binom{w}{u}^2 + 4\\sum \\left(\\frac{u}{w}\\right)^2 \\binom{w}{u}^2.\n\\]\n\\[\n= \\binom{2w}{w} - 4 \\sum_{u=1}^w \\binom{w-1}{u-1} \\binom{w}{u} + 4 \\sum_{u=1}^w \\binom{w-1}{u-1}^2.\n\\]\n\\[\n= \\binom{2w}{w} - 4\\binom{2w-1}{w-1} + 4\\binom{2w-2}{w-1}.\n\\]\n\\[\n= \\frac{2w(2w-1)}{w^2} - \\frac{4(w-1)}{w}\\binom{2w-2}{w-1} = \\boxed{\\frac{1}{w}\\binom{2w-2}{w-1}}.\\n\\]",
+   "key": "\\frac{1}{w}\\binom{2w-2}{w-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "g",
+    "r": "y"
+   },
+   "type": "variable",
+   "problem": "Given any positive integer $g$ find the value of \\n\\[ \\sum_{y=0}^{\\lfloor (g-1)/2 \\rfloor} \\left\\{\\frac{g - 2y}{g}\\binom{g}{y}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{g}{y}$ is the binomial coefficient \"$g$ choose $y$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=g-y$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{y=0}^g \\left(\\frac{g-2y}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{y}{g}\\right)^2 \\binom{g}{y}^2 = \\sum \\binom{g}{y}^2 - 4\\sum \\frac{y}{g} \\binom{g}{y}^2 + 4\\sum \\left(\\frac{y}{g}\\right)^2 \\binom{g}{y}^2.\n\\]\n\\[\n= \\binom{2g}{g} - 4 \\sum_{y=1}^g \\binom{g-1}{y-1} \\binom{g}{y} + 4 \\sum_{y=1}^g \\binom{g-1}{y-1}^2.\n\\]\n\\[\n= \\binom{2g}{g} - 4\\binom{2g-1}{g-1} + 4\\binom{2g-2}{g-1}.\n\\]\n\\[\n= \\frac{2g(2g-1)}{g^2} - \\frac{4(g-1)}{g}\\binom{2g-2}{g-1} = \\boxed{\\frac{1}{g}\\binom{2g-2}{g-1}}.\\n\\]",
+   "key": "\\frac{1}{g}\\binom{2g-2}{g-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "e",
+    "r": "m"
+   },
+   "type": "variable",
+   "problem": "Given any positive integer $e$ find the value of \\n\\[ \\sum_{m=0}^{\\lfloor (e-1)/2 \\rfloor} \\left\\{\\frac{e - 2m}{e}\\binom{e}{m}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{e}{m}$ is the binomial coefficient \"$e$ choose $m$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=e-m$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{m=0}^e \\left(\\frac{e-2m}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{m}{e}\\right)^2 \\binom{e}{m}^2 = \\sum \\binom{e}{m}^2 - 4\\sum \\frac{m}{e} \\binom{e}{m}^2 + 4\\sum \\left(\\frac{m}{e}\\right)^2 \\binom{e}{m}^2.\n\\]\n\\[\n= \\binom{2e}{e} - 4 \\sum_{m=1}^e \\binom{e-1}{m-1} \\binom{e}{m} + 4 \\sum_{m=1}^e \\binom{e-1}{m-1}^2.\n\\]\n\\[\n= \\binom{2e}{e} - 4\\binom{2e-1}{e-1} + 4\\binom{2e-2}{e-1}.\n\\]\n\\[\n= \\frac{2e(2e-1)}{e^2} - \\frac{4(e-1)}{e}\\binom{2e-2}{e-1} = \\boxed{\\frac{1}{e}\\binom{2e-2}{e-1}}.\\n\\]",
+   "key": "\\frac{1}{e}\\binom{2e-2}{e-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "y",
+    "r": "j"
+   },
+   "type": "variable",
+   "problem": "Given any positive integer $y$ find the value of \\n\\[ \\sum_{j=0}^{\\lfloor (y-1)/2 \\rfloor} \\left\\{\\frac{y - 2j}{y}\\binom{y}{j}\\right\\}^2, \\]\\n where $\\lfloor x \\rfloor$ means the greatest integer not exceeding $x$, and $\\binom{y}{j}$ is the binomial coefficient \"$y$ choose $j$,\" with the convention $\\binom{0}{0} = 1$. Return your final answer in binomial coefficient form with all other multiplicants reduced to the lowest form.",
+   "solution": "Substituting $s=y-j$ in the given summation reveals that twice this sum is equal to:\n\\[\n\\sum_{j=0}^y \\left(\\frac{y-2j}{n} \\binom{n}{r}\\right)^2 = \\sum \\left(1 - 2\\frac{j}{y}\\right)^2 \\binom{y}{j}^2 = \\sum \\binom{y}{j}^2 - 4\\sum \\frac{j}{y} \\binom{y}{j}^2 + 4\\sum \\left(\\frac{j}{y}\\right)^2 \\binom{y}{j}^2.\n\\]\n\\[\n= \\binom{2y}{y} - 4 \\sum_{j=1}^y \\binom{y-1}{j-1} \\binom{y}{j} + 4 \\sum_{j=1}^y \\binom{y-1}{j-1}^2.\n\\]\n\\[\n= \\binom{2y}{y} - 4\\binom{2y-1}{y-1} + 4\\binom{2y-2}{y-1}.\n\\]\n\\[\n= \\frac{2y(2y-1)}{y^2} - \\frac{4(y-1)}{y}\\binom{2y-2}{y-1} = \\boxed{\\frac{1}{y}\\binom{2y-2}{y-1}}.\\n\\]",
+   "key": "\\frac{1}{y}\\binom{2y-2}{y-1}"
+  }
+ ]
+}

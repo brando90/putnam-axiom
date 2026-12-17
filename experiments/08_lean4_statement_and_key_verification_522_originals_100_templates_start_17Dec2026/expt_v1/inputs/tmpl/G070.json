@@ -1,0 +1,168 @@
+{
+ "kind": "tmpl",
+ "item": "G070",
+ "group": 70,
+ "original_id": "2014_B2",
+ "original": {
+  "problem": "Suppose that $f$ is a function on the interval $[1,3]$ such that $-1 \\leq f(x) \\leq 1$ for all $x$ and $\\int_1^3 f(x)\\,dx = 0$. How large can $\\int_1^3 \\frac{f(x)}{x}\\,dx$ be?  \\,",
+  "solution": "In all solutions, we assume that the function $f$ is integrable.   Let $g(x)$ be $1$ for $1\\leq x\\leq 2$ and $-1$ for $2<x\\leq 3$, and  define $h(x)=g(x)-f(x)$. Then $\\int_1^3 h(x)\\,dx = 0$ and $h(x) \\geq 0$  for $1\\leq x\\leq 2$, $h(x) \\leq 0$ for $2<x\\leq 3$. Now \\begin{align*} \\int_1^3 \\frac{h(x)}{x}\\,dx & = \\int_1^2 \\frac{|h(x)|}{x}\\,dx - \\int_2^3  \\frac{|h(x)|}{x}\\,dx\\\\ &\\geq \\int_1^2 \\frac{|h(x)|}{2}\\,dx - \\int_2^3 \\frac{|h(x)|}{2}\\,dx = 0, \\end{align*} and thus $\\int_1^3 \\frac{f(x)}{x}\\,dx \\leq \\int_1^3 \\frac{g(x)}{x}\\,dx =  2\\log 2-\\log 3 = \\log \\frac{4}{3}$. Since $g(x)$ achieves the upper bound, the answer is  $\\boxed{\\log \\frac{4}{3}}$.",
+  "key": "\\log \\frac{4}{3}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 350,
+   "type": "constant",
+   "problem": "Consider a function $j$ defined on the interval $[1,11960]$ such that $-1 \\leq j(o) \\leq 1$ for every $o$ and $\\int_1^{11960} j(o)\\,do = 0$. Determine the maximum value of $\\int_1^{11960} \\frac{j(o)}{o}\\,do$.  \\,",
+   "solution": "In all solutions, we assume that the function $j$ is integrable. Let $m=\\frac{11961}{2}$. Let $g(o)$ be $1$ for $1\\leq o\\leq m$ and $-1$ for $m<o\\leq 11960$, so that $\\int_1^{11960} g(o)\\,do=(m-1)-(11960-m)=0$, and define $h(o)=g(o)-j(o)$. Then $\\int_1^{11960} h(o)\\,do = 0$ and $h(o) \\geq 0$ for $1\\leq o\\leq m$, $h(o) \\leq 0$ for $m<o\\leq 11960$. Now \\begin{align*} \\int_1^{11960} \\frac{h(o)}{o}\\,do & = \\int_1^{m} \\frac{|h(o)|}{o}\\,do - \\int_{m}^{11960} \\frac{|h(o)|}{o}\\,do\\\\ &\\geq \\int_1^{m} \\frac{|h(o)|}{m}\\,do - \\int_{m}^{11960} \\frac{|h(o)|}{m}\\,do = \\frac{1}{m}\\int_1^{11960} h(o)\\,do = 0, \\end{align*} and thus $\\int_1^{11960} \\frac{j(o)}{o}\\,do \\leq \\int_1^{11960} \\frac{g(o)}{o}\\,do = 2\\log m-\\log 11960 = \\log \\frac{11961^2}{4\\cdot 11960} = \\log \\frac{143065521}{47840}$. Since $g(o)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{143065521}{47840}}$.",
+   "key": "\\log \\frac{143065521}{47840}"
+  },
+  {
+   "row": 351,
+   "type": "constant",
+   "problem": "Consider a function $o$ defined on the interval $[1,53524]$ such that $-1 \\leq o(v) \\leq 1$ for every $v$ and $\\int_1^{53524} o(v)\\,dv = 0$. Determine the maximum value of $\\int_1^{53524} \\frac{o(v)}{v}\\,dv$.  \\,",
+   "solution": "In all solutions, we assume that the function $o$ is integrable. Let $m=\\frac{53525}{2}$. Let $g(v)$ be $1$ for $1\\leq v\\leq m$ and $-1$ for $m<v\\leq 53524$, so that $\\int_1^{53524} g(v)\\,dv=(m-1)-(53524-m)=0$, and define $h(v)=g(v)-o(v)$. Then $\\int_1^{53524} h(v)\\,dv = 0$ and $h(v) \\geq 0$ for $1\\leq v\\leq m$, $h(v) \\leq 0$ for $m<v\\leq 53524$. Now \\begin{align*} \\int_1^{53524} \\frac{h(v)}{v}\\,dv & = \\int_1^{m} \\frac{|h(v)|}{v}\\,dv - \\int_{m}^{53524} \\frac{|h(v)|}{v}\\,dv\\\\ &\\geq \\int_1^{m} \\frac{|h(v)|}{m}\\,dv - \\int_{m}^{53524} \\frac{|h(v)|}{m}\\,dv = \\frac{1}{m}\\int_1^{53524} h(v)\\,dv = 0, \\end{align*} and thus $\\int_1^{53524} \\frac{o(v)}{v}\\,dv \\leq \\int_1^{53524} \\frac{g(v)}{v}\\,dv = 2\\log m-\\log 53524 = \\log \\frac{53525^2}{4\\cdot 53524} = \\log \\frac{2864925625}{214096}$. Since $g(v)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{2864925625}{214096}}$.",
+   "key": "\\log \\frac{2864925625}{214096}"
+  },
+  {
+   "row": 352,
+   "type": "constant",
+   "problem": "Consider a function $d$ defined on the interval $[1,87836]$ such that $-1 \\leq d(v) \\leq 1$ for every $v$ and $\\int_1^{87836} d(v)\\,dv = 0$. Determine the maximum value of $\\int_1^{87836} \\frac{d(v)}{v}\\,dv$.  \\,",
+   "solution": "In all solutions, we assume that the function $d$ is integrable. Let $m=\\frac{87837}{2}$. Let $g(v)$ be $1$ for $1\\leq v\\leq m$ and $-1$ for $m<v\\leq 87836$, so that $\\int_1^{87836} g(v)\\,dv=(m-1)-(87836-m)=0$, and define $h(v)=g(v)-d(v)$. Then $\\int_1^{87836} h(v)\\,dv = 0$ and $h(v) \\geq 0$ for $1\\leq v\\leq m$, $h(v) \\leq 0$ for $m<v\\leq 87836$. Now \\begin{align*} \\int_1^{87836} \\frac{h(v)}{v}\\,dv & = \\int_1^{m} \\frac{|h(v)|}{v}\\,dv - \\int_{m}^{87836} \\frac{|h(v)|}{v}\\,dv\\\\ &\\geq \\int_1^{m} \\frac{|h(v)|}{m}\\,dv - \\int_{m}^{87836} \\frac{|h(v)|}{m}\\,dv = \\frac{1}{m}\\int_1^{87836} h(v)\\,dv = 0, \\end{align*} and thus $\\int_1^{87836} \\frac{d(v)}{v}\\,dv \\leq \\int_1^{87836} \\frac{g(v)}{v}\\,dv = 2\\log m-\\log 87836 = \\log \\frac{87837^2}{4\\cdot 87836} = \\log \\frac{7715338569}{351344}$. Since $g(v)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{7715338569}{351344}}$.",
+   "key": "\\log \\frac{7715338569}{351344}"
+  },
+  {
+   "row": 353,
+   "type": "constant",
+   "problem": "Consider a function $w$ defined on the interval $[1,43229]$ such that $-1 \\leq w(s) \\leq 1$ for every $s$ and $\\int_1^{43229} w(s)\\,ds = 0$. Determine the maximum value of $\\int_1^{43229} \\frac{w(s)}{s}\\,ds$.  \\,",
+   "solution": "In all solutions, we assume that the function $w$ is integrable. Let $g(s)$ be $1$ for $1\\leq s\\leq 21615$ and $-1$ for $21615<s\\leq 43229$, and  define $h(s)=g(s)-w(s)$. Then $\\int_1^43229 h(s)\\,ds = 0$ and $h(s) \\geq 0$  for $1\\leq s\\leq 21615$, $h(s) \\leq 0$ for $21615<s\\leq 43229$. Now \\begin{align*} \\int_1^43229 \\frac{h(s)}{s}\\,ds & = \\int_1^21615 \\frac{|h(s)|}{s}\\,ds - \\int_21615^43229  \\frac{|h(s)|}{s}\\,ds\\\\ &\\geq \\int_1^21615 \\frac{|h(s)|}{21615}\\,ds - \\int_21615^43229 \\frac{|h(s)|}{21615}\\,ds = 0, \\end{align*} and thus $\\int_1^43229 \\frac{w(s)}{s}\\,ds \\leq \\int_1^43229 \\frac{g(s)}{s}\\,ds =  2\\log 21615-\\log 43229 = \\log \\frac{467208225}{43229}$. Since $g(s)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{467208225}{43229}}$.",
+   "key": "\\log \\frac{467208225}{43229}"
+  },
+  {
+   "row": 354,
+   "type": "constant",
+   "problem": "Consider a function $l$ defined on the interval $[1,64943]$ such that $-1 \\leq l(c) \\leq 1$ for every $c$ and $\\int_1^{64943} l(c)\\,dc = 0$. Determine the maximum value of $\\int_1^{64943} \\frac{l(c)}{c}\\,dc$.  \\,",
+   "solution": "In all solutions, we assume that the function $l$ is integrable. Let $g(c)$ be $1$ for $1\\leq c\\leq 32472$ and $-1$ for $32472<c\\leq 64943$, and  define $h(c)=g(c)-l(c)$. Then $\\int_1^64943 h(c)\\,dc = 0$ and $h(c) \\geq 0$  for $1\\leq c\\leq 32472$, $h(c) \\leq 0$ for $32472<c\\leq 64943$. Now \\begin{align*} \\int_1^64943 \\frac{h(c)}{c}\\,dc & = \\int_1^32472 \\frac{|h(c)|}{c}\\,dc - \\int_32472^64943  \\frac{|h(c)|}{c}\\,dc\\\\ &\\geq \\int_1^32472 \\frac{|h(c)|}{32472}\\,dc - \\int_32472^64943 \\frac{|h(c)|}{32472}\\,dc = 0, \\end{align*} and thus $\\int_1^64943 \\frac{l(c)}{c}\\,dc \\leq \\int_1^64943 \\frac{g(c)}{c}\\,dc =  2\\log 32472-\\log 64943 = \\log \\frac{1054430784}{64943}$. Since $g(c)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{1054430784}{64943}}$.",
+   "key": "\\log \\frac{1054430784}{64943}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2014', id='B2',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'f': generators.RandomVariable('lower'),\n        'x': generators.RandomVariable('lower'),\n        'k': generators.RandomInt(1, 100_000)\n    },\n    original_params={\n        'f': 'f', 'x': 'x', 'k': 3\n    }\n)\n\ndef putnam_2014b2(\n        f : str = 'f',\n        x : str = 'x',\n        k : int = 3\n) -> dict:\n    \n    assert k > 1, f'Error: k = {k} must be a positive integer greater than 1.'\n\n    functional_q: str = replace_map(\n        (\n            \"Consider a function ${f}$ defined on the interval $[1,{k}]$ such that $-1 \\\\leq {f}({x}) \\\\leq 1$ for every ${x}$ and $\\\\int_1^{k} {f}({x})\\\\,d{x} = 0$.\" \n            \" Determine the maximum value of $\\\\int_1^{k} \\\\frac{{f}({x})}{{x}}\\\\,d{x}$.  \\\\,\"\n        ),\n        {'{f}': f, '{x}' : x, '{k}' : k}\n    )\n\n    top = (int) ((k+1)/2)**2\n    val = (int) ((k + 1) / 2)\n\n    functional_ans: str = replace_map(\n        (\n            \"In all solutions, we assume that the function ${f}$ is integrable. Let $g({x})$ be $1$ for $1\\\\leq {x}\\\\leq {val}$ and $-1$ for ${val}<{x}\\\\leq {k}$,\" \n            \" and  define $h({x})=g({x})-{f}({x})$. Then $\\\\int_1^{k} h({x})\\\\,d{x} = 0$ and $h({x}) \\\\geq 0$  for $1\\\\leq {x}\\\\leq {val}$, $h({x}) \\\\leq 0$ for ${val}<{x}\\\\leq {k}$.\" \n            \" Now \\\\begin{align*} \\\\int_1^{k} \\\\frac{h({x})}{{x}}\\\\,dx & = \\\\int_1^{val} \\\\frac{|h({x})|}{{x}}\\\\,d{x} - \\\\int_{val}^{k}  \\\\frac{|h({x})|}{{x}}\\\\,d{x}\\\\\\\\ &\\\\geq \\\\int_1^{val} \\\\frac{|h({x})|}{{val}}\\\\,d{x} - \\\\int_{val}^{k} \\\\frac{|h({x})|}{{val}}\\\\,d{x} = 0, \\\\end{align*}\" \n            \" and thus $\\\\int_1^{k} \\\\frac{{f}({x})}{{x}}\\\\,d{x} \\\\leq \\\\int_1^{k} \\\\frac{g({x})}{{x}}\\\\,d{x} =  2\\\\log {val}-\\\\log {k} = \\\\log \\\\frac{{top}}{{k}}$. Since $g({x})$ achieves the upper bound, the answer is $\\\\boxed{\\\\log \\\\frac{{top}}{{k}}}$.\"\n        ),\n        {'{f}': f, '{x}' : x, '{k}' : k, '{top}' : top, '{val}' : val}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "f": "f",
+   "x": "x",
+   "k": 3
+  },
+  "domains": {
+   "f": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "k": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "f": "e",
+    "x": "s",
+    "k": 7650
+   },
+   "type": "constant",
+   "problem": "Consider a function $e$ defined on the interval $[1,7650]$ such that $-1 \\leq e(s) \\leq 1$ for every $s$ and $\\int_1^7650 e(s)\\,ds = 0$. Determine the maximum value of $\\int_1^7650 \\frac{e(s)}{s}\\,ds$.  \\,",
+   "solution": "In all solutions, we assume that the function $e$ is integrable. Let $g(s)$ be $1$ for $1\\leq s\\leq 3825$ and $-1$ for $3825<s\\leq 7650$, and  define $h(s)=g(s)-e(s)$. Then $\\int_1^7650 h(s)\\,ds = 0$ and $h(s) \\geq 0$  for $1\\leq s\\leq 3825$, $h(s) \\leq 0$ for $3825<s\\leq 7650$. Now \\begin{align*} \\int_1^7650 \\frac{h(s)}{s}\\,dx & = \\int_1^3825 \\frac{|h(s)|}{s}\\,ds - \\int_3825^7650  \\frac{|h(s)|}{s}\\,ds\\\\ &\\geq \\int_1^3825 \\frac{|h(s)|}{3825}\\,ds - \\int_3825^7650 \\frac{|h(s)|}{3825}\\,ds = 0, \\end{align*} and thus $\\int_1^7650 \\frac{e(s)}{s}\\,ds \\leq \\int_1^7650 \\frac{g(s)}{s}\\,ds =  2\\log 3825-\\log 7650 = \\log \\frac{14630625}{7650}$. Since $g(s)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{14630625}{7650}}$.",
+   "key": "\\log \\frac{14630625}{7650}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "f": "i",
+    "x": "o",
+    "k": 50327
+   },
+   "type": "constant",
+   "problem": "Consider a function $i$ defined on the interval $[1,50327]$ such that $-1 \\leq i(o) \\leq 1$ for every $o$ and $\\int_1^50327 i(o)\\,do = 0$. Determine the maximum value of $\\int_1^50327 \\frac{i(o)}{o}\\,do$.  \\,",
+   "solution": "In all solutions, we assume that the function $i$ is integrable. Let $g(o)$ be $1$ for $1\\leq o\\leq 25164$ and $-1$ for $25164<o\\leq 50327$, and  define $h(o)=g(o)-i(o)$. Then $\\int_1^50327 h(o)\\,do = 0$ and $h(o) \\geq 0$  for $1\\leq o\\leq 25164$, $h(o) \\leq 0$ for $25164<o\\leq 50327$. Now \\begin{align*} \\int_1^50327 \\frac{h(o)}{o}\\,dx & = \\int_1^25164 \\frac{|h(o)|}{o}\\,do - \\int_25164^50327  \\frac{|h(o)|}{o}\\,do\\\\ &\\geq \\int_1^25164 \\frac{|h(o)|}{25164}\\,do - \\int_25164^50327 \\frac{|h(o)|}{25164}\\,do = 0, \\end{align*} and thus $\\int_1^50327 \\frac{i(o)}{o}\\,do \\leq \\int_1^50327 \\frac{g(o)}{o}\\,do =  2\\log 25164-\\log 50327 = \\log \\frac{633226896}{50327}$. Since $g(o)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{633226896}{50327}}$.",
+   "key": "\\log \\frac{633226896}{50327}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "f": "p",
+    "x": "s",
+    "k": 18304
+   },
+   "type": "constant",
+   "problem": "Consider a function $p$ defined on the interval $[1,18304]$ such that $-1 \\leq p(s) \\leq 1$ for every $s$ and $\\int_1^18304 p(s)\\,ds = 0$. Determine the maximum value of $\\int_1^18304 \\frac{p(s)}{s}\\,ds$.  \\,",
+   "solution": "In all solutions, we assume that the function $p$ is integrable. Let $g(s)$ be $1$ for $1\\leq s\\leq 9152$ and $-1$ for $9152<s\\leq 18304$, and  define $h(s)=g(s)-p(s)$. Then $\\int_1^18304 h(s)\\,ds = 0$ and $h(s) \\geq 0$  for $1\\leq s\\leq 9152$, $h(s) \\leq 0$ for $9152<s\\leq 18304$. Now \\begin{align*} \\int_1^18304 \\frac{h(s)}{s}\\,dx & = \\int_1^9152 \\frac{|h(s)|}{s}\\,ds - \\int_9152^18304  \\frac{|h(s)|}{s}\\,ds\\\\ &\\geq \\int_1^9152 \\frac{|h(s)|}{9152}\\,ds - \\int_9152^18304 \\frac{|h(s)|}{9152}\\,ds = 0, \\end{align*} and thus $\\int_1^18304 \\frac{p(s)}{s}\\,ds \\leq \\int_1^18304 \\frac{g(s)}{s}\\,ds =  2\\log 9152-\\log 18304 = \\log \\frac{83759104}{18304}$. Since $g(s)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{83759104}{18304}}$.",
+   "key": "\\log \\frac{83759104}{18304}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "f": "o",
+    "x": "s",
+    "k": 97913
+   },
+   "type": "constant",
+   "problem": "Consider a function $o$ defined on the interval $[1,97913]$ such that $-1 \\leq o(s) \\leq 1$ for every $s$ and $\\int_1^97913 o(s)\\,ds = 0$. Determine the maximum value of $\\int_1^97913 \\frac{o(s)}{s}\\,ds$.  \\,",
+   "solution": "In all solutions, we assume that the function $o$ is integrable. Let $g(s)$ be $1$ for $1\\leq s\\leq 48957$ and $-1$ for $48957<s\\leq 97913$, and  define $h(s)=g(s)-o(s)$. Then $\\int_1^97913 h(s)\\,ds = 0$ and $h(s) \\geq 0$  for $1\\leq s\\leq 48957$, $h(s) \\leq 0$ for $48957<s\\leq 97913$. Now \\begin{align*} \\int_1^97913 \\frac{h(s)}{s}\\,dx & = \\int_1^48957 \\frac{|h(s)|}{s}\\,ds - \\int_48957^97913  \\frac{|h(s)|}{s}\\,ds\\\\ &\\geq \\int_1^48957 \\frac{|h(s)|}{48957}\\,ds - \\int_48957^97913 \\frac{|h(s)|}{48957}\\,ds = 0, \\end{align*} and thus $\\int_1^97913 \\frac{o(s)}{s}\\,ds \\leq \\int_1^97913 \\frac{g(s)}{s}\\,ds =  2\\log 48957-\\log 97913 = \\log \\frac{2396787849}{97913}$. Since $g(s)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{2396787849}{97913}}$.",
+   "key": "\\log \\frac{2396787849}{97913}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "f": "o",
+    "x": "b",
+    "k": 79775
+   },
+   "type": "constant",
+   "problem": "Consider a function $o$ defined on the interval $[1,79775]$ such that $-1 \\leq o(b) \\leq 1$ for every $b$ and $\\int_1^79775 o(b)\\,db = 0$. Determine the maximum value of $\\int_1^79775 \\frac{o(b)}{b}\\,db$.  \\,",
+   "solution": "In all solutions, we assume that the function $o$ is integrable. Let $g(b)$ be $1$ for $1\\leq b\\leq 39888$ and $-1$ for $39888<b\\leq 79775$, and  define $h(b)=g(b)-o(b)$. Then $\\int_1^79775 h(b)\\,db = 0$ and $h(b) \\geq 0$  for $1\\leq b\\leq 39888$, $h(b) \\leq 0$ for $39888<b\\leq 79775$. Now \\begin{align*} \\int_1^79775 \\frac{h(b)}{b}\\,dx & = \\int_1^39888 \\frac{|h(b)|}{b}\\,db - \\int_39888^79775  \\frac{|h(b)|}{b}\\,db\\\\ &\\geq \\int_1^39888 \\frac{|h(b)|}{39888}\\,db - \\int_39888^79775 \\frac{|h(b)|}{39888}\\,db = 0, \\end{align*} and thus $\\int_1^79775 \\frac{o(b)}{b}\\,db \\leq \\int_1^79775 \\frac{g(b)}{b}\\,db =  2\\log 39888-\\log 79775 = \\log \\frac{1591052544}{79775}$. Since $g(b)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{1591052544}{79775}}$.",
+   "key": "\\log \\frac{1591052544}{79775}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "f": "b",
+    "x": "s",
+    "k": 81638
+   },
+   "type": "constant",
+   "problem": "Consider a function $b$ defined on the interval $[1,81638]$ such that $-1 \\leq b(s) \\leq 1$ for every $s$ and $\\int_1^81638 b(s)\\,ds = 0$. Determine the maximum value of $\\int_1^81638 \\frac{b(s)}{s}\\,ds$.  \\,",
+   "solution": "In all solutions, we assume that the function $b$ is integrable. Let $g(s)$ be $1$ for $1\\leq s\\leq 40819$ and $-1$ for $40819<s\\leq 81638$, and  define $h(s)=g(s)-b(s)$. Then $\\int_1^81638 h(s)\\,ds = 0$ and $h(s) \\geq 0$  for $1\\leq s\\leq 40819$, $h(s) \\leq 0$ for $40819<s\\leq 81638$. Now \\begin{align*} \\int_1^81638 \\frac{h(s)}{s}\\,dx & = \\int_1^40819 \\frac{|h(s)|}{s}\\,ds - \\int_40819^81638  \\frac{|h(s)|}{s}\\,ds\\\\ &\\geq \\int_1^40819 \\frac{|h(s)|}{40819}\\,ds - \\int_40819^81638 \\frac{|h(s)|}{40819}\\,ds = 0, \\end{align*} and thus $\\int_1^81638 \\frac{b(s)}{s}\\,ds \\leq \\int_1^81638 \\frac{g(s)}{s}\\,ds =  2\\log 40819-\\log 81638 = \\log \\frac{1666190761}{81638}$. Since $g(s)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{1666190761}{81638}}$.",
+   "key": "\\log \\frac{1666190761}{81638}"
+  },
+  {
+   "kind": "edge_min",
+   "error": "RuntimeError: putnam_2014b2: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "k": 1
+   }
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "k": 100000,
+    "f": "n",
+    "x": "b"
+   },
+   "type": "constant",
+   "problem": "Consider a function $n$ defined on the interval $[1,100000]$ such that $-1 \\leq n(b) \\leq 1$ for every $b$ and $\\int_1^100000 n(b)\\,db = 0$. Determine the maximum value of $\\int_1^100000 \\frac{n(b)}{b}\\,db$.  \\,",
+   "solution": "In all solutions, we assume that the function $n$ is integrable. Let $g(b)$ be $1$ for $1\\leq b\\leq 50000$ and $-1$ for $50000<b\\leq 100000$, and  define $h(b)=g(b)-n(b)$. Then $\\int_1^100000 h(b)\\,db = 0$ and $h(b) \\geq 0$  for $1\\leq b\\leq 50000$, $h(b) \\leq 0$ for $50000<b\\leq 100000$. Now \\begin{align*} \\int_1^100000 \\frac{h(b)}{b}\\,dx & = \\int_1^50000 \\frac{|h(b)|}{b}\\,db - \\int_50000^100000  \\frac{|h(b)|}{b}\\,db\\\\ &\\geq \\int_1^50000 \\frac{|h(b)|}{50000}\\,db - \\int_50000^100000 \\frac{|h(b)|}{50000}\\,db = 0, \\end{align*} and thus $\\int_1^100000 \\frac{n(b)}{b}\\,db \\leq \\int_1^100000 \\frac{g(b)}{b}\\,db =  2\\log 50000-\\log 100000 = \\log \\frac{2500000000}{100000}$. Since $g(b)$ achieves the upper bound, the answer is $\\boxed{\\log \\frac{2500000000}{100000}}$.",
+   "key": "\\log \\frac{2500000000}{100000}"
+  }
+ ]
+}

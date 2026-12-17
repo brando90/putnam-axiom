@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1938_9",
+ "index": 6,
+ "problem": "Find the maximal intervals of existence of the solutions of the equation \\[ y y'' - 2(y')^2 = 0 \\] which pass through the point $x = 1, y = 1$ with $y'(1) = C$. Give the maximal interval for the cases $C = 0$, $C > 0$, $C < 0$ (in that order) in list format, i.e., inside [] being comma separated.",
+ "solution": "$1 / y^3$ is an integrating factor since\\n\\[ \\frac{d}{dx} \\left( \\frac{y'}{y^2} \\right) = \\frac{y y'' - 2(y')^2}{y^3} = 0. \\]\\nTherefore $y' / y^2 = C$ and $-1 / y = Cx + D$ for appropriate constants $C$ and $D$. In order that the solution pass through $(1, 1)$, we require that $C + D = -1$. Hence\\n\\[ y = \\frac{1}{1 + C(1 - x)}. \\]\\nConversely, any function of this form satisfies the equation and the initial conditions. If $C = 0$, this is a constant function and its domain may be taken as $(-\\infty, +\\infty)$. If $C \\neq 0$, the right member of (1) becomes infinite for $x = (1 + C) / C$, so the domain of (1) must be restricted to\\n\\[ (-\\infty, \\frac{1 + C}{C}) \\text{ if } C > 0, \\]\\n\\[ (\\frac{1 + C}{C}, \\infty) \\text{ if } C < 0 with the final answer being \\boxed{[(-\\infty, \\infty), (-\\infty, 1 + 1/C), (1 + 1/C, \\infty)]}. \\]",
+ "answer_type": "algebraic",
+ "key": "[(-\\infty, \\infty), (-\\infty, 1 + 1/C), (1 + 1/C, \\infty)]",
+ "problem_type": "Differential Equations",
+ "source_sha": "b7ac78753e29edb6"
+}

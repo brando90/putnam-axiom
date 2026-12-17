@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G014",
+ "group": 14,
+ "original_id": "1948_11",
+ "original": {
+  "problem": "The pairs of numbers $(a, b)$ such that $|a + bt + t^2| \\leq 1$ for $0 \\leq t \\leq 1$ fill a certain region in the $(a, b)$-plane. What is the area of this region?",
+  "solution": "Consider \\[ f(t) = a + bt + t^2. \\] This function has just one critical value, at $t = -b/2$ where its value is $a - b^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $b \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = a \\quad \\text{and} \\quad f(1) = a + b + 1 \\] if $b \\notin [-2, 0]$, and they are in the set \\[ \\{a, a + b + 1, a - b^2/4\\} \\] if $b \\in [-2, 0]$.\\nHence $|f(t)| \\leq 1$ for all $t \\in [0, 1]$ if and only if \\[ b \\notin [-2, 0] \\quad \\text{and} \\quad |a| \\leq 1, \\ |a + b + 1| \\leq 1 \\] or \\[ b \\in [-2, 0], \\quad |a| \\leq 1, \\ |a + b + 1| \\leq 1, \\ |a - b^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $a - b^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+  "key": "\\frac{23}{6}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 70,
+   "type": "variable",
+   "problem": "The pairs of numbers $(e, l)$ such that $|e + lc + c^2| \\leq 1$ for $0 \\leq c \\leq 1$ fill a certain region in the $(e, l)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(c) = e + lc + c^2. \\] This function has just one critical value, at $c = -l/2$ where its value is $e - l^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $l \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = e \\quad \\text{and} \\quad f(1) = e + l + 1 \\] if $l \\notin [-2, 0]$, and they are in the set \\[ \\{e, e + l + 1, e - l^2/4\\} \\] if $l \\in [-2, 0]$.\\nHence $|f(c)| \\leq 1$ for all $c \\in [0, 1]$ if and only if \\[ l \\notin [-2, 0] \\quad \\text{and} \\quad |e| \\leq 1, \\ |e + l + 1| \\leq 1 \\] or \\[ l \\in [-2, 0], \\quad |e| \\leq 1, \\ |e + l + 1| \\leq 1, \\ |e - l^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $e - l^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "row": 71,
+   "type": "variable",
+   "problem": "The pairs of numbers $(j, v)$ such that $|j + vo + o^2| \\leq 1$ for $0 \\leq o \\leq 1$ fill a certain region in the $(j, v)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(o) = j + vo + o^2. \\] This function has just one critical value, at $o = -v/2$ where its value is $j - v^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $v \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = j \\quad \\text{and} \\quad f(1) = j + v + 1 \\] if $v \\notin [-2, 0]$, and they are in the set \\[ \\{j, j + v + 1, j - v^2/4\\} \\] if $v \\in [-2, 0]$.\\nHence $|f(o)| \\leq 1$ for all $o \\in [0, 1]$ if and only if \\[ v \\notin [-2, 0] \\quad \\text{and} \\quad |j| \\leq 1, \\ |j + v + 1| \\leq 1 \\] or \\[ v \\in [-2, 0], \\quad |j| \\leq 1, \\ |j + v + 1| \\leq 1, \\ |j - v^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $j - v^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "row": 72,
+   "type": "variable",
+   "problem": "The pairs of numbers $(n, a)$ such that $|n + aw + w^2| \\leq 1$ for $0 \\leq w \\leq 1$ fill a certain region in the $(n, a)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(w) = n + aw + w^2. \\] This function has just one critical value, at $w = -a/2$ where its value is $n - a^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $a \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = n \\quad \\text{and} \\quad f(1) = n + a + 1 \\] if $a \\notin [-2, 0]$, and they are in the set \\[ \\{n, n + a + 1, n - a^2/4\\} \\] if $a \\in [-2, 0]$.\\nHence $|f(w)| \\leq 1$ for all $w \\in [0, 1]$ if and only if \\[ a \\notin [-2, 0] \\quad \\text{and} \\quad |n| \\leq 1, \\ |n + a + 1| \\leq 1 \\] or \\[ a \\in [-2, 0], \\quad |n| \\leq 1, \\ |n + a + 1| \\leq 1, \\ |n - a^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $n - a^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "row": 73,
+   "type": "variable",
+   "problem": "The pairs of numbers $(q, m)$ such that $|q + mh + h^2| \\leq 1$ for $0 \\leq h \\leq 1$ fill a certain region in the $(q, m)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(h) = q + mh + h^2. \\] This function has just one critical value, at $h = -m/2$ where its value is $q - m^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $m \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = q \\quad \\text{and} \\quad f(1) = q + m + 1 \\] if $m \\notin [-2, 0]$, and they are in the set \\[ \\{q, q + m + 1, q - m^2/4\\} \\] if $m \\in [-2, 0]$.\\nHence $|f(h)| \\leq 1$ for all $h \\in [0, 1]$ if and only if \\[ m \\notin [-2, 0] \\quad \\text{and} \\quad |q| \\leq 1, \\ |q + m + 1| \\leq 1 \\] or \\[ m \\in [-2, 0], \\quad |q| \\leq 1, \\ |q + m + 1| \\leq 1, \\ |q - m^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $q - m^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "row": 74,
+   "type": "variable",
+   "problem": "The pairs of numbers $(d, y)$ such that $|d + yj + j^2| \\leq 1$ for $0 \\leq j \\leq 1$ fill a certain region in the $(d, y)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(j) = d + yj + j^2. \\] This function has just one critical value, at $j = -y/2$ where its value is $d - y^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $y \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = d \\quad \\text{and} \\quad f(1) = d + y + 1 \\] if $y \\notin [-2, 0]$, and they are in the set \\[ \\{d, d + y + 1, d - y^2/4\\} \\] if $y \\in [-2, 0]$.\\nHence $|f(j)| \\leq 1$ for all $j \\in [0, 1]$ if and only if \\[ y \\notin [-2, 0] \\quad \\text{and} \\quad |d| \\leq 1, \\ |d + y + 1| \\leq 1 \\] or \\[ y \\in [-2, 0], \\quad |d| \\leq 1, \\ |d + y + 1| \\leq 1, \\ |d - y^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $d - y^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1948', id='11', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        't' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n        't' : 't'\n})\ndef putnam_19482(\n        a : str = 'a',\n        b : str = 'b',\n        t : str = 't'\n    ) -> dict:\n\n    functional_q : str = f'The pairs of numbers $({a}, {b})$ such that $|{a} + {b}{t} + {t}^2| \\\\leq 1$ for $0 \\\\leq {t} \\\\leq 1$ fill a certain region in the $({a}, {b})$-plane. What is the area of this region?'\n    functional_ans : str = replace_map(\n        'Consider \\\\[ f({t}) = {a} + {b}{t} + {t}^2. \\\\] This function has just one critical value, at ${t} = -{b}/2$ where its value is ${a} - {b}^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if ${b} \\\\in [-2, 0]$). Hence the extreme values of $f$ are \\\\[ f(0) = [a] \\\\quad \\\\text{and} \\\\quad f(1) = {a} + {b} + 1 \\\\] if ${b} \\\\notin [-2, 0]$, and they are in the set \\\\[ \\\\{{a}, {a} + {b} + 1, {a} - {b}^2/4\\\\} \\\\] if ${b} \\\\in [-2, 0]$.\\\\nHence $|f({t})| \\\\leq 1$ for all ${t} \\\\in [0, 1]$ if and only if \\\\[ {b} \\\\notin [-2, 0] \\\\quad \\\\text{and} \\\\quad |{a}| \\\\leq 1, \\\\ |{a} + {b} + 1| \\\\leq 1 \\\\] or \\\\[ {b} \\\\in [-2, 0], \\\\quad |{a}| \\\\leq 1, \\\\ |{a} + {b} + 1| \\\\leq 1, \\\\ |{a} - {b}^2/4| \\\\leq 1. \\\\]\\\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola ${a} - {b}^2/4 = -1$.\\\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\\\overline{AF}$ and $\\\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes\\' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\\\frac{1}{6} = \\\\boxed{\\\\frac{23}{6}}$.',\n        map = {'{a}' : a, '{b}' : b, '{t}' : t}\n    )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b",
+   "t": "t"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "t": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "p",
+    "b": "r",
+    "t": "d"
+   },
+   "type": "variable",
+   "problem": "The pairs of numbers $(p, r)$ such that $|p + rd + d^2| \\leq 1$ for $0 \\leq d \\leq 1$ fill a certain region in the $(p, r)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(d) = p + rd + d^2. \\] This function has just one critical value, at $d = -r/2$ where its value is $p - r^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $r \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = [a] \\quad \\text{and} \\quad f(1) = p + r + 1 \\] if $r \\notin [-2, 0]$, and they are in the set \\[ \\{p, p + r + 1, p - r^2/4\\} \\] if $r \\in [-2, 0]$.\\nHence $|f(d)| \\leq 1$ for all $d \\in [0, 1]$ if and only if \\[ r \\notin [-2, 0] \\quad \\text{and} \\quad |p| \\leq 1, \\ |p + r + 1| \\leq 1 \\] or \\[ r \\in [-2, 0], \\quad |p| \\leq 1, \\ |p + r + 1| \\leq 1, \\ |p - r^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $p - r^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "x",
+    "b": "d",
+    "t": "k"
+   },
+   "type": "variable",
+   "problem": "The pairs of numbers $(x, d)$ such that $|x + dk + k^2| \\leq 1$ for $0 \\leq k \\leq 1$ fill a certain region in the $(x, d)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(k) = x + dk + k^2. \\] This function has just one critical value, at $k = -d/2$ where its value is $x - d^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $d \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = [a] \\quad \\text{and} \\quad f(1) = x + d + 1 \\] if $d \\notin [-2, 0]$, and they are in the set \\[ \\{x, x + d + 1, x - d^2/4\\} \\] if $d \\in [-2, 0]$.\\nHence $|f(k)| \\leq 1$ for all $k \\in [0, 1]$ if and only if \\[ d \\notin [-2, 0] \\quad \\text{and} \\quad |x| \\leq 1, \\ |x + d + 1| \\leq 1 \\] or \\[ d \\in [-2, 0], \\quad |x| \\leq 1, \\ |x + d + 1| \\leq 1, \\ |x - d^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $x - d^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "s",
+    "b": "w",
+    "t": "v"
+   },
+   "type": "variable",
+   "problem": "The pairs of numbers $(s, w)$ such that $|s + wv + v^2| \\leq 1$ for $0 \\leq v \\leq 1$ fill a certain region in the $(s, w)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(v) = s + wv + v^2. \\] This function has just one critical value, at $v = -w/2$ where its value is $s - w^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $w \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = [a] \\quad \\text{and} \\quad f(1) = s + w + 1 \\] if $w \\notin [-2, 0]$, and they are in the set \\[ \\{s, s + w + 1, s - w^2/4\\} \\] if $w \\in [-2, 0]$.\\nHence $|f(v)| \\leq 1$ for all $v \\in [0, 1]$ if and only if \\[ w \\notin [-2, 0] \\quad \\text{and} \\quad |s| \\leq 1, \\ |s + w + 1| \\leq 1 \\] or \\[ w \\in [-2, 0], \\quad |s| \\leq 1, \\ |s + w + 1| \\leq 1, \\ |s - w^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $s - w^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "d",
+    "b": "q",
+    "t": "z"
+   },
+   "type": "variable",
+   "problem": "The pairs of numbers $(d, q)$ such that $|d + qz + z^2| \\leq 1$ for $0 \\leq z \\leq 1$ fill a certain region in the $(d, q)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(z) = d + qz + z^2. \\] This function has just one critical value, at $z = -q/2$ where its value is $d - q^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $q \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = [a] \\quad \\text{and} \\quad f(1) = d + q + 1 \\] if $q \\notin [-2, 0]$, and they are in the set \\[ \\{d, d + q + 1, d - q^2/4\\} \\] if $q \\in [-2, 0]$.\\nHence $|f(z)| \\leq 1$ for all $z \\in [0, 1]$ if and only if \\[ q \\notin [-2, 0] \\quad \\text{and} \\quad |d| \\leq 1, \\ |d + q + 1| \\leq 1 \\] or \\[ q \\in [-2, 0], \\quad |d| \\leq 1, \\ |d + q + 1| \\leq 1, \\ |d - q^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $d - q^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "e",
+    "b": "p",
+    "t": "y"
+   },
+   "type": "variable",
+   "problem": "The pairs of numbers $(e, p)$ such that $|e + py + y^2| \\leq 1$ for $0 \\leq y \\leq 1$ fill a certain region in the $(e, p)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(y) = e + py + y^2. \\] This function has just one critical value, at $y = -p/2$ where its value is $e - p^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $p \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = [a] \\quad \\text{and} \\quad f(1) = e + p + 1 \\] if $p \\notin [-2, 0]$, and they are in the set \\[ \\{e, e + p + 1, e - p^2/4\\} \\] if $p \\in [-2, 0]$.\\nHence $|f(y)| \\leq 1$ for all $y \\in [0, 1]$ if and only if \\[ p \\notin [-2, 0] \\quad \\text{and} \\quad |e| \\leq 1, \\ |e + p + 1| \\leq 1 \\] or \\[ p \\in [-2, 0], \\quad |e| \\leq 1, \\ |e + p + 1| \\leq 1, \\ |e - p^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $e - p^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "l",
+    "b": "g",
+    "t": "o"
+   },
+   "type": "variable",
+   "problem": "The pairs of numbers $(l, g)$ such that $|l + go + o^2| \\leq 1$ for $0 \\leq o \\leq 1$ fill a certain region in the $(l, g)$-plane. What is the area of this region?",
+   "solution": "Consider \\[ f(o) = l + go + o^2. \\] This function has just one critical value, at $o = -g/2$ where its value is $l - g^2/4$. On the interval $[0, 1]$, $f$ can have extreme values only at the endpoints and at the critical point if it should happen to fall in $[0, 1]$ (that is, if $g \\in [-2, 0]$). Hence the extreme values of $f$ are \\[ f(0) = [a] \\quad \\text{and} \\quad f(1) = l + g + 1 \\] if $g \\notin [-2, 0]$, and they are in the set \\[ \\{l, l + g + 1, l - g^2/4\\} \\] if $g \\in [-2, 0]$.\\nHence $|f(o)| \\leq 1$ for all $o \\in [0, 1]$ if and only if \\[ g \\notin [-2, 0] \\quad \\text{and} \\quad |l| \\leq 1, \\ |l + g + 1| \\leq 1 \\] or \\[ g \\in [-2, 0], \\quad |l| \\leq 1, \\ |l + g + 1| \\leq 1, \\ |l - g^2/4| \\leq 1. \\]\\nThe region required is therefore as shown in the diagram where the arc from $A$ to $B$ is part of the parabola $l - g^2/4 = -1$.\\nThe area of the required region can be obtained in several ways. The parallelogram $CEDF$ evidently has area 4. We must subtract the area of the piece $AFB$. Since $\\overline{AF}$ and $\\overline{FB}$ are tangents to the parabola, the area of $AFB$ is $\\frac{1}{3}$ that of the triangle $AFB$ (Archimedes' rule). But triangle $AFB$ has base $AF$ of length 1 and altitude 1, so its area is $\\frac{1}{2}$ and the curvilinear piece $AFB$ has area $\\frac{1}{6}$. Hence the area of $CEDBA$ is $4 - \\frac{1}{6} = \\boxed{\\frac{23}{6}}$.",
+   "key": "\\frac{23}{6}"
+  }
+ ]
+}

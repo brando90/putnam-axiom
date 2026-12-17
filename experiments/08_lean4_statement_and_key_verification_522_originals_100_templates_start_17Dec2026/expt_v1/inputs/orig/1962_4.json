@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1962_4",
+ "index": 154,
+ "problem": "Assume that $|f(x)| \\leq 1$ and $|f''(x)| \\leq 1$ for all $x$ on an interval of length at least 2. Find the smallest constant $M$ such that $|f'(x)| \\leq M$ on the interval for every such $f$.",
+ "solution": "We may suppose without loss of generality that the interval in question is $[-1, 1]$. Using Taylor's formula to expand about the point $x \\in [-1, 1]$, we find:\n\n\\[\nf(1) = f(x) + (1 - x)f'(x) + \\frac{1}{2}(1 - x)^2 f''(\\xi),\nf(-1) = f(x) + (-1 - x)f'(x) + \\frac{1}{2}(-1 - x)^2 f''(\\eta),\n\\]\n\nwhere $\\xi \\in (x, 1)$ and $\\eta \\in (-1, x)$. Hence,\n\\[ f(1) - f(-1) = 2f'(x) + \\frac{1}{2}(1 - x)^2f''(\\xi) - \\frac{1}{2}(1 + x)^2f''(\\eta). \\]\n\nUsing the given bounds for $f$ and $f''$, we get:\n\\[\n2|f'(x)| \\leq |f(1)| + |f(-1)| + \\frac{1}{2}(1 - x)^2|f''(\\xi)| + \\frac{1}{2}(1 + x)^2|f''(\\eta)|.\\]\n\nSince $|f(1)|, |f(-1)| \\leq 1$ and $|f''(\\xi)|, |f''(\\eta)| \\leq 1$, it follows that:\n\\[\n2|f'(x)| \\leq 2 + \\frac{1}{2}(1 - x)^2 + \\frac{1}{2}(1 + x)^2 = 3 + x^2 \\leq 4.\n\\]\n\nThus:\n\\[\n|f'(x)| \\leq \\boxed{2}.\n\\]",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Analysis",
+ "source_sha": "04daa0dc82ae188a"
+}

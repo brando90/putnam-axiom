@@ -1,0 +1,186 @@
+{
+ "kind": "tmpl",
+ "item": "G092",
+ "group": 92,
+ "original_id": "2023_A1",
+ "original": {
+  "problem": "For a positive integer $n$, let $f_n(x) = \\cos(x) \\cos(2x) \\cos(3x) \\cdots \\cos(nx)$. Find the smallest $n$ such that $|f_n''(0)| > 2023$.",
+  "solution": "If we use the product rule to calculate $f_n''(x)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1x)$ and $\\cos(m_2x)$ have each been differentiated once, and terms where a single factor $\\cos(mx)$ has been differentiated twice. When we evaluate at $x=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mx))''$ becomes $-m^2$. Thus  \\[ |f_n''(0)| = \\left|-\\sum_{m=1}^n m^2\\right| = \\frac{n(n+1)(2n+1)}{6}. \\] The function $g(n) = \\frac{n(n+1)(2n+1)}{6}$ is increasing for $n\\in\\mathbb{N}$ and satisfies $g(17)=1785$ and $g(18)=2109$. It follows that the answer is $n=\\boxed{18}$.",
+  "key": "18",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 460,
+   "type": "constant",
+   "problem": "Given a positive integer $h$, define the function $m_h(f) = \\prod_{{k=1}}^h \\cos(kf)$.Determine the smallest $h$ such that the absolute value of the second derivative at zero satisfies $|m_h''(0)| > 27153$.",
+   "solution": "If we use the product rule to calculate $m_h''(f)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1f)$ and $\\cos(m_2f)$ have each been differentiated once, and terms where a single factor $\\cos(mf)$ has been differentiated twice. When we evaluate at $f=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mf))''$ becomes $-m^2$. Thus \\[ |f_h''(0)| = \\left|-\\sum_{m=1}^h m^2\\right| = \\frac{h(h+1)(2h+1)}{6}. \\] The function $g(h) = \\frac{h(h+1)(2h+1)}{6}$ is increasing for $h\\in\\mathbb{N}$ and satisfies $g(42)=25585$ and $g(43)=27434$. It follows that the answer is $h=\\boxed{43}$.",
+   "key": "43"
+  },
+  {
+   "row": 461,
+   "type": "constant",
+   "problem": "Given a positive integer $m$, define the function $i_m(s) = \\prod_{{k=1}}^m \\cos(ks)$.Determine the smallest $m$ such that the absolute value of the second derivative at zero satisfies $|i_m''(0)| > 43065$.",
+   "solution": "If we use the product rule to calculate $i_m''(s)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1s)$ and $\\cos(m_2s)$ have each been differentiated once, and terms where a single factor $\\cos(ms)$ has been differentiated twice. When we evaluate at $s=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(ms))''$ becomes $-m^2$. Thus \\[ |f_m''(0)| = \\left|-\\sum_{m=1}^m m^2\\right| = \\frac{m(m+1)(2m+1)}{6}. \\] The function $g(m) = \\frac{m(m+1)(2m+1)}{6}$ is increasing for $m\\in\\mathbb{N}$ and satisfies $g(50)=42925$ and $g(51)=45526$. It follows that the answer is $m=\\boxed{51}$.",
+   "key": "51"
+  },
+  {
+   "row": 462,
+   "type": "constant",
+   "problem": "Given a positive integer $r$, define the function $j_r(x) = \\prod_{{k=1}}^r \\cos(kx)$.Determine the smallest $r$ such that the absolute value of the second derivative at zero satisfies $|j_r''(0)| > 372$.",
+   "solution": "If we use the product rule to calculate $j_r''(x)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1x)$ and $\\cos(m_2x)$ have each been differentiated once, and terms where a single factor $\\cos(mx)$ has been differentiated twice. When we evaluate at $x=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mx))''$ becomes $-m^2$. Thus \\[ |f_r''(0)| = \\left|-\\sum_{m=1}^r m^2\\right| = \\frac{r(r+1)(2r+1)}{6}. \\] The function $g(r) = \\frac{r(r+1)(2r+1)}{6}$ is increasing for $r\\in\\mathbb{N}$ and satisfies $g(9)=285$ and $g(10)=385$. It follows that the answer is $r=\\boxed{10}$.",
+   "key": "10"
+  },
+  {
+   "row": 463,
+   "type": "constant",
+   "problem": "Given a positive integer $i$, define the function $u_i(x) = \\prod_{{k=1}}^i \\cos(kx)$.Determine the smallest $i$ such that the absolute value of the second derivative at zero satisfies $|u_i''(0)| > 70808$.",
+   "solution": "If we use the product rule to calculate $u_i''(x)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1x)$ and $\\cos(m_2x)$ have each been differentiated once, and terms where a single factor $\\cos(mx)$ has been differentiated twice. When we evaluate at $x=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mx))''$ becomes $-m^2$. Thus \\[ |f_i''(0)| = \\left|-\\sum_{m=1}^i m^2\\right| = \\frac{i(i+1)(2i+1)}{6}. \\] The function $g(i) = \\frac{i(i+1)(2i+1)}{6}$ is increasing for $i\\in\\mathbb{N}$ and satisfies $g(59)=70210$ and $g(60)=73810$. It follows that the answer is $i=\\boxed{60}$.",
+   "key": "60"
+  },
+  {
+   "row": 464,
+   "type": "constant",
+   "problem": "Given a positive integer $i$, define the function $w_i(u) = \\prod_{{k=1}}^i \\cos(ku)$.Determine the smallest $i$ such that the absolute value of the second derivative at zero satisfies $|w_i''(0)| > 86647$.",
+   "solution": "If we use the product rule to calculate $w_i''(u)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1u)$ and $\\cos(m_2u)$ have each been differentiated once, and terms where a single factor $\\cos(mu)$ has been differentiated twice. When we evaluate at $u=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mu))''$ becomes $-m^2$. Thus \\[ |f_i''(0)| = \\left|-\\sum_{m=1}^i m^2\\right| = \\frac{i(i+1)(2i+1)}{6}. \\] The function $g(i) = \\frac{i(i+1)(2i+1)}{6}$ is increasing for $i\\in\\mathbb{N}$ and satisfies $g(63)=85344$ and $g(64)=89440$. It follows that the answer is $i=\\boxed{64}$.",
+   "key": "64"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2023', id='A1',\n     generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'n': generators.RandomVariable('lower'),\n        'x': generators.RandomVariable('lower'),\n        'f': generators.RandomVariable('lower'),\n        'c_2023': generators.RandomInt(1,100000),\n    },\n    original_params={\n        'n': 'n', 'x': 'x', 'f': 'f', 'c_2023': 2023\n    }\n)\ndef putnam_2023a1(\n        n: str = 'n', x: str = 'x', f: str = 'f', c_2023: int = 2023\n) -> dict:\n    '''\n    For a positive integer $n$, let $f_n(x) = \\\\cos(x) \\\\cos(2x) \\\\cos(3x) \\\\cdots \\\\cos(nx)$. Find the smallest $n$ such that $|f_n''(0)| > 2023$.\n    '''\n    assert c_2023 > 0, f'Error: c_2023 = {c_2023} must be a positive integer.'\n\n    functional_q: str = replace_map(\n        (\n            \"Given a positive integer ${n}$, define the function ${f}_{n}({x}) = \\\\prod_{{k=1}}^{n} \\\\cos(k{x})$.\"\n            \"Determine the smallest ${n}$ such that the absolute value of the second derivative at zero satisfies $|{f}_{n}''(0)| > {c_2023}$.\"\n            \n        ),\n        {'{n}': n, '{x}': x, '{f}': f, '{c_2023}': c_2023}\n    )\n    # -- boxed answer\n    g = lambda n: n * (n + 1) * (2 * n + 1) // 6\n    n_prev = 0\n    n_ans = 1\n    while g(n_ans) < c_2023:\n        n_ans += 1\n        n_prev += 1\n    c_ans = g(n_ans)\n    c_prev = g(n_prev)\n\n    functional_ans: str = replace_map(\n        (\n            \"If we use the product rule to calculate ${f}_{n}\\'\\'({x})$, the result is a sum of terms of two types: terms where two distinct factors $\\\\cos(m_1{x})$ and $\\\\cos(m_2{x})$ have each been differentiated once, and terms where a single factor $\\\\cos(m{x})$ has been differentiated twice. \"\n            \"When we evaluate at ${x}=0$, all terms of the first type vanish since $\\\\sin(0)=0$, while the term of the second type involving $(\\\\cos(m{x}))\\'\\'$ becomes $-m^2$. Thus \\\\[ |f_{n}''(0)| = \\\\left|-\\\\sum_{m=1}^{n} m^2\\\\right| = \\\\frac{{n}({n}+1)(2{n}+1)}{6}. \\\\] \"\n            \"The function $g({n}) = \\\\frac{{n}({n}+1)(2{n}+1)}{6}$ is increasing for ${n}\\\\in\\\\mathbb{N}$ and satisfies $g({n_prev})={c_prev}$ and $g({n_ans})={c_ans}$. It follows that the answer is ${n}=\\\\boxed{{n_ans}}$.\"\n        ),\n        {'{n}': n, '{x}': x, '{f}': f, '{c_2023}': c_2023, '{n_prev}': n_prev, '{c_prev}': c_prev, '{n_ans}': n_ans,\n         '{c_ans}': c_ans}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "x": "x",
+   "f": "f",
+   "c_2023": 2023
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "f": [
+    "RandomVariable",
+    {}
+   ],
+   "c_2023": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "d",
+    "x": "v",
+    "f": "l",
+    "c_2023": 97922
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $d$, define the function $l_d(v) = \\prod_{{k=1}}^d \\cos(kv)$.Determine the smallest $d$ such that the absolute value of the second derivative at zero satisfies $|l_d''(0)| > 97922$.",
+   "solution": "If we use the product rule to calculate $l_d''(v)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1v)$ and $\\cos(m_2v)$ have each been differentiated once, and terms where a single factor $\\cos(mv)$ has been differentiated twice. When we evaluate at $v=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mv))''$ becomes $-m^2$. Thus \\[ |f_d''(0)| = \\left|-\\sum_{m=1}^d m^2\\right| = \\frac{d(d+1)(2d+1)}{6}. \\] The function $g(d) = \\frac{d(d+1)(2d+1)}{6}$ is increasing for $d\\in\\mathbb{N}$ and satisfies $g(65)=93665$ and $g(66)=98021$. It follows that the answer is $d=\\boxed{66}$.",
+   "key": "66"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "j",
+    "x": "b",
+    "f": "r",
+    "c_2023": 85107
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $j$, define the function $r_j(b) = \\prod_{{k=1}}^j \\cos(kb)$.Determine the smallest $j$ such that the absolute value of the second derivative at zero satisfies $|r_j''(0)| > 85107$.",
+   "solution": "If we use the product rule to calculate $r_j''(b)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1b)$ and $\\cos(m_2b)$ have each been differentiated once, and terms where a single factor $\\cos(mb)$ has been differentiated twice. When we evaluate at $b=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mb))''$ becomes $-m^2$. Thus \\[ |f_j''(0)| = \\left|-\\sum_{m=1}^j m^2\\right| = \\frac{j(j+1)(2j+1)}{6}. \\] The function $g(j) = \\frac{j(j+1)(2j+1)}{6}$ is increasing for $j\\in\\mathbb{N}$ and satisfies $g(62)=81375$ and $g(63)=85344$. It follows that the answer is $j=\\boxed{63}$.",
+   "key": "63"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "y",
+    "x": "i",
+    "f": "e",
+    "c_2023": 6913
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $y$, define the function $e_y(i) = \\prod_{{k=1}}^y \\cos(ki)$.Determine the smallest $y$ such that the absolute value of the second derivative at zero satisfies $|e_y''(0)| > 6913$.",
+   "solution": "If we use the product rule to calculate $e_y''(i)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1i)$ and $\\cos(m_2i)$ have each been differentiated once, and terms where a single factor $\\cos(mi)$ has been differentiated twice. When we evaluate at $i=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mi))''$ becomes $-m^2$. Thus \\[ |f_y''(0)| = \\left|-\\sum_{m=1}^y m^2\\right| = \\frac{y(y+1)(2y+1)}{6}. \\] The function $g(y) = \\frac{y(y+1)(2y+1)}{6}$ is increasing for $y\\in\\mathbb{N}$ and satisfies $g(26)=6201$ and $g(27)=6930$. It follows that the answer is $y=\\boxed{27}$.",
+   "key": "27"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "v",
+    "x": "p",
+    "f": "d",
+    "c_2023": 61023
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $v$, define the function $d_v(p) = \\prod_{{k=1}}^v \\cos(kp)$.Determine the smallest $v$ such that the absolute value of the second derivative at zero satisfies $|d_v''(0)| > 61023$.",
+   "solution": "If we use the product rule to calculate $d_v''(p)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1p)$ and $\\cos(m_2p)$ have each been differentiated once, and terms where a single factor $\\cos(mp)$ has been differentiated twice. When we evaluate at $p=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mp))''$ becomes $-m^2$. Thus \\[ |f_v''(0)| = \\left|-\\sum_{m=1}^v m^2\\right| = \\frac{v(v+1)(2v+1)}{6}. \\] The function $g(v) = \\frac{v(v+1)(2v+1)}{6}$ is increasing for $v\\in\\mathbb{N}$ and satisfies $g(56)=60116$ and $g(57)=63365$. It follows that the answer is $v=\\boxed{57}$.",
+   "key": "57"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "e",
+    "x": "h",
+    "f": "d",
+    "c_2023": 69057
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $e$, define the function $d_e(h) = \\prod_{{k=1}}^e \\cos(kh)$.Determine the smallest $e$ such that the absolute value of the second derivative at zero satisfies $|d_e''(0)| > 69057$.",
+   "solution": "If we use the product rule to calculate $d_e''(h)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1h)$ and $\\cos(m_2h)$ have each been differentiated once, and terms where a single factor $\\cos(mh)$ has been differentiated twice. When we evaluate at $h=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mh))''$ becomes $-m^2$. Thus \\[ |f_e''(0)| = \\left|-\\sum_{m=1}^e m^2\\right| = \\frac{e(e+1)(2e+1)}{6}. \\] The function $g(e) = \\frac{e(e+1)(2e+1)}{6}$ is increasing for $e\\in\\mathbb{N}$ and satisfies $g(58)=66729$ and $g(59)=70210$. It follows that the answer is $e=\\boxed{59}$.",
+   "key": "59"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "b",
+    "x": "v",
+    "f": "t",
+    "c_2023": 97073
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $b$, define the function $t_b(v) = \\prod_{{k=1}}^b \\cos(kv)$.Determine the smallest $b$ such that the absolute value of the second derivative at zero satisfies $|t_b''(0)| > 97073$.",
+   "solution": "If we use the product rule to calculate $t_b''(v)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1v)$ and $\\cos(m_2v)$ have each been differentiated once, and terms where a single factor $\\cos(mv)$ has been differentiated twice. When we evaluate at $v=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mv))''$ becomes $-m^2$. Thus \\[ |f_b''(0)| = \\left|-\\sum_{m=1}^b m^2\\right| = \\frac{b(b+1)(2b+1)}{6}. \\] The function $g(b) = \\frac{b(b+1)(2b+1)}{6}$ is increasing for $b\\in\\mathbb{N}$ and satisfies $g(65)=93665$ and $g(66)=98021$. It follows that the answer is $b=\\boxed{66}$.",
+   "key": "66"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "c_2023": 1,
+    "n": "o",
+    "x": "i",
+    "f": "d"
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $o$, define the function $d_o(i) = \\prod_{{k=1}}^o \\cos(ki)$.Determine the smallest $o$ such that the absolute value of the second derivative at zero satisfies $|d_o''(0)| > 1$.",
+   "solution": "If we use the product rule to calculate $d_o''(i)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1i)$ and $\\cos(m_2i)$ have each been differentiated once, and terms where a single factor $\\cos(mi)$ has been differentiated twice. When we evaluate at $i=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mi))''$ becomes $-m^2$. Thus \\[ |f_o''(0)| = \\left|-\\sum_{m=1}^o m^2\\right| = \\frac{o(o+1)(2o+1)}{6}. \\] The function $g(o) = \\frac{o(o+1)(2o+1)}{6}$ is increasing for $o\\in\\mathbb{N}$ and satisfies $g(0)=0$ and $g(1)=1$. It follows that the answer is $o=\\boxed{1}$.",
+   "key": "1"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "c_2023": 100000,
+    "n": "e",
+    "x": "r",
+    "f": "o"
+   },
+   "type": "constant",
+   "problem": "Given a positive integer $e$, define the function $o_e(r) = \\prod_{{k=1}}^e \\cos(kr)$.Determine the smallest $e$ such that the absolute value of the second derivative at zero satisfies $|o_e''(0)| > 100000$.",
+   "solution": "If we use the product rule to calculate $o_e''(r)$, the result is a sum of terms of two types: terms where two distinct factors $\\cos(m_1r)$ and $\\cos(m_2r)$ have each been differentiated once, and terms where a single factor $\\cos(mr)$ has been differentiated twice. When we evaluate at $r=0$, all terms of the first type vanish since $\\sin(0)=0$, while the term of the second type involving $(\\cos(mr))''$ becomes $-m^2$. Thus \\[ |f_e''(0)| = \\left|-\\sum_{m=1}^e m^2\\right| = \\frac{e(e+1)(2e+1)}{6}. \\] The function $g(e) = \\frac{e(e+1)(2e+1)}{6}$ is increasing for $e\\in\\mathbb{N}$ and satisfies $g(66)=98021$ and $g(67)=102510$. It follows that the answer is $e=\\boxed{67}$.",
+   "key": "67"
+  }
+ ]
+}

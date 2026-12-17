@@ -1,0 +1,186 @@
+{
+ "kind": "tmpl",
+ "item": "G011",
+ "group": 11,
+ "original_id": "1947_10",
+ "original": {
+  "problem": "Given $P(z) = z^2 + az + b$, a quadratic polynomial of the complex variable $z$ with complex coefficients $a, b$. Suppose that $|P(z)| = 1$ for every $z$ such that $|z| = 1$. Find the values of $a$ and $b$ and give their sum.",
+  "solution": "In particular, \\( |p(1)| = |p(-1)| = 1 \\), so \\( 1 + a + b \\) and \\( 1 - a + b \\) lie on the unit circle. Hence their midpoint \\( 1 + b \\) lies in the unit disk. Similarly, \\( |p(i)| = |p(-i)| = 1 \\), so \\( -1 + ia + b \\) and \\( -1 - ia + b \\) lie on the unit circle and hence their midpoint \\( -1 + b \\) lies in the unit disk. But \\( 1 + b \\) and \\( -1 + b \\) are a distance 2 apart, so they must lie at either end of a diameter of the unit circle and hence \\( b = 0 \\). Now \\( 1 + a \\) and \\( 1 - a \\) lie on the unit circle, as does their midpoint \\( 1 \\). Hence they must coincide and so \\( a = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+  "key": "0",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 55,
+   "type": "constant",
+   "problem": "Given $P(p) = 88p^2 + rp + w$, a quadratic polynomial of the complex variable $p$ with complex coefficients $r, w$. Suppose that $|P(p)| = 88$ for every $p$ such that $|p| = 1$. Find the values of $r$ and $w$ and give their sum.",
+   "solution": "On the unit circle write \\( p = e^{i\\theta} \\). By Parseval's identity, \\( \\frac{1}{2\\pi}\\int_0^{2\\pi} |P(e^{i\\theta})|^2\\, d\\theta = 88^2 + |r|^2 + |w|^2 \\). Since \\( |P(p)| = 88 \\) on \\( |p| = 1 \\), the left side equals \\( 88^2 \\). Hence \\( |r|^2 + |w|^2 = 0 \\), so \\( r = w = 0 \\). Indeed \\( |88p^2| = 88 \\) on the unit circle. Thus, \\( r + w = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "row": 56,
+   "type": "constant",
+   "problem": "Given $P(t) = 99t^2 + ft + g$, a quadratic polynomial of the complex variable $t$ with complex coefficients $f, g$. Suppose that $|P(t)| = 99$ for every $t$ such that $|t| = 1$. Find the values of $f$ and $g$ and give their sum.",
+   "solution": "On the unit circle write \\( t = e^{i\\theta} \\). By Parseval's identity, \\( \\frac{1}{2\\pi}\\int_0^{2\\pi} |P(e^{i\\theta})|^2\\, d\\theta = 99^2 + |f|^2 + |g|^2 \\). Since \\( |P(t)| = 99 \\) on \\( |t| = 1 \\), the left side equals \\( 99^2 \\). Hence \\( |f|^2 + |g|^2 = 0 \\), so \\( f = g = 0 \\). Indeed \\( |99t^2| = 99 \\) on the unit circle. Thus, \\( f + g = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "row": 57,
+   "type": "constant",
+   "problem": "Given $P(j) = 38j^2 + dj + w$, a quadratic polynomial of the complex variable $j$ with complex coefficients $d, w$. Suppose that $|P(j)| = 38$ for every $j$ such that $|j| = 1$. Find the values of $d$ and $w$ and give their sum.",
+   "solution": "On the unit circle write \\( j = e^{i\\theta} \\). By Parseval's identity, \\( \\frac{1}{2\\pi}\\int_0^{2\\pi} |P(e^{i\\theta})|^2\\, d\\theta = 38^2 + |d|^2 + |w|^2 \\). Since \\( |P(j)| = 38 \\) on \\( |j| = 1 \\), the left side equals \\( 38^2 \\). Hence \\( |d|^2 + |w|^2 = 0 \\), so \\( d = w = 0 \\). Indeed \\( |38j^2| = 38 \\) on the unit circle. Thus, \\( d + w = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "row": 58,
+   "type": "constant",
+   "problem": "Given $P(l) = l^2 + ul + n$, a quadratic polynomial of the complex variable $l$ with complex coefficients $u, n$. Suppose that $|P(l)| = 1$ for every $l$ such that $|l| = 1$. Find the values of $u$ and $n$ and give their sum.",
+   "solution": "In particular, \\( |P(1)| = |P(-1)| = 1 \\), so \\( 1 + u + n \\) and \\( 1 - u + n \\) lie on the unit circle. Hence their midpoint \\( 1 + n \\) lies in the unit disk. Similarly, \\( |P(i)| = |P(-i)| = 1 \\), so \\( -1 + iu + n \\) and \\( -1 - iu + n \\) lie on the unit circle and hence their midpoint \\( -1 + n \\) lies in the unit disk. But \\( 1 + n \\) and \\( -1 + n \\) are a distance 2 apart, so they must lie at either end of a diameter of the unit circle and hence \\( n = 0 \\). Now \\( 1 + u \\) and \\( 1 - u \\) lie on the unit circle, as does their midpoint \\( 1 \\). Hence they must coincide and so \\( u = 0 \\). Thus, \\( u + n = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "row": 59,
+   "type": "constant",
+   "problem": "Given $P(c) = 65c^2 + rc + s$, a quadratic polynomial of the complex variable $c$ with complex coefficients $r, s$. Suppose that $|P(c)| = 65$ for every $c$ such that $|c| = 1$. Find the values of $r$ and $s$ and give their sum.",
+   "solution": "On the unit circle write \\( c = e^{i\\theta} \\). By Parseval's identity, \\( \\frac{1}{2\\pi}\\int_0^{2\\pi} |P(e^{i\\theta})|^2\\, d\\theta = 65^2 + |r|^2 + |s|^2 \\). Since \\( |P(c)| = 65 \\) on \\( |c| = 1 \\), the left side equals \\( 65^2 \\). Hence \\( |r|^2 + |s|^2 = 0 \\), so \\( r = s = 0 \\). Indeed \\( |65c^2| = 65 \\) on the unit circle. Thus, \\( r + s = \\boxed{0} \\).",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1947', id='10', \n    generators = {\n        'z' : generators.RandomVariable('lower'),\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        'r' : generators.RandomInt(1,100)\n    },\n    original_params={\n        'z' : 'z',\n        'a' : 'a',\n        'b' : 'b',\n        'r' : 1\n})\ndef putnam_1947b4(\n        z : str = 'z',\n        a : str = 'a',\n        b : str = 'b',\n        r : int = 1\n    ) -> dict:\n\n    rreplace = r if r != 1 else ''\n    unitreplace = 'unit ' if r == 1 else 'r-'\n    functional_q : str = f\"Given $P({z}) = {rreplace}{z}^2 + {a}{z} + {b}$, a quadratic polynomial of the complex variable ${z}$ with complex coefficients ${a}, {b}$. Suppose that $|P({z})| = {r}$ for every ${z}$ such that $|{z}| = {r}$. Find the values of ${a}$ and ${b}$ and give their sum.\"\n    functional_ans : str = f'In particular, \\\\( |p({r})| = |p(-{r})| = {r} \\\\), so \\\\( {r} + {a} + {b} \\\\) and \\\\( {r} - {a} + {b} \\\\) lie on the {unitreplace}circle. Hence their midpoint \\\\( {r} + {b} \\\\) lies in the {unitreplace}disk. Similarly, \\\\( |p({rreplace}i)| = |p(-{rreplace}i)| = {r} \\\\), so \\\\( -{r} + i{a} + {b} \\\\) and \\\\( -{r} - i{a} + {b} \\\\) lie on the {unitreplace}circle and hence their midpoint \\\\( -{r} + {b} \\\\) lies in the {unitreplace}disk. But \\\\( {r} + {b} \\\\) and \\\\( -{r} + {b} \\\\) are a distance {2*r} apart, so they must lie at either end of a diameter of the {unitreplace}circle and hence \\\\( {b} = 0 \\\\). Now \\\\( {r} + {a} \\\\) and \\\\( {r} - {a} \\\\) lie on the {unitreplace}circle, as does their midpoint \\\\( {r} \\\\). Hence they must coincide and so \\\\( {a} = 0 \\\\). Thus, \\\\( a + b = \\\\boxed{{0}} \\\\).'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "z": "z",
+   "a": "a",
+   "b": "b",
+   "r": 1
+  },
+  "domains": {
+   "z": [
+    "RandomVariable",
+    {}
+   ],
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "r": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "j",
+    "a": "h",
+    "b": "o",
+    "r": 49
+   },
+   "type": "constant",
+   "problem": "Given $P(j) = 49j^2 + hj + o$, a quadratic polynomial of the complex variable $j$ with complex coefficients $h, o$. Suppose that $|P(j)| = 49$ for every $j$ such that $|j| = 49$. Find the values of $h$ and $o$ and give their sum.",
+   "solution": "In particular, \\( |p(49)| = |p(-49)| = 49 \\), so \\( 49 + h + o \\) and \\( 49 - h + o \\) lie on the r-circle. Hence their midpoint \\( 49 + o \\) lies in the r-disk. Similarly, \\( |p(49i)| = |p(-49i)| = 49 \\), so \\( -49 + ih + o \\) and \\( -49 - ih + o \\) lie on the r-circle and hence their midpoint \\( -49 + o \\) lies in the r-disk. But \\( 49 + o \\) and \\( -49 + o \\) are a distance 98 apart, so they must lie at either end of a diameter of the r-circle and hence \\( o = 0 \\). Now \\( 49 + h \\) and \\( 49 - h \\) lie on the r-circle, as does their midpoint \\( 49 \\). Hence they must coincide and so \\( h = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "o",
+    "a": "r",
+    "b": "e",
+    "r": 17
+   },
+   "type": "constant",
+   "problem": "Given $P(o) = 17o^2 + ro + e$, a quadratic polynomial of the complex variable $o$ with complex coefficients $r, e$. Suppose that $|P(o)| = 17$ for every $o$ such that $|o| = 17$. Find the values of $r$ and $e$ and give their sum.",
+   "solution": "In particular, \\( |p(17)| = |p(-17)| = 17 \\), so \\( 17 + r + e \\) and \\( 17 - r + e \\) lie on the r-circle. Hence their midpoint \\( 17 + e \\) lies in the r-disk. Similarly, \\( |p(17i)| = |p(-17i)| = 17 \\), so \\( -17 + ir + e \\) and \\( -17 - ir + e \\) lie on the r-circle and hence their midpoint \\( -17 + e \\) lies in the r-disk. But \\( 17 + e \\) and \\( -17 + e \\) are a distance 34 apart, so they must lie at either end of a diameter of the r-circle and hence \\( e = 0 \\). Now \\( 17 + r \\) and \\( 17 - r \\) lie on the r-circle, as does their midpoint \\( 17 \\). Hence they must coincide and so \\( r = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "n",
+    "a": "d",
+    "b": "g",
+    "r": 5
+   },
+   "type": "constant",
+   "problem": "Given $P(n) = 5n^2 + dn + g$, a quadratic polynomial of the complex variable $n$ with complex coefficients $d, g$. Suppose that $|P(n)| = 5$ for every $n$ such that $|n| = 5$. Find the values of $d$ and $g$ and give their sum.",
+   "solution": "In particular, \\( |p(5)| = |p(-5)| = 5 \\), so \\( 5 + d + g \\) and \\( 5 - d + g \\) lie on the r-circle. Hence their midpoint \\( 5 + g \\) lies in the r-disk. Similarly, \\( |p(5i)| = |p(-5i)| = 5 \\), so \\( -5 + id + g \\) and \\( -5 - id + g \\) lie on the r-circle and hence their midpoint \\( -5 + g \\) lies in the r-disk. But \\( 5 + g \\) and \\( -5 + g \\) are a distance 10 apart, so they must lie at either end of a diameter of the r-circle and hence \\( g = 0 \\). Now \\( 5 + d \\) and \\( 5 - d \\) lie on the r-circle, as does their midpoint \\( 5 \\). Hence they must coincide and so \\( d = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "v",
+    "a": "q",
+    "b": "k",
+    "r": 59
+   },
+   "type": "constant",
+   "problem": "Given $P(v) = 59v^2 + qv + k$, a quadratic polynomial of the complex variable $v$ with complex coefficients $q, k$. Suppose that $|P(v)| = 59$ for every $v$ such that $|v| = 59$. Find the values of $q$ and $k$ and give their sum.",
+   "solution": "In particular, \\( |p(59)| = |p(-59)| = 59 \\), so \\( 59 + q + k \\) and \\( 59 - q + k \\) lie on the r-circle. Hence their midpoint \\( 59 + k \\) lies in the r-disk. Similarly, \\( |p(59i)| = |p(-59i)| = 59 \\), so \\( -59 + iq + k \\) and \\( -59 - iq + k \\) lie on the r-circle and hence their midpoint \\( -59 + k \\) lies in the r-disk. But \\( 59 + k \\) and \\( -59 + k \\) are a distance 118 apart, so they must lie at either end of a diameter of the r-circle and hence \\( k = 0 \\). Now \\( 59 + q \\) and \\( 59 - q \\) lie on the r-circle, as does their midpoint \\( 59 \\). Hence they must coincide and so \\( q = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "n",
+    "a": "l",
+    "b": "x",
+    "r": 16
+   },
+   "type": "constant",
+   "problem": "Given $P(n) = 16n^2 + ln + x$, a quadratic polynomial of the complex variable $n$ with complex coefficients $l, x$. Suppose that $|P(n)| = 16$ for every $n$ such that $|n| = 16$. Find the values of $l$ and $x$ and give their sum.",
+   "solution": "In particular, \\( |p(16)| = |p(-16)| = 16 \\), so \\( 16 + l + x \\) and \\( 16 - l + x \\) lie on the r-circle. Hence their midpoint \\( 16 + x \\) lies in the r-disk. Similarly, \\( |p(16i)| = |p(-16i)| = 16 \\), so \\( -16 + il + x \\) and \\( -16 - il + x \\) lie on the r-circle and hence their midpoint \\( -16 + x \\) lies in the r-disk. But \\( 16 + x \\) and \\( -16 + x \\) are a distance 32 apart, so they must lie at either end of a diameter of the r-circle and hence \\( x = 0 \\). Now \\( 16 + l \\) and \\( 16 - l \\) lie on the r-circle, as does their midpoint \\( 16 \\). Hence they must coincide and so \\( l = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "n",
+    "a": "r",
+    "b": "h",
+    "r": 44
+   },
+   "type": "constant",
+   "problem": "Given $P(n) = 44n^2 + rn + h$, a quadratic polynomial of the complex variable $n$ with complex coefficients $r, h$. Suppose that $|P(n)| = 44$ for every $n$ such that $|n| = 44$. Find the values of $r$ and $h$ and give their sum.",
+   "solution": "In particular, \\( |p(44)| = |p(-44)| = 44 \\), so \\( 44 + r + h \\) and \\( 44 - r + h \\) lie on the r-circle. Hence their midpoint \\( 44 + h \\) lies in the r-disk. Similarly, \\( |p(44i)| = |p(-44i)| = 44 \\), so \\( -44 + ir + h \\) and \\( -44 - ir + h \\) lie on the r-circle and hence their midpoint \\( -44 + h \\) lies in the r-disk. But \\( 44 + h \\) and \\( -44 + h \\) are a distance 88 apart, so they must lie at either end of a diameter of the r-circle and hence \\( h = 0 \\). Now \\( 44 + r \\) and \\( 44 - r \\) lie on the r-circle, as does their midpoint \\( 44 \\). Hence they must coincide and so \\( r = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "r": 1,
+    "z": "l",
+    "a": "d",
+    "b": "e"
+   },
+   "type": "constant",
+   "problem": "Given $P(l) = l^2 + dl + e$, a quadratic polynomial of the complex variable $l$ with complex coefficients $d, e$. Suppose that $|P(l)| = 1$ for every $l$ such that $|l| = 1$. Find the values of $d$ and $e$ and give their sum.",
+   "solution": "In particular, \\( |p(1)| = |p(-1)| = 1 \\), so \\( 1 + d + e \\) and \\( 1 - d + e \\) lie on the unit circle. Hence their midpoint \\( 1 + e \\) lies in the unit disk. Similarly, \\( |p(i)| = |p(-i)| = 1 \\), so \\( -1 + id + e \\) and \\( -1 - id + e \\) lie on the unit circle and hence their midpoint \\( -1 + e \\) lies in the unit disk. But \\( 1 + e \\) and \\( -1 + e \\) are a distance 2 apart, so they must lie at either end of a diameter of the unit circle and hence \\( e = 0 \\). Now \\( 1 + d \\) and \\( 1 - d \\) lie on the unit circle, as does their midpoint \\( 1 \\). Hence they must coincide and so \\( d = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "r": 100,
+    "z": "g",
+    "a": "d",
+    "b": "u"
+   },
+   "type": "constant",
+   "problem": "Given $P(g) = 100g^2 + dg + u$, a quadratic polynomial of the complex variable $g$ with complex coefficients $d, u$. Suppose that $|P(g)| = 100$ for every $g$ such that $|g| = 100$. Find the values of $d$ and $u$ and give their sum.",
+   "solution": "In particular, \\( |p(100)| = |p(-100)| = 100 \\), so \\( 100 + d + u \\) and \\( 100 - d + u \\) lie on the r-circle. Hence their midpoint \\( 100 + u \\) lies in the r-disk. Similarly, \\( |p(100i)| = |p(-100i)| = 100 \\), so \\( -100 + id + u \\) and \\( -100 - id + u \\) lie on the r-circle and hence their midpoint \\( -100 + u \\) lies in the r-disk. But \\( 100 + u \\) and \\( -100 + u \\) are a distance 200 apart, so they must lie at either end of a diameter of the r-circle and hence \\( u = 0 \\). Now \\( 100 + d \\) and \\( 100 - d \\) lie on the r-circle, as does their midpoint \\( 100 \\). Hence they must coincide and so \\( d = 0 \\). Thus, \\( a + b = \\boxed{0} \\).",
+   "key": "0"
+  }
+ ]
+}

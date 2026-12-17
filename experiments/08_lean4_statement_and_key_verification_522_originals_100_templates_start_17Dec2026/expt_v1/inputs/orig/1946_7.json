@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1946_7",
+ "index": 48,
+ "problem": "Let $K$ denote the circumference of a circular disc of radius one, and let $k$ denote a circular arc that joins two points $a$, $b$ on $K$ and lies otherwise in the given circular disc. Suppose that $k$ divides the circular disc into two parts of equal area. Find the lower bound of the length of $k$.",
+ "solution": "If $a$ and $b$ were diametrically opposite on $K$, there would exist no circular arc from $a$ to $b$ that bisects $K$. Hence we may choose coordinates such that $K$ is the unit circle $x^2 + y^2 = 1$ and $a$ and $b$ have coordinates $(c, d)$ and $(c, -d)$, respectively, where $c < 0$.\n\nNow the arc $k$ divides the circular disc into two parts of equal area, and hence it must intersect the positive $x$-axis at a point $e$. If $O$ is the origin, we get length $k > 2ae > 2aO = \\boxed{2}$.",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Geometry",
+ "source_sha": "60336eb34f2d609d"
+}

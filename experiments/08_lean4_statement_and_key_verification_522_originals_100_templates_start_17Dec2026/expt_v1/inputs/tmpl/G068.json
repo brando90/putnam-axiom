@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G068",
+ "group": 68,
+ "original_id": "2014_A2",
+ "original": {
+  "problem": "Let $A$ be the $n \\times n$ matrix whose entry in the $i$-th row and $j$-th column is \\[ \\frac{1}{\\min(i,j)} \\] for $1 \\leq i,j \\leq n$. Compute $\\det(A)$.",
+  "solution": "Let $v_1,\\ldots,v_n$ denote the rows of $A$. The determinant is  unchanged if we replace $v_n$ by $v_n-v_{n-1}$, and then $v_{n-1}$ by  $v_{n-1}-v_{n-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{n}-\\frac{1}{n-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^n \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^n \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{n-1}}{(n-1)!n!}}. \\end{align*}",
+  "key": "\\frac{(-1)^{n-1}}{(n-1)!n!}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 340,
+   "type": "variable",
+   "problem": "Consider the $i \\times i$ matrix $K$ where the element in the $t$-th row and $k$-th column is defined as \\[ \\frac{1}{\\min(t,k)}. \\] Given $1 \\leq t,k \\leq i$, determine $\\det(K)$.",
+   "solution": "Let $v_1,\\ldots,v_i$ denote the rows of $K$. The determinant is  unchanged if we replace $v_i$ by $v_i-v_{i-1}$, and then $v_{i-1}$ by  $v_{i-1}-v_{i-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}t-\\frac{1}{i-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^i \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^i \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{i-1}}{(i-1)!i!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{i-1}}{(i-1)!i!}"
+  },
+  {
+   "row": 341,
+   "type": "variable",
+   "problem": "Consider the $a \\times a$ matrix $T$ where the element in the $h$-th row and $p$-th column is defined as \\[ \\frac{1}{\\min(h,p)}. \\] Given $1 \\leq h,p \\leq a$, determine $\\det(T)$.",
+   "solution": "Let $v_1,\\ldots,v_a$ denote the rows of $T$. The determinant is  unchanged if we replace $v_a$ by $v_a-v_{a-1}$, and then $v_{a-1}$ by  $v_{a-1}-v_{a-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{a}-\\frac{1}{a-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^a \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^a \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{a-1}}{(a-1)!a!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{a-1}}{(a-1)!a!}"
+  },
+  {
+   "row": 342,
+   "type": "variable",
+   "problem": "Consider the $l \\times l$ matrix $U$ where the element in the $r$-th row and $d$-th column is defined as \\[ \\frac{1}{\\min(r,d)}. \\] Given $1 \\leq r,d \\leq l$, determine $\\det(U)$.",
+   "solution": "Let $v_1,\\ldots,v_l$ denote the rows of $U$. The determinant is  unchanged if we replace $v_l$ by $v_l-v_{l-1}$, and then $v_{l-1}$ by  $v_{l-1}-v_{l-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{l}-\\frac{1}{l-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^l \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^l \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{l-1}}{(l-1)!l!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{l-1}}{(l-1)!l!}"
+  },
+  {
+   "row": 343,
+   "type": "variable",
+   "problem": "Consider the $i \\times i$ matrix $C$ where the element in the $y$-th row and $w$-th column is defined as \\[ \\frac{1}{\\min(y,w)}. \\] Given $1 \\leq y,w \\leq i$, determine $\\det(C)$.",
+   "solution": "Let $v_1,\\ldots,v_i$ denote the rows of $C$. The determinant is  unchanged if we replace $v_i$ by $v_i-v_{i-1}$, and then $v_{i-1}$ by  $v_{i-1}-v_{i-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}y-\\frac{1}{i-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^i \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^i \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{i-1}}{(i-1)!i!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{i-1}}{(i-1)!i!}"
+  },
+  {
+   "row": 344,
+   "type": "variable",
+   "problem": "Consider the $p \\times p$ matrix $N$ where the element in the $m$-th row and $k$-th column is defined as \\[ \\frac{1}{\\min(m,k)}. \\] Given $1 \\leq m,k \\leq p$, determine $\\det(N)$.",
+   "solution": "Let $v_1,\\ldots,v_p$ denote the rows of $N$. The determinant is  unchanged if we replace $v_p$ by $v_p-v_{p-1}$, and then $v_{p-1}$ by  $v_{p-1}-v_{p-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{p}-\\frac{1}{p-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^p \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^p \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{p-1}}{(p-1)!p!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{p-1}}{(p-1)!p!}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2014', id='A2',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'A': generators.RandomVariable('upper'),\n        'n': generators.RandomVariable('lower'),\n        'i': generators.RandomVariable('lower'),\n        'j': generators.RandomVariable('lower'),\n    },\n    original_params={\n        'A': 'A', 'n': 'n', 'i': 'i', 'j': 'j'\n    }\n)\n\ndef putnam_2014a2(\n        A : str = 'A',\n        n : str = 'n',\n        i : str = 'i',\n        j : str = 'j'\n) -> dict:\n\n    functional_q: str = replace_map(\n        (\n            \"Consider the ${n} \\\\times {n}$ matrix ${A}$ where the element in the ${i}$-th row and ${j}$-th column is defined as\" \n            \" \\\\[ \\\\frac{1}{\\\\min({i},{j})}. \\\\] Given $1 \\\\leq {i},{j} \\\\leq {n}$, determine $\\\\det({A})$.\"\n        ),\n        {'{A}': A, '{n}' : n, '{i}' : i, '{j}' : j}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"Let $v_1,\\\\ldots,v_{n}$ denote the rows of ${A}$. The determinant is  unchanged if we replace $v_{n}$ by $v_{n}-v_{{n}-1}$,\" \n            \" and then $v_{{n}-1}$ by  $v_{{n}-1}-v_{{n}-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\\\geq 2$.\" \n            \" Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\\\frac{1}{k} - \\\\frac{1}{k-1}$,\" \n            \" the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\\\frac{1}{2}-1,\\\\frac{1}{3}-\\\\frac{1}{2},\\\\ldots,\\\\frac{1}{{n}}-\\\\frac{1}{{n}-1}$.\" \n            \" The  determinant is then \\\\begin{align*} \\\\prod_{k=2}^{n} \\\\left( \\\\frac{1}{k} - \\\\frac{1}{k-1}\\\\right) &= \\\\prod_{k=2}^{n} \\\\left(\\\\frac{-1}{k(k-1)} \\\\right) \\\\\\\\ &=  \\\\boxed{\\\\frac{(-1)^{{n}-1}}{({n}-1)!{n}!}}. \\\\end{align*}\"\n        ),\n        {'{A}': A, '{n}' : n, '{i}' : i, '{j}' : j}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "A": "A",
+   "n": "n",
+   "i": "i",
+   "j": "j"
+  },
+  "domains": {
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "i": [
+    "RandomVariable",
+    {}
+   ],
+   "j": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "Z",
+    "n": "y",
+    "i": "w",
+    "j": "z"
+   },
+   "type": "variable",
+   "problem": "Consider the $y \\times y$ matrix $Z$ where the element in the $w$-th row and $z$-th column is defined as \\[ \\frac{1}{\\min(w,z)}. \\] Given $1 \\leq w,z \\leq y$, determine $\\det(Z)$.",
+   "solution": "Let $v_1,\\ldots,v_y$ denote the rows of $Z$. The determinant is  unchanged if we replace $v_y$ by $v_y-v_{y-1}$, and then $v_{y-1}$ by  $v_{y-1}-v_{y-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{y}-\\frac{1}{y-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^y \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^y \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{y-1}}{(y-1)!y!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{y-1}}{(y-1)!y!}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "F",
+    "n": "l",
+    "i": "a",
+    "j": "t"
+   },
+   "type": "variable",
+   "problem": "Consider the $l \\times l$ matrix $F$ where the element in the $a$-th row and $t$-th column is defined as \\[ \\frac{1}{\\min(a,t)}. \\] Given $1 \\leq a,t \\leq l$, determine $\\det(F)$.",
+   "solution": "Let $v_1,\\ldots,v_l$ denote the rows of $F$. The determinant is  unchanged if we replace $v_l$ by $v_l-v_{l-1}$, and then $v_{l-1}$ by  $v_{l-1}-v_{l-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{l}-\\frac{1}{l-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^l \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^l \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{l-1}}{(l-1)!l!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{l-1}}{(l-1)!l!}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "M",
+    "n": "u",
+    "i": "q",
+    "j": "z"
+   },
+   "type": "variable",
+   "problem": "Consider the $u \\times u$ matrix $M$ where the element in the $q$-th row and $z$-th column is defined as \\[ \\frac{1}{\\min(q,z)}. \\] Given $1 \\leq q,z \\leq u$, determine $\\det(M)$.",
+   "solution": "Let $v_1,\\ldots,v_u$ denote the rows of $M$. The determinant is  unchanged if we replace $v_u$ by $v_u-v_{u-1}$, and then $v_{u-1}$ by  $v_{u-1}-v_{u-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{u}-\\frac{1}{u-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^u \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^u \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{u-1}}{(u-1)!u!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{u-1}}{(u-1)!u!}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "G",
+    "n": "h",
+    "i": "w",
+    "j": "y"
+   },
+   "type": "variable",
+   "problem": "Consider the $h \\times h$ matrix $G$ where the element in the $w$-th row and $y$-th column is defined as \\[ \\frac{1}{\\min(w,y)}. \\] Given $1 \\leq w,y \\leq h$, determine $\\det(G)$.",
+   "solution": "Let $v_1,\\ldots,v_h$ denote the rows of $G$. The determinant is  unchanged if we replace $v_h$ by $v_h-v_{h-1}$, and then $v_{h-1}$ by  $v_{h-1}-v_{h-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{h}-\\frac{1}{h-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^h \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^h \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{h-1}}{(h-1)!h!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{h-1}}{(h-1)!h!}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "N",
+    "n": "q",
+    "i": "y",
+    "j": "l"
+   },
+   "type": "variable",
+   "problem": "Consider the $q \\times q$ matrix $N$ where the element in the $y$-th row and $l$-th column is defined as \\[ \\frac{1}{\\min(y,l)}. \\] Given $1 \\leq y,l \\leq q$, determine $\\det(N)$.",
+   "solution": "Let $v_1,\\ldots,v_q$ denote the rows of $N$. The determinant is  unchanged if we replace $v_q$ by $v_q-v_{q-1}$, and then $v_{q-1}$ by  $v_{q-1}-v_{q-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{q}-\\frac{1}{q-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^q \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^q \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{q-1}}{(q-1)!q!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{q-1}}{(q-1)!q!}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "Z",
+    "n": "t",
+    "i": "q",
+    "j": "c"
+   },
+   "type": "variable",
+   "problem": "Consider the $t \\times t$ matrix $Z$ where the element in the $q$-th row and $c$-th column is defined as \\[ \\frac{1}{\\min(q,c)}. \\] Given $1 \\leq q,c \\leq t$, determine $\\det(Z)$.",
+   "solution": "Let $v_1,\\ldots,v_t$ denote the rows of $Z$. The determinant is  unchanged if we replace $v_t$ by $v_t-v_{t-1}$, and then $v_{t-1}$ by  $v_{t-1}-v_{t-2}$, and so forth, eventually replacing $v_k$ by  $v_k-v_{k-1}$ for $k\\geq 2$. Since $v_{k-1}$ and $v_k$ agree in their  first $k-1$ entries, and the $k$-th entry of $v_k-v_{k-1}$ is  $\\frac{1}{k} - \\frac{1}{k-1}$, the result of these row operations is an upper triangular  matrix with diagonal entries $1,\\frac{1}{2}-1,\\frac{1}{3}-\\frac{1}{2},\\ldots,\\frac{1}{t}-\\frac{1}{t-1}$. The  determinant is then \\begin{align*} \\prod_{k=2}^t \\left( \\frac{1}{k} - \\frac{1}{k-1}\\right) &= \\prod_{k=2}^t \\left(\\frac{-1}{k(k-1)} \\right) \\\\ &=  \\boxed{\\frac{(-1)^{t-1}}{(t-1)!t!}}. \\end{align*}",
+   "key": "\\frac{(-1)^{t-1}}{(t-1)!t!}"
+  }
+ ]
+}

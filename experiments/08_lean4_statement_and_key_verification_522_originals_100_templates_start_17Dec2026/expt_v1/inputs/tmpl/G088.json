@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G088",
+ "group": 88,
+ "original_id": "2021_A2",
+ "original": {
+  "problem": "For every positive real number $x$, let \\[ g(x) = \\lim_{r \\to 0} ((x+1)^{r+1} - x^{r+1})^{\\frac{1}{r}}. \\] Find $\\lim_{x \\to \\infty} \\frac{g(x)}{x}$.",
+  "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{r\\to 0} \\frac{\\log((x+1)^{r+1}-x^{r+1})}{r} \\\\ &\\quad = \\lim_{r\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{x} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{x}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{x}\\right)^x\\right) = 1\\cdot e = e. \\] The limit is $\\boxed{e}$.",
+  "key": "e",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 440,
+   "type": "variable",
+   "problem": "Consider a function $p(i)$ defined for all positive real numbers $i$ as follows: \\[ p(i) = \\lim_{k \\to 0} \\left((i+1)^{k+1} - i^{k+1}\\right)^{{1}/{k}}. \\] Determine the value of $\\lim_{i \\to \\infty} \\frac{p(i)}{i}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{k\\to 0} \\frac{\\log((i+1)^{k+1}-i^{k+1})}{k} \\\\ &\\quad = \\lim_{k\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{i} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{i}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{i}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "row": 441,
+   "type": "variable",
+   "problem": "Consider a function $z(p)$ defined for all positive real numbers $p$ as follows: \\[ z(p) = \\lim_{v \\to 0} \\left((p+1)^{v+1} - p^{v+1}\\right)^{{1}/{v}}. \\] Determine the value of $\\lim_{p \\to \\infty} \\frac{z(p)}{p}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{v\\to 0} \\frac{\\log((p+1)^{v+1}-p^{v+1})}{v} \\\\ &\\quad = \\lim_{v\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{p} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{p}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{p}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "row": 442,
+   "type": "variable",
+   "problem": "Consider a function $w(g)$ defined for all positive real numbers $g$ as follows: \\[ w(g) = \\lim_{i \\to 0} \\left((g+1)^{i+1} - g^{i+1}\\right)^{{1}/{i}}. \\] Determine the value of $\\lim_{g \\to \\infty} \\frac{w(g)}{g}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{i\\to 0} \\frac{\\log((g+1)^{i+1}-g^{i+1})}{i} \\\\ &\\quad = \\lim_{i\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{g} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{g}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{g}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "row": 443,
+   "type": "variable",
+   "problem": "Consider a function $o(y)$ defined for all positive real numbers $y$ as follows: \\[ o(y) = \\lim_{p \\to 0} \\left((y+1)^{p+1} - y^{p+1}\\right)^{{1}/{p}}. \\] Determine the value of $\\lim_{y \\to \\infty} \\frac{o(y)}{y}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{p\\to 0} \\frac{\\log((y+1)^{p+1}-y^{p+1})}{p} \\\\ &\\quad = \\lim_{p\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{y} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{y}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{y}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "row": 444,
+   "type": "variable",
+   "problem": "Consider a function $t(d)$ defined for all positive real numbers $d$ as follows: \\[ t(d) = \\lim_{p \\to 0} \\left((d+1)^{p+1} - d^{p+1}\\right)^{{1}/{p}}. \\] Determine the value of $\\lim_{d \\to \\infty} \\frac{t(d)}{d}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{p\\to 0} \\frac{\\log((d+1)^{p+1}-d^{p+1})}{p} \\\\ &\\quad = \\lim_{p\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{d} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{d}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{d}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(year='2021', id='A2', \n    generators = {\n        'g' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower'),\n        'r' : generators.RandomVariable('lower')\n    },\n    original_params={\n    'g' : 'g', 'x' : 'x', 'r' : 'r'\n})\ndef putnam_2021a2(\n        g : str = 'g', x : str = 'x', r : str = 'r') -> dict:\n    ''' \n    For every positive real number $x$, let \\\\[ g(x) = \\\\lim_{r \\\\to 0} ((x+1)^{r+1} - x^{r+1})^{\\\\frac{1}{r}}. \\\\] Find $\\\\lim_{x \\\\to \\\\infty} \\\\frac{g(x)}{x}$.\n    '''\n    functional_q : str = replace_map( \n        (\"Consider a function ${g}({x})$ defined for all positive real numbers ${x}$ as follows: \\\\[ {g}({x}) = \\\\lim_{{r} \\\\to 0} \\\\left(({x}+1)^{{r}+1} - {x}^{{r}+1}\\\\right)^{{1}/{{r}}}. \\\\] Determine the value of $\\\\lim_{{x} \\\\to \\\\infty} \\\\frac{{g}({x})}{{x}}$.\"),\n        {'{g}' : g, '{x}' : x, '{r}' : r}\n    )\n\n    functional_ans : str = replace_map (\n        (\"By l'H\\\\^opital's Rule, we have \\\\begin{align*} &\\\\lim_{{r}\\\\to 0} \\\\frac{\\\\log(({x}+1)^{{r}+1}-{x}^{{r}+1})}{{r}} \\\\\\\\ &\\\\quad = \\\\lim_{{r}\\\\to 0} \\\\frac{d}{dr} \\\\log((x+1)^{r+1}-x^{r+1}) \\\\\\\\ &\\\\quad = \\\\lim_{r\\\\to 0} \\\\frac{(x+1)^{r+1}\\\\log(x+1)-x^{r+1}\\\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\\\\\ &\\\\quad = (x+1)\\\\log(x+1)-x\\\\log x, \\\\end{align*} where $\\\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\\\log(x+1)-x\\\\log x} = \\\\frac{(x+1)^{x+1}}{x^x}$. Thus \\\\[ \\\\lim_{x\\\\to\\\\infty} \\\\frac{g(x)}{{x}} = \\\\left(\\\\lim_{x\\\\to\\\\infty}\\\\frac{x+1}{{x}}\\\\right) \\\\cdot \\\\left(\\\\lim_{x\\\\to\\\\infty} \\\\left(1+\\\\frac{1}{{x}}\\\\right)^x\\\\right) = 1\\\\cdot e = e. \\\\]  The limit is $\\\\boxed{e}$.\"),\n        {'{g}' : g, '{x}' : x, '{r}' : r}\n    )\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "g": "g",
+   "x": "x",
+   "r": "r"
+  },
+  "domains": {
+   "g": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "r": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "g": "j",
+    "x": "v",
+    "r": "n"
+   },
+   "type": "variable",
+   "problem": "Consider a function $j(v)$ defined for all positive real numbers $v$ as follows: \\[ j(v) = \\lim_{n \\to 0} \\left((v+1)^{n+1} - v^{n+1}\\right)^{{1}/{n}}. \\] Determine the value of $\\lim_{v \\to \\infty} \\frac{j(v)}{v}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{n\\to 0} \\frac{\\log((v+1)^{n+1}-v^{n+1})}{n} \\\\ &\\quad = \\lim_{n\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{v} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{v}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{v}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "g": "c",
+    "x": "o",
+    "r": "p"
+   },
+   "type": "variable",
+   "problem": "Consider a function $c(o)$ defined for all positive real numbers $o$ as follows: \\[ c(o) = \\lim_{p \\to 0} \\left((o+1)^{p+1} - o^{p+1}\\right)^{{1}/{p}}. \\] Determine the value of $\\lim_{o \\to \\infty} \\frac{c(o)}{o}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{p\\to 0} \\frac{\\log((o+1)^{p+1}-o^{p+1})}{p} \\\\ &\\quad = \\lim_{p\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{o} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{o}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{o}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "g": "u",
+    "x": "y",
+    "r": "b"
+   },
+   "type": "variable",
+   "problem": "Consider a function $u(y)$ defined for all positive real numbers $y$ as follows: \\[ u(y) = \\lim_{b \\to 0} \\left((y+1)^{b+1} - y^{b+1}\\right)^{{1}/{b}}. \\] Determine the value of $\\lim_{y \\to \\infty} \\frac{u(y)}{y}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{b\\to 0} \\frac{\\log((y+1)^{b+1}-y^{b+1})}{b} \\\\ &\\quad = \\lim_{b\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{y} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{y}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{y}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "g": "b",
+    "x": "y",
+    "r": "t"
+   },
+   "type": "variable",
+   "problem": "Consider a function $b(y)$ defined for all positive real numbers $y$ as follows: \\[ b(y) = \\lim_{t \\to 0} \\left((y+1)^{t+1} - y^{t+1}\\right)^{{1}/{t}}. \\] Determine the value of $\\lim_{y \\to \\infty} \\frac{b(y)}{y}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{t\\to 0} \\frac{\\log((y+1)^{t+1}-y^{t+1})}{t} \\\\ &\\quad = \\lim_{t\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{y} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{y}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{y}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "g": "i",
+    "x": "t",
+    "r": "w"
+   },
+   "type": "variable",
+   "problem": "Consider a function $i(t)$ defined for all positive real numbers $t$ as follows: \\[ i(t) = \\lim_{w \\to 0} \\left((t+1)^{w+1} - t^{w+1}\\right)^{{1}/{w}}. \\] Determine the value of $\\lim_{t \\to \\infty} \\frac{i(t)}{t}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{w\\to 0} \\frac{\\log((t+1)^{w+1}-t^{w+1})}{w} \\\\ &\\quad = \\lim_{w\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{t} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{t}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{t}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "g": "m",
+    "x": "j",
+    "r": "z"
+   },
+   "type": "variable",
+   "problem": "Consider a function $m(j)$ defined for all positive real numbers $j$ as follows: \\[ m(j) = \\lim_{z \\to 0} \\left((j+1)^{z+1} - j^{z+1}\\right)^{{1}/{z}}. \\] Determine the value of $\\lim_{j \\to \\infty} \\frac{m(j)}{j}$.",
+   "solution": "By l'H\\^opital's Rule, we have \\begin{align*} &\\lim_{z\\to 0} \\frac{\\log((j+1)^{z+1}-j^{z+1})}{z} \\\\ &\\quad = \\lim_{z\\to 0} \\frac{d}{dr} \\log((x+1)^{r+1}-x^{r+1}) \\\\ &\\quad = \\lim_{r\\to 0} \\frac{(x+1)^{r+1}\\log(x+1)-x^{r+1}\\log x}{(x+1)^{r+1}-x^{r+1}} \\\\ &\\quad = (x+1)\\log(x+1)-x\\log x, \\end{align*} where $\\log$ denotes natural logarithm. It follows that $g(x) = e^{(x+1)\\log(x+1)-x\\log x} = \\frac{(x+1)^{x+1}}{x^x}$. Thus \\[ \\lim_{x\\to\\infty} \\frac{g(x)}{j} = \\left(\\lim_{x\\to\\infty}\\frac{x+1}{j}\\right) \\cdot \\left(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{j}\\right)^x\\right) = 1\\cdot e = e. \\]  The limit is $\\boxed{e}$.",
+   "key": "e"
+  }
+ ]
+}

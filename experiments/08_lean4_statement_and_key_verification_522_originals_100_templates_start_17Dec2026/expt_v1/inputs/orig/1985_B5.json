@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1985_B5",
+ "index": 295,
+ "problem": "Evaluate $\\int_0^\\infty t^{-1/2}e^{-1985(t+t^{-1})}\\,dt$. You may assume that $\\int_{-\\infty}^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}$.",
+ "solution": "Let $I(x) = \\int_0^\\infty t^{-1/2}e^{-at-x/t}\\, dt$, where $a = 1985$. Then \\[ I'(x) = -\\int_0^\\infty t^{-3/2}e^{-at-x/t}\\, dt. \\] Make the substitution $u = 1/t$, and the last equation becomes \\[ I'(x) = -\\int_0^\\infty u^{-1/2}e^{-au-xu}\\, du. \\] Now let $w = \\frac{x}{a}u$, and the last equation is \\[ I'(x) = -\\left(\\frac{a}{x}\\right)^{1/2} \\int_0^\\infty w^{-1/2}e^{-xw-aw}\\, dw = -\\left(\\frac{a}{x}\\right)^{1/2} I(x). \\] Therefore, $\\log I(x) = -2(ax)^{1/2} + C$, or equivalently, $I(x) = ke^{-2(ax)^{1/2}}$. Also, \\[ k = I(0) = \\int_0^\\infty t^{-1/2}e^{-at}\\, dt = \\int_0^\\infty 2e^{-at^2}\\, dt = \\frac{\\sqrt{\\pi}}{\\sqrt{a}}. \\] This yields \\[ I(a) = \\boxed{\\frac{\\sqrt{\\pi}}{\\sqrt{1985}}e^{-3970}}. \\] (Note: the integral is essentially the K-Bessel function $K_{1/2}(3970)$.)",
+ "answer_type": "numerical",
+ "key": "\\frac{\\sqrt{\\pi}}{\\sqrt{1985}}e^{-3970}",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "ac5c9931f9bcd10d"
+}

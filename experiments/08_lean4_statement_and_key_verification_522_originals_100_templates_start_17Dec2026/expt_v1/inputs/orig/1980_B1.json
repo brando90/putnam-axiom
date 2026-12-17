@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1980_B1",
+ "index": 252,
+ "problem": "Find the lower bound for which real numbers $c$ is \\[(e^x + e^{-x})/2 \\leq e^{cx^2}\\] for all real $x$?",
+ "solution": "The inequality holds if and only if $c \\geq 1/2$. For $c \\geq 1/2$, \\[\\frac{e^x + e^{-x}}{2} = \\sum_{n=0}^{\\infty} \\frac{x^{2n}}{(2n)!} < \\sum_{n=0}^{\\infty} \\frac{x^{2n}}{2^n n!} = e^{x^2 / 2} \\leq e^{cx^2}\\] for all $x$ since $(2n)! > 2^n n!$ for $n = 0, 1, \\ldots$. Conversely, if the inequality holds for all $x$, then \\[0 \\leq \\lim_{x \\to 0} \\frac{e^{cx^2} - \\frac{1}{2}(e^x + e^{-x})}{x^2} = \\lim_{x \\to 0} \\frac{(1 + cx^2 + \\ldots) - (1 + \\frac{1}{2}x^2 + \\ldots)}{x^2} = c - \\frac{1}{2}\\] and so $c \\geq \\boxed{1/2}$.",
+ "answer_type": "numerical",
+ "key": "1/2",
+ "problem_type": "Algebra Analysis",
+ "source_sha": "0edb7284333c1262"
+}

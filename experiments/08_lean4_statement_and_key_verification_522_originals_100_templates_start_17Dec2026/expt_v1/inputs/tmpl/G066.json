@@ -1,0 +1,173 @@
+{
+ "kind": "tmpl",
+ "item": "G066",
+ "group": 66,
+ "original_id": "2013_B1",
+ "original": {
+  "problem": "For positive integers $n$, let the numbers $c(n)$ be determined by  the rules $c(1) = 1$, $c(2n) = c(n)$, and $c(2n+1) = (-1)^n c(n)$. Find the value of  \\[ \\sum_{n=1}^{2013} c(n) c(n+2). \\]",
+  "solution": "Note that  \\begin{align*} c(2k+1)c(2k+3) &= (-1)^k c(k) (-1)^{k+1} c(k+1) \\\\ &= -c(k)c(k+1) \\\\  &= -c(2k)c(2k+2). \\end{align*} It follows that $\\sum_{n=2}^{2013} c(n)c(n+2) = \\sum_{k=1}^{1006} (c(2k)c(2k+2)+c(2k+1)c(2k+3)) = 0$, and so the desired sum is $c(1)c(3) = \\boxed{-1}$.",
+  "key": "-1",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 330,
+   "type": "constant",
+   "problem": "Given positive integers $q$, define the sequence $p(q)$ by the following rules: $p(1) = 1$, $p(2q) = p(q)$, and $p(2q+1) = (-1)^q p(q)$. Find the value of \\[ \\sum_{q=1}^{2173} p(q) p(q+2). \\]",
+   "solution": "Note that  \\begin{align*} p(2k+1)p(2k+3) &= (-1)^k p(k) (-1)^{k+1} p(k+1) \\\\ &= -p(k)p(k+1) \\\\  &= -p(2k)p(2k+2). \\end{align*} It follows that $\\sum_{q=2}^{2173} p(q)p(q+2) = \\sum_{k=1}^{1086} (p(2k)p(2k+2)+p(2k+1)p(2k+3)) = 0$, and so the desired sum is $p(1)p(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "row": 331,
+   "type": "constant",
+   "problem": "Given positive integers $j$, define the sequence $f(j)$ by the following rules: $f(1) = 1$, $f(2j) = f(j)$, and $f(2j+1) = (-1)^j f(j)$. Find the value of \\[ \\sum_{j=1}^{4837} f(j) f(j+2). \\]",
+   "solution": "Note that  \\begin{align*} f(2k+1)f(2k+3) &= (-1)^k f(k) (-1)^{k+1} f(k+1) \\\\ &= -f(k)f(k+1) \\\\  &= -f(2k)f(2k+2). \\end{align*} It follows that $\\sum_{j=2}^{4837} f(j)f(j+2) = \\sum_{k=1}^{2418} (f(2k)f(2k+2)+f(2k+1)f(2k+3)) = 0$, and so the desired sum is $f(1)f(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "row": 332,
+   "type": "constant",
+   "problem": "Given positive integers $s$, define the sequence $p(s)$ by the following rules: $p(1) = 1$, $p(2s) = p(s)$, and $p(2s+1) = (-1)^s p(s)$. Find the value of \\[ \\sum_{s=1}^{3489} p(s) p(s+2). \\]",
+   "solution": "Note that  \\begin{align*} p(2k+1)p(2k+3) &= (-1)^k p(k) (-1)^{k+1} p(k+1) \\\\ &= -p(k)p(k+1) \\\\  &= -p(2k)p(2k+2). \\end{align*} It follows that $\\sum_{s=2}^{3489} p(s)p(s+2) = \\sum_{k=1}^{1744} (p(2k)p(2k+2)+p(2k+1)p(2k+3)) = 0$, and so the desired sum is $p(1)p(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "row": 333,
+   "type": "constant",
+   "problem": "Given positive integers $m$, define the sequence $w(m)$ by the following rules: $w(1) = 1$, $w(2m) = w(m)$, and $w(2m+1) = (-1)^m w(m)$. Find the value of \\[ \\sum_{m=1}^{1847} w(m) w(m+2). \\]",
+   "solution": "Note that  \\begin{align*} w(2k+1)w(2k+3) &= (-1)^k w(k) (-1)^{k+1} w(k+1) \\\\ &= -w(k)w(k+1) \\\\  &= -w(2k)w(2k+2). \\end{align*} It follows that $\\sum_{m=2}^{1847} w(m)w(m+2) = \\sum_{k=1}^{923} (w(2k)w(2k+2)+w(2k+1)w(2k+3)) = 0$, and so the desired sum is $w(1)w(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "row": 334,
+   "type": "constant",
+   "problem": "Given positive integers $x$, define the sequence $j(x)$ by the following rules: $j(1) = 1$, $j(2x) = j(x)$, and $j(2x+1) = (-1)^x j(x)$. Find the value of \\[ \\sum_{x=1}^{2183} j(x) j(x+2). \\]",
+   "solution": "Note that  \\begin{align*} j(2k+1)j(2k+3) &= (-1)^k j(k) (-1)^{k+1} j(k+1) \\\\ &= -j(k)j(k+1) \\\\  &= -j(2k)j(2k+2). \\end{align*} It follows that $\\sum_{x=2}^{2183} j(x)j(x+2) = \\sum_{k=1}^{1091} (j(2k)j(2k+2)+j(2k+1)j(2k+3)) = 0$, and so the desired sum is $j(1)j(3) = \\boxed{-1}$.",
+   "key": "-1"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year = '2013', id = 'B1', \n    generators = {\n        'c' : generators.RandomVariable('lower'),\n        'n' : generators.RandomVariable('lower'),\n        'lim' : generators.RandomInt(3,2500)\n    },\n    original_params={\n        'c': 'c', 'n': 'n', 'lim': 1006\n    })\ndef putnam_2013b1(\n        c: str = 'c', n: str = 'n', lim: int = 1006\n) -> dict:\n    lim = 2 * lim + 1 ### NOTE: I made a change that forces lim to always be odd. This was throwing errors in some of our stuff.\n    functional_q: str = replace_map(\n        (\n            'Given positive integers ${n}$, define the sequence ${c}({n})$ by the following rules: ${c}(1) = 1$, '\n            '${c}(2{n}) = {c}({n})$, and ${c}(2{n}+1) = (-1)^{n} {c}({n})$. Find the value of \\\\[ \\\\sum_{{n}=1}^{{'\n            'lim}} {c}({n}) {c}({n}+2). \\\\]'\n        ),\n        {\n            '{n}': n, '{c}': c, '{lim}': lim\n        }\n    )\n\n    assert lim % 2 == 1 and lim > 0, f'Input = {lim} must be a positive odd number.'\n\n    # f'For positive integers $n$, let the numbers $c(n)$ be determined by  the rules $c(1) = 1$, $c(2n) = c(n)$, and $c(2n+1) = (-1)^n c(n)$. Find the value of  \\\\[ \\\\sum_{{n=1}}^{{2013}} c(n) c(n+2). \\\\]'\n\n    functional_ans = f'Note that  \\\\begin{{align*}} {c}(2k+1){c}(2k+3) &= (-1)^k {c}(k) (-1)^{{k+1}} {c}(k+1) \\\\\\\\ &= -{c}(k){c}(k+1) \\\\\\\\  &= -{c}(2k){c}(2k+2). \\\\end{{align*}} It follows that $\\\\sum_{{{n}=2}}^{{{lim}}} {c}({n}){c}({n}+2) = \\\\sum_{{k=1}}^{{{lim // 2}}} ({c}(2k){c}(2k+2)+{c}(2k+1){c}(2k+3)) = 0$, and so the desired sum is ${c}(1){c}(3) = \\\\boxed{{-1}}$.'\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "c": "c",
+   "n": "n",
+   "lim": 1006
+  },
+  "domains": {
+   "c": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "lim": [
+    "RandomInt",
+    {
+     "min": 3,
+     "max": 2500
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "c": "o",
+    "n": "e",
+    "lim": 2451
+   },
+   "type": "constant",
+   "problem": "Given positive integers $e$, define the sequence $o(e)$ by the following rules: $o(1) = 1$, $o(2e) = o(e)$, and $o(2e+1) = (-1)^e o(e)$. Find the value of \\[ \\sum_{e=1}^{4903} o(e) o(e+2). \\]",
+   "solution": "Note that  \\begin{align*} o(2k+1)o(2k+3) &= (-1)^k o(k) (-1)^{k+1} o(k+1) \\\\ &= -o(k)o(k+1) \\\\  &= -o(2k)o(2k+2). \\end{align*} It follows that $\\sum_{e=2}^{4903} o(e)o(e+2) = \\sum_{k=1}^{2451} (o(2k)o(2k+2)+o(2k+1)o(2k+3)) = 0$, and so the desired sum is $o(1)o(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": "z",
+    "n": "v",
+    "lim": 349
+   },
+   "type": "constant",
+   "problem": "Given positive integers $v$, define the sequence $z(v)$ by the following rules: $z(1) = 1$, $z(2v) = z(v)$, and $z(2v+1) = (-1)^v z(v)$. Find the value of \\[ \\sum_{v=1}^{699} z(v) z(v+2). \\]",
+   "solution": "Note that  \\begin{align*} z(2k+1)z(2k+3) &= (-1)^k z(k) (-1)^{k+1} z(k+1) \\\\ &= -z(k)z(k+1) \\\\  &= -z(2k)z(2k+2). \\end{align*} It follows that $\\sum_{v=2}^{699} z(v)z(v+2) = \\sum_{k=1}^{349} (z(2k)z(2k+2)+z(2k+1)z(2k+3)) = 0$, and so the desired sum is $z(1)z(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": "m",
+    "n": "q",
+    "lim": 2043
+   },
+   "type": "constant",
+   "problem": "Given positive integers $q$, define the sequence $m(q)$ by the following rules: $m(1) = 1$, $m(2q) = m(q)$, and $m(2q+1) = (-1)^q m(q)$. Find the value of \\[ \\sum_{q=1}^{4087} m(q) m(q+2). \\]",
+   "solution": "Note that  \\begin{align*} m(2k+1)m(2k+3) &= (-1)^k m(k) (-1)^{k+1} m(k+1) \\\\ &= -m(k)m(k+1) \\\\  &= -m(2k)m(2k+2). \\end{align*} It follows that $\\sum_{q=2}^{4087} m(q)m(q+2) = \\sum_{k=1}^{2043} (m(2k)m(2k+2)+m(2k+1)m(2k+3)) = 0$, and so the desired sum is $m(1)m(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": "e",
+    "n": "g",
+    "lim": 181
+   },
+   "type": "constant",
+   "problem": "Given positive integers $g$, define the sequence $e(g)$ by the following rules: $e(1) = 1$, $e(2g) = e(g)$, and $e(2g+1) = (-1)^g e(g)$. Find the value of \\[ \\sum_{g=1}^{363} e(g) e(g+2). \\]",
+   "solution": "Note that  \\begin{align*} e(2k+1)e(2k+3) &= (-1)^k e(k) (-1)^{k+1} e(k+1) \\\\ &= -e(k)e(k+1) \\\\  &= -e(2k)e(2k+2). \\end{align*} It follows that $\\sum_{g=2}^{363} e(g)e(g+2) = \\sum_{k=1}^{181} (e(2k)e(2k+2)+e(2k+1)e(2k+3)) = 0$, and so the desired sum is $e(1)e(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": "t",
+    "n": "w",
+    "lim": 94
+   },
+   "type": "constant",
+   "problem": "Given positive integers $w$, define the sequence $t(w)$ by the following rules: $t(1) = 1$, $t(2w) = t(w)$, and $t(2w+1) = (-1)^w t(w)$. Find the value of \\[ \\sum_{w=1}^{189} t(w) t(w+2). \\]",
+   "solution": "Note that  \\begin{align*} t(2k+1)t(2k+3) &= (-1)^k t(k) (-1)^{k+1} t(k+1) \\\\ &= -t(k)t(k+1) \\\\  &= -t(2k)t(2k+2). \\end{align*} It follows that $\\sum_{w=2}^{189} t(w)t(w+2) = \\sum_{k=1}^{94} (t(2k)t(2k+2)+t(2k+1)t(2k+3)) = 0$, and so the desired sum is $t(1)t(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "c": "m",
+    "n": "r",
+    "lim": 926
+   },
+   "type": "constant",
+   "problem": "Given positive integers $r$, define the sequence $m(r)$ by the following rules: $m(1) = 1$, $m(2r) = m(r)$, and $m(2r+1) = (-1)^r m(r)$. Find the value of \\[ \\sum_{r=1}^{1853} m(r) m(r+2). \\]",
+   "solution": "Note that  \\begin{align*} m(2k+1)m(2k+3) &= (-1)^k m(k) (-1)^{k+1} m(k+1) \\\\ &= -m(k)m(k+1) \\\\  &= -m(2k)m(2k+2). \\end{align*} It follows that $\\sum_{r=2}^{1853} m(r)m(r+2) = \\sum_{k=1}^{926} (m(2k)m(2k+2)+m(2k+1)m(2k+3)) = 0$, and so the desired sum is $m(1)m(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "lim": 3,
+    "c": "t",
+    "n": "m"
+   },
+   "type": "constant",
+   "problem": "Given positive integers $m$, define the sequence $t(m)$ by the following rules: $t(1) = 1$, $t(2m) = t(m)$, and $t(2m+1) = (-1)^m t(m)$. Find the value of \\[ \\sum_{m=1}^{7} t(m) t(m+2). \\]",
+   "solution": "Note that  \\begin{align*} t(2k+1)t(2k+3) &= (-1)^k t(k) (-1)^{k+1} t(k+1) \\\\ &= -t(k)t(k+1) \\\\  &= -t(2k)t(2k+2). \\end{align*} It follows that $\\sum_{m=2}^{7} t(m)t(m+2) = \\sum_{k=1}^{3} (t(2k)t(2k+2)+t(2k+1)t(2k+3)) = 0$, and so the desired sum is $t(1)t(3) = \\boxed{-1}$.",
+   "key": "-1"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "lim": 2500,
+    "c": "u",
+    "n": "j"
+   },
+   "type": "constant",
+   "problem": "Given positive integers $j$, define the sequence $u(j)$ by the following rules: $u(1) = 1$, $u(2j) = u(j)$, and $u(2j+1) = (-1)^j u(j)$. Find the value of \\[ \\sum_{j=1}^{5001} u(j) u(j+2). \\]",
+   "solution": "Note that  \\begin{align*} u(2k+1)u(2k+3) &= (-1)^k u(k) (-1)^{k+1} u(k+1) \\\\ &= -u(k)u(k+1) \\\\  &= -u(2k)u(2k+2). \\end{align*} It follows that $\\sum_{j=2}^{5001} u(j)u(j+2) = \\sum_{k=1}^{2500} (u(2k)u(2k+2)+u(2k+1)u(2k+3)) = 0$, and so the desired sum is $u(1)u(3) = \\boxed{-1}$.",
+   "key": "-1"
+  }
+ ]
+}

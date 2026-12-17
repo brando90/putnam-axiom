@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1989_A2",
+ "index": 311,
+ "problem": "Evaluate $\\displaystyle{\\int_0^a\\int_0^b e^{{\\rm max}\\{b^2x^2, a^2y^2\\}}\\,dy\\,dx}$ where $a$ and $b$ are positive.",
+ "solution": "Divide the region into two parts by the diagonal line $ay = bx$ to get \\n\\[ \\n\\int_0^a\\int_0^b e^{{\\rm max}\\{b^2x^2, a^2y^2\\}}\\,dy\\,dx = \\int_0^a \\int_0^{bx/a} e^{b^2x^2}\\,dy\\,dx + \\int_0^b \\int_0^{ay/b} e^{a^2y^2}\\,dx\\,dy \\n\\]\\n\\[ \\n= \\int_0^a \\frac{bx}{a} e^{b^2x^2}\\,dx + \\int_0^b \\frac{ay}{b} e^{a^2y^2}\\,dy \\n\\]\\n\\[ \\n= \\boxed{\\frac{e^{a^2b^2} - 1}{ab}}. \\n\\]",
+ "answer_type": "algebraic",
+ "key": "\\frac{e^{a^2b^2} - 1}{ab}",
+ "problem_type": "Calculus",
+ "source_sha": "bbb866785a78c1ff"
+}

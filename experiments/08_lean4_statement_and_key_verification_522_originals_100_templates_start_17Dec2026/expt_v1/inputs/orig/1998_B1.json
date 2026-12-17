@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1998_B1",
+ "index": 366,
+ "problem": "Find the minimum value of \\[\\frac{(x+1/x)^6-(x^6+1/x^6)-2}{(x+1/x)^3+(x^3+1/x^3)}\\] for $x>0$.",
+ "solution": "Notice that \\begin{gather*} \\frac{(x+1/x)^6-(x^6+1/x^6)-2}{(x+1/x)^3+(x^3+1/x^3)} = \\\\ (x+1/x)^3-(x^3+1/x^3)=3(x+1/x) \\end{gather*} (difference of squares).  The latter is easily seen (e.g., by AM-GM) to have minimum value \\boxed{6} (achieved at $x=1$).",
+ "answer_type": "numerical",
+ "key": "6",
+ "problem_type": "Algebra Calculus",
+ "source_sha": "9114c2c8d0265571"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1967_B5",
+ "index": 185,
+ "problem": "Find the sum of the first $n$ terms in the binomial expansion of $(2 - 1)^{-n}$ where $n$ is a positive integer.",
+ "solution": "Let $A_n$ be the sum of the first $n$ terms in the binomial expansion of $(2 - 1)^{-n}$.\\n\\[ A_n = \\sum_{i=0}^{n-1} \\binom{n+i-1}{i} 2^{-n-i}. \\]\\n\\nRewriting, we use recursive summation to evaluate:\\n\\[ A_n = 2^{-n} + \\sum_{i=1}^{n-1} \\left( \\binom{n+i-2}{i} + \\binom{n+i-2}{i-1} \\right) 2^{-n-i}. \\]\\n\\nAfter manipulation and combining terms:\\n\\[ A_n = \\frac{1}{2} A_{n-1} + \\frac{1}{2} A_{n-1} + 2^{-2n}, \\]\\nwhich simplifies to:\\n\\[ A_n = \\frac{1}{2} A_n + \\frac{1}{2}, \\]\\nso \\( A_n = \\boxed{\\frac{1}{2}} \\).",
+ "answer_type": "numerical",
+ "key": "\\frac{1}{2}",
+ "problem_type": "Combinatorics",
+ "source_sha": "1876dc7c588e524a"
+}

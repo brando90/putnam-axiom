@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G027",
+ "group": 27,
+ "original_id": "1965_B1",
+ "original": {
+  "problem": "Evaluate \n\\[\n\\lim_{n \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2n}(x_1 + x_2 + \\cdots + x_n)\\right) dx_1 dx_2 \\cdots dx_n.\n\\]",
+  "solution": "The change of variables $x_k \\to 1 - x_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2n}(x_1 + x_2 + \\cdots + x_n)\\right) dx_1 dx_2 \\cdots dx_n \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2n}(x_1 + x_2 + \\cdots + x_n)\\right) dx_1 dx_2 \\cdots dx_n.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+  "key": "\\frac{1}{2}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 135,
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{v \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(b_1 + b_2 + \\cdots + b_v)\\right) db_1 db_2 \\cdots db_v.\n\\]",
+   "solution": "The change of variables $b_k \\to 1 - b_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(b_1 + b_2 + \\cdots + b_v)\\right) db_1 db_2 \\cdots db_v \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2v}(b_1 + b_2 + \\cdots + b_v)\\right) db_1 db_2 \\cdots db_v.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 136,
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{v \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(s_1 + s_2 + \\cdots + s_v)\\right) ds_1 ds_2 \\cdots ds_v.\n\\]",
+   "solution": "The change of variables $s_k \\to 1 - s_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(s_1 + s_2 + \\cdots + s_v)\\right) ds_1 ds_2 \\cdots ds_v \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2v}(s_1 + s_2 + \\cdots + s_v)\\right) ds_1 ds_2 \\cdots ds_v.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 137,
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{p \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2p}(q_1 + q_2 + \\cdots + q_p)\\right) dq_1 dq_2 \\cdots dq_p.\n\\]",
+   "solution": "The change of variables $q_k \\to 1 - q_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2p}(q_1 + q_2 + \\cdots + q_p)\\right) dq_1 dq_2 \\cdots dq_p \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2p}(q_1 + q_2 + \\cdots + q_p)\\right) dq_1 dq_2 \\cdots dq_p.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 138,
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{p \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2p}(w_1 + w_2 + \\cdots + w_p)\\right) dw_1 dw_2 \\cdots dw_p.\n\\]",
+   "solution": "The change of variables $w_k \\to 1 - w_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2p}(w_1 + w_2 + \\cdots + w_p)\\right) dw_1 dw_2 \\cdots dw_p \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2p}(w_1 + w_2 + \\cdots + w_p)\\right) dw_1 dw_2 \\cdots dw_p.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "row": 139,
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{v \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(f_1 + f_2 + \\cdots + f_v)\\right) df_1 df_2 \\cdots df_v.\n\\]",
+   "solution": "The change of variables $f_k \\to 1 - f_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(f_1 + f_2 + \\cdots + f_v)\\right) df_1 df_2 \\cdots df_v \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2v}(f_1 + f_2 + \\cdots + f_v)\\right) df_1 df_2 \\cdots df_v.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1965', id='B1', \n    generators = {\n        'n' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n' : 'n',\n        'x' : 'x'\n})\ndef putnam_1965b1(\n        n : str = 'n',\n        x : str = 'x'\n    ) -> dict:\n\n    functional_q : str = f'Evaluate \\n\\\\[\\n\\\\lim_{{{n} \\\\to \\\\infty}} \\\\int_0^1 \\\\int_0^1 \\\\cdots \\\\int_0^1 \\\\cos^2 \\\\left(\\\\frac{{\\\\pi}}{{2{n}}}({x}_1 + {x}_2 + \\\\cdots + {x}_{n})\\\\right) d{x}_1 d{x}_2 \\\\cdots d{x}_n.\\n\\\\]'\n    functional_ans : str = f'The change of variables ${x}_k \\\\to 1 - {x}_k$ yields\\n\\\\[\\n\\\\int_0^1 \\\\int_0^1 \\\\cdots \\\\int_0^1 \\\\cos^2 \\\\left(\\\\frac{{\\\\pi}}{{2{n}}}({x}_1 + {x}_2 + \\\\cdots + {x}_{n})\\\\right) d{x}_1 d{x}_2 \\\\cdots d{x}_{n} \\\\\\\\\\n= \\\\int_0^1 \\\\int_0^1 \\\\cdots \\\\int_0^1 \\\\sin^2 \\\\left(\\\\frac{{\\\\pi}}{{2{n}}}({x}_1 + {x}_2 + \\\\cdots + {x}_{n})\\\\right) d{x}_1 d{x}_2 \\\\cdots d{x}_{n}.\\n\\\\]\\nEach of these expressions, being equal to half their sum, must equal $\\\\frac{{1}}{{2}}$. The limit is also $\\\\boxed{{\\\\frac{{1}}{{2}}}}$.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "x": "x"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "u",
+    "x": "p"
+   },
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{u \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2u}(p_1 + p_2 + \\cdots + p_u)\\right) dp_1 dp_2 \\cdots dp_n.\n\\]",
+   "solution": "The change of variables $p_k \\to 1 - p_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2u}(p_1 + p_2 + \\cdots + p_u)\\right) dp_1 dp_2 \\cdots dp_u \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2u}(p_1 + p_2 + \\cdots + p_u)\\right) dp_1 dp_2 \\cdots dp_u.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "v",
+    "x": "l"
+   },
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{v \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(l_1 + l_2 + \\cdots + l_v)\\right) dl_1 dl_2 \\cdots dl_n.\n\\]",
+   "solution": "The change of variables $l_k \\to 1 - l_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2v}(l_1 + l_2 + \\cdots + l_v)\\right) dl_1 dl_2 \\cdots dl_v \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2v}(l_1 + l_2 + \\cdots + l_v)\\right) dl_1 dl_2 \\cdots dl_v.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "a",
+    "x": "q"
+   },
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{a \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2a}(q_1 + q_2 + \\cdots + q_a)\\right) dq_1 dq_2 \\cdots dq_n.\n\\]",
+   "solution": "The change of variables $q_k \\to 1 - q_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2a}(q_1 + q_2 + \\cdots + q_a)\\right) dq_1 dq_2 \\cdots dq_a \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2a}(q_1 + q_2 + \\cdots + q_a)\\right) dq_1 dq_2 \\cdots dq_a.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "w",
+    "x": "m"
+   },
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{w \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2w}(m_1 + m_2 + \\cdots + m_w)\\right) dm_1 dm_2 \\cdots dm_n.\n\\]",
+   "solution": "The change of variables $m_k \\to 1 - m_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2w}(m_1 + m_2 + \\cdots + m_w)\\right) dm_1 dm_2 \\cdots dm_w \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2w}(m_1 + m_2 + \\cdots + m_w)\\right) dm_1 dm_2 \\cdots dm_w.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "c",
+    "x": "d"
+   },
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{c \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2c}(d_1 + d_2 + \\cdots + d_c)\\right) dd_1 dd_2 \\cdots dd_n.\n\\]",
+   "solution": "The change of variables $d_k \\to 1 - d_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2c}(d_1 + d_2 + \\cdots + d_c)\\right) dd_1 dd_2 \\cdots dd_c \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2c}(d_1 + d_2 + \\cdots + d_c)\\right) dd_1 dd_2 \\cdots dd_c.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "f",
+    "x": "t"
+   },
+   "type": "variable",
+   "problem": "Evaluate \n\\[\n\\lim_{f \\to \\infty} \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2f}(t_1 + t_2 + \\cdots + t_f)\\right) dt_1 dt_2 \\cdots dt_n.\n\\]",
+   "solution": "The change of variables $t_k \\to 1 - t_k$ yields\n\\[\n\\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\cos^2 \\left(\\frac{\\pi}{2f}(t_1 + t_2 + \\cdots + t_f)\\right) dt_1 dt_2 \\cdots dt_f \\\\\n= \\int_0^1 \\int_0^1 \\cdots \\int_0^1 \\sin^2 \\left(\\frac{\\pi}{2f}(t_1 + t_2 + \\cdots + t_f)\\right) dt_1 dt_2 \\cdots dt_f.\n\\]\nEach of these expressions, being equal to half their sum, must equal $\\frac{1}{2}$. The limit is also $\\boxed{\\frac{1}{2}}$.",
+   "key": "\\frac{1}{2}"
+  }
+ ]
+}

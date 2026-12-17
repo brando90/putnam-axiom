@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1984_B1",
+ "index": 283,
+ "problem": "Let $n$ be a positive integer, and define \\[ f(n) = 1! + 2! + \\cdots + n!. \\] Find polynomials $P(x)$ and $Q(x)$ such that \\[ f(n+2) = P(n)f(n+1) + Q(n)f(n), \\] for all $n \\geq 1 and return their difference. ",
+ "solution": "We have \\[ f(n+2) - f(n+1) = (n+2)! = (n+2)(n+1)! = (n+2)[f(n+1) - f(n)]. \\] It follows that we can take $P(x) = x+3$ and $Q(x) = -x-2$ with the final answer being \\boxed{2x+5}.",
+ "answer_type": "algebraic",
+ "key": "2x+5",
+ "problem_type": "Algebra",
+ "source_sha": "94d94ca0afbeda00"
+}

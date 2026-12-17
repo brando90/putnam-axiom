@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1989_A1",
+ "index": 310,
+ "problem": "How many primes among the positive integers, written as usual in base 10, are alternating 1's and 0's, beginning and ending with 1?",
+ "solution": "Let $N_k$ be the number \\[ 101010 \\ldots 101 \\] with exactly $k$ digits equal to 0. If $k = 1$, so that $N_k = 101$, then $N_k$ is prime. All other $N_k$'s are composite, as the following reasoning shows. If $k$ is odd, then $101$ divides $N_k$. If $k$ is even, then \\[ 11N_k = R \\cdot S, \\] where $R$ is the number consisting of $k + 1$ digits all equal to $1$ and $S$ is the number with $k + 2$ digits beginning and ending with $1$ and having only $0$'s in between. One of the numbers $R$ and $S$ divides $N_k$. Thus the answer is \\boxed{1}.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Number Theory",
+ "source_sha": "a285371a3a4a534e"
+}

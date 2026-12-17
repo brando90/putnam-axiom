@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1982_A3",
+ "index": 266,
+ "problem": "Evaluate \\[ \\int_0^\\infty \\frac{\\arctan(\\pi x) - \\arctan(x)}{x} \\, dx. \\]",
+ "solution": "\\[ \\int_0^\\infty \\frac{\\arctan(\\pi x) - \\arctan(x)}{x} \\, dx = \\int_0^\\infty \\frac{1}{x} \\int_1^\\pi \\arctan(ux) \\, du \\, dx \\\\ = \\int_1^\\pi \\int_0^\\infty \\frac{1}{1 + (xu)^2} \\, dx \\, du = \\int_1^\\pi \\frac{\\pi}{2u} \\, du \\\\ = \\int_1^\\pi \\frac{1}{u} \\, du \\cdot \\frac{\\pi}{2} = \\boxed{\\frac{\\pi}{2} \\ln \\pi}. \\]",
+ "answer_type": "numerical",
+ "key": "\\frac{\\pi}{2} \\ln \\pi",
+ "problem_type": "Calculus",
+ "source_sha": "57b7475c79756e76"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1980_A1",
+ "index": 248,
+ "problem": "Let $b$ and $c$ be fixed real numbers and let the ten points $(j, y_j), j = 1, 2, \\dots, 10,$ lie on the parabola $y = x^2 + bx + c$. For $j = 1, 2, \\dots, 9$, let $I_j$ be the point of intersection of the tangents to the given parabola at $(j, y_j)$ and $(j+1, y_{j+1})$. Determine the polynomial function $y = g(x)$ of least degree whose graph passes through all nine points $I_j$.",
+ "solution": "The equation of the tangent to the given parabola at $P_j = (j, y_j)$ is easily seen to be $y = L_j$, where $L_j = (2j + b)x - j^2 + c$. Solving $y = L_j$ and $y = L_{j+1}$ simultaneously, one finds that $x = (2j + 1)/2$ and so $j = (2x - 1)/2$ at $I_j$. Substituting this expression for $j$ into $L_j$ gives the $g(x)$ above. Thus we show that $g(x) = \\boxed{x^2 + bx + c - (1/4)}$.",
+ "answer_type": "algebraic",
+ "key": "x^2 + bx + c - (1/4)",
+ "problem_type": "Algebra Geometry",
+ "source_sha": "1dbe5ae1bbd84af2"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1950_3",
+ "index": 75,
+ "problem": "The sequence $x_0, x_1, x_2, \\dots$ is defined by the conditions\n\\[ x_0 = a, \\quad x_1 = b, \\quad x_{n+1} = \\frac{x_{n-1} + (2n-1)x_n}{2n} \\quad \\text{for } n \\geq 1, \\]\nwhere $a$ and $b$ are given numbers. Express $\\lim_{n \\to \\infty} x_n$ concisely in terms of $a$ and $b$.",
+ "solution": "The recursion can be rearranged as\n\\[ x_{n+1} - x_n = -\\frac{1}{2n} (x_n - x_{n-1}) \\]\nwhence it follows that\n\\[ x_{n+1} - x_n = \\left(-\\frac{1}{2}\\right)^n \\frac{1}{n!} (x_1 - x_0) = \\left(-\\frac{1}{2}\\right)^n \\frac{1}{n!} (b - a). \\]\n\nBut\n\\[ x_{n+1} = x_0 + \\sum_{i=0}^n (x_{i+1} - x_i) = a + (b - a) \\sum_{i=0}^n \\left(-\\frac{1}{2}\\right)^i \\frac{1}{i!}. \\]\n\nThe sum on the right is the partial sum of the power series for $e^{-1/2}$. Therefore\n\\[ \\lim_{n \\to \\infty} x_n = \\boxed{a + (b - a)e^{-1/2}}. \\]",
+ "answer_type": "algebraic",
+ "key": "a + (b - a)e^{-1/2}",
+ "problem_type": "Analysis Algebra",
+ "source_sha": "20c43d765eb4df0b"
+}

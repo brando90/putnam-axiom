@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1985_A3",
+ "index": 288,
+ "problem": "Let $d$ be a real number. For each integer $m \\geq 0$, define a sequence $\\{a_m(j)\\}$, $j=0,1,2,\\dots$ by the condition \\begin{align*} a_m(0) &= d/2^m, \\\\ a_m(j+1) &= (a_m(j))^2 + 2a_m(j), \\qquad j \\geq 0. \\end{align*} Evaluate $\\lim_{n \\to \\infty} a_n(n)$.",
+ "solution": "We have $a_n(j+1) + 1 = (a_n(j) + 1)^2$, and hence by induction, \\[ a_n(j) + 1 = (a_n(0) + 1)^{2^j}. \\] Therefore, \\[ \\lim_{n \\to \\infty} a_n(n) = \\lim_{n \\to \\infty} \\left( 1 + \\frac{d}{2^n} \\right)^{2^n} - 1 = \\boxed{e^d - 1}. \\]",
+ "answer_type": "algebraic",
+ "key": "e^d - 1",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "2913c5e517911f97"
+}

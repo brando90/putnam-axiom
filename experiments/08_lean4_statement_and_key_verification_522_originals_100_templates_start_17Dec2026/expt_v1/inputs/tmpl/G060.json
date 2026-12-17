@@ -1,0 +1,163 @@
+{
+ "kind": "tmpl",
+ "item": "G060",
+ "group": 60,
+ "original_id": "1998_A1",
+ "original": {
+  "problem": "A right circular cone has base of radius 1 and height 3.  A cube is inscribed in the cone so that one face of the cube is contained in the base of the cone.  What is the side-length of the cube?",
+  "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $2$ and height $3$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/3 = (1-s\\sqrt{2}/2)/1$, or $s = (\\boxed{(9\\sqrt{2} - 6)/7}.$",
+  "key": "(9\\sqrt{2} - 6)/7",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 300,
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 284 and height 28 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $568$ and height $28$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/28 = (284-s\\sqrt{2}/2)/284$, or $s = (\\boxed{\\frac{282296-13916\\sqrt{2}}{10033}}.$",
+   "key": "\\frac{282296-13916\\sqrt{2}}{10033}"
+  },
+  {
+   "row": 301,
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 358 and height 150 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $716$ and height $150$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/150 = (358-s\\sqrt{2}/2)/358$, or $s = (\\boxed{\\frac{9612300-2013750\\sqrt{2}}{58457}}.$",
+   "key": "\\frac{9612300-2013750\\sqrt{2}}{58457}"
+  },
+  {
+   "row": 302,
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 65 and height 484 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $130$ and height $484$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/484 = (65-s\\sqrt{2}/2)/65$, or $s = (\\boxed{\\frac{7613320\\sqrt{2}-2044900}{112903}}.$",
+   "key": "\\frac{7613320\\sqrt{2}-2044900}{112903}"
+  },
+  {
+   "row": 303,
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 445 and height 327 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $890$ and height $327$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/327 = (445-s\\sqrt{2}/2)/445$, or $s = (\\boxed{\\frac{129508350-47583405\\sqrt{2}}{289121}}.$",
+   "key": "\\frac{129508350-47583405\\sqrt{2}}{289121}"
+  },
+  {
+   "row": 304,
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 252 and height 386 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $504$ and height $386$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/386 = (252-s\\sqrt{2}/2)/252$, or $s = (\\boxed{\\frac{9386748\\sqrt{2}-12256272}{5497}}.$",
+   "key": "\\frac{9386748\\sqrt{2}-12256272}{5497}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1998', id='A1', \n    generators = {\n        'h' : generators.RandomInt(1, 500),\n        'r' : generators.RandomInt(1,500),\n    },\n    original_params={\n    'h' : 3, 'r' : 1\n})\ndef putnam_1998a1(\n        h : int = 3, r : int = 1) -> dict:\n    \n    d = 2 * r\n    h_square = h ** 2\n    two_hr = 2 * h * r\n    bottom = h ** 2 - 2 * (r ** 2)\n    ans = f\"({h_square}\\\\sqrt{{2}} - {two_hr})/{bottom}\"\n\n    functional_q : str = replace_map(\n        (\"A cube is inscribed in a right circular cone has base of radius {r} and height {h} so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?\"),\n        {'{h}' : h, '{r}' : r}\n    )\n\n    functional_ans : str = replace_map(\n        (\"Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\\\sqrt{2}$ inscribed in an isosceles triangle of base ${d}$ and height ${h}$, where $s$ is the side-length of the cube.  (The $s\\\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/{h} = ({r}-s\\\\sqrt{2}/2)/{r}$, or $s = (\\\\boxed{{ans}}.$\"),\n        {'{h}' : h, '{r}' : r, '{d}' : d, '{ans}' : ans}\n    )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "h": 3,
+   "r": 1
+  },
+  "domains": {
+   "h": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 500
+    }
+   ],
+   "r": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 500
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "h": 438,
+    "r": 343
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 343 and height 438 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $686$ and height $438$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/438 = (343-s\\sqrt{2}/2)/343$, or $s = (\\boxed{(191844\\sqrt{2} - 300468)/-43454}.$",
+   "key": "(191844\\sqrt{2} - 300468)/-43454"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "h": 186,
+    "r": 135
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 135 and height 186 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $270$ and height $186$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/186 = (135-s\\sqrt{2}/2)/135$, or $s = (\\boxed{(34596\\sqrt{2} - 50220)/-1854}.$",
+   "key": "(34596\\sqrt{2} - 50220)/-1854"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "h": 231,
+    "r": 418
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 418 and height 231 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $836$ and height $231$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/231 = (418-s\\sqrt{2}/2)/418$, or $s = (\\boxed{(53361\\sqrt{2} - 193116)/-296087}.$",
+   "key": "(53361\\sqrt{2} - 193116)/-296087"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "h": 146,
+    "r": 471
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 471 and height 146 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $942$ and height $146$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/146 = (471-s\\sqrt{2}/2)/471$, or $s = (\\boxed{(21316\\sqrt{2} - 137532)/-422366}.$",
+   "key": "(21316\\sqrt{2} - 137532)/-422366"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "h": 76,
+    "r": 363
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 363 and height 76 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $726$ and height $76$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/76 = (363-s\\sqrt{2}/2)/363$, or $s = (\\boxed{(5776\\sqrt{2} - 55176)/-257762}.$",
+   "key": "(5776\\sqrt{2} - 55176)/-257762"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "h": 189,
+    "r": 100
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 100 and height 189 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $200$ and height $189$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/189 = (100-s\\sqrt{2}/2)/100$, or $s = (\\boxed{(35721\\sqrt{2} - 37800)/15721}.$",
+   "key": "(35721\\sqrt{2} - 37800)/15721"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "h": 1,
+    "r": 1
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 1 and height 1 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $2$ and height $1$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/1 = (1-s\\sqrt{2}/2)/1$, or $s = (\\boxed{(1\\sqrt{2} - 2)/-1}.$",
+   "key": "(1\\sqrt{2} - 2)/-1"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "h": 500,
+    "r": 500
+   },
+   "type": "constant",
+   "problem": "A cube is inscribed in a right circular cone has base of radius 500 and height 500 so that the bottom face of the cube is entirely contained in the base of the cone.  What is the side-length of the cube?",
+   "solution": "Consider the plane containing both the axis of the cone and two opposite vertices of the cube's bottom face.  The cross section of the cone and the cube in this plane consists of a rectangle of sides $s$ and $s\\sqrt{2}$ inscribed in an isosceles triangle of base $1000$ and height $500$, where $s$ is the side-length of the cube.  (The $s\\sqrt{2}$ side of the rectangle lies on the base of the triangle.)  Similar triangles yield $s/500 = (500-s\\sqrt{2}/2)/500$, or $s = (\\boxed{(250000\\sqrt{2} - 500000)/-250000}.$",
+   "key": "(250000\\sqrt{2} - 500000)/-250000"
+  }
+ ]
+}

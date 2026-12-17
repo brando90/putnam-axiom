@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2006_B5",
+ "index": 403,
+ "problem": "For each continuous function $f: [0,1] \\to \\mathbb{R}$, let $I(f) = \\int_0^1 x^2 f(x)\\,dx$ and $J(f) = \\int_0^1 x \\left(f(x)\\right)^2\\,dx$. Find the maximum value of $I(f) - J(f)$ over all such functions $f$.",
+ "solution": "We have \\begin{align*} &\\int_0^1 x^2 f (x)\\,dx - \\int_0^1 x f(x)^2\\,dx \\\\ &= \\int_0^1 (x^3/4 - x ( f(x)-x/2)^2)\\,dx \\\\ &\\leq \\int_0^1 x^3/4\\,dx = 1/16, \\end{align*} with equality when $f(x) = x/2$. The answer is $\\boxed{1/16}$.",
+ "answer_type": "numerical",
+ "key": "1/16",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "5bf3c298e55e4336"
+}

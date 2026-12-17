@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1984_A4",
+ "index": 280,
+ "problem": "A convex pentagon $P = ABCDE$, with vertices labeled consecutively, is inscribed in a circle of radius 1. Find the maximum area of $P$ subject to the condition that the chords $AC$ and $BD$ be perpendicular.",
+ "solution": "Let $\\theta = \\text{Arc } AB$, $\\alpha = \\text{Arc } DE$, and $\\beta = \\text{Arc } EA$. Then $\\text{Arc } CD = \\pi - \\theta$ and $\\text{Arc } BC = \\pi - \\alpha - \\beta$.\n\nThe area of $P$, in terms of the five triangles from the center of the circle is \n\\[ \\frac{1}{2}\\sin\\theta + \\frac{1}{2}\\sin(\\pi - \\theta) + \\frac{1}{2}\\sin\\alpha + \\frac{1}{2}\\sin\\beta + \\frac{1}{2}\\sin(\\pi - \\alpha - \\beta). \\]\n\nThis is maximized when $\\theta = \\pi/2$ and $\\alpha = \\beta = \\pi/3$. Thus, the maximum area is \n\\[ \\frac{1}{2} \\cdot 1 \\cdot 1 + \\frac{1}{2} \\cdot 1 \\cdot 1 + \\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\boxed{1 + \\frac{3}{4}\\sqrt{3}}. \\]",
+ "answer_type": "numerical",
+ "key": "1 + \\frac{3}{4}\\sqrt{3}",
+ "problem_type": "Geometry",
+ "source_sha": "d3a6cd685cc007b8"
+}

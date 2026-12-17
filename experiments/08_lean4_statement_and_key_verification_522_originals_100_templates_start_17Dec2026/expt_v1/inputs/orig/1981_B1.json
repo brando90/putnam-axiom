@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1981_B1",
+ "index": 261,
+ "problem": "Find\n\\[\\lim_{n \\to \\infty}\\left[ \\frac{1}{n^5} \\sum_{h=1}^n \\sum_{k=1}^n \\left(5h^4 - 18h^2k^2 + 5k^4\\right) \\right].\\]",
+ "solution": "Let $S_k(n) = 1^k + 2^k + \\cdots + n^k$. Using standard methods of calculus texts one finds that \\[ S_2(n) = \\frac{n^3}{3} + \\frac{n^2}{2} + an \\] and \\[ S_4(n) = \\frac{n^5}{5} + \\frac{n^4}{2} + bn^3 + cn^2 + dn, \\] with $a$, $b$, $c$, $d$ constants. Then the double sum is \\[ 10nS_4(n) - 18\\left[S_2(n)\\right]^2 = \\left(2n^6 + 5n^5 + \\cdots\\right) - \\left(2n^6 + 6n^5 + \\cdots\\right) = -n^5 + \\cdots \\] and the desired limit is \\(\\boxed{-1}\\).",
+ "answer_type": "numerical",
+ "key": "-1",
+ "problem_type": "Calculus Algebra",
+ "source_sha": "f568e93e6bcf5ab3"
+}

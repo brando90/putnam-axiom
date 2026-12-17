@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1950_9",
+ "index": 78,
+ "problem": "In the Gregorian calendar: \\begin{enumerate} \\item[(i)] years not divisible by 4 are common years; \\item[(ii)] years divisible by 4 but not by 100 are leap years; \\item[(iii)] years divisible by 100 but not by 400 are common years; \\item[(iv)] years divisible by 400 are leap years; \\item[(v)] a leap year contains 366 days; a common year 365 days. \\end{enumerate} Find the probability that Christmas falls on a Wednesday, for a year chosen uniformly at random from a complete 400-year Gregorian cycle.",
+ "solution": "According to the rules given, any 400 consecutive Gregorian years will involve 303 ordinary years and 97 leap years making a total of $400 \\cdot 365 + 97$ days. Since this number is divisible by 7 ($400 \\equiv 1, \\; 365 \\equiv 1, \\; 97 \\equiv -1 \\; \\text{(mod 7)}$), there is an integral number of weeks in 400 years (in fact, 20,871 weeks) and therefore the day of the week on which Christmas (or any other calendar date) falls repeats in cycles of 400. Counting the years of one 400-year cycle in which Christmas falls on Wednesday gives $M = 57$, so the probability that Christmas falls on Wednesday is $M/400$ (note $M/400 \\neq 1/7$ for any integer $M$): $\\boxed{\\frac{57}{400}}$",
+ "answer_type": "algebraic",
+ "key": "\\frac{57}{400}",
+ "problem_type": "Probability Number Theory",
+ "source_sha": "05853f61454319eb"
+}

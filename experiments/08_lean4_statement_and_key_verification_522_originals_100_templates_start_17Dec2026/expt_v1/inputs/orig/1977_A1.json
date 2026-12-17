@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1977_A1",
+ "index": 232,
+ "problem": "Consider all lines which meet the graph of \\[ y = 2x^4 + 7x^3 + 3x - 5 \\] in four distinct points, say $(x_i, y_i)$, $i=1,2,3,4$. Show that \\[ \\frac{x_1 + x_2 + x_3 + x_4}{4} \\] is independent of the line and find its value.",
+ "solution": "A line meeting the graph in four points has an equation $y = mx + b$. Then the $x_i$ are the roots of \\[ 2x^4 + 7x^3 + (3-m)x - (5+b) = 0, \\] their sum is $-\\frac{7}{2}$, and their arithmetic mean $(\\Sigma x_i)/4$ is $\\boxed{-\\frac{7}{8}}$, which is independent of the line.",
+ "answer_type": "numerical",
+ "key": "-\\frac{7}{8}",
+ "problem_type": "Algebra",
+ "source_sha": "9373ada81c16c323"
+}

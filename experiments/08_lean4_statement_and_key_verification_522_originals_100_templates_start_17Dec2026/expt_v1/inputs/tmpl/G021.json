@@ -1,0 +1,173 @@
+{
+ "kind": "tmpl",
+ "item": "G021",
+ "group": 21,
+ "original_id": "1957_5",
+ "original": {
+  "problem": "Let $S$ be a set of $n \\geq 3$ points in the plane such that the greatest distance between two points of $S$ is $1$. Find the maximum number of times this distance can occur between pairs of points of $S$.",
+  "solution": "Induction on $n$. Obviously true for $n \\leq 3$. Suppose it is true for $n$. Take $n+1$ points. If no point is a distance 1 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 1 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 1$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 1$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 1. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 1. But the remaining $n$ points have at most $n$ realizations, so the result is established. There can be at most $\\boxed{n}$ realizations of the distance 1.",
+  "key": "n",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 105,
+   "type": "constant",
+   "problem": "Let $T$ be a set of $h \\geq 3$ points in the plane such that the greatest distance between two points of $T$ is $87$. Find the maximum number of times this distance can occur between pairs of points of $T$.",
+   "solution": "Induction on $h$. Obviously true for $h \\leq 3$. Suppose it is true for $h$. Take $h+1$ points. If no point is a distance 87 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 87 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 87$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 87$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 87. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 87. But the remaining $h$ points have at most $h$ realizations, so the result is established. There can be at most $\\boxed{h}$ realizations of the distance 87.",
+   "key": "h"
+  },
+  {
+   "row": 106,
+   "type": "constant",
+   "problem": "Let $N$ be a set of $z \\geq 3$ points in the plane such that the greatest distance between two points of $N$ is $16$. Find the maximum number of times this distance can occur between pairs of points of $N$.",
+   "solution": "Induction on $z$. Obviously true for $z \\leq 3$. Suppose it is true for $z$. Take $z+1$ points. If no point is a distance 16 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 16 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 16$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 16$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 16. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 16. But the remaining $z$ points have at most $z$ realizations, so the result is established. There can be at most $\\boxed{z}$ realizations of the distance 16.",
+   "key": "z"
+  },
+  {
+   "row": 107,
+   "type": "constant",
+   "problem": "Let $R$ be a set of $q \\geq 3$ points in the plane such that the greatest distance between two points of $R$ is $75$. Find the maximum number of times this distance can occur between pairs of points of $R$.",
+   "solution": "Induction on $q$. Obviously true for $q \\leq 3$. Suppose it is true for $q$. Take $q+1$ points. If no point is a distance 75 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 75 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 75$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 75$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 75. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 75. But the remaining $q$ points have at most $q$ realizations, so the result is established. There can be at most $\\boxed{q}$ realizations of the distance 75.",
+   "key": "q"
+  },
+  {
+   "row": 108,
+   "type": "constant",
+   "problem": "Let $T$ be a set of $b \\geq 3$ points in the plane such that the greatest distance between two points of $T$ is $80$. Find the maximum number of times this distance can occur between pairs of points of $T$.",
+   "solution": "Induction on $b$. Obviously true for $b \\leq 3$. Suppose it is true for $b$. Take $b+1$ points. If no point is a distance 80 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 80 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 80$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 80$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 80. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 80. But the remaining $b$ points have at most $b$ realizations, so the result is established. There can be at most $\\boxed{b}$ realizations of the distance 80.",
+   "key": "b"
+  },
+  {
+   "row": 109,
+   "type": "constant",
+   "problem": "Let $F$ be a set of $l \\geq 3$ points in the plane such that the greatest distance between two points of $F$ is $85$. Find the maximum number of times this distance can occur between pairs of points of $F$.",
+   "solution": "Induction on $l$. Obviously true for $l \\leq 3$. Suppose it is true for $l$. Take $l+1$ points. If no point is a distance 85 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 85 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 85$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 85$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 85. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 85. But the remaining $l$ points have at most $l$ realizations, so the result is established. There can be at most $\\boxed{l}$ realizations of the distance 85.",
+   "key": "l"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1957', id='5', \n    generators = {\n        'S' : generators.RandomVariable('upper'),\n        'n' : generators.RandomVariable('lower'),\n        'd' : generators.RandomInt(1,100)\n    },\n    original_params={\n        'S' : 'S',\n        'n' : 'n',\n        'd' : 1\n})\ndef putnam_19575(\n        S : str = 'S',\n        n : str = 'n',\n        d : int = 1\n    ) -> dict:\n\n    functional_q : str = f'Let ${S}$ be a set of ${n}$ points in the plane such that the greatest distance between two points of ${S}$ is ${d}$. Find the maximum number of times this distance can occur between pairs of points of ${S}$.'\n    functional_ans : str = f'Induction on ${n}$. Obviously true for ${n} \\\\leq 3$. Suppose it is true for ${n}$. Take ${n}+1$ points. If no point is a distance {d} from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance {d} from $P$. Without loss of generality, the largest of the three angles $\\\\angle APB, \\\\angle APC, \\\\angle BPC$ is $\\\\angle APB$. It must be at most $60^\\\\circ$, since $AB \\\\leq {d}$. So the ray $PC$ lies between the rays $PA$ and $PB$.\\n\\nNow suppose there is another point $D$ (apart from $P$) such that $CD = {d}$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed {d}. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance {d}. But the remaining ${n}$ points have at most ${n}$ realizations, so the result is established. There can be at most $\\\\boxed{{{n}}}$ realizations of the distance {d}.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "S": "S",
+   "n": "n",
+   "d": 1
+  },
+  "domains": {
+   "S": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "d": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "G",
+    "n": "l",
+    "d": 65
+   },
+   "type": "constant",
+   "problem": "Let $G$ be a set of $l$ points in the plane such that the greatest distance between two points of $G$ is $65$. Find the maximum number of times this distance can occur between pairs of points of $G$.",
+   "solution": "Induction on $l$. Obviously true for $l \\leq 3$. Suppose it is true for $l$. Take $l+1$ points. If no point is a distance 65 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 65 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 65$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 65$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 65. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 65. But the remaining $l$ points have at most $l$ realizations, so the result is established. There can be at most $\\boxed{l}$ realizations of the distance 65.",
+   "key": "l"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "U",
+    "n": "c",
+    "d": 62
+   },
+   "type": "constant",
+   "problem": "Let $U$ be a set of $c$ points in the plane such that the greatest distance between two points of $U$ is $62$. Find the maximum number of times this distance can occur between pairs of points of $U$.",
+   "solution": "Induction on $c$. Obviously true for $c \\leq 3$. Suppose it is true for $c$. Take $c+1$ points. If no point is a distance 62 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 62 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 62$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 62$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 62. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 62. But the remaining $c$ points have at most $c$ realizations, so the result is established. There can be at most $\\boxed{c}$ realizations of the distance 62.",
+   "key": "c"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "M",
+    "n": "t",
+    "d": 27
+   },
+   "type": "constant",
+   "problem": "Let $M$ be a set of $t$ points in the plane such that the greatest distance between two points of $M$ is $27$. Find the maximum number of times this distance can occur between pairs of points of $M$.",
+   "solution": "Induction on $t$. Obviously true for $t \\leq 3$. Suppose it is true for $t$. Take $t+1$ points. If no point is a distance 27 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 27 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 27$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 27$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 27. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 27. But the remaining $t$ points have at most $t$ realizations, so the result is established. There can be at most $\\boxed{t}$ realizations of the distance 27.",
+   "key": "t"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "L",
+    "n": "k",
+    "d": 25
+   },
+   "type": "constant",
+   "problem": "Let $L$ be a set of $k$ points in the plane such that the greatest distance between two points of $L$ is $25$. Find the maximum number of times this distance can occur between pairs of points of $L$.",
+   "solution": "Induction on $k$. Obviously true for $k \\leq 3$. Suppose it is true for $k$. Take $k+1$ points. If no point is a distance 25 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 25 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 25$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 25$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 25. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 25. But the remaining $k$ points have at most $k$ realizations, so the result is established. There can be at most $\\boxed{k}$ realizations of the distance 25.",
+   "key": "k"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "L",
+    "n": "b",
+    "d": 72
+   },
+   "type": "constant",
+   "problem": "Let $L$ be a set of $b$ points in the plane such that the greatest distance between two points of $L$ is $72$. Find the maximum number of times this distance can occur between pairs of points of $L$.",
+   "solution": "Induction on $b$. Obviously true for $b \\leq 3$. Suppose it is true for $b$. Take $b+1$ points. If no point is a distance 72 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 72 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 72$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 72$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 72. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 72. But the remaining $b$ points have at most $b$ realizations, so the result is established. There can be at most $\\boxed{b}$ realizations of the distance 72.",
+   "key": "b"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "I",
+    "n": "o",
+    "d": 84
+   },
+   "type": "constant",
+   "problem": "Let $I$ be a set of $o$ points in the plane such that the greatest distance between two points of $I$ is $84$. Find the maximum number of times this distance can occur between pairs of points of $I$.",
+   "solution": "Induction on $o$. Obviously true for $o \\leq 3$. Suppose it is true for $o$. Take $o+1$ points. If no point is a distance 84 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 84 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 84$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 84$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 84. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 84. But the remaining $o$ points have at most $o$ realizations, so the result is established. There can be at most $\\boxed{o}$ realizations of the distance 84.",
+   "key": "o"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "d": 1,
+    "S": "O",
+    "n": "s"
+   },
+   "type": "constant",
+   "problem": "Let $O$ be a set of $s$ points in the plane such that the greatest distance between two points of $O$ is $1$. Find the maximum number of times this distance can occur between pairs of points of $O$.",
+   "solution": "Induction on $s$. Obviously true for $s \\leq 3$. Suppose it is true for $s$. Take $s+1$ points. If no point is a distance 1 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 1 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 1$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 1$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 1. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 1. But the remaining $s$ points have at most $s$ realizations, so the result is established. There can be at most $\\boxed{s}$ realizations of the distance 1.",
+   "key": "s"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "d": 100,
+    "S": "W",
+    "n": "t"
+   },
+   "type": "constant",
+   "problem": "Let $W$ be a set of $t$ points in the plane such that the greatest distance between two points of $W$ is $100$. Find the maximum number of times this distance can occur between pairs of points of $W$.",
+   "solution": "Induction on $t$. Obviously true for $t \\leq 3$. Suppose it is true for $t$. Take $t+1$ points. If no point is a distance 100 from more than 2 points, then we are done. So assume that $A, B,$ and $C$ are all a distance 100 from $P$. Without loss of generality, the largest of the three angles $\\angle APB, \\angle APC, \\angle BPC$ is $\\angle APB$. It must be at most $60^\\circ$, since $AB \\leq 100$. So the ray $PC$ lies between the rays $PA$ and $PB$.\n\nNow suppose there is another point $D$ (apart from $P$) such that $CD = 100$. Then $CD$ must intersect $PA$, because otherwise one of $CP, CA, DP,$ and $DA$ would exceed 100. Similarly, it must intersect $PB$. But that is impossible. So there is no such point $D$. Hence, if we remove $C$, we lose only one realization of the distance 100. But the remaining $t$ points have at most $t$ realizations, so the result is established. There can be at most $\\boxed{t}$ realizations of the distance 100.",
+   "key": "t"
+  }
+ ]
+}

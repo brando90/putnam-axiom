@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1939_14_i",
+ "index": 25,
+ "problem": "If \\[ u = 1 + \\frac{x^3}{3!} + \\frac{x^6}{6!} + \\cdots, \\]\n\\[ v = \\frac{x}{1!} + \\frac{x^4}{4!} + \\frac{x^7}{7!} + \\cdots, \\]\n\\[ w = \\frac{x^2}{2!} + \\frac{x^5}{5!} + \\frac{x^8}{8!} + \\cdots, \\]\n find the value of \n\\[ u^3 + v^3 + w^3 - 3uvw. \\]",
+ "solution": "The power series for $u$, $v$, and $w$ converge for all $x$, and \n\\[ \\frac{du}{dx} = w, \\quad \\frac{dv}{dx} = u, \\quad \\frac{dw}{dx} = v, \\]\nas we see by differentiating them. Letting \n\\[ f = u^3 + v^3 + w^3 - 3uvw, \\]\nwe have\n\\[ f' = 3u^2u' + 3v^2v' + 3w^2w' - 3uvw' - 3uv'w - 3u'vw \\]\n\\[ = 3u^2w + 3v^2u + 3w^2v - 3uvw - 3uvw - 3uvw = 0. \\]\nThus $f$ = constant. But \n\\[ f(0) = [u(0)]^3 = 1, \\]\nso $f(x) = \\boxed{1}$ for all $x$.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Algebra Analysis",
+ "source_sha": "fec88f0ffd7bb2d8"
+}

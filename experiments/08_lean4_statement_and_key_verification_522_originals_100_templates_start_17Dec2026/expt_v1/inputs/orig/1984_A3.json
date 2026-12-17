@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1984_A3",
+ "index": 279,
+ "problem": "Let $n$ be a positive integer. Let $a,b,x$ be real numbers, with $a \\neq b$, and let $M_n$ denote the $2n \\times 2n$ matrix whose $(i,j)$ entry $m_{i,j}$ is given by\n\\[\nm_{i,j} = \\begin{cases}\nx & \\text{if } i = j, \\\\\na & \\text{if } i \\neq j \\text{ and } i + j \\text{ is even}, \\\\\nb & \\text{if } i \\neq j \\text{ and } i + j \\text{ is odd}.\n\\end{cases}\n\\]\nThus, for example, $M_2 = \\begin{pmatrix}\nx & b & a & b \\\\\nb & x & b & a \\\\\na & b & x & b \\\\\nb & a & b & x\n\\end{pmatrix}.$\nExpress $\\lim_{x \\to a}\\det M_n/(x - a)^{2n-2}$ as a polynomial in $a$, $b$, and $n$, where $\\det M_n$ denotes the determinant of $M_n$.",
+ "solution": "Let $N = M_n\\big|_{x=a}$. $N$ has rank 2, so that $0$ is an eigenvalue of multiplicity $2n - 2$. Let $e$ denote the $2n \\times 1$ column vector of $1$'s. Notice that $Ne = n(a + b)e$, and therefore $n(a + b)$ is an eigenvalue. The trace of $N$ is $2na$, and therefore the remaining eigenvalue is $2na - n(a + b) = n(a - b)$. [Note: This corresponds to the eigenvector $f$, where $f_{i,1} = (-1)^{i+1}, i = 1, \\dots, 2n.$]\n\nThe preceding analysis implies that the characteristic equation of $N$ is\n\\[\n\\det(N - \\lambda I) = \\lambda^{2n-2}(\\lambda - n(a+b))(\\lambda - n(a-b)).\n\\]\nLet $\\lambda = a - x$. Then\n\\[\n\\det M_n = \\det(N - (a-x)I) = (a-x)^{2n-2}(a-x-n(a+b))(a-x-n(a-b)).\n\\]\nIt follows that\n\\[\n\\lim_{x \\to a}\\frac{\\det M_n}{(x-a)^{2n-2}} = \\lim_{\\lambda \\to a}(a-x-n(a+b))(a-x-n(a-b)) = \\boxed{n^2(a^2-b^2)}.\n\\]",
+ "answer_type": "algebraic",
+ "key": "n^2(a^2-b^2)",
+ "problem_type": "Linear Algebra",
+ "source_sha": "cefc0cc346f6c402"
+}

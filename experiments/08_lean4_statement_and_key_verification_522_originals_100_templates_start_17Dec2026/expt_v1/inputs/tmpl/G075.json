@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G075",
+ "group": 75,
+ "original_id": "2017_A1",
+ "original": {
+  "problem": "Let $S$ be the smallest set of positive integers such that \\begin{enumerate} \\item[(a)] $2$ is in $S$, \\item[(b)] $n$ is in $S$ whenever $n^2$ is in $S$, and \\item[(c)] $(n+5)^2$ is in $S$ whenever $n$ is in $S$. \\end{enumerate} Find the sum of the first $k$ positive integers in sorted order that are not in $S$.  (The set $S$ is ``smallest'' in the sense that $S$ is contained in any other such set.)",
+  "solution": "If $S$ consists of all other natural numbers, then $S$ satisfies the given conditions: note that the only perfect squares not in $S$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold.   Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $n \\in T$ then $n+5 \\in T$, and so $T$ satisfies the following property:  \\begin{itemize} \\item[(d)] if $n\\in T$, then $n+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*}  Since $2,3,4,6 \\in T$, by (d) $S \\subseteq T$, and so $S$ is smallest. We claim that the positive integers not in $S$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+  "key": "\\frac{5k^2-5k+2}{2}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 375,
+   "type": "variable",
+   "problem": "Define $Y$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $Y$, \\item[(b)] if $i^2$ is in $Y$, then $i$ is also in $Y$, and \\item[(c)] if $i$ is in $Y$, then $(i+5)^2$ is also in $Y$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $Y$. (Note: $Y$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $Y$ consists of all other natural numbers, then $Y$ satisfies the given conditions: note that the only perfect squares not in $Y$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $i \\in T$ then $i+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $i\\in T$, then $i+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $Y \\subseteq T$, and so $Y$ is smallest. We claim that the positive integers not in $Y$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "row": 376,
+   "type": "variable",
+   "problem": "Define $Z$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $Z$, \\item[(b)] if $o^2$ is in $Z$, then $o$ is also in $Z$, and \\item[(c)] if $o$ is in $Z$, then $(o+5)^2$ is also in $Z$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $Z$. (Note: $Z$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $Z$ consists of all other natural numbers, then $Z$ satisfies the given conditions: note that the only perfect squares not in $Z$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $o \\in T$ then $o+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $o\\in T$, then $o+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $Z \\subseteq T$, and so $Z$ is smallest. We claim that the positive integers not in $Z$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "row": 377,
+   "type": "variable",
+   "problem": "Define $T$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $T$, \\item[(b)] if $q^2$ is in $T$, then $q$ is also in $T$, and \\item[(c)] if $q$ is in $T$, then $(q+5)^2$ is also in $T$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $T$. (Note: $T$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $T$ consists of all other natural numbers, then $T$ satisfies the given conditions: note that the only perfect squares not in $T$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $q \\in T$ then $q+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $q\\in T$, then $q+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $T \\subseteq T$, and so $T$ is smallest. We claim that the positive integers not in $T$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "row": 378,
+   "type": "variable",
+   "problem": "Define $M$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $M$, \\item[(b)] if $t^2$ is in $M$, then $t$ is also in $M$, and \\item[(c)] if $t$ is in $M$, then $(t+5)^2$ is also in $M$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $M$. (Note: $M$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $M$ consists of all other natural numbers, then $M$ satisfies the given conditions: note that the only perfect squares not in $M$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $t \\in T$ then $t+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $t\\in T$, then $t+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $M \\subseteq T$, and so $M$ is smallest. We claim that the positive integers not in $M$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "row": 379,
+   "type": "variable",
+   "problem": "Define $J$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $J$, \\item[(b)] if $z^2$ is in $J$, then $z$ is also in $J$, and \\item[(c)] if $z$ is in $J$, then $(z+5)^2$ is also in $J$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $J$. (Note: $J$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $J$ consists of all other natural numbers, then $J$ satisfies the given conditions: note that the only perfect squares not in $J$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $z \\in T$ then $z+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $z\\in T$, then $z+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $J \\subseteq T$, and so $J$ is smallest. We claim that the positive integers not in $J$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2017', id='A1',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'S': generators.RandomVariable('upper'),\n        'n': generators.RandomVariable('lower'),\n    },\n    original_params={\n        'S': 'S', 'n': 'n'\n    }\n)\n\ndef putnam_2017a1(\n        S: str = 'S', n: str = 'n') -> dict:\n    functional_q: str = replace_map(\n        (\n            \"Define ${S}$ as the smallest set of positive integers satisfying the following conditions: \\\\begin{enumerate} \\\\item[(a)] $2$ is an element of ${S}$, \\\\item[(b)] if ${n}^2$ is in ${S}$, then ${n}$ is also in ${S}$,\" \n            \" and \\\\item[(c)] if ${n}$ is in ${S}$, then $({n}+5)^2$ is also in ${S}$. \\\\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of ${S}$.\" \n            \" (Note: ${S}$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)\"\n        ),\n        {'{S}': S, '{n}': n}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"If ${S}$ consists of all other natural numbers, then ${S}$ satisfies the given conditions:\" \n            \" note that the only perfect squares not in ${S}$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold.\"\n            \" Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if ${n} \\\\in T$ then ${n}+5 \\\\in T$, and so $T$ satisfies the following property:\"  \n            \" \\\\begin{itemize} \\\\item[(d)] if ${n}\\\\in T$, then ${n}+5k \\\\in T$ for all $k \\\\geq 0$. \\\\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d):\" \n            \" \\\\begin{gather*} 2 \\\\stackrel{c}{\\\\Rightarrow} 49 \\\\stackrel{c}{\\\\Rightarrow} 54^2 \\\\stackrel{d}{\\\\Rightarrow} 56^2 \\\\stackrel{b}{\\\\Rightarrow} 56 \\\\stackrel{d}{\\\\Rightarrow} 121 \\\\stackrel{b}{\\\\Rightarrow}\" \n            \" 11 \\\\ 11 \\\\stackrel{d}{\\\\Rightarrow} 16 \\\\stackrel{b}{\\\\Rightarrow} 4 \\\\stackrel{d}{\\\\Rightarrow} 9 \\\\stackrel{b}{\\\\Rightarrow} 3 \\\\ 16 \\\\stackrel{d}{\\\\Rightarrow} 36 \\\\stackrel{b}{\\\\Rightarrow} 6 \\\\end{gather*}\"  \n            \" Since $2,3,4,6 \\\\in T$, by (d) ${S} \\\\subseteq T$, and so ${S}$ is smallest. We claim that the positive integers not in ${S}$ are $1$ and all multiples of $5$, making the sum $\\\\boxed{\\\\frac{5k^2-5k+2}{2}}$.\"\n        ),\n        {'{S}': S, '{n}': n}\n    )\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "S": "S",
+   "n": "n"
+  },
+  "domains": {
+   "S": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "N",
+    "n": "j"
+   },
+   "type": "variable",
+   "problem": "Define $N$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $N$, \\item[(b)] if $j^2$ is in $N$, then $j$ is also in $N$, and \\item[(c)] if $j$ is in $N$, then $(j+5)^2$ is also in $N$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $N$. (Note: $N$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $N$ consists of all other natural numbers, then $N$ satisfies the given conditions: note that the only perfect squares not in $N$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $j \\in T$ then $j+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $j\\in T$, then $j+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $N \\subseteq T$, and so $N$ is smallest. We claim that the positive integers not in $N$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "R",
+    "n": "g"
+   },
+   "type": "variable",
+   "problem": "Define $R$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $R$, \\item[(b)] if $g^2$ is in $R$, then $g$ is also in $R$, and \\item[(c)] if $g$ is in $R$, then $(g+5)^2$ is also in $R$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $R$. (Note: $R$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $R$ consists of all other natural numbers, then $R$ satisfies the given conditions: note that the only perfect squares not in $R$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $g \\in T$ then $g+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $g\\in T$, then $g+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $R \\subseteq T$, and so $R$ is smallest. We claim that the positive integers not in $R$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "B",
+    "n": "z"
+   },
+   "type": "variable",
+   "problem": "Define $B$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $B$, \\item[(b)] if $z^2$ is in $B$, then $z$ is also in $B$, and \\item[(c)] if $z$ is in $B$, then $(z+5)^2$ is also in $B$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $B$. (Note: $B$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $B$ consists of all other natural numbers, then $B$ satisfies the given conditions: note that the only perfect squares not in $B$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $z \\in T$ then $z+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $z\\in T$, then $z+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $B \\subseteq T$, and so $B$ is smallest. We claim that the positive integers not in $B$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "B",
+    "n": "v"
+   },
+   "type": "variable",
+   "problem": "Define $B$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $B$, \\item[(b)] if $v^2$ is in $B$, then $v$ is also in $B$, and \\item[(c)] if $v$ is in $B$, then $(v+5)^2$ is also in $B$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $B$. (Note: $B$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $B$ consists of all other natural numbers, then $B$ satisfies the given conditions: note that the only perfect squares not in $B$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $v \\in T$ then $v+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $v\\in T$, then $v+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $B \\subseteq T$, and so $B$ is smallest. We claim that the positive integers not in $B$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "Y",
+    "n": "r"
+   },
+   "type": "variable",
+   "problem": "Define $Y$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $Y$, \\item[(b)] if $r^2$ is in $Y$, then $r$ is also in $Y$, and \\item[(c)] if $r$ is in $Y$, then $(r+5)^2$ is also in $Y$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $Y$. (Note: $Y$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $Y$ consists of all other natural numbers, then $Y$ satisfies the given conditions: note that the only perfect squares not in $Y$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $r \\in T$ then $r+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $r\\in T$, then $r+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $Y \\subseteq T$, and so $Y$ is smallest. We claim that the positive integers not in $Y$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "S": "B",
+    "n": "e"
+   },
+   "type": "variable",
+   "problem": "Define $B$ as the smallest set of positive integers satisfying the following conditions: \\begin{enumerate} \\item[(a)] $2$ is an element of $B$, \\item[(b)] if $e^2$ is in $B$, then $e$ is also in $B$, and \\item[(c)] if $e$ is in $B$, then $(e+5)^2$ is also in $B$. \\end{enumerate} Determine the sum of the first $k$ positive integers, in ascending order, that are not elements of $B$. (Note: $B$ is the smallest set in the sense that it is a subset of any other set satisfying these conditions.)",
+   "solution": "If $B$ consists of all other natural numbers, then $B$ satisfies the given conditions: note that the only perfect squares not in $B$ are $1$ and numbers of the form $(5k)^2$ for some positive integer $k$, and it readily follows that both (b) and (c) hold. Now suppose that $T$ is another set of positive integers satisfying (a), (b), and (c). Note from (b) and (c) that if $e \\in T$ then $e+5 \\in T$, and so $T$ satisfies the following property: \\begin{itemize} \\item[(d)] if $e\\in T$, then $e+5k \\in T$ for all $k \\geq 0$. \\end{itemize}  The following must then be in $T$, with implications labeled by conditions (b) through (d): \\begin{gather*} 2 \\stackrel{c}{\\Rightarrow} 49 \\stackrel{c}{\\Rightarrow} 54^2 \\stackrel{d}{\\Rightarrow} 56^2 \\stackrel{b}{\\Rightarrow} 56 \\stackrel{d}{\\Rightarrow} 121 \\stackrel{b}{\\Rightarrow} 11 \\ 11 \\stackrel{d}{\\Rightarrow} 16 \\stackrel{b}{\\Rightarrow} 4 \\stackrel{d}{\\Rightarrow} 9 \\stackrel{b}{\\Rightarrow} 3 \\ 16 \\stackrel{d}{\\Rightarrow} 36 \\stackrel{b}{\\Rightarrow} 6 \\end{gather*} Since $2,3,4,6 \\in T$, by (d) $B \\subseteq T$, and so $B$ is smallest. We claim that the positive integers not in $B$ are $1$ and all multiples of $5$, making the sum $\\boxed{\\frac{5k^2-5k+2}{2}}$.",
+   "key": "\\frac{5k^2-5k+2}{2}"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1966_A1",
+ "index": 174,
+ "problem": "Let $f(n)$ be the sum of the first $n$ terms of the sequence $0, 1, 1, 2, 2, 3, 3, 4, \\ldots$, where the $n$th term is given by\n\\[\na_n = \n\\begin{cases}\n\\frac{n}{2}, & \\text{if } n \\text{ is even}, \\\\\n\\frac{n-1}{2}, & \\text{if } n \\text{ is odd}.\n\\end{cases}\n\\]\nShow that if $x$ and $y$ are positive integers and $x > y$, then find the value of $f(x+y) - f(x-y)$.",
+ "solution": "It is easily verified by induction that \n\\[\nf(n) = \n\\begin{cases}\n\\frac{n^2}{4}, & \\text{when } n \\text{ is even}, \\\\\n\\frac{n^2 - 1}{4}, & \\text{when } n \\text{ is odd}.\n\\end{cases}\n\\]\nTherefore, since $x+y$ and $x-y$ always have the same parity, in any case we must have\n\\[\nf(x+y) - f(x-y) = \\frac{(x+y)^2 - (x-y)^2}{4} = \\boxed{xy}.\n\\]",
+ "answer_type": "algebraic",
+ "key": "xy",
+ "problem_type": "Algebra",
+ "source_sha": "c6299c89577304c9"
+}

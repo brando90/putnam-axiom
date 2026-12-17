@@ -1,0 +1,160 @@
+{
+ "kind": "tmpl",
+ "item": "G069",
+ "group": 69,
+ "original_id": "2014_A4",
+ "original": {
+  "problem": "Suppose $X$ is a random variable that takes on only nonnegative integer values, with $E\\left[ X \\right] = 1$, $E\\left[ X^2 \\right] = 2$, and $E \\left[ X^3 \\right] = 5$. (Here $E\\left[ y \\right]$ denotes the expectation of the random variable $Y$.) Determine the smallest possible value of the probability of the event $X=0$.",
+  "solution": "Let $a_n = P(X=n)$; we want the minimum value for $a_0$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$.  Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\frac{1}{3}$. The answer is $\\boxed{\\frac{1}{3}}$.",
+  "key": "\\frac{1}{3}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 345,
+   "type": "constant",
+   "problem": "Consider a random variable $B$ that only takes nonnegative integer values. It is given that $E\\left[ B \\right] = 1$, $E\\left[ B^2 \\right] = 2$, and $E \\left[ B^3 \\right] = 5$. (Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probability of $B=0$. Under this condition what is the probability that $B = 75529$?",
+   "solution": "Let $a_n = P(B=n)$; we want the minimum value for $a_75529$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "row": 346,
+   "type": "constant",
+   "problem": "Consider a random variable $U$ that only takes nonnegative integer values. It is given that $E\\left[ U \\right] = 1$, $E\\left[ U^2 \\right] = 2$, and $E \\left[ U^3 \\right] = 5$. (Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probability of $U=0$. Under this condition what is the probability that $U = 99125$?",
+   "solution": "Let $a_n = P(U=n)$; we want the minimum value for $a_99125$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "row": 347,
+   "type": "constant",
+   "problem": "Consider a random variable $X$ that only takes nonnegative integer values. It is given that $E\\left[ X \\right] = 1$, $E\\left[ X^2 \\right] = 2$, and $E \\left[ X^3 \\right] = 5$. (Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probability of $X=0$. Under this condition what is the probability that $X = 61669$?",
+   "solution": "Let $a_n = P(X=n)$; we want the minimum value for $a_61669$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "row": 348,
+   "type": "constant",
+   "problem": "Consider a random variable $A$ that only takes nonnegative integer values. It is given that $E\\left[ A \\right] = 1$, $E\\left[ A^2 \\right] = 2$, and $E \\left[ A^3 \\right] = 5$. (Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probability of $A=0$. Under this condition what is the probability that $A = 85394$?",
+   "solution": "Let $a_n = P(A=n)$; we want the minimum value for $a_85394$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "row": 349,
+   "type": "constant",
+   "problem": "Consider a random variable $M$ that only takes nonnegative integer values. It is given that $E\\left[ M \\right] = 1$, $E\\left[ M^2 \\right] = 2$, and $E \\left[ M^3 \\right] = 5$. (Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probability of $M=0$. Under this condition what is the probability that $M = 36458$?",
+   "solution": "Let $a_n = P(M=n)$; we want the minimum value for $a_36458$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2014', id='A4',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'X': generators.RandomVariable('upper'),\n        'x': generators.RandomInt(0, 100_000)\n    },\n    original_params={\n        'X': 'X', 'x': 0\n    }\n)\ndef putnam_2014a4(\n        X : str = 'X',\n        x : int = 0,\n) -> dict:\n    \n    assert x >= 0, f'Error: x = {x} must be a nonnegative integer.'\n\n    functional_q: str = replace_map(\n        (\n            \"Consider a random variable ${X}$ that only takes nonnegative integer values. It is given that $E\\\\left[ {X} \\\\right] = 1$, $E\\\\left[ {X}^2 \\\\right] = 2$, and $E \\\\left[ {X}^3 \\\\right] = 5$.\" \n            \"(Here $E\\\\left[ Y \\\\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of ${X}=0$. Under this condition what is the probability that ${X} = {x}$?\"\n        ),\n        {'{X}': X, '{x}' : x}\n    )\n\n    ans = 0\n    if (x == 0) :\n        ans = 1/3\n    elif (x == 1):\n        ans = 1/2\n    elif (x == 3):\n        ans = 1/6\n\n    functional_ans: str = replace_map(\n        (\n            \"Let $a_n = P({X}=n)$; we want the minimum value for $a_{x}$. If we write  $S_k = \\\\sum_{n=1}^\\\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$.\" \n            \" Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\\\sum_{n=1}^\\\\infty f(n)a_n \\\\geq 6 \\\\sum_{n=1}^{\\\\infty} a_n$.\"  \n            \" Since $\\\\sum_{n=0}^\\\\infty a_n = 1$, it  follows that $a_0 \\\\geq \\\\frac{1}{3}$. Equality is achieved  when $a_0=\\\\frac{1}{3}$, $a_1=\\\\frac{1}{2}$, $a_3=\\\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\\\boxed{{ans}}$.\"\n        ),\n        {'{X}': X, '{x}' : x, '{ans}' : ans}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "X": "X",
+   "x": 0
+  },
+  "domains": {
+   "X": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomInt",
+    {
+     "min": 0,
+     "max": 100000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "X": "M",
+    "x": 18332
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $M$ that only takes nonnegative integer values. It is given that $E\\left[ M \\right] = 1$, $E\\left[ M^2 \\right] = 2$, and $E \\left[ M^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $M=0$. Under this condition what is the probability that $M = 18332$?",
+   "solution": "Let $a_n = P(M=n)$; we want the minimum value for $a_18332$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "X": "Q",
+    "x": 71781
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $Q$ that only takes nonnegative integer values. It is given that $E\\left[ Q \\right] = 1$, $E\\left[ Q^2 \\right] = 2$, and $E \\left[ Q^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $Q=0$. Under this condition what is the probability that $Q = 71781$?",
+   "solution": "Let $a_n = P(Q=n)$; we want the minimum value for $a_71781$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "X": "W",
+    "x": 59590
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $W$ that only takes nonnegative integer values. It is given that $E\\left[ W \\right] = 1$, $E\\left[ W^2 \\right] = 2$, and $E \\left[ W^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $W=0$. Under this condition what is the probability that $W = 59590$?",
+   "solution": "Let $a_n = P(W=n)$; we want the minimum value for $a_59590$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "X": "Q",
+    "x": 23632
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $Q$ that only takes nonnegative integer values. It is given that $E\\left[ Q \\right] = 1$, $E\\left[ Q^2 \\right] = 2$, and $E \\left[ Q^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $Q=0$. Under this condition what is the probability that $Q = 23632$?",
+   "solution": "Let $a_n = P(Q=n)$; we want the minimum value for $a_23632$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "X": "Q",
+    "x": 25156
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $Q$ that only takes nonnegative integer values. It is given that $E\\left[ Q \\right] = 1$, $E\\left[ Q^2 \\right] = 2$, and $E \\left[ Q^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $Q=0$. Under this condition what is the probability that $Q = 25156$?",
+   "solution": "Let $a_n = P(Q=n)$; we want the minimum value for $a_25156$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "X": "R",
+    "x": 16216
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $R$ that only takes nonnegative integer values. It is given that $E\\left[ R \\right] = 1$, $E\\left[ R^2 \\right] = 2$, and $E \\left[ R^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $R=0$. Under this condition what is the probability that $R = 16216$?",
+   "solution": "Let $a_n = P(R=n)$; we want the minimum value for $a_16216$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "x": 0,
+    "X": "W"
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $W$ that only takes nonnegative integer values. It is given that $E\\left[ W \\right] = 1$, $E\\left[ W^2 \\right] = 2$, and $E \\left[ W^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $W=0$. Under this condition what is the probability that $W = 0$?",
+   "solution": "Let $a_n = P(W=n)$; we want the minimum value for $a_0$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0.3333333333333333}$.",
+   "key": "0.3333333333333333"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "x": 100000,
+    "X": "B"
+   },
+   "type": "constant",
+   "problem": "Consider a random variable $B$ that only takes nonnegative integer values. It is given that $E\\left[ B \\right] = 1$, $E\\left[ B^2 \\right] = 2$, and $E \\left[ B^3 \\right] = 5$.(Here $E\\left[ Y \\right]$ denotes the expectation of the random variable $Y$.) Minimize the probbality of of $B=0$. Under this condition what is the probability that $B = 100000$?",
+   "solution": "Let $a_n = P(B=n)$; we want the minimum value for $a_100000$. If we write  $S_k = \\sum_{n=1}^\\infty n^k a_n$, then the given expectation values  imply that $S_1 = 1$, $S_2 = 2$, $S_3 = 5$. Now define $f(n) = 11n-6n^2+n^3$, and note that $f(0) = 0$, $f(1)=f(2)=f(3)=6$, and  $f(n)>6$ for $n\\geq 4$; thus $4 = 11S_1-6S_2+S_3 = \\sum_{n=1}^\\infty f(n)a_n \\geq 6 \\sum_{n=1}^{\\infty} a_n$. Since $\\sum_{n=0}^\\infty a_n = 1$, it  follows that $a_0 \\geq \\frac{1}{3}$. Equality is achieved  when $a_0=\\frac{1}{3}$, $a_1=\\frac{1}{2}$, $a_3=\\frac{1}{6}$, and $a_n = 0$ for all other $n$,  and so the answer is $\\boxed{0}$.",
+   "key": "0"
+  }
+ ]
+}

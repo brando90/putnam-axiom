@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1958_4",
+ "index": 119,
+ "problem": "If $a_1, a_2, \\dots, a_n$ are complex numbers such that\n\\[\n|a_1| = |a_2| = \\cdots = |a_n| = r \\neq 0,\n\\]\nand if $T_s$ denotes the sum of all products of these $n$ numbers taken $s$ at a time, find an expression for \n\\[\n\\left| \\frac{n T_s}{n T_{n-s}} \\right|,\n\\]\n in terms of $r$ whenever the denominator of the left-hand side is different from zero.",
+ "solution": "For any non-zero complex number $z$, we have $z \\cdot \\bar{z} = |z|^2$ where the bar denotes complex conjugation. If $J$ is a set of $s$ indices selected from $\\{1, 2, \\dots, n\\}$, then\n\\[\n\\prod_{i \\in J} a_i = a_1 a_2 \\cdots a_n \\prod_{i \\in J} a_i^{-1} = a_1 a_2 \\cdots a_n \\prod_{i \\in J} \\frac{\\bar{a}_i}{r^2} = \\frac{a_1 a_2 \\cdots a_n \\prod_{i \\in J} \\bar{a}_i}{r^{2s}}.\n\\]\n\nTherefore,\n\\[\nn T_{n-s} = \\sum_J \\prod_{i \\in J} a_i = \\frac{a_1 a_2 \\cdots a_n}{r^{2s}} \\sum_J \\prod_{i \\in J} \\bar{a}_i = \\frac{a_1 a_2 \\cdots a_n}{r^{2s}} \\cdot n T_s.\n\\]\n\nHence,\n\\[\n|n T_{n-s}| = \\frac{r^n}{r^{2s}} |n T_s| = r^{n - 2s} |n T_s|.\n\\]\n\nThus,\n\\[\n\\left| \\frac{n T_s}{n T_{n-s}} \\right| = \\boxed{r^{2s - n}},\n\\]\nwhich proves the required formula.",
+ "answer_type": "algebraic",
+ "key": "r^{2s - n}",
+ "problem_type": "Complex Numbers Algebra",
+ "source_sha": "c51a88c82f46401d"
+}

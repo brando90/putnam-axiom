@@ -1,0 +1,177 @@
+{
+ "kind": "tmpl",
+ "item": "G022",
+ "group": 22,
+ "original_id": "1957_8",
+ "original": {
+  "problem": "Consider the determinant $|a_{ij}|$ of order 100 with $a_{ij} = i \\times j$. Given that the absolute value of each of the 100! terms in the expansion of this determinant is divided by 101, find the maximum remainder across all cases.",
+  "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(100!)^2$, and this is the absolute value of every term.\n\nNow 101 is a prime, so by Wilson's theorem $100! \\equiv -1 \\pmod{101}$. Hence $(100!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{101}$, as required. Thus the remainder will be \\boxed{1}.",
+  "key": "1",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 110,
+   "type": "constant",
+   "problem": "Consider the determinant $|q_{ij}|$ of order 330 with $q_{ij} = i \\times j$. Given that the absolute value of each of the 330! terms in the expansion of this determinant is divided by 331, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(330!)^2$, and this is the absolute value of every term.\n\nNow 331 is a prime, so by Wilson's theorem $330! \\equiv -1 \\pmod{331}$. Hence $(330!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{331}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "row": 111,
+   "type": "constant",
+   "problem": "Consider the determinant $|d_{ij}|$ of order 100 with $d_{ij} = i \\times j$. Given that the absolute value of each of the 100! terms in the expansion of this determinant is divided by 101, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(100!)^2$, and this is the absolute value of every term.\n\nNow 101 is a prime, so by Wilson's theorem $100! \\equiv -1 \\pmod{101}$. Hence $(100!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{101}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "row": 112,
+   "type": "constant",
+   "problem": "Consider the determinant $|a_{ij}|$ of order 250 with $a_{ij} = i \\times j$. Given that the absolute value of each of the 250! terms in the expansion of this determinant is divided by 251, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(250!)^2$, and this is the absolute value of every term.\n\nNow 251 is a prime, so by Wilson's theorem $250! \\equiv -1 \\pmod{251}$. Hence $(250!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{251}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "row": 113,
+   "type": "constant",
+   "problem": "Consider the determinant $|k_{ij}|$ of order 366 with $k_{ij} = i \\times j$. Given that the absolute value of each of the 366! terms in the expansion of this determinant is divided by 367, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(366!)^2$, and this is the absolute value of every term.\n\nNow 367 is a prime, so by Wilson's theorem $366! \\equiv -1 \\pmod{367}$. Hence $(366!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{367}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "row": 114,
+   "type": "constant",
+   "problem": "Consider the determinant $|y_{ij}|$ of order 150 with $y_{ij} = i \\times j$. Given that the absolute value of each of the 150! terms in the expansion of this determinant is divided by 151, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(150!)^2$, and this is the absolute value of every term.\n\nNow 151 is a prime, so by Wilson's theorem $150! \\equiv -1 \\pmod{151}$. Hence $(150!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{151}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1957', id='8', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'n' : generators.RandomPrime(97,419)\n    },\n    original_params={\n        'a' : 'a',\n        'n' : 101\n})\ndef putnam_19578(\n        a : str = 'a',\n        n : int = 101\n    ) -> dict:\n    n = n[0] - 1\n    functional_q : str = f'Consider the determinant $|{a}_{{ij}}|$ of order {n} with ${a}_{{ij}} = i \\\\times j$. Given that the absolute value of each of the {n}! terms in the expansion of this determinant is divided by {n+1}, find the maximum remainder across all cases.'\n    functional_ans : str = f'Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $({n}!)^2$, and this is the absolute value of every term.\\n\\nNow {n+1} is a prime, so by Wilson\\'s theorem ${n}! \\\\equiv -1 \\\\pmod{{{n+1}}}$. Hence $({n}!)^2 \\\\equiv (-1)^2 \\\\equiv 1 \\\\pmod{{{n+1}}}$, as required. Thus the remainder will be \\\\boxed{{{1}}}.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "n": 101
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomPrime",
+    {
+     "min": 97,
+     "max": 419,
+     "n": 1
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "w",
+    "n": [
+     157
+    ]
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|w_{ij}|$ of order 156 with $w_{ij} = i \\times j$. Given that the absolute value of each of the 156! terms in the expansion of this determinant is divided by 157, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(156!)^2$, and this is the absolute value of every term.\n\nNow 157 is a prime, so by Wilson's theorem $156! \\equiv -1 \\pmod{157}$. Hence $(156!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{157}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "r",
+    "n": [
+     311
+    ]
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|r_{ij}|$ of order 310 with $r_{ij} = i \\times j$. Given that the absolute value of each of the 310! terms in the expansion of this determinant is divided by 311, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(310!)^2$, and this is the absolute value of every term.\n\nNow 311 is a prime, so by Wilson's theorem $310! \\equiv -1 \\pmod{311}$. Hence $(310!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{311}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "y",
+    "n": [
+     271
+    ]
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|y_{ij}|$ of order 270 with $y_{ij} = i \\times j$. Given that the absolute value of each of the 270! terms in the expansion of this determinant is divided by 271, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(270!)^2$, and this is the absolute value of every term.\n\nNow 271 is a prime, so by Wilson's theorem $270! \\equiv -1 \\pmod{271}$. Hence $(270!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{271}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "u",
+    "n": [
+     263
+    ]
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|u_{ij}|$ of order 262 with $u_{ij} = i \\times j$. Given that the absolute value of each of the 262! terms in the expansion of this determinant is divided by 263, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(262!)^2$, and this is the absolute value of every term.\n\nNow 263 is a prime, so by Wilson's theorem $262! \\equiv -1 \\pmod{263}$. Hence $(262!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{263}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "g",
+    "n": [
+     107
+    ]
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|g_{ij}|$ of order 106 with $g_{ij} = i \\times j$. Given that the absolute value of each of the 106! terms in the expansion of this determinant is divided by 107, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(106!)^2$, and this is the absolute value of every term.\n\nNow 107 is a prime, so by Wilson's theorem $106! \\equiv -1 \\pmod{107}$. Hence $(106!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{107}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "v",
+    "n": [
+     229
+    ]
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|v_{ij}|$ of order 228 with $v_{ij} = i \\times j$. Given that the absolute value of each of the 228! terms in the expansion of this determinant is divided by 229, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(228!)^2$, and this is the absolute value of every term.\n\nNow 229 is a prime, so by Wilson's theorem $228! \\equiv -1 \\pmod{229}$. Hence $(228!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{229}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "n": [
+     97
+    ],
+    "a": "x"
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|x_{ij}|$ of order 96 with $x_{ij} = i \\times j$. Given that the absolute value of each of the 96! terms in the expansion of this determinant is divided by 97, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(96!)^2$, and this is the absolute value of every term.\n\nNow 97 is a prime, so by Wilson's theorem $96! \\equiv -1 \\pmod{97}$. Hence $(96!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{97}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "n": [
+     419
+    ],
+    "a": "f"
+   },
+   "type": "constant",
+   "problem": "Consider the determinant $|f_{ij}|$ of order 418 with $f_{ij} = i \\times j$. Given that the absolute value of each of the 418! terms in the expansion of this determinant is divided by 419, find the maximum remainder across all cases.",
+   "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(418!)^2$, and this is the absolute value of every term.\n\nNow 419 is a prime, so by Wilson's theorem $418! \\equiv -1 \\pmod{419}$. Hence $(418!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{419}$, as required. Thus the remainder will be \\boxed{1}.",
+   "key": "1"
+  }
+ ]
+}

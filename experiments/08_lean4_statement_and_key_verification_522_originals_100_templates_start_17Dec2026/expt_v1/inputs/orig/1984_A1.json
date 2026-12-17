@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1984_A1",
+ "index": 277,
+ "problem": "Let $A$ be a solid $a \\times b \\times c$ rectangular brick in three dimensions, where $a, b, c > 0$. Let $B$ be the set of all points which are a distance at most one from some point of $A$ (in particular, $B$ contains $A$). Express the volume of $B$ as a polynomial in $a, b$, and $c$.",
+ "solution": "The set $B$ can be partitioned into the following sets: \\begin{itemize} \\item[(i)] $A$ itself, of volume $abc$; \\item[(ii)] two $a \\times b \\times 1$ bricks, two $a \\times c \\times 1$ bricks, and two $b \\times c \\times 1$ bricks, of total volume $2ab + 2ac + 2bc$; \\item[(iii)] four quarter-cylinders of length $a$ and radius 1, four quarter-cylinders of length $b$ and radius 1, and four quarter-cylinders of length $c$ and radius 1, of total volume $(a + b + c)\\pi$; \\item[(iv)] eight spherical sectors, each consisting of one-eighth of a sphere of radius 1, of total volume $4\\pi/3$. \\end{itemize} Hence the volume of $B$ is \\[ \\boxed{abc + 2(ab + ac + bc) + \\pi(a + b + c) + \\frac{4\\pi}{3}}. \\]",
+ "answer_type": "algebraic",
+ "key": "abc + 2(ab + ac + bc) + \\pi(a + b + c) + \\frac{4\\pi}{3}",
+ "problem_type": "Geometry",
+ "source_sha": "ce9dac44baff6a10"
+}

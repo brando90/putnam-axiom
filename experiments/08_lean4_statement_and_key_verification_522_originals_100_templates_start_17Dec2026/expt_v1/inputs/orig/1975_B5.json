@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1975_B5",
+ "index": 225,
+ "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(1)}{n!} in terms of e.",
+ "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(1)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n}{k! n!} = \\sum_{k=0}^\\infty \\frac{1}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k}{k!} = \\boxed{e^e}. \\]",
+ "answer_type": "algebraic",
+ "key": "e^e",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "28764f193552d2f9"
+}

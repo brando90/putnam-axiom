@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1961_13",
+ "index": 152,
+ "problem": "Consider the function $y(x)$ satisfying the differential equation \n\\[ y'' = -(1 + \\sqrt{x})y \\]\nwith $y(0) = 1$ and $y'(0) = 0$. Prove that $y(x)$ vanishes exactly once on the interval $0 < x < \\pi/2$, and find the positive lower bound for the zero obtained by Sturm comparison with $u'' + 3u = 0$, $u(0)=1$, $u'(0)=0$.",
+ "solution": "We shall apply the Sturm comparison theorem to the three functions determined by the following differential equations with initial conditions:\n\n\\[\nu'' + 3u = 0, \\quad u(0) = 1, \\quad u'(0) = 0,\\]\n\n\\[y'' + (1 + \\sqrt{x})y = 0, \\quad y(0) = 1, \\quad y'(0) = 0,\\]\n\n\\[v'' + v = 0, \\quad v(0) = 1, \\quad v'(0) = 0.\\]\n\nWe see that \\( u(x) = \\cos \\sqrt{3}x \\) and \\( v(x) = \\cos x.\\)\n\nFor $0 < x < \\pi/2$, we have\n\n\\[3 > 1 + \\sqrt{x} > 1;\\]\n\nhence by the Sturm theorem, the first zero of $u$, namely $\\pi/(2\\sqrt{3})$, occurs before the first zero of $y$, say $\\xi$, and the first zero of $y$ occurs before the first zero of $v$, namely $\\pi/2$. So we have\n\n\\[\\pi/(2\\sqrt{3}) < \\xi < \\pi/2.\\]\n\nSuppose $y$ had a second zero, say $\\eta$, in $[0, \\pi/2]$. Then by the Sturm theorem, a zero of $u$ would appear in $(\\xi, \\eta) \\subseteq (\\pi/(2\\sqrt{3}), \\pi/2)$. But $u$ has no such zero, so $y$ has but one zero in $[0, \\pi/2]$. Thus the lower bound is \\boxed{\\pi/(2\\sqrt{3})}.",
+ "answer_type": "numerical",
+ "key": "\\pi/(2\\sqrt{3})",
+ "problem_type": "Differential Equations",
+ "source_sha": "18517b744493fa53"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1938_12",
+ "index": 9,
+ "problem": "12. From the center of the rectangular hyperbola $xy = a^2$ (pole at the center, polar axis along the positive $x$-axis) a perpendicular is dropped upon a variable tangent. Find the locus of the foot of the perpendicular. Obtain the equation of the locus in polar coordinates, and sketch the curve.",
+ "solution": "Let the axes be the asymptotes, so that $xy = a^2$ is the equation of the given hyperbola. Let the point $(h, k)$ be on the hyperbola. Then $hk = a^2$ and the equation of the tangent line at $(h, k)$ is $hy + kx - 2hk = 0$.\\n\\nThe $x$ and $y$ intercepts of this tangent line are $2h$ and $2k$ respectively. Let $(r, \\theta)$ be the polar coordinates of the foot of the perpendicular from the origin to the tangent line. Then $2h \\cos \\theta = r$ and $2k \\sin \\theta = r$, and hence\\n\\[ r^2 = 4hk \\sin \\theta \\cos \\theta \\quad \\text{or} \\quad r^2 = 2a^2 \\sin 2\\theta. \\tag{1} \\]\\nThis is the polar equation of the desired locus. We have shown that the foot of every perpendicular lies on (1).\\n\\nConversely, every point satisfying (1), except the pole, is the foot of some perpendicular: Given such a point, $P = (r, \\theta)$, which must be in either the first or third quadrant, the equations $2h \\cos \\theta = r$ and $2k \\sin \\theta = r$ determine a point $(h, k)$ on the hyperbola and $P$ is the foot of the perpendicular on the tangent at $(h, k)$.\\n\\nThe locus is the well-known lemniscate of Bernoulli. The final equation is \\boxed{r^2 = 2a^2 \\sin 2\\theta}.",
+ "answer_type": "algebraic",
+ "key": "r^2 = 2a^2 \\sin 2\\theta",
+ "problem_type": "Geometry Algebra",
+ "source_sha": "797bd9fc23bfe87e"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1991_B2",
+ "index": 325,
+ "problem": "Suppose $f$ and $g$ are non-constant, differentiable, real-valued functions defined on $(-\\infty, \\infty)$. Furthermore, suppose that for each pair of real numbers $x$ and $y$, \\begin{align*} f(x+y) &= f(x)f(y) - g(x)g(y), \\\\ g(x+y) &= f(x)g(y) + g(x)f(y). \\end{align*} If $f'(0) = 0$, what is the value of $(f(x))^2 + (g(x))^2$ for all $x$?.",
+ "solution": "Differentiate both sides of the two equations with respect to $y$, obtaining\n\n\\[ f'(x+y) = f(x)f'(y) - g(x)g'(y), \\]\n\n\\[ g'(x+y) = f(x)g'(y) + g(x)f'(y). \\]\n\nSetting $y = 0$ yields\n\n\\[ f'(x) = -g'(0)g(x) \\quad \\text{and} \\quad g'(x) = g'(0)f(x). \\]\n\nThus\n\n\\[ 2f(x)f'(x) + 2g(x)g'(x) = 0, \\]\n\nand therefore\n\n\\[ (f(x))^2 + (g(x))^2 = C \\]\n\nfor some constant $C$. Since $f$ and $g$ are nonconstant, $C \\neq 0$. From the identity\n\n\\[ [f(x+y)]^2 + [g(x+y)]^2 = [(f(x))^2 + (g(x))^2][(f(y))^2 + (g(y))^2], \\]\n\nwe see that $C = C^2$. Since $C \\neq 0$, we have $C = \\boxed{1}$.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "5ee4cf43064cd7ae"
+}

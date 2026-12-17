@@ -1,0 +1,160 @@
+{
+ "kind": "tmpl",
+ "item": "G061",
+ "group": 61,
+ "original_id": "1998_B5",
+ "original": {
+  "problem": "Let $N$ be the positive integer with 1998 decimal digits, all of them 1; that is, \\[N=1111\\cdots 11.\\] Find the 1000th digit after the decimal point of $\\sqrt N$.",
+  "solution": "Write $N=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{N} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 1000th digit is $\\boxed{1}$.",
+  "key": "1",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 305,
+   "type": "constant",
+   "problem": "Let $G$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[G=1111\\cdots 11.\\] Determine the $687$th digit after the decimal point in the decimal expansion of $\\sqrt{G}$.",
+   "solution": "Write $G=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{G} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 687th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 306,
+   "type": "constant",
+   "problem": "Let $Q$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[Q=1111\\cdots 11.\\] Determine the $580$th digit after the decimal point in the decimal expansion of $\\sqrt{Q}$.",
+   "solution": "Write $Q=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{Q} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 580th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 307,
+   "type": "constant",
+   "problem": "Let $T$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[T=1111\\cdots 11.\\] Determine the $551$th digit after the decimal point in the decimal expansion of $\\sqrt{T}$.",
+   "solution": "Write $T=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{T} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 551th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 308,
+   "type": "constant",
+   "problem": "Let $V$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[V=1111\\cdots 11.\\] Determine the $288$th digit after the decimal point in the decimal expansion of $\\sqrt{V}$.",
+   "solution": "Write $V=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{V} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 288th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "row": 309,
+   "type": "constant",
+   "problem": "Let $U$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[U=1111\\cdots 11.\\] Determine the $358$th digit after the decimal point in the decimal expansion of $\\sqrt{U}$.",
+   "solution": "Write $U=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{U} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 358th digit is $\\boxed{3}$.",
+   "key": "3"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1998', id='B5', \n    generators = {\n        'N' : generators.RandomVariable('upper'),\n        'i' : generators.RandomInt(100,1000),\n    },\n    original_params={\n    'N' : 'N', 'i' : 1000\n})\ndef putnam_1998b5(\n        N : str = 'N', i : int = 1000) -> dict:\n    ''' \n    \"Let $N$ be the positive integer with 1998 decimal digits, all of them 1; that is, \\\\[N=1111\\\\cdots 11.\\\\] Find the thousandth digit after the decimal point of $\\\\sqrt N$.\",\n    '''\n    dig = 3\n    if i == 1000:\n        dig = 1\n    functional_q : str = f'Let ${N}$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[{N}=1111\\cdots 11.\\] Determine the ${i}$th digit after the decimal point in the decimal expansion of $\\sqrt{{{N}}}$.'\n    functional_ans : str = f'Write ${N}=(10^{{1998}}-1)/9$.  Then \\\\begin{{align*}} \\\\sqrt{{{N}}} &=\\\\frac{{10^{{999}}}}{{3}}\\\\sqrt{{1-10^{{-1998}}}} \\\\\\\\ &=\\\\frac{{10^{{999}}}}{{3}} (1-\\\\frac{{1}}{{2}}10^{{-1998}} + r), \\\\end{{align*}} where $r<10^{{-2000}}$.  Now the digits after the decimal point of $10^{{999}}/3$ are given by $.3333\\\\ldots$, while the digits after the decimal point of $\\\\frac{{1}}{{6}}10^{{-999}}$ are given by $.00000\\\\ldots 1666666\\\\ldots$. It follows that the first 1000 digits of $\\\\sqrt N$ are given by $.33333\\\\ldots 3331$;  in particular, the {i}th digit is $\\\\boxed{{{dig}}}$.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "N": "N",
+   "i": 1000
+  },
+  "domains": {
+   "N": [
+    "RandomVariable",
+    {}
+   ],
+   "i": [
+    "RandomInt",
+    {
+     "min": 100,
+     "max": 1000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "C",
+    "i": 521
+   },
+   "type": "constant",
+   "problem": "Let $C$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[C=1111\\cdots 11.\\] Determine the $521$th digit after the decimal point in the decimal expansion of $\\sqrt{C}$.",
+   "solution": "Write $C=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{C} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 521th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "C",
+    "i": 608
+   },
+   "type": "constant",
+   "problem": "Let $C$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[C=1111\\cdots 11.\\] Determine the $608$th digit after the decimal point in the decimal expansion of $\\sqrt{C}$.",
+   "solution": "Write $C=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{C} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 608th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "I",
+    "i": 343
+   },
+   "type": "constant",
+   "problem": "Let $I$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[I=1111\\cdots 11.\\] Determine the $343$th digit after the decimal point in the decimal expansion of $\\sqrt{I}$.",
+   "solution": "Write $I=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{I} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 343th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "G",
+    "i": 447
+   },
+   "type": "constant",
+   "problem": "Let $G$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[G=1111\\cdots 11.\\] Determine the $447$th digit after the decimal point in the decimal expansion of $\\sqrt{G}$.",
+   "solution": "Write $G=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{G} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 447th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "S",
+    "i": 531
+   },
+   "type": "constant",
+   "problem": "Let $S$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[S=1111\\cdots 11.\\] Determine the $531$th digit after the decimal point in the decimal expansion of $\\sqrt{S}$.",
+   "solution": "Write $S=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{S} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 531th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "N": "L",
+    "i": 992
+   },
+   "type": "constant",
+   "problem": "Let $L$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[L=1111\\cdots 11.\\] Determine the $992$th digit after the decimal point in the decimal expansion of $\\sqrt{L}$.",
+   "solution": "Write $L=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{L} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 992th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "i": 100,
+    "N": "Y"
+   },
+   "type": "constant",
+   "problem": "Let $Y$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[Y=1111\\cdots 11.\\] Determine the $100$th digit after the decimal point in the decimal expansion of $\\sqrt{Y}$.",
+   "solution": "Write $Y=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{Y} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 100th digit is $\\boxed{3}$.",
+   "key": "3"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "i": 1000,
+    "N": "Y"
+   },
+   "type": "constant",
+   "problem": "Let $Y$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \\[Y=1111\\cdots 11.\\] Determine the $1000$th digit after the decimal point in the decimal expansion of $\\sqrt{Y}$.",
+   "solution": "Write $Y=(10^{1998}-1)/9$.  Then \\begin{align*} \\sqrt{Y} &=\\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} \\\\ &=\\frac{10^{999}}{3} (1-\\frac{1}{2}10^{-1998} + r), \\end{align*} where $r<10^{-2000}$.  Now the digits after the decimal point of $10^{999}/3$ are given by $.3333\\ldots$, while the digits after the decimal point of $\\frac{1}{6}10^{-999}$ are given by $.00000\\ldots 1666666\\ldots$. It follows that the first 1000 digits of $\\sqrt N$ are given by $.33333\\ldots 3331$;  in particular, the 1000th digit is $\\boxed{1}$.",
+   "key": "1"
+  }
+ ]
+}

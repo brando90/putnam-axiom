@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1955_4",
+ "index": 101,
+ "problem": "On a circle, $n$ points are selected and the chords joining them in pairs are drawn. Assuming that no three of these chords are concurrent (except at the endpoints), how many points of intersection are there?",
+ "solution": "Any four points on a circle determine just one pair of chords that intersect at an interior point. Since the hypothesis implies that all such points of intersection are distinct, there are \\(\n\\boxed{\\binom{n}{4}}\\) points of intersection in the interior of the circle.",
+ "answer_type": "algebraic",
+ "key": "\\binom{n}{4}",
+ "problem_type": "Combinatorics",
+ "source_sha": "6f978bfa28ec4450"
+}

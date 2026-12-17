@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1991_B6",
+ "index": 327,
+ "problem": "Let $a$ and $b$ be positive numbers. Find the largest number $c$, in terms of $a$ and $b$, such that \\[ a^x b^{1-x} \\leq a \\frac{\\sinh ux}{\\sinh u} + b \\frac{\\sinh u(1-x)}{\\sinh u} \\] for all $u$ with $0 < |u| \\leq c$ and for all $x$, $0 < x < 1$. (Note: $\\sinh u = (e^u - e^{-u})/2$.)",
+ "solution": "The inequality is satisfied if and only if $0 < |u| \\leq |\\ln(a/b)|$.\n\nThe right-hand side is an even function of $u$; hence it suffices to consider $u > 0$. Replacing $x$ by $1 - x$ and interchanging $a$ and $b$ preserves the inequality, hence we may assume $a \\geq b$. Set\n\n\\[ F(u) = a \\frac{\\sinh ux}{\\sinh u} + b \\frac{\\sinh u(1-x)}{\\sinh u} - a^x b^{1-x}. \\]\n\nBy differentiating\n\n\\[ f(u) = \\frac{\\sinh ux}{\\sinh u}, \\]\n\nwe find that $f'(u) < 0$ if and only if $g(u) = x \\tanh u - \\tanh xu < 0$. This latter inequality holds because $g(0) = 0$ and $g'(u) < 0$ for $u > 0$. Thus $f(u)$ is strictly decreasing in $u$, and therefore, so is $F(u)$. If $a > b$ then $F(\\ln(a/b)) = 0$, whereas if $a = b$ then $\\lim_{u \\to 0^+}F(u) = 0$, and the proof is complete.\n\nNote: By taking the limit as $u \\to 0$, we obtain a proof of the weighted version of the arithmetic-mean--geometric-mean inequality. Thus the largest value os $c$ is \\boxed{|\\ln(a/b)|}.",
+ "answer_type": "algebraic",
+ "key": "|\\ln(a/b)|",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "10f04593ddda86a1"
+}

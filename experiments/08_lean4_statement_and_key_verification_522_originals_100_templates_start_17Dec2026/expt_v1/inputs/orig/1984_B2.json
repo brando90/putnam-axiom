@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1984_B2",
+ "index": 284,
+ "problem": "Find the minimum value of \\[ (u-v)^2 + \\left( \\sqrt{2 - u^2} - \\frac{9}{v} \\right)^2 \\] for \\( 0 < u < \\sqrt{2} \\text{ and } v > 0 \\).",
+ "solution": "The problem asks for the minimum distance between the quarter of the circle \\( x^2 + y^2 = 2 \\) in the open first quadrant and the half of the hyperbola \\( xy = 9 \\) in that quadrant. Since the tangents to the respective curves at \\((1,1)\\) and \\((3,3)\\) separate the curves and are both perpendicular to \\(x = y\\), the minimum distance is \\(\\boxed{8}.\\)",
+ "answer_type": "numerical",
+ "key": "8",
+ "problem_type": "Calculus Geometry",
+ "source_sha": "a55634d36182f674"
+}

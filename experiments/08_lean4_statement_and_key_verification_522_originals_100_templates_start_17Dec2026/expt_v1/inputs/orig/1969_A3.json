@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1969_A3",
+ "index": 192,
+ "problem": "Let $P$ be a non-self-intersecting closed polygon with $n$ sides. Let its vertices be $P_1, P_2, \\ldots, P_n$. Let $m$ other points, $Q_1, Q_2, \\ldots, Q_m$ interior to $P$ be given. Let the figure be triangulated. This means that certain pairs of the $(n+m)$ points $P_1, \\ldots, Q_m$ are connected by line segments such that (i) the resulting figure consists exclusively of a set $T$ of triangles, (ii) if two different triangles in $T$ have more than a vertex in common then they have exactly a side in common, and (iii) the set of vertices of the triangles in $T$ is precisely the set of $(n+m)$ points $P_1, \\ldots, Q_m$. How many triangles in $T$?",
+ "solution": "Let $t$ be the number of triangles. The sum of all the angles is $\\pi t$ (since it is $\\pi$ for each triangle) and it is also $2\\pi m + (n-2)\\pi$, so $t = \\boxed{n+2m-2}$.",
+ "answer_type": "algebraic",
+ "key": "n+2m-2",
+ "problem_type": "Geometry",
+ "source_sha": "8e8626e5999c95e3"
+}

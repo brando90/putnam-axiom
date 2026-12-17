@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2014_A3",
+ "index": 437,
+ "problem": "Let $a_0 = 5/2$ and $a_k = a_{k-1}^2 - 2$ for $k \\geq 1$. Compute \\[ \\prod_{k=0}^\\infty \\left(1 - \\frac{1}{a_k} \\right) \\] in closed form.",
+ "solution": "Using the identity \\[ (x + x^{-1})^2 - 2 = x^2 + x^{-2}, \\] we may check by induction on $k$ that $a_k = 2^{2^k} + 2^{-2^k}$; in particular, the product is absolutely convergent. Using the identities \\begin{align*} \\frac{x^2 + 1 + x^{-2}}{x + 1 + x^{-1}} &= x  - 1 + x^{-1}, \\\\ \\frac{x^2 - x^{-2}}{x - x^{-1}} &= x + x^{-1}, \\end{align*} we may telescope the product to obtain \\begin{align*} \\prod_{k=0}^\\infty \\left( 1 - \\frac{1}{a_k} \\right) &= \\prod_{k=0}^\\infty \\frac{2^{2^k} - 1 + 2^{-2^k}}{2^{2^k} + 2^{-2^k}} \\\\ &= \\prod_{k=0}^\\infty \\frac{2^{2^{k+1}} + 1 + 2^{-2^{k+1}}}{2^{2^k} + 1 + 2^{-2^k}} \\cdot  \\frac{2^{2^k} - 2^{-2^k}}{2^{2^{k+1}} - 2^{2^{-k-1}}} \\\\ &= \\frac{2^{2^0} - 2^{-2^0}}{2^{2^0}+1 + 2^{-2^0}} = \\boxed{\\frac{3}{7}}. \\end{align*}",
+ "answer_type": "numerical",
+ "key": "\\frac{3}{7}",
+ "problem_type": "Algebra Analysis",
+ "source_sha": "768c76bf43eaa4c3"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1970_A3",
+ "index": 196,
+ "problem": "Find the length of the longest sequence of equal nonzero digits in which an integral square can terminate (in base 10) and find the smallest square which terminates in such a sequence.",
+ "solution": "If $x$ is an integer, then $x^2 \\equiv 0, 1, 4, 6,$ or $9 \\pmod{10}$. The case $x^2 \\equiv 0 \\pmod{10}$ is eliminated by the statement of the problem. If $x^2 \\equiv 11, 55,$ or $99 \\pmod{100}$, then $x^2 \\equiv 3 \\pmod{4}$ which is impossible. Similarly, $x^2 \\equiv 66 \\pmod{100}$ implies $x^2 \\equiv 2 \\pmod{4}$ which is also impossible. Therefore, $x^2 \\equiv 44 \\pmod{100}$. If $x^2 \\equiv 4444 \\pmod{10000}$, then $x^2 \\equiv 12 \\pmod{16}$, but a simple check shows that this is impossible. Finally, note that $38^2 = 1444$. Thus, the longest sequence of equal nonzero digits is $3$, and the smallest square terminating in such a sequence is $38^2 = 1444$, so the answer is $\\boxed{(3, 1444)}$.",
+ "answer_type": "numerical",
+ "key": "(3, 1444)",
+ "problem_type": "Number Theory",
+ "source_sha": "dfcffe7702711014"
+}

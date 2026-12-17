@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1962_5",
+ "index": 155,
+ "problem": "Evaluate in closed form: \\( \\sum_{k=1}^n \\binom{n}{k} k^2. \\)",
+ "solution": "First, rewrite \\( \\sum_{k=1}^n \\binom{n}{k} k^2 \\) using the properties of binomial coefficients:\n\n\\[ \\sum_{k=1}^n \\binom{n}{k} k^2 = \\sum_{k=1}^n \\frac{n!}{(n-k)!k!} \\big[k(k-1) + k\\big]. \\]\n\nSplit this into two parts:\n\n\\[ \\sum_{k=1}^n \\binom{n}{k} k^2 = \\sum_{k=2}^n \\frac{n(n-1)(n-2)!}{(n-k)!(k-2)!} + \\sum_{k=1}^n \\frac{n(n-1)}{(n-k)!(k-1)!}. \\]\n\nRecognizing the first part as related to \\( \\sum_{j=0}^{n-2} \\binom{n-2}{j} \\), and the second as related to \\( \\sum_{i=0}^{n-1} \\binom{n-1}{i} \\), simplify using the binomial theorem:\n\n\\[ \\sum_{k=1}^n \\binom{n}{k} k^2 = n(n-1)2^{n-2} + n2^{n-1} = \\boxed{n(n+1)2^{n-2}}. \\]",
+ "answer_type": "algebraic",
+ "key": "n(n+1)2^{n-2}",
+ "problem_type": "Combinatorics",
+ "source_sha": "c7d165594daeb4a2"
+}

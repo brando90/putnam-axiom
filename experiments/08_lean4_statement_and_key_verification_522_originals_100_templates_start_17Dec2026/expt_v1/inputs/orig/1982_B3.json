@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1982_B3",
+ "index": 270,
+ "problem": "Let $p_n$ be the probability that $c + d$ is a perfect square when the integers $c$ and $d$ are selected independently at random from the set $\\{1, 2, \\ldots, n\\}$. Show that $\\lim_{n \\to \\infty}(p_n\\sqrt{n})$ exists and express this limit in the form $r(\\sqrt{s} - t)$, where $s$ and $t$ are integers and $r$ is a rational number.",
+ "solution": "Let $a(n) = \\lfloor \\sqrt{n} + 1 \\rfloor$ and $b(n) = \\lfloor \\sqrt{2n} \\rfloor$, where $\\lfloor x \\rfloor$ is the greatest integer in $x$. For $t$ in $\\{1, 2, \\ldots, a(n)\\}$, there are $t^2 - 1$ ordered pairs $(c, d)$ with $c$ and $d$ in $X = \\{1, 2, \\ldots, n\\}$ and $c + d = t^2$. For $t$ in $\\{1 + a(n), 2 + a(n), \\ldots, b(n)\\}$, there are $2n + 1 - t^2$ ordered pairs $(c, d)$ with $c$ and $d$ in $X$ and $c + d = t^2$. Hence the total number $F(n)$ of favorable $(c, d)$ is\n\n\\[ F(n) = \\sum_{t=1}^{a(n)} (t^2 - 1) + \\sum_{t=1+a(n)}^{b(n)} (2n + 1 - t^2) \\]\n\\[ = \\left( 2\\sum_{t=1}^{a(n)} t^2 \\right) - \\left( \\sum_{t=1}^{b(n)} t^2 \\right) - a(n) + [b(n) - a(n)](2n + 1) \\]\n\\[ = \\frac{2a(n)[1 + a(n)][1 + 2a(n)]}{6} - \\frac{b(n)[1 + b(n)][1 + 2b(n)]}{6} \\]\n\\[ - 2(n + 1)a(n) + (2n + 1)b(n). \\]\n\nSince $p_n = F(n)/n^2$,\n\\[ \\lim_{n \\to \\infty} \\left(p_n\\sqrt{n}\\right) = \\lim_{n \\to \\infty} \\frac{F(n)}{n^{3/2}} \\]\n\\[ = \\frac{2}{6} \\cdot 2 \\cdot \\lim_{n \\to \\infty} \\left( \\frac{a(n)}{\\sqrt{n}} \\right)^3 - \\frac{2}{6} \\cdot \\lim_{n \\to \\infty} \\left( \\frac{b(n)}{\\sqrt{n}} \\right)^3 \\]\n\\[ - 2 \\cdot \\lim_{n \\to \\infty} \\frac{a(n)}{\\sqrt{n}} + 2 \\cdot \\lim_{n \\to \\infty} \\frac{b(n)}{\\sqrt{n}} \\]\n\\[ = \\frac{2}{3} - \\frac{1}{3}(\\sqrt{2})^3 - 2 + 2\\sqrt{2} \\]\n\\[ = \\boxed{\\frac{4}{3}(\\sqrt{2} - 1)}. \\]",
+ "answer_type": "numerical",
+ "key": "\\frac{4}{3}(\\sqrt{2} - 1)",
+ "problem_type": "Probability Number Theory",
+ "source_sha": "4589246ace3eade8"
+}

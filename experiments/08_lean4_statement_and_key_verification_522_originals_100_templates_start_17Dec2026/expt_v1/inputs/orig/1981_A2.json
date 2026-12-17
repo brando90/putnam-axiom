@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1981_A2",
+ "index": 256,
+ "problem": "Two distinct squares of the 8 by 8 chessboard $C$ are said to be adjacent if they have a vertex or side in common. Also, $g$ is called a $C$-gap if for every numbering of the squares of $C$ with all the integers $1, 2, \\dots, 64$ there exist two adjacent squares whose numbers differ by at least $g$. Determine the largest $C$-gap $g$.",
+ "solution": "For any numbering, one can go from the square numbered $1$ to the square numbered $64$ in $7$ or fewer steps, in each step going to an adjacent square; thus $(64 - 1)/7 = 9$ is a $C$-gap. It is the largest $C$-gap since with coordinates $(a, b)$, $1 \\leq a \\leq 8$ and $1 \\leq b \\leq 8$, for the squares we can number $(a, b)$ with $8(a - 1) + b$ and thus find that no number greater than $\\boxed{9}$ is a $C$-gap.",
+ "answer_type": "numerical",
+ "key": "9",
+ "problem_type": "Combinatorics",
+ "source_sha": "ba69cdc215ad1538"
+}

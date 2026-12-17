@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1977_A4",
+ "index": 234,
+ "problem": "For $0 < x < 1$, express\n\\[ \\sum_{n=0}^\\infty \\frac{x^{2^n}}{1 - x^{2^{n+1}}} \\]\nas a rational function of $x$.",
+ "solution": "\\[ \\sum_{n=0}^N \\frac{x^{2^n}}{1 - x^{2^{n+1}}} = \\sum_{n=0}^N \\left( \\frac{1}{1 - x^{2^n}} - \\frac{1}{1 - x^{2^{n+1}}} \\right) = \\frac{1}{1 - x} - \\frac{1}{1 - x^{2^{N+1}}} \\to \\frac{1}{1 - x} - 1 = \\boxed{\\frac{x}{1 - x}} \\text{ as } N \\to \\infty, \\]\nsince $|x| < 1$.",
+ "answer_type": "algebraic",
+ "key": "\\frac{x}{1 - x}",
+ "problem_type": "Analysis Algebra",
+ "source_sha": "bb96a3941b091d89"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1969_B3",
+ "index": 193,
+ "problem": "The terms of a sequence $T_n$ satisfy\n\\[ T_n T_{n+1} = n \\quad (n = 1, 2, 3, \\dots) \\text{ and } \\lim_{n \\to \\infty} \\frac{T_n}{T_{n+1}} = 1. \\]\nFind the value of $\\pi T_1^2$.",
+ "solution": "The first relation implies that\n\\[\nT_n = \\frac{(n-1)(n-3)(n-5)\\cdots}{(n-2)(n-4)(n-6)\\cdots} \\cdot T_1 \\quad \\text{if $n$ is even}, \\quad \\text{and}\n\\]\n\\[\nT_n = \\frac{(n-1)(n-3)(n-5)\\cdots}{(n-2)(n-4)(n-6)\\cdots} \\cdot T_1 \\quad \\text{if $n$ is odd}.\n\\]\nIf $n$ is odd, we have\n\\[ \\frac{T_n}{T_{n+1}} = (T_1)^2 \\cdot \\frac{2}{1} \\cdot \\frac{2}{3} \\cdot \\frac{4}{3} \\cdot \\frac{4}{5} \\cdot \\cdots \\cdot \\frac{(n-1)}{(n-2)} \\cdot \\frac{(n-1)}{n}. \\]\nThe Wallis product gives\n\\[ \\frac{\\pi}{2} = \\prod \\left( \\frac{2 \\cdot 4 \\cdot 6 \\cdot \\cdots}{1 \\cdot 3 \\cdot 5 \\cdot \\cdots} \\right). \\]\nThus, after an even number of factors, the partial product is less than $\\pi/2$, and after an odd number of factors, the partial product is greater than $\\pi/2$. Therefore, $T_n/T_{n+1} < \\frac{1}{2} \\pi T_1^2$. Similarly, when $n$ is even, $T_n/T_{n+1} < \\frac{2}{\\pi T_1^2}$. Since the limit of $T_n/T_{n+1} \\to 1$, we conclude that\n\\[ \\pi T_1^2 = \\boxed{2}. \\]",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Algebra Calculus",
+ "source_sha": "13dac8aa5a082e6c"
+}

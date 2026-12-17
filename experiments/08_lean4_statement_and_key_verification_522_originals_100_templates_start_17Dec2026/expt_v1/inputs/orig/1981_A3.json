@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1981_A3",
+ "index": 257,
+ "problem": "Find \\[ \\lim_{t \\to \\infty} e^{-t} \\left[ \\int_0^t \\int_0^t \\frac{e^x - e^y}{x - y} \\, dx \\, dy \\right] \\] or show that the limit does not exist by returning the value it approaches as t \\to \\infty.",
+ "solution": "Let $G(t)$ be the double integral. Then \\[ \\lim_{t \\to \\infty} [G(t)/e^t] = \\lim_{t \\to \\infty} [G'(t)/e^t] \\] by L'H\u00f4pital's Rule. One finds that \\[ G'(t) = \\int_0^t \\frac{e^x - e^t}{x - t} \\, dx + \\int_0^t \\frac{e^y - e^t}{y - t} \\, dy = 2 \\int_0^t \\frac{e^x - e^t}{x - t} \\, dx. \\] Then using $e^x = e^t [1 + (x - t) + (x - t)^2 / 2! + \\cdots]$, one sees that $e^{-t} G'(t) \\to \\boxed{\\infty}$ as $t \\to \\infty$ since for sufficiently large $t$, \\[ \\frac{G'(t)}{2e^t} = \\int_0^t \\frac{e^{x-t} - 1}{x - t} \\, dx = \\int_0^t \\frac{1 - e^{-y}}{y} \\, dy > \\int_1^t \\frac{1 - e^{-y}}{y} \\, dy > (1 - e^{-1}) \\log t. \\]",
+ "answer_type": "numerical",
+ "key": "\\infty",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "a39e19351224312c"
+}

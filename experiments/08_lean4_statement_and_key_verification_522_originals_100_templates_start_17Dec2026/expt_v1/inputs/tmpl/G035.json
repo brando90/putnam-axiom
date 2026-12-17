@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G035",
+ "group": 35,
+ "original_id": "1969_A2",
+ "original": {
+  "problem": "Let $D_n$ be the determinant of order $n$ of which the element in the $i$th row and the $j$th column is the absolute value of the difference of $i$ and $j$. Find the value of $D_n$.",
+  "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(n-1)$ in the first column. $D_n$ is $(-1)^{n-1}(n-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{n-2}$ and $D_n = \\boxed{(-1)^{n-1}(n-1)2^{n-2}}.$",
+  "key": "(-1)^{n-1}(n-1)2^{n-2}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 175,
+   "type": "variable",
+   "problem": "Let $D_d$ be the determinant of order $d$ of which the element in the $o$th row and the $n$th column is the absolute value of the difference of $o$ and $n$. Find the value of $D_d$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(d-1)$ in the first column. $D_d$ is $(-1)^{d-1}(d-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{d-2}$ and $D_d = \\boxed{(-1)^{d-1}(d-1)2^{d-2}}.$",
+   "key": "(-1)^{d-1}(d-1)2^{d-2}"
+  },
+  {
+   "row": 176,
+   "type": "variable",
+   "problem": "Let $M_p$ be the determinant of order $p$ of which the element in the $s$th row and the $t$th column is the absolute value of the difference of $s$ and $t$. Find the value of $M_p$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(p-1)$ in the first column. $M_p$ is $(-1)^{p-1}(p-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{p-2}$ and $M_p = \\boxed{(-1)^{p-1}(p-1)2^{p-2}}.$",
+   "key": "(-1)^{p-1}(p-1)2^{p-2}"
+  },
+  {
+   "row": 177,
+   "type": "variable",
+   "problem": "Let $T_f$ be the determinant of order $f$ of which the element in the $c$th row and the $u$th column is the absolute value of the difference of $c$ and $u$. Find the value of $T_f$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(f-1)$ in the first column. $T_f$ is $(-1)^{f-1}(f-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{f-2}$ and $T_f = \\boxed{(-1)^{f-1}(f-1)2^{f-2}}.$",
+   "key": "(-1)^{f-1}(f-1)2^{f-2}"
+  },
+  {
+   "row": 178,
+   "type": "variable",
+   "problem": "Let $X_h$ be the determinant of order $h$ of which the element in the $d$th row and the $m$th column is the absolute value of the difference of $d$ and $m$. Find the value of $X_h$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(h-1)$ in the first column. $X_h$ is $(-1)^{h-1}(h-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{h-2}$ and $X_h = \\boxed{(-1)^{h-1}(h-1)2^{h-2}}.$",
+   "key": "(-1)^{h-1}(h-1)2^{h-2}"
+  },
+  {
+   "row": 179,
+   "type": "variable",
+   "problem": "Let $X_j$ be the determinant of order $j$ of which the element in the $k$th row and the $d$th column is the absolute value of the difference of $k$ and $d$. Find the value of $X_j$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(j-1)$ in the first column. $X_j$ is $(-1)^{j-1}(j-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{j-2}$ and $X_j = \\boxed{(-1)^{j-1}(j-1)2^{j-2}}.$",
+   "key": "(-1)^{j-1}(j-1)2^{j-2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1969', id='A2', \n    generators = {\n        'D' : generators.RandomVariable('upper'),\n        'n' : generators.RandomVariable('lower'),\n        'i' : generators.RandomVariable('lower'),\n        'j' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'D' : 'D',\n        'n' : 'n',\n        'i' : 'i',\n        'j' : 'j'\n})\ndef putnam_1969a2(\n        D : str = 'D',\n        n : str = 'n',\n        i : str = 'i',\n        j : str = 'j'\n    ) -> dict:\n\n    functional_q : str = f'Let ${D}_{n}$ be the determinant of order ${n}$ of which the element in the ${i}$th row and the ${j}$th column is the absolute value of the difference of ${i}$ and ${j}$. Find the value of ${D}_{n}$.'\n    functional_ans : str = f'Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $({n}-1)$ in the first column. ${D}_{n}$ is $(-1)^{{{n}-1}}({n}-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{{{n}-2}}$ and ${D}_{n} = \\\\boxed{{(-1)^{{{n}-1}}({n}-1)2^{{{n}-2}}}}.$'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "D": "D",
+   "n": "n",
+   "i": "i",
+   "j": "j"
+  },
+  "domains": {
+   "D": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "i": [
+    "RandomVariable",
+    {}
+   ],
+   "j": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "D": "B",
+    "n": "o",
+    "i": "y",
+    "j": "u"
+   },
+   "type": "variable",
+   "problem": "Let $B_o$ be the determinant of order $o$ of which the element in the $y$th row and the $u$th column is the absolute value of the difference of $y$ and $u$. Find the value of $B_o$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(o-1)$ in the first column. $B_o$ is $(-1)^{o-1}(o-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{o-2}$ and $B_o = \\boxed{(-1)^{o-1}(o-1)2^{o-2}}.$",
+   "key": "(-1)^{o-1}(o-1)2^{o-2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "D": "E",
+    "n": "c",
+    "i": "y",
+    "j": "t"
+   },
+   "type": "variable",
+   "problem": "Let $E_c$ be the determinant of order $c$ of which the element in the $y$th row and the $t$th column is the absolute value of the difference of $y$ and $t$. Find the value of $E_c$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(c-1)$ in the first column. $E_c$ is $(-1)^{c-1}(c-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{c-2}$ and $E_c = \\boxed{(-1)^{c-1}(c-1)2^{c-2}}.$",
+   "key": "(-1)^{c-1}(c-1)2^{c-2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "D": "J",
+    "n": "l",
+    "i": "x",
+    "j": "k"
+   },
+   "type": "variable",
+   "problem": "Let $J_l$ be the determinant of order $l$ of which the element in the $x$th row and the $k$th column is the absolute value of the difference of $x$ and $k$. Find the value of $J_l$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(l-1)$ in the first column. $J_l$ is $(-1)^{l-1}(l-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{l-2}$ and $J_l = \\boxed{(-1)^{l-1}(l-1)2^{l-2}}.$",
+   "key": "(-1)^{l-1}(l-1)2^{l-2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "D": "O",
+    "n": "s",
+    "i": "m",
+    "j": "c"
+   },
+   "type": "variable",
+   "problem": "Let $O_s$ be the determinant of order $s$ of which the element in the $m$th row and the $c$th column is the absolute value of the difference of $m$ and $c$. Find the value of $O_s$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(s-1)$ in the first column. $O_s$ is $(-1)^{s-1}(s-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{s-2}$ and $O_s = \\boxed{(-1)^{s-1}(s-1)2^{s-2}}.$",
+   "key": "(-1)^{s-1}(s-1)2^{s-2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "D": "B",
+    "n": "h",
+    "i": "s",
+    "j": "c"
+   },
+   "type": "variable",
+   "problem": "Let $B_h$ be the determinant of order $h$ of which the element in the $s$th row and the $c$th column is the absolute value of the difference of $s$ and $c$. Find the value of $B_h$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(h-1)$ in the first column. $B_h$ is $(-1)^{h-1}(h-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{h-2}$ and $B_h = \\boxed{(-1)^{h-1}(h-1)2^{h-2}}.$",
+   "key": "(-1)^{h-1}(h-1)2^{h-2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "D": "R",
+    "n": "w",
+    "i": "v",
+    "j": "z"
+   },
+   "type": "variable",
+   "problem": "Let $R_w$ be the determinant of order $w$ of which the element in the $v$th row and the $z$th column is the absolute value of the difference of $v$ and $z$. Find the value of $R_w$.",
+   "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(w-1)$ in the first column. $R_w$ is $(-1)^{w-1}(w-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{w-2}$ and $R_w = \\boxed{(-1)^{w-1}(w-1)2^{w-2}}.$",
+   "key": "(-1)^{w-1}(w-1)2^{w-2}"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2015_B1",
+ "index": 447,
+ "problem": "Let $f$ be a three times differentiable function (defined on $\\mathbb{R}$ and real-valued) such that $f$ has at least five distinct real zeros. Find the least number of distinct real zeros $f + 6f' + 12f'' + 8f'''$ must have.",
+ "solution": "Let $g(x) = e^{x/2} f(x)$. Then $g$ has at least $5$ distinct real zeroes, and by repeated applications of Rolle's theorem, $g', g'', g'''$ have at least $4,3,2$ distinct real zeroes, respectively. But \\[ g'''(x) = \\frac{1}{8} e^{x/2} (f(x) + 6 f'(x) + 12 f''(x) + 8 f'''(x)) \\] and $e^{x/2}$ is never zero, so we obtain the desired result which gives us atleast \\boxed{2} distinct real zeroes.",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "81771f1a3c441bd3"
+}

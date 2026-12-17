@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G057",
+ "group": 57,
+ "original_id": "1993_B2",
+ "original": {
+  "problem": "Consider the following game played with a deck of $2n$ cards numbered from 1 to $2n$. The deck is randomly shuffled and $n$ cards are dealt to each of two players. Beginning with $A$, the players take turns discarding one of their remaining cards and announcing its number. The game ends as soon as the sum of the numbers on the discarded cards is divisible by $2n+1$. The last person to discard wins the game. Assuming optimal strategy by both $A$ and $B$, what is the probability that $A$ wins?",
+  "solution": "Clearly, $A$ cannot win on the first turn. Assume $B$ is to play, and that the total of announced numbers is $T$, and that $A$ has cards $x_1, x_2, \\dots, x_k$, and $B$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2n + 1$, at least one has a remainder other than $2n + 1 - x_1, \\dots, 2n + 1 - x_k$. If $B$ discards that $y_i$, it is impossible for $A$'s next discard to make the total divisible by $2n + 1$. Therefore, $A$ cannot win under optimal play by $B$. The probability that $A$ wins is \\boxed{0}.",
+  "key": "0",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 285,
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2v$ cards, where each card is uniquely numbered from 1 to $2v$. The deck is shuffled randomly, and each of two players, $Z$ and $W$, is dealt $v$ cards. Starting with $Z$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2v+1$. The player who discards the final card, making the sum divisible by $2v+1$, wins the game. Assuming both players $Z$ and $W$ use optimal strategy, what is the probability that $Z$ will win?",
+   "solution": "Clearly, $Z$ cannot win on the first turn. Assume $W$ is to play, and that the total of announced numbers is $T$, and that $Z$ has cards $x_1, x_2, \\dots, x_k$, and $W$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2v + 1$, at least one has a remainder other than $2v + 1 - x_1, \\dots, 2v + 1 - x_k$. If $W$ discards that $y_i$, it is impossible for $Z$'s next discard to make the total divisible by $2v + 1$. Therefore, $Z$ cannot win under optimal play by $W$. The probability that $Z$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 286,
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2t$ cards, where each card is uniquely numbered from 1 to $2t$. The deck is shuffled randomly, and each of two players, $V$ and $K$, is dealt $t$ cards. Starting with $V$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2t+1$. The player who discards the final card, making the sum divisible by $2t+1$, wins the game. Assuming both players $V$ and $K$ use optimal strategy, what is the probability that $V$ will win?",
+   "solution": "Clearly, $V$ cannot win on the first turn. Assume $K$ is to play, and that the total of announced numbers is $T$, and that $V$ has cards $x_1, x_2, \\dots, x_k$, and $K$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2t + 1$, at least one has a remainder other than $2t + 1 - x_1, \\dots, 2t + 1 - x_k$. If $K$ discards that $y_i$, it is impossible for $V$'s next discard to make the total divisible by $2t + 1$. Therefore, $V$ cannot win under optimal play by $K$. The probability that $V$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 287,
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2g$ cards, where each card is uniquely numbered from 1 to $2g$. The deck is shuffled randomly, and each of two players, $M$ and $B$, is dealt $g$ cards. Starting with $M$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2g+1$. The player who discards the final card, making the sum divisible by $2g+1$, wins the game. Assuming both players $M$ and $B$ use optimal strategy, what is the probability that $M$ will win?",
+   "solution": "Clearly, $M$ cannot win on the first turn. Assume $B$ is to play, and that the total of announced numbers is $T$, and that $M$ has cards $x_1, x_2, \\dots, x_k$, and $B$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2g + 1$, at least one has a remainder other than $2g + 1 - x_1, \\dots, 2g + 1 - x_k$. If $B$ discards that $y_i$, it is impossible for $M$'s next discard to make the total divisible by $2g + 1$. Therefore, $M$ cannot win under optimal play by $B$. The probability that $M$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 288,
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2m$ cards, where each card is uniquely numbered from 1 to $2m$. The deck is shuffled randomly, and each of two players, $B$ and $N$, is dealt $m$ cards. Starting with $B$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2m+1$. The player who discards the final card, making the sum divisible by $2m+1$, wins the game. Assuming both players $B$ and $N$ use optimal strategy, what is the probability that $B$ will win?",
+   "solution": "Clearly, $B$ cannot win on the first turn. Assume $N$ is to play, and that the total of announced numbers is $T$, and that $B$ has cards $x_1, x_2, \\dots, x_k$, and $N$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2m + 1$, at least one has a remainder other than $2m + 1 - x_1, \\dots, 2m + 1 - x_k$. If $N$ discards that $y_i$, it is impossible for $B$'s next discard to make the total divisible by $2m + 1$. Therefore, $B$ cannot win under optimal play by $N$. The probability that $B$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 289,
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2w$ cards, where each card is uniquely numbered from 1 to $2w$. The deck is shuffled randomly, and each of two players, $L$ and $E$, is dealt $w$ cards. Starting with $L$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2w+1$. The player who discards the final card, making the sum divisible by $2w+1$, wins the game. Assuming both players $L$ and $E$ use optimal strategy, what is the probability that $L$ will win?",
+   "solution": "Clearly, $L$ cannot win on the first turn. Assume $E$ is to play, and that the total of announced numbers is $T$, and that $L$ has cards $x_1, x_2, \\dots, x_k$, and $E$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2w + 1$, at least one has a remainder other than $2w + 1 - x_1, \\dots, 2w + 1 - x_k$. If $E$ discards that $y_i$, it is impossible for $L$'s next discard to make the total divisible by $2w + 1$. Therefore, $L$ cannot win under optimal play by $E$. The probability that $L$ wins is \\boxed{0}.",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1993', id='B2',\n    generators={\n        'n': generators.RandomVariable(\"lower\"),\n        'A': generators.RandomVariable(\"upper\"),\n        'B': generators.RandomVariable(\"upper\")\n    },\n    original_params={\n        'n': 'n', 'A' : 'A', 'B' : 'B'\n    }\n)\ndef putnam_1993b2(\n        n : str = 'n',\n        A : str = 'A',\n        B : str = 'B'\n) -> dict:\n    functional_q: str = replace_map(\n        (\n            \"Consider a game played with a deck of $2{n}$ cards, where each card is uniquely numbered from 1 to $2{n}$. The deck is shuffled randomly, and each of two players, ${A}$ and ${B}$, is dealt ${n}$ cards. Starting with ${A}$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2{n}+1$. The player who discards the final card, making the sum divisible by $2{n}+1$, wins the game. Assuming both players ${A}$ and ${B}$ use optimal strategy, what is the probability that ${A}$ will win?\"\n        ),\n        {'{n}' : n, '{A}' : A, '{B}' : B}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"Clearly, ${A}$ cannot win on the first turn. Assume ${B}$ is to play, and that the total of announced numbers is $T$, and that ${A}$ has cards $x_1, x_2, \\\\dots, x_k$, and ${B}$ has cards $y_1, y_2, \\\\dots, y_{k+1}$. \"\n            \"Because the integers $T + y_1, \\\\dots, T + y_{k+1}$ have distinct remainders upon division by $2{n} + 1$, at least one has a remainder other than $2{n} + 1 - x_1, \\\\dots, 2{n} + 1 - x_k$. If ${B}$ discards that $y_i$, \"\n            \"it is impossible for ${A}$'s next discard to make the total divisible by $2{n} + 1$. Therefore, ${A}$ cannot win under optimal play by ${B}$. The probability that ${A}$ wins is \\\\boxed{0}.\"\n        ),\n        {'{n}' : n, '{A}' : A, '{B}' : B}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "A": "A",
+   "B": "B"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "B": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "t",
+    "A": "N",
+    "B": "S"
+   },
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2t$ cards, where each card is uniquely numbered from 1 to $2t$. The deck is shuffled randomly, and each of two players, $N$ and $S$, is dealt $t$ cards. Starting with $N$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2t+1$. The player who discards the final card, making the sum divisible by $2t+1$, wins the game. Assuming both players $N$ and $S$ use optimal strategy, what is the probability that $N$ will win?",
+   "solution": "Clearly, $N$ cannot win on the first turn. Assume $S$ is to play, and that the total of announced numbers is $T$, and that $N$ has cards $x_1, x_2, \\dots, x_k$, and $S$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2t + 1$, at least one has a remainder other than $2t + 1 - x_1, \\dots, 2t + 1 - x_k$. If $S$ discards that $y_i$, it is impossible for $N$'s next discard to make the total divisible by $2t + 1$. Therefore, $N$ cannot win under optimal play by $S$. The probability that $N$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "o",
+    "A": "Z",
+    "B": "H"
+   },
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2o$ cards, where each card is uniquely numbered from 1 to $2o$. The deck is shuffled randomly, and each of two players, $Z$ and $H$, is dealt $o$ cards. Starting with $Z$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2o+1$. The player who discards the final card, making the sum divisible by $2o+1$, wins the game. Assuming both players $Z$ and $H$ use optimal strategy, what is the probability that $Z$ will win?",
+   "solution": "Clearly, $Z$ cannot win on the first turn. Assume $H$ is to play, and that the total of announced numbers is $T$, and that $Z$ has cards $x_1, x_2, \\dots, x_k$, and $H$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2o + 1$, at least one has a remainder other than $2o + 1 - x_1, \\dots, 2o + 1 - x_k$. If $H$ discards that $y_i$, it is impossible for $Z$'s next discard to make the total divisible by $2o + 1$. Therefore, $Z$ cannot win under optimal play by $H$. The probability that $Z$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "c",
+    "A": "P",
+    "B": "L"
+   },
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2c$ cards, where each card is uniquely numbered from 1 to $2c$. The deck is shuffled randomly, and each of two players, $P$ and $L$, is dealt $c$ cards. Starting with $P$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2c+1$. The player who discards the final card, making the sum divisible by $2c+1$, wins the game. Assuming both players $P$ and $L$ use optimal strategy, what is the probability that $P$ will win?",
+   "solution": "Clearly, $P$ cannot win on the first turn. Assume $L$ is to play, and that the total of announced numbers is $T$, and that $P$ has cards $x_1, x_2, \\dots, x_k$, and $L$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2c + 1$, at least one has a remainder other than $2c + 1 - x_1, \\dots, 2c + 1 - x_k$. If $L$ discards that $y_i$, it is impossible for $P$'s next discard to make the total divisible by $2c + 1$. Therefore, $P$ cannot win under optimal play by $L$. The probability that $P$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "e",
+    "A": "K",
+    "B": "Q"
+   },
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2e$ cards, where each card is uniquely numbered from 1 to $2e$. The deck is shuffled randomly, and each of two players, $K$ and $Q$, is dealt $e$ cards. Starting with $K$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2e+1$. The player who discards the final card, making the sum divisible by $2e+1$, wins the game. Assuming both players $K$ and $Q$ use optimal strategy, what is the probability that $K$ will win?",
+   "solution": "Clearly, $K$ cannot win on the first turn. Assume $Q$ is to play, and that the total of announced numbers is $T$, and that $K$ has cards $x_1, x_2, \\dots, x_k$, and $Q$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2e + 1$, at least one has a remainder other than $2e + 1 - x_1, \\dots, 2e + 1 - x_k$. If $Q$ discards that $y_i$, it is impossible for $K$'s next discard to make the total divisible by $2e + 1$. Therefore, $K$ cannot win under optimal play by $Q$. The probability that $K$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "o",
+    "A": "Q",
+    "B": "M"
+   },
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2o$ cards, where each card is uniquely numbered from 1 to $2o$. The deck is shuffled randomly, and each of two players, $Q$ and $M$, is dealt $o$ cards. Starting with $Q$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2o+1$. The player who discards the final card, making the sum divisible by $2o+1$, wins the game. Assuming both players $Q$ and $M$ use optimal strategy, what is the probability that $Q$ will win?",
+   "solution": "Clearly, $Q$ cannot win on the first turn. Assume $M$ is to play, and that the total of announced numbers is $T$, and that $Q$ has cards $x_1, x_2, \\dots, x_k$, and $M$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2o + 1$, at least one has a remainder other than $2o + 1 - x_1, \\dots, 2o + 1 - x_k$. If $M$ discards that $y_i$, it is impossible for $Q$'s next discard to make the total divisible by $2o + 1$. Therefore, $Q$ cannot win under optimal play by $M$. The probability that $Q$ wins is \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "e",
+    "A": "Z",
+    "B": "G"
+   },
+   "type": "variable",
+   "problem": "Consider a game played with a deck of $2e$ cards, where each card is uniquely numbered from 1 to $2e$. The deck is shuffled randomly, and each of two players, $Z$ and $G$, is dealt $e$ cards. Starting with $Z$, the players take turns discarding one of their remaining cards and announcing its number. The game continues until the sum of all discarded cards becomes divisible by $2e+1$. The player who discards the final card, making the sum divisible by $2e+1$, wins the game. Assuming both players $Z$ and $G$ use optimal strategy, what is the probability that $Z$ will win?",
+   "solution": "Clearly, $Z$ cannot win on the first turn. Assume $G$ is to play, and that the total of announced numbers is $T$, and that $Z$ has cards $x_1, x_2, \\dots, x_k$, and $G$ has cards $y_1, y_2, \\dots, y_{k+1}$. Because the integers $T + y_1, \\dots, T + y_{k+1}$ have distinct remainders upon division by $2e + 1$, at least one has a remainder other than $2e + 1 - x_1, \\dots, 2e + 1 - x_k$. If $G$ discards that $y_i$, it is impossible for $Z$'s next discard to make the total divisible by $2e + 1$. Therefore, $Z$ cannot win under optimal play by $G$. The probability that $Z$ wins is \\boxed{0}.",
+   "key": "0"
+  }
+ ]
+}

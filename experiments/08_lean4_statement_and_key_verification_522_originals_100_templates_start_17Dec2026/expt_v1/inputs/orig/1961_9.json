@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1961_9",
+ "index": 150,
+ "problem": "Let $\\alpha$ and $\\beta$ be given positive real numbers, with $\\alpha < \\beta$. If two points are selected at random from a straight line segment of length $\\beta$, what is the probability that the distance between them is at least $\\alpha$?",
+ "solution": "We interpret \"at random\" to mean that the pair of points $x, y$ is chosen so that the probability that $(x, y)$ falls in any region in the square $[0, \\beta] \\times [0, \\beta]$ is proportional to the area of that region. Then the favorable region is evidently the union of the two triangular regions shown, and the probability of a favorable outcome is\n\n\\[\n\\frac{(\\beta - \\alpha)^2}{\\beta^2} = \\boxed{\\left(1 - \\frac{\\alpha}{\\beta}\\right)^2}.\n\\]",
+ "answer_type": "algebraic",
+ "key": "\\left(1 - \\frac{\\alpha}{\\beta}\\right)^2",
+ "problem_type": "Probability",
+ "source_sha": "bd6266a999cff5b5"
+}

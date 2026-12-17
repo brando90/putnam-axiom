@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1997_B1",
+ "index": 361,
+ "problem": "Let $\\{x\\}$ denote the distance between the real number $x$ and the nearest integer.  For each positive integer $n$, evaluate \\[F_n=\\sum_{m=1}^{6n-1} \\min(\\{\\frac{m}{6n}\\},\\{\\frac{m}{3n}\\}).\\] (Here $\\min(a,b)$ denotes the minimum of $a$ and $b$.)",
+ "solution": "It is trivial to check that $\\frac{m}{6n}=\\{\\frac{m}{6n}\\}\\leq \\{\\frac{m}{3n}\\}$ for $1\\leq m\\leq 2n$, that $1-\\frac{m}{3n}=\\{\\frac{m}{3n}\\}\\leq \\{\\frac{m}{6n}\\}$ for $2n\\leq m\\leq 3n$, that $\\frac{m}{3n}-1=\\{\\frac{m}{3n}\\}\\leq \\{\\frac{m}{6n}\\}$ for $3n\\leq m\\leq 4n$, and that $1-\\frac{m}{6n}=\\{\\frac{m}{6n}\\}\\leq \\{\\frac{m}{3n}\\}$ for $4n\\leq m\\leq 6n$.  Therefore the desired sum is \\begin{gather*} \\sum_{m=1}^{2n-1} \\frac{m}{6n}  +\\sum_{m=2n}^{3n-1} \\left(1-\\frac{m}{3n} \\right) \\\\  +\\sum_{m=3n}^{4n-1} \\left(\\frac{m}{3n}-1 \\right) + \\sum_{m=4n}^{6n-1} \\left( 1-\\frac{m}{6n} \\right) =\\boxed{n}. \\end{gather*}",
+ "answer_type": "algebraic",
+ "key": "n",
+ "problem_type": "Algebra Number Theory",
+ "source_sha": "e9ddcdf27630a22d"
+}

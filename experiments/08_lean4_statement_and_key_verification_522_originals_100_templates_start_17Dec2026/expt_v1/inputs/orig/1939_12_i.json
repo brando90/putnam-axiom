@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1939_12_i",
+ "index": 22,
+ "problem": "Prove that \\[ \\int_1^a [x]f'(x) \\,dx = [a]f(a) - \\{f(1) + \\dots + f([a])\\}, \\] where $a$ is greater than 1 and where $[x]$ denotes the greatest of the integers not exceeding $x$. Obtain a corresponding expression for \\[ \\int_1^a [x^2]f'(x) \\,dx. \\]",
+ "solution": "We have \\[ \\int_1^a [x]f'(x) \\,dx = \\int_1^2 1 \\cdot f'(x) \\,dx + \\int_2^3 2 \\cdot f'(x) \\,dx + \\dots + \\int_{[a]}^a [a] \\cdot f'(x) \\,dx \\]\n\\[ = f(2) - f(1) + 2(f(3) - f(2)) + \\dots + [a](f(a) - f([a])) \\]\n\\[ = [a]f(a) - \\{f(1) + f(2) + \\dots + f([a])\\}. \\]\n\nFor the second part, we have \\[ \\int_1^a [x^2]f'(x) \\,dx = \\int_1^{\\sqrt{2}} 1 \\cdot f'(x) \\,dx + \\int_{\\sqrt{2}}^{\\sqrt{3}} 2 \\cdot f'(x) \\,dx + \\dots + \\int_{\\sqrt{[a^2]}}^a [a^2] \\cdot f'(x) \\,dx \\]\n\\[ = (f(\\sqrt{2}) - f(1)) + 2(f(\\sqrt{3}) - f(\\sqrt{2})) + \\dots + [a^2](f(a) - f(\\sqrt{[a^2]})) \\]\n\\[ = \\boxed{[a^2]f(a) - \\{f(1) + f(\\sqrt{2}) + \\dots + f(\\sqrt{[a^2]})\\}}. \\]",
+ "answer_type": "algebraic",
+ "key": "[a^2]f(a) - \\{f(1) + f(\\sqrt{2}) + \\dots + f(\\sqrt{[a^2]})\\}",
+ "problem_type": "Calculus",
+ "source_sha": "2b7029f5cf8d0353"
+}

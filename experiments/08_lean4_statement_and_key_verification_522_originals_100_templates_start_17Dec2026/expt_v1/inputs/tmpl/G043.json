@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G043",
+ "group": 43,
+ "original_id": "1972_B2",
+ "original": {
+  "problem": "A particle moving on a straight line starts from rest and attains a velocity $v_0$ after traversing a distance $s_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+  "solution": "We take $v_0$ as positive (see Comment) and consider the graph of $v$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dv/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $v(t_0) = v_0$. The distance $s_0$ is represented by the area bounded by the curve $v = v(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, v_0)$ has area less than or equal to $s$. Thus \\[ \\frac{1}{2} v_0 t_0 \\leq s_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2s_0}{v_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $s_0$ and $v_0$) when the graph of $v(t)$ is the straight line $v(t) = (v_0/t_0)t = (v_0^2 / 2s_0)t$.",
+  "key": "\\frac{2s_0}{v_0}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 215,
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $g_0$ after traversing a distance $s_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $g_0$ as positive (see Comment) and consider the graph of $g$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dg/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $g(t_0) = g_0$. The distance $s_0$ is represented by the area bounded by the curve $g = g(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, g_0)$ has area less than or equal to $s_0$. Thus \\[ \\frac{1}{2} g_0 t_0 \\leq s_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2s_0}{g_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $s_0$ and $g_0$) when the graph of $g(t)$ is the straight line $g(t) = (g_0/t_0)t = (g_0^2 / 2s_0)t$.",
+   "key": "\\frac{2s_0}{g_0}"
+  },
+  {
+   "row": 216,
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $h_0$ after traversing a distance $a_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $h_0$ as positive (see Comment) and consider the graph of $h$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dh/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $h(t_0) = h_0$. The distance $a_0$ is represented by the area bounded by the curve $h = h(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, h_0)$ has area less than or equal to $a_0$. Thus \\[ \\frac{1}{2} h_0 t_0 \\leq a_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2a_0}{h_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $a_0$ and $h_0$) when the graph of $h(t)$ is the straight line $h(t) = (h_0/t_0)t = (h_0^2 / 2a_0)t$.",
+   "key": "\\frac{2a_0}{h_0}"
+  },
+  {
+   "row": 217,
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $l_0$ after traversing a distance $d_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $l_0$ as positive (see Comment) and consider the graph of $l$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dl/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $l(t_0) = l_0$. The distance $d_0$ is represented by the area bounded by the curve $l = l(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, l_0)$ has area less than or equal to $d_0$. Thus \\[ \\frac{1}{2} l_0 t_0 \\leq d_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2d_0}{l_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $d_0$ and $l_0$) when the graph of $l(t)$ is the straight line $l(t) = (l_0/t_0)t = (l_0^2 / 2d_0)t$.",
+   "key": "\\frac{2d_0}{l_0}"
+  },
+  {
+   "row": 218,
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $u_0$ after traversing a distance $a_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $u_0$ as positive (see Comment) and consider the graph of $u$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $du/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $u(t_0) = u_0$. The distance $a_0$ is represented by the area bounded by the curve $u = u(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, u_0)$ has area less than or equal to $a_0$. Thus \\[ \\frac{1}{2} u_0 t_0 \\leq a_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2a_0}{u_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $a_0$ and $u_0$) when the graph of $u(t)$ is the straight line $u(t) = (u_0/t_0)t = (u_0^2 / 2a_0)t$.",
+   "key": "\\frac{2a_0}{u_0}"
+  },
+  {
+   "row": 219,
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $l_0$ after traversing a distance $b_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $l_0$ as positive (see Comment) and consider the graph of $l$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dl/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $l(t_0) = l_0$. The distance $b_0$ is represented by the area bounded by the curve $l = l(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, l_0)$ has area less than or equal to $b_0$. Thus \\[ \\frac{1}{2} l_0 t_0 \\leq b_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2b_0}{l_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $b_0$ and $l_0$) when the graph of $l(t)$ is the straight line $l(t) = (l_0/t_0)t = (l_0^2 / 2b_0)t$.",
+   "key": "\\frac{2b_0}{l_0}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1972', id='B2', \n    generators = {\n        'v' : generators.RandomVariable('lower'),\n        's' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'v' : 'v',\n        's' : 's'\n})\ndef putnam_1972b2(\n        v : str = 'v',\n        s : str = 's'\n    ) -> dict:\n\n    functional_q : str = f'A particle moving on a straight line starts from rest and attains a velocity ${v}_0$ after traversing a distance ${s}_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.'\n    functional_ans : str = f'We take ${v}_0$ as positive (see Comment) and consider the graph of ${v}$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = d{v}/dt$ does not increase.\\n\\n\\\\[ \\\\text{{(See Figure for graphical representation)}} \\\\]\\n\\nLet $t_0$ be the time of the traverse. Then ${v}(t_0) = {v}_0$. The distance ${s}_0$ is represented by the area bounded by the curve ${v} = {v}(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, {v}_0)$ has area less than or equal to ${s}$. Thus \\\\[ \\\\frac{{1}}{{2}} {v}_0 t_0 \\\\leq {s}_0 \\\\] or \\\\[ t_0 \\\\leq \\\\boxed{{\\\\frac{{2{s}_0}}{{{v}_0}}}}. \\\\]\\n\\nEquality is possible and gives the maximum value of $t_0$ (for given ${s}_0$ and ${v}_0$) when the graph of ${v}(t)$ is the straight line ${v}(t) = ({v}_0/t_0)t = ({v}_0^2 / 2{s}_0)t$.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "v": "v",
+   "s": "s"
+  },
+  "domains": {
+   "v": [
+    "RandomVariable",
+    {}
+   ],
+   "s": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "v": "m",
+    "s": "u"
+   },
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $m_0$ after traversing a distance $u_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $m_0$ as positive (see Comment) and consider the graph of $m$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dm/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $m(t_0) = m_0$. The distance $u_0$ is represented by the area bounded by the curve $m = m(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, m_0)$ has area less than or equal to $u$. Thus \\[ \\frac{1}{2} m_0 t_0 \\leq u_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2u_0}{m_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $u_0$ and $m_0$) when the graph of $m(t)$ is the straight line $m(t) = (m_0/t_0)t = (m_0^2 / 2u_0)t$.",
+   "key": "\\frac{2u_0}{m_0}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "v": "k",
+    "s": "h"
+   },
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $k_0$ after traversing a distance $h_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $k_0$ as positive (see Comment) and consider the graph of $k$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dk/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $k(t_0) = k_0$. The distance $h_0$ is represented by the area bounded by the curve $k = k(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, k_0)$ has area less than or equal to $h$. Thus \\[ \\frac{1}{2} k_0 t_0 \\leq h_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2h_0}{k_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $h_0$ and $k_0$) when the graph of $k(t)$ is the straight line $k(t) = (k_0/t_0)t = (k_0^2 / 2h_0)t$.",
+   "key": "\\frac{2h_0}{k_0}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "v": "n",
+    "s": "h"
+   },
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $n_0$ after traversing a distance $h_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $n_0$ as positive (see Comment) and consider the graph of $n$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dn/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $n(t_0) = n_0$. The distance $h_0$ is represented by the area bounded by the curve $n = n(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, n_0)$ has area less than or equal to $h$. Thus \\[ \\frac{1}{2} n_0 t_0 \\leq h_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2h_0}{n_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $h_0$ and $n_0$) when the graph of $n(t)$ is the straight line $n(t) = (n_0/t_0)t = (n_0^2 / 2h_0)t$.",
+   "key": "\\frac{2h_0}{n_0}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "v": "q",
+    "s": "z"
+   },
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $q_0$ after traversing a distance $z_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $q_0$ as positive (see Comment) and consider the graph of $q$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dq/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $q(t_0) = q_0$. The distance $z_0$ is represented by the area bounded by the curve $q = q(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, q_0)$ has area less than or equal to $z$. Thus \\[ \\frac{1}{2} q_0 t_0 \\leq z_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2z_0}{q_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $z_0$ and $q_0$) when the graph of $q(t)$ is the straight line $q(t) = (q_0/t_0)t = (q_0^2 / 2z_0)t$.",
+   "key": "\\frac{2z_0}{q_0}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "v": "m",
+    "s": "h"
+   },
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $m_0$ after traversing a distance $h_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $m_0$ as positive (see Comment) and consider the graph of $m$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dm/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $m(t_0) = m_0$. The distance $h_0$ is represented by the area bounded by the curve $m = m(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, m_0)$ has area less than or equal to $h$. Thus \\[ \\frac{1}{2} m_0 t_0 \\leq h_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2h_0}{m_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $h_0$ and $m_0$) when the graph of $m(t)$ is the straight line $m(t) = (m_0/t_0)t = (m_0^2 / 2h_0)t$.",
+   "key": "\\frac{2h_0}{m_0}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "v": "m",
+    "s": "g"
+   },
+   "type": "variable",
+   "problem": "A particle moving on a straight line starts from rest and attains a velocity $m_0$ after traversing a distance $g_0$. If the motion is such that the acceleration was never increasing, find the maximum time for the traverse.",
+   "solution": "We take $m_0$ as positive (see Comment) and consider the graph of $m$ as a function of $t$ (see Figure 1). From the given data we know that the curve starts at the origin and is concave downward since the acceleration $a = dm/dt$ does not increase.\n\n\\[ \\text{(See Figure for graphical representation)} \\]\n\nLet $t_0$ be the time of the traverse. Then $m(t_0) = m_0$. The distance $g_0$ is represented by the area bounded by the curve $m = m(t)$, the $t$-axis, and the line $t = t_0$. The area of the right triangle with vertices at $(0,0)$, $(t_0, 0)$ and $(t_0, m_0)$ has area less than or equal to $g$. Thus \\[ \\frac{1}{2} m_0 t_0 \\leq g_0 \\] or \\[ t_0 \\leq \\boxed{\\frac{2g_0}{m_0}}. \\]\n\nEquality is possible and gives the maximum value of $t_0$ (for given $g_0$ and $m_0$) when the graph of $m(t)$ is the straight line $m(t) = (m_0/t_0)t = (m_0^2 / 2g_0)t$.",
+   "key": "\\frac{2g_0}{m_0}"
+  }
+ ]
+}

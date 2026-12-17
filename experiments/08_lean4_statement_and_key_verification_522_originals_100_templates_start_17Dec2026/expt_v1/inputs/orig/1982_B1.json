@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1982_B1",
+ "index": 268,
+ "problem": "Let $M$ be the midpoint of side $BC$ of a general $\\triangle ABC$. Using the smallest possible $n$, describe a method for cutting $\\triangle AMB$ into $n$ triangles which can be reassembled to form a triangle congruent to $\\triangle AMC$ and return this value of $n$.",
+ "solution": "Let $D$ be the midpoint of side $AB$. Cut $\\triangle AMB$ along $DM$. Then $\\triangle BMD$ can be placed alongside $\\triangle ADM$, with side $BD$ atop side $AD$, so as to form a triangle congruent to $\\triangle AMC$. Since $\\triangle AMB$ need not be congruent to $\\triangle AMC$ in a general $\\triangle ABC$, there is no method with $n = 1$. The smallest $n$ is \\boxed{2}.",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Geometry",
+ "source_sha": "678069d38d7c90b8"
+}

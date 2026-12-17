@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1998_B2",
+ "index": 367,
+ "problem": "Given a point $(a,b)$ with $0<b<a$, determine the minimum perimeter of a triangle with one vertex at $(a,b)$, one on the $x$-axis, and one on the line $y=x$.  You may assume that a triangle of minimum perimeter exists.",
+ "solution": "Consider a triangle as described by the problem; label its vertices $A,B,C$ so that $A = (a,b)$, $B$ lies on the $x$-axis, and $C$ lies on the line $y=x$.  Further let $D = (a,-b)$ be the reflection of $A$ in the $x$-axis, and let $E = (b,a)$ be the reflection of $A$ in the line $y=x$.  Then $AB=DB$ and $AC=CE$, and so the perimeter of $ABC$ is $DB+BC+CE \\geq DE = \\sqrt{(a-b)^2 + (a+b)^2} = \\sqrt{2a^2+2b^2}$.  It is clear that this lower bound can be achieved; just set $B$ (resp. $C$) to be the intersection between the segment $DE$ and the $x$-axis (resp. line $x=y$); thus the minimum perimeter is in fact $\\boxed{\\sqrt{2a^2+2b^2}}$.",
+ "answer_type": "algebraic",
+ "key": "\\sqrt{2a^2+2b^2}",
+ "problem_type": "Calculus Geometry",
+ "source_sha": "71934acf55824a26"
+}

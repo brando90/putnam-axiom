@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1988_A1",
+ "index": 306,
+ "problem": "Let $R$ be the region consisting of the points $(x,y)$ of the cartesian plane satisfying both $|x|-|y| \\leq 1$ and $|y| \\leq 1$. Find the area of $R$.",
+ "solution": "The part of $R$ in the first quadrant is bounded by $x = 0$, $y = 0$, $x - y = 1$, and $y = 1$. This part is a trapezoid with vertices $(0,0)$, $(1,0)$, $(2,1)$, and $(0,1)$ and area $3/2$. Since $(\\pm x, \\pm y)$ is in $R$ when $(x, y)$ is in $R$, the parts of $R$ in the other quadrants are obtained using symmetry about both axes, and consequently, the area of $R$ is $\\boxed{6}$.",
+ "answer_type": "numerical",
+ "key": "6",
+ "problem_type": "Geometry",
+ "source_sha": "bc2fa5ea3a7c9707"
+}

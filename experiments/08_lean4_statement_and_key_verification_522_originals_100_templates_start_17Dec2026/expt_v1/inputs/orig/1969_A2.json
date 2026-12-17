@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1969_A2",
+ "index": 191,
+ "problem": "Let $D_n$ be the determinant of order $n$ of which the element in the $i$th row and the $j$th column is the absolute value of the difference of $i$ and $j$. Find the value of $D_n$.",
+ "solution": "Subtract the first column from every other column. Then add the first row to every other row. The last row now has all zeros except for $(n-1)$ in the first column. $D_n$ is $(-1)^{n-1}(n-1)$ times the minor formed by deleting the first column and last row from the transformed determinant. This minor has only zeros below the main diagonal and thus is equal to the product of its diagonal elements. Hence the minor has value $2^{n-2}$ and $D_n = \\boxed{(-1)^{n-1}(n-1)2^{n-2}}.$",
+ "answer_type": "algebraic",
+ "key": "(-1)^{n-1}(n-1)2^{n-2}",
+ "problem_type": "Linear Algebra",
+ "source_sha": "11b3ab9dc0cf00a8"
+}

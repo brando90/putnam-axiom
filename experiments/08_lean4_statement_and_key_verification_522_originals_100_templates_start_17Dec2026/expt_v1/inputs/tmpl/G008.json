@@ -1,0 +1,173 @@
+{
+ "kind": "tmpl",
+ "item": "G008",
+ "group": 8,
+ "original_id": "1946_1",
+ "original": {
+  "problem": "Suppose that the function $f(x) = ax^2 + bx + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|f(x)| \\leq 1$ for $|x| \\leq 1$. Find the upper bound of $|f'(x)|$ for $|x| \\leq 1$.",
+  "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 1, \\quad f(0) = c \\geq -1.\n\\]\nFrom these, $a + b \\leq 2$, and since $a, b \\geq 0$, we also have $a \\leq 2$ and $2a + b \\leq 4$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 1.\n\\]\nThus, $|f'(x)| \\leq \\boxed{4}$ for all $|x| \\leq 1$ as required.",
+  "key": "4",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 40,
+   "type": "constant",
+   "problem": "Suppose that the function $j(p) = ap^2 + bp + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|j(p)| \\leq 10$ for $|p| \\leq 1$. Find the upper bound of $|j'(p)|$ for $|p| \\leq 1$.",
+   "solution": "Write $f(x) = j(x)$, using $x$ in place of $p$. If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 10, \\quad f(0) = c \\geq -10.\n\\]\nFrom these, $a + b \\leq 20$, and since $a, b \\geq 0$, we also have $a \\leq 20$ and $2a + b \\leq 40$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 10.\n\\]\nThus, $|f'(x)| \\leq \\boxed{40}$ for all $|x| \\leq 1$ as required.",
+   "key": "40"
+  },
+  {
+   "row": 41,
+   "type": "constant",
+   "problem": "Suppose that the function $p(k) = ak^2 + bk + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|p(k)| \\leq 22$ for $|k| \\leq 1$. Find the upper bound of $|p'(k)|$ for $|k| \\leq 1$.",
+   "solution": "Write $f(x) = p(x)$, using $x$ in place of $k$. If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 22, \\quad f(0) = c \\geq -22.\n\\]\nFrom these, $a + b \\leq 44$, and since $a, b \\geq 0$, we also have $a \\leq 44$ and $2a + b \\leq 88$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 22.\n\\]\nThus, $|f'(x)| \\leq \\boxed{88}$ for all $|x| \\leq 1$ as required.",
+   "key": "88"
+  },
+  {
+   "row": 42,
+   "type": "constant",
+   "problem": "Suppose that the function $r(t) = at^2 + bt + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|r(t)| \\leq 32$ for $|t| \\leq 1$. Find the upper bound of $|r'(t)|$ for $|t| \\leq 1$.",
+   "solution": "Write $f(x) = r(x)$, using $x$ in place of $t$. If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 32, \\quad f(0) = c \\geq -32.\n\\]\nFrom these, $a + b \\leq 64$, and since $a, b \\geq 0$, we also have $a \\leq 64$ and $2a + b \\leq 128$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 32.\n\\]\nThus, $|f'(x)| \\leq \\boxed{128}$ for all $|x| \\leq 1$ as required.",
+   "key": "128"
+  },
+  {
+   "row": 43,
+   "type": "constant",
+   "problem": "Suppose that the function $o(u) = au^2 + bu + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|o(u)| \\leq 49$ for $|u| \\leq 1$. Find the upper bound of $|o'(u)|$ for $|u| \\leq 1$.",
+   "solution": "Write $f(x) = o(x)$, using $x$ in place of $u$. If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 49, \\quad f(0) = c \\geq -49.\n\\]\nFrom these, $a + b \\leq 98$, and since $a, b \\geq 0$, we also have $a \\leq 98$ and $2a + b \\leq 196$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 49.\n\\]\nThus, $|f'(x)| \\leq \\boxed{196}$ for all $|x| \\leq 1$ as required.",
+   "key": "196"
+  },
+  {
+   "row": 44,
+   "type": "constant",
+   "problem": "Suppose that the function $p(v) = av^2 + bv + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|p(v)| \\leq 89$ for $|v| \\leq 1$. Find the upper bound of $|p'(v)|$ for $|v| \\leq 1$.",
+   "solution": "Write $f(x) = p(x)$, using $x$ in place of $v$. If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 89, \\quad f(0) = c \\geq -89.\n\\]\nFrom these, $a + b \\leq 178$, and since $a, b \\geq 0$, we also have $a \\leq 178$ and $2a + b \\leq 356$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 89.\n\\]\nThus, $|f'(x)| \\leq \\boxed{356}$ for all $|x| \\leq 1$ as required.",
+   "key": "356"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1946', id='1', \n    generators = {\n        'x' : generators.RandomVariable('lower'),\n        'p' : generators.RandomVariable('lower'),\n        'bound' : generators.RandomInt(1,100)\n    },\n    original_params={\n        'x' : 'x',\n        'p' : 'p',\n        'bound' : 1\n})\ndef putnam_1946a1(\n        x : str = 'x',\n        p : str = 'p',\n        bound : int = 1\n    ) -> dict:\n\n    functional_q : str = f'Suppose that the function ${p}({x}) = a{x}^2 + b{x} + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|{p}({x})| \\\\leq {bound}$ for $|{x}| \\\\leq 1$. Find the upper bound of $|{p}\\'({x})|$ for $|x| \\\\leq 1$.'\n    functional_ans : str = f'If $a \\\\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\\\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f\\'(x)|$ for $|x| \\\\leq 1$ occurs at $x = 1$. Therefore, $|f\\'(1)| = 2a + b$.\\n\\nNow evaluate $f(1)$ and $f(0)$:\\n\\\\[\\nf(1) = a + b + c \\\\leq {bound}, \\\\quad f(0) = c \\\\geq -{bound}.\\n\\\\]\\nFrom these, $a + b \\\\leq {2*bound}$, and since $a, b \\\\geq 0$, we also have $a \\\\leq {2*bound}$ and $2a + b \\\\leq {4*bound}$.\\n\\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f\\'(x) = b$. Using the conditions $f(1), f(-1)$:\\n\\\\[\\n|f\\'(x)| = |b| = \\\\frac{{|f(1) - f(-1)|}}{{2}} \\\\leq {4*bound}.\\n\\\\]\\nThus, $|f\\'(x)| \\\\leq \\\\boxed{{{4*bound}}}$ for all $|x| \\\\leq 1$ as required.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "x": "x",
+   "p": "p",
+   "bound": 1
+  },
+  "domains": {
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "p": [
+    "RandomVariable",
+    {}
+   ],
+   "bound": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "z",
+    "p": "v",
+    "bound": 48
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $v(z) = az^2 + bz + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|v(z)| \\leq 48$ for $|z| \\leq 1$. Find the upper bound of $|v'(z)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 48, \\quad f(0) = c \\geq -48.\n\\]\nFrom these, $a + b \\leq 96$, and since $a, b \\geq 0$, we also have $a \\leq 96$ and $2a + b \\leq 192$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 192.\n\\]\nThus, $|f'(x)| \\leq \\boxed{192}$ for all $|x| \\leq 1$ as required.",
+   "key": "192"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "z",
+    "p": "v",
+    "bound": 84
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $v(z) = az^2 + bz + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|v(z)| \\leq 84$ for $|z| \\leq 1$. Find the upper bound of $|v'(z)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 84, \\quad f(0) = c \\geq -84.\n\\]\nFrom these, $a + b \\leq 168$, and since $a, b \\geq 0$, we also have $a \\leq 168$ and $2a + b \\leq 336$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 336.\n\\]\nThus, $|f'(x)| \\leq \\boxed{336}$ for all $|x| \\leq 1$ as required.",
+   "key": "336"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "j",
+    "p": "w",
+    "bound": 33
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $w(j) = aj^2 + bj + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|w(j)| \\leq 33$ for $|j| \\leq 1$. Find the upper bound of $|w'(j)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 33, \\quad f(0) = c \\geq -33.\n\\]\nFrom these, $a + b \\leq 66$, and since $a, b \\geq 0$, we also have $a \\leq 66$ and $2a + b \\leq 132$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 132.\n\\]\nThus, $|f'(x)| \\leq \\boxed{132}$ for all $|x| \\leq 1$ as required.",
+   "key": "132"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "t",
+    "p": "h",
+    "bound": 50
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $h(t) = at^2 + bt + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|h(t)| \\leq 50$ for $|t| \\leq 1$. Find the upper bound of $|h'(t)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 50, \\quad f(0) = c \\geq -50.\n\\]\nFrom these, $a + b \\leq 100$, and since $a, b \\geq 0$, we also have $a \\leq 100$ and $2a + b \\leq 200$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 200.\n\\]\nThus, $|f'(x)| \\leq \\boxed{200}$ for all $|x| \\leq 1$ as required.",
+   "key": "200"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "k",
+    "p": "t",
+    "bound": 31
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $t(k) = ak^2 + bk + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|t(k)| \\leq 31$ for $|k| \\leq 1$. Find the upper bound of $|t'(k)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 31, \\quad f(0) = c \\geq -31.\n\\]\nFrom these, $a + b \\leq 62$, and since $a, b \\geq 0$, we also have $a \\leq 62$ and $2a + b \\leq 124$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 124.\n\\]\nThus, $|f'(x)| \\leq \\boxed{124}$ for all $|x| \\leq 1$ as required.",
+   "key": "124"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "o",
+    "p": "v",
+    "bound": 81
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $v(o) = ao^2 + bo + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|v(o)| \\leq 81$ for $|o| \\leq 1$. Find the upper bound of $|v'(o)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 81, \\quad f(0) = c \\geq -81.\n\\]\nFrom these, $a + b \\leq 162$, and since $a, b \\geq 0$, we also have $a \\leq 162$ and $2a + b \\leq 324$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 324.\n\\]\nThus, $|f'(x)| \\leq \\boxed{324}$ for all $|x| \\leq 1$ as required.",
+   "key": "324"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "bound": 1,
+    "x": "o",
+    "p": "d"
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $d(o) = ao^2 + bo + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|d(o)| \\leq 1$ for $|o| \\leq 1$. Find the upper bound of $|d'(o)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 1, \\quad f(0) = c \\geq -1.\n\\]\nFrom these, $a + b \\leq 2$, and since $a, b \\geq 0$, we also have $a \\leq 2$ and $2a + b \\leq 4$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 4.\n\\]\nThus, $|f'(x)| \\leq \\boxed{4}$ for all $|x| \\leq 1$ as required.",
+   "key": "4"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "bound": 100,
+    "x": "g",
+    "p": "k"
+   },
+   "type": "constant",
+   "problem": "Suppose that the function $k(g) = ag^2 + bg + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|k(g)| \\leq 100$ for $|g| \\leq 1$. Find the upper bound of $|k'(g)|$ for $|x| \\leq 1$.",
+   "solution": "If $a \\neq 0$, the graph of $y = ax^2 + bx + c$ is a parabola that opens upward, i.e., $a > 0$. Without loss of generality, assume $b \\geq 0$. The vertex falls in the left half-plane, and the maximum value of $|f'(x)|$ for $|x| \\leq 1$ occurs at $x = 1$. Therefore, $|f'(1)| = 2a + b$.\n\nNow evaluate $f(1)$ and $f(0)$:\n\\[\nf(1) = a + b + c \\leq 100, \\quad f(0) = c \\geq -100.\n\\]\nFrom these, $a + b \\leq 200$, and since $a, b \\geq 0$, we also have $a \\leq 200$ and $2a + b \\leq 400$.\n\nFor the case $a = 0$, the function is linear: $f(x) = bx + c$, and $f'(x) = b$. Using the conditions $f(1), f(-1)$:\n\\[\n|f'(x)| = |b| = \\frac{|f(1) - f(-1)|}{2} \\leq 400.\n\\]\nThus, $|f'(x)| \\leq \\boxed{400}$ for all $|x| \\leq 1$ as required.",
+   "key": "400"
+  }
+ ]
+}

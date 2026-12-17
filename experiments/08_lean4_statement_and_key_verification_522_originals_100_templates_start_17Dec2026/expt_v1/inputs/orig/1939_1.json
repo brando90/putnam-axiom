@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1939_1",
+ "index": 11,
+ "problem": "Find the length of the curve $y^2 = x^3$ from the origin to the point where the tangent makes an angle of $45^\\circ$ with the x-axis.",
+ "solution": "The arc in the first quadrant is represented by the equation $y = x^{3/2}$, and its slope is $\\frac{3}{2}x^{1/2}$. The point $P(x_0, y_0)$ where the tangent makes an angle of $45^\\circ$ is determined from the relation $\\frac{3}{2}x_0^{1/2} = 1$, whence $x_0 = \\frac{4}{9}$. The desired length is therefore\\n\\[ \\int_0^{4/9} \\sqrt{1 + \\frac{9x}{4}} \\, dx = \\frac{8}{27} \\left( 1 + \\frac{9x}{4} \\right)^{3/2} \\Bigg|_0^{4/9} = \\boxed{\\frac{8}{27}(2\\sqrt{2} - 1)}. \\]",
+ "answer_type": "numerical",
+ "key": "\\frac{8}{27}(2\\sqrt{2} - 1)",
+ "problem_type": "Calculus Geometry",
+ "source_sha": "41a25805175eec91"
+}

@@ -1,0 +1,179 @@
+{
+ "kind": "tmpl",
+ "item": "G009",
+ "group": 9,
+ "original_id": "1946_5",
+ "original": {
+  "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1.\n\\]",
+  "solution": "The tangent plane to the ellipsoid at the point $(x_1, y_1, z_1)$ has the equation\n\\[\n\\frac{xx_1}{a^2} + \\frac{yy_1}{b^2} + \\frac{zz_1}{c^2} = 1.\n\\]\nIts intercepts on the $x$, $y$, and $z$-axes are respectively $\\frac{a^2}{x_1}$, $\\frac{b^2}{y_1}$, and $\\frac{c^2}{z_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{a^2 b^2 c^2}{x_1 y_1 z_1} \\right|.\n\\]\nUsing the constraint that $(x_1, y_1, z_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} a^2 b^2 c^2 \\left( \\frac{x_1^2}{a^2} \\cdot \\frac{y_1^2}{b^2} \\cdot \\frac{z_1^2}{c^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{x_1^2}{a^2} \\cdot \\frac{y_1^2}{b^2} \\cdot \\frac{z_1^2}{c^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{x_1^2}{a^2} + \\frac{y_1^2}{b^2} + \\frac{z_1^2}{c^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{x_1^2}{a^2} = \\frac{y_1^2}{b^2} = \\frac{z_1^2}{c^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} a^2 b^2 c^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} abc}.\n\\]\nEquality is achieved when $(x_1, y_1, z_1)$ is one of the eight points for which $\\frac{x_1^2}{a^2} = \\frac{y_1^2}{b^2} = \\frac{z_1^2}{c^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{a}{\\sqrt{3}}, \\pm \\frac{b}{\\sqrt{3}}, \\pm \\frac{c}{\\sqrt{3}}).\n\\]",
+  "key": "\\frac{1}{2} \\sqrt{3} abc",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 45,
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{u^2}{b^2} + \\frac{w^2}{v^2} + \\frac{s^2}{a^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(u_1, w_1, s_1)$ has the equation\n\\[\n\\frac{u u_1}{b^2} + \\frac{w w_1}{v^2} + \\frac{s s_1}{a^2} = 1.\n\\]\nIts intercepts on the $u$, $w$, and $s$-axes are respectively $\\frac{b^2}{u_1}$, $\\frac{v^2}{w_1}$, and $\\frac{a^2}{s_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{b^2 v^2 a^2}{u_1 w_1 s_1} \\right|.\n\\]\nUsing the constraint that $(u_1, w_1, s_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} b^2 v^2 a^2 \\left( \\frac{u_1^2}{b^2} \\cdot \\frac{w_1^2}{v^2} \\cdot \\frac{s_1^2}{a^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{u_1^2}{b^2} \\cdot \\frac{w_1^2}{v^2} \\cdot \\frac{s_1^2}{a^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{u_1^2}{b^2} + \\frac{w_1^2}{v^2} + \\frac{s_1^2}{a^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{u_1^2}{b^2} = \\frac{w_1^2}{v^2} = \\frac{s_1^2}{a^2} = \\frac{1}{3}$, namely at the eight points $(\\pm \\frac{b}{\\sqrt{3}}, \\pm \\frac{v}{\\sqrt{3}}, \\pm \\frac{a}{\\sqrt{3}})$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} b^2 v^2 a^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} bva}.\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} bva"
+  },
+  {
+   "row": 46,
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{s^2}{m^2} + \\frac{r^2}{c^2} + \\frac{t^2}{d^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(s_1, r_1, t_1)$ has the equation\n\\[\n\\frac{s s_1}{m^2} + \\frac{r r_1}{c^2} + \\frac{t t_1}{d^2} = 1.\n\\]\nIts intercepts on the $s$, $r$, and $t$-axes are respectively $\\frac{m^2}{s_1}$, $\\frac{c^2}{r_1}$, and $\\frac{d^2}{t_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{m^2 c^2 d^2}{s_1 r_1 t_1} \\right|.\n\\]\nUsing the constraint that $(s_1, r_1, t_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} m^2 c^2 d^2 \\left( \\frac{s_1^2}{m^2} \\cdot \\frac{r_1^2}{c^2} \\cdot \\frac{t_1^2}{d^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{s_1^2}{m^2} \\cdot \\frac{r_1^2}{c^2} \\cdot \\frac{t_1^2}{d^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{s_1^2}{m^2} + \\frac{r_1^2}{c^2} + \\frac{t_1^2}{d^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{s_1^2}{m^2} = \\frac{r_1^2}{c^2} = \\frac{t_1^2}{d^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} m^2 c^2 d^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} mcd}.\n\\]\nEquality is achieved when $(s_1, r_1, t_1)$ is one of the eight points for which $\\frac{s_1^2}{m^2} = \\frac{r_1^2}{c^2} = \\frac{t_1^2}{d^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{m}{\\sqrt{3}}, \\pm \\frac{c}{\\sqrt{3}}, \\pm \\frac{d}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} mcd"
+  },
+  {
+   "row": 47,
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{x^2}{z^2} + \\frac{y^2}{p^2} + \\frac{u^2}{o^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(x_1, y_1, u_1)$ has the equation\n\\[\n\\frac{x x_1}{z^2} + \\frac{y y_1}{p^2} + \\frac{u u_1}{o^2} = 1.\n\\]\nIts intercepts on the $x$, $y$, and $u$-axes are respectively $\\frac{z^2}{x_1}$, $\\frac{p^2}{y_1}$, and $\\frac{o^2}{u_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{z^2 p^2 o^2}{x_1 y_1 u_1} \\right|.\n\\]\nUsing the constraint that $(x_1, y_1, u_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} z^2 p^2 o^2 \\left( \\frac{x_1^2}{z^2} \\cdot \\frac{y_1^2}{p^2} \\cdot \\frac{u_1^2}{o^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{x_1^2}{z^2} \\cdot \\frac{y_1^2}{p^2} \\cdot \\frac{u_1^2}{o^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{x_1^2}{z^2} + \\frac{y_1^2}{p^2} + \\frac{u_1^2}{o^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{x_1^2}{z^2} = \\frac{y_1^2}{p^2} = \\frac{u_1^2}{o^2} = \\frac{1}{3}$, namely at the eight points $(\\pm \\frac{z}{\\sqrt{3}}, \\pm \\frac{p}{\\sqrt{3}}, \\pm \\frac{o}{\\sqrt{3}})$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} z^2 p^2 o^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} zpo}.\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} zpo"
+  },
+  {
+   "row": 48,
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{k^2}{q^2} + \\frac{h^2}{r^2} + \\frac{g^2}{m^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(k_1, h_1, g_1)$ has the equation\n\\[\n\\frac{k k_1}{q^2} + \\frac{h h_1}{r^2} + \\frac{g g_1}{m^2} = 1.\n\\]\nIts intercepts on the $k$, $h$, and $g$-axes are respectively $\\frac{q^2}{k_1}$, $\\frac{r^2}{h_1}$, and $\\frac{m^2}{g_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{q^2 r^2 m^2}{k_1 h_1 g_1} \\right|.\n\\]\nUsing the constraint that $(k_1, h_1, g_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} q^2 r^2 m^2 \\left( \\frac{k_1^2}{q^2} \\cdot \\frac{h_1^2}{r^2} \\cdot \\frac{g_1^2}{m^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{k_1^2}{q^2} \\cdot \\frac{h_1^2}{r^2} \\cdot \\frac{g_1^2}{m^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{k_1^2}{q^2} + \\frac{h_1^2}{r^2} + \\frac{g_1^2}{m^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{k_1^2}{q^2} = \\frac{h_1^2}{r^2} = \\frac{g_1^2}{m^2} = \\frac{1}{3}$, namely at the eight points $(\\pm \\frac{q}{\\sqrt{3}}, \\pm \\frac{r}{\\sqrt{3}}, \\pm \\frac{m}{\\sqrt{3}})$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} q^2 r^2 m^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} qrm}.\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} qrm"
+  },
+  {
+   "row": 49,
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{v^2}{l^2} + \\frac{q^2}{k^2} + \\frac{x^2}{z^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(v_1, q_1, x_1)$ has the equation\n\\[\n\\frac{v v_1}{l^2} + \\frac{q q_1}{k^2} + \\frac{x x_1}{z^2} = 1.\n\\]\nIts intercepts on the $v$, $q$, and $x$-axes are respectively $\\frac{l^2}{v_1}$, $\\frac{k^2}{q_1}$, and $\\frac{z^2}{x_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{l^2 k^2 z^2}{v_1 q_1 x_1} \\right|.\n\\]\nUsing the constraint that $(v_1, q_1, x_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} l^2 k^2 z^2 \\left( \\frac{v_1^2}{l^2} \\cdot \\frac{q_1^2}{k^2} \\cdot \\frac{x_1^2}{z^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{v_1^2}{l^2} \\cdot \\frac{q_1^2}{k^2} \\cdot \\frac{x_1^2}{z^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{v_1^2}{l^2} + \\frac{q_1^2}{k^2} + \\frac{x_1^2}{z^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{v_1^2}{l^2} = \\frac{q_1^2}{k^2} = \\frac{x_1^2}{z^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} l^2 k^2 z^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} lkz}.\n\\]\nEquality is achieved when $(v_1, q_1, x_1)$ is one of the eight points for which $\\frac{v_1^2}{l^2} = \\frac{q_1^2}{k^2} = \\frac{x_1^2}{z^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{l}{\\sqrt{3}}, \\pm \\frac{k}{\\sqrt{3}}, \\pm \\frac{z}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} lkz"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1946', id='5', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        'c' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower'),\n        'y' : generators.RandomVariable('lower'),\n        'z' : generators.RandomVariable('lower'),\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n        'c' : 'c',\n        'x' : 'x',\n        'y' : 'y',\n        'z' : 'z'\n})\ndef putnam_1946a5(\n        a : str = 'a',\n        b : str = 'b',\n        c : str = 'c',\n        x : str = 'x',\n        y : str = 'y',\n        z : str = 'z',\n    ) -> dict:\n\n    functional_q : str = f\"Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\\n\\\\[\\n\\\\frac{{{x}^2}}{{{a}^2}} + \\\\frac{{{y}^2}}{{{b}^2}} + \\\\frac{{{z}^2}}{{{c}^2}} = 1.\\n\\\\]\"\n    functional_ans : str = replace_map(\n        (\n            \"The tangent plane to the ellipsoid at the point $({x}_1, {y}_1, z_1)$ has the equation\\n\\\\[\\n\\\\frac{{x}_1}{{a}^2} + \\\\frac{{y}_1}{{b}^2} + \\\\frac{{z}_1}{{c}^2} = 1.\\n\\\\]\\nIts intercepts on the ${x}$, ${y}$, and ${z}$-axes are respectively $\\\\frac{{a}^2}{{x}_1}$, $\\\\frac{{b}^2}{{y}_1}$, and $\\\\frac{{c}^2}{{z}_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\\n\\\\[\\nV = \\\\frac{1}{6} \\\\left| \\\\frac{{a}^2 {b}^2 {c}^2}{{x}_1 {y}_1 {z}_1} \\\\right|.\\n\\\\]\\nUsing the constraint that $({x}_1, {y}_1, {z}_1)$ is a point on the ellipsoid, we express the volume as:\\n\\\\[\\nV^2 = \\\\frac{1}{36} {a}^2 {b}^2 {c}^2 \\\\left( \\\\frac{{x}_1^2}{{a}^2} \\\\cdot \\\\frac{{y}_1^2}{{b}^2} \\\\cdot \\\\frac{{z}_1^2}{{c}^2} \\\\right)^{-1}.\\n\\\\]\\nUsing the arithmetic-geometric mean inequality:\\n\\\\[\\n\\\\left( \\\\frac{{x}_1^2}{{a}^2} \\\\cdot \\\\frac{{y}_1^2}{{b}^2} \\\\cdot \\\\frac{{z}_1^2}{{c}^2} \\\\right)^{1/3} \\\\leq \\\\frac{1}{3} \\\\left( \\\\frac{{x}_1^2}{{a}^2} + \\\\frac{{y}_1^2}{{b}^2} + \\\\frac{{z}_1^2}{{c}^2} \\\\right) = \\\\frac{1}{3}.\\n\\\\]\\nEquality holds if and only if $\\\\frac{{x}_1^2}{{a}^2} = \\\\frac{{y}_1^2}{{b}^2} = \\\\frac{{z}_1^2}{{c}^2} = \\\\frac{1}{3}$. Thus,\\n\\\\[\\nV^2 \\\\geq \\\\frac{27}{36} {a}^2 {b}^2 {c}^2 \\\\quad \\\\text{and} \\\\quad V \\\\geq \\\\boxed{\\\\frac{1}{2} \\\\sqrt{3} {a}{b}{c}}.\\n\\\\]\\nEquality is achieved when $({x}_1, {y}_1, {z}_1)$ is one of the eight points for which $\\\\frac{{x}_1^2}{{a}^2} = \\\\frac{{y}_1^2}{{b}^2} = \\\\frac{{z}_1^2}{{c}^2} = \\\\frac{1}{3}$, namely\\n\\\\[\\n(\\\\pm \\\\frac{{a}}{\\\\sqrt{3}}, \\\\pm \\\\frac{{b}}{\\\\sqrt{3}}, \\\\pm \\\\frac{{c}}{\\\\sqrt{3}}).\\n\\\\]\"\n        ),\n        map = {\n            '{a}' : a, '{b}' : b, '{c}' : c, '{x}' : x, '{y}' : y, '{z}' : z\n        }\n    )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b",
+   "c": "c",
+   "x": "x",
+   "y": "y",
+   "z": "z"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "c": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "y": [
+    "RandomVariable",
+    {}
+   ],
+   "z": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "l",
+    "b": "s",
+    "c": "p",
+    "x": "o",
+    "y": "f",
+    "z": "v"
+   },
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{o^2}{l^2} + \\frac{f^2}{s^2} + \\frac{v^2}{p^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(o_1, f_1, z_1)$ has the equation\n\\[\n\\frac{o_1}{l^2} + \\frac{f_1}{s^2} + \\frac{v_1}{p^2} = 1.\n\\]\nIts intercepts on the $o$, $f$, and $v$-axes are respectively $\\frac{l^2}{o_1}$, $\\frac{s^2}{f_1}$, and $\\frac{p^2}{v_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{l^2 s^2 p^2}{o_1 f_1 v_1} \\right|.\n\\]\nUsing the constraint that $(o_1, f_1, v_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} l^2 s^2 p^2 \\left( \\frac{o_1^2}{l^2} \\cdot \\frac{f_1^2}{s^2} \\cdot \\frac{v_1^2}{p^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{o_1^2}{l^2} \\cdot \\frac{f_1^2}{s^2} \\cdot \\frac{v_1^2}{p^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{o_1^2}{l^2} + \\frac{f_1^2}{s^2} + \\frac{v_1^2}{p^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{o_1^2}{l^2} = \\frac{f_1^2}{s^2} = \\frac{v_1^2}{p^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} l^2 s^2 p^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} lsp}.\n\\]\nEquality is achieved when $(o_1, f_1, v_1)$ is one of the eight points for which $\\frac{o_1^2}{l^2} = \\frac{f_1^2}{s^2} = \\frac{v_1^2}{p^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{l}{\\sqrt{3}}, \\pm \\frac{s}{\\sqrt{3}}, \\pm \\frac{p}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} lsp"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "t",
+    "b": "g",
+    "c": "l",
+    "x": "v",
+    "y": "u",
+    "z": "w"
+   },
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{v^2}{t^2} + \\frac{u^2}{g^2} + \\frac{w^2}{l^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(v_1, u_1, z_1)$ has the equation\n\\[\n\\frac{v_1}{t^2} + \\frac{u_1}{g^2} + \\frac{w_1}{l^2} = 1.\n\\]\nIts intercepts on the $v$, $u$, and $w$-axes are respectively $\\frac{t^2}{v_1}$, $\\frac{g^2}{u_1}$, and $\\frac{l^2}{w_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{t^2 g^2 l^2}{v_1 u_1 w_1} \\right|.\n\\]\nUsing the constraint that $(v_1, u_1, w_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} t^2 g^2 l^2 \\left( \\frac{v_1^2}{t^2} \\cdot \\frac{u_1^2}{g^2} \\cdot \\frac{w_1^2}{l^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{v_1^2}{t^2} \\cdot \\frac{u_1^2}{g^2} \\cdot \\frac{w_1^2}{l^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{v_1^2}{t^2} + \\frac{u_1^2}{g^2} + \\frac{w_1^2}{l^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{v_1^2}{t^2} = \\frac{u_1^2}{g^2} = \\frac{w_1^2}{l^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} t^2 g^2 l^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} tgl}.\n\\]\nEquality is achieved when $(v_1, u_1, w_1)$ is one of the eight points for which $\\frac{v_1^2}{t^2} = \\frac{u_1^2}{g^2} = \\frac{w_1^2}{l^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{t}{\\sqrt{3}}, \\pm \\frac{g}{\\sqrt{3}}, \\pm \\frac{l}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} tgl"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "k",
+    "b": "j",
+    "c": "e",
+    "x": "s",
+    "y": "g",
+    "z": "h"
+   },
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{s^2}{k^2} + \\frac{g^2}{j^2} + \\frac{h^2}{e^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(s_1, g_1, z_1)$ has the equation\n\\[\n\\frac{s_1}{k^2} + \\frac{g_1}{j^2} + \\frac{h_1}{e^2} = 1.\n\\]\nIts intercepts on the $s$, $g$, and $h$-axes are respectively $\\frac{k^2}{s_1}$, $\\frac{j^2}{g_1}$, and $\\frac{e^2}{h_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{k^2 j^2 e^2}{s_1 g_1 h_1} \\right|.\n\\]\nUsing the constraint that $(s_1, g_1, h_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} k^2 j^2 e^2 \\left( \\frac{s_1^2}{k^2} \\cdot \\frac{g_1^2}{j^2} \\cdot \\frac{h_1^2}{e^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{s_1^2}{k^2} \\cdot \\frac{g_1^2}{j^2} \\cdot \\frac{h_1^2}{e^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{s_1^2}{k^2} + \\frac{g_1^2}{j^2} + \\frac{h_1^2}{e^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{s_1^2}{k^2} = \\frac{g_1^2}{j^2} = \\frac{h_1^2}{e^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} k^2 j^2 e^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} kje}.\n\\]\nEquality is achieved when $(s_1, g_1, h_1)$ is one of the eight points for which $\\frac{s_1^2}{k^2} = \\frac{g_1^2}{j^2} = \\frac{h_1^2}{e^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{k}{\\sqrt{3}}, \\pm \\frac{j}{\\sqrt{3}}, \\pm \\frac{e}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} kje"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "k",
+    "b": "n",
+    "c": "j",
+    "x": "i",
+    "y": "d",
+    "z": "t"
+   },
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{i^2}{k^2} + \\frac{d^2}{n^2} + \\frac{t^2}{j^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(i_1, d_1, z_1)$ has the equation\n\\[\n\\frac{i_1}{k^2} + \\frac{d_1}{n^2} + \\frac{t_1}{j^2} = 1.\n\\]\nIts intercepts on the $i$, $d$, and $t$-axes are respectively $\\frac{k^2}{i_1}$, $\\frac{n^2}{d_1}$, and $\\frac{j^2}{t_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{k^2 n^2 j^2}{i_1 d_1 t_1} \\right|.\n\\]\nUsing the constraint that $(i_1, d_1, t_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} k^2 n^2 j^2 \\left( \\frac{i_1^2}{k^2} \\cdot \\frac{d_1^2}{n^2} \\cdot \\frac{t_1^2}{j^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{i_1^2}{k^2} \\cdot \\frac{d_1^2}{n^2} \\cdot \\frac{t_1^2}{j^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{i_1^2}{k^2} + \\frac{d_1^2}{n^2} + \\frac{t_1^2}{j^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{i_1^2}{k^2} = \\frac{d_1^2}{n^2} = \\frac{t_1^2}{j^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} k^2 n^2 j^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} knj}.\n\\]\nEquality is achieved when $(i_1, d_1, t_1)$ is one of the eight points for which $\\frac{i_1^2}{k^2} = \\frac{d_1^2}{n^2} = \\frac{t_1^2}{j^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{k}{\\sqrt{3}}, \\pm \\frac{n}{\\sqrt{3}}, \\pm \\frac{j}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} knj"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "v",
+    "b": "i",
+    "c": "d",
+    "x": "m",
+    "y": "n",
+    "z": "q"
+   },
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{m^2}{v^2} + \\frac{n^2}{i^2} + \\frac{q^2}{d^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(m_1, n_1, z_1)$ has the equation\n\\[\n\\frac{m_1}{v^2} + \\frac{n_1}{i^2} + \\frac{q_1}{d^2} = 1.\n\\]\nIts intercepts on the $m$, $n$, and $q$-axes are respectively $\\frac{v^2}{m_1}$, $\\frac{i^2}{n_1}$, and $\\frac{d^2}{q_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{v^2 i^2 d^2}{m_1 n_1 q_1} \\right|.\n\\]\nUsing the constraint that $(m_1, n_1, q_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} v^2 i^2 d^2 \\left( \\frac{m_1^2}{v^2} \\cdot \\frac{n_1^2}{i^2} \\cdot \\frac{q_1^2}{d^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{m_1^2}{v^2} \\cdot \\frac{n_1^2}{i^2} \\cdot \\frac{q_1^2}{d^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{m_1^2}{v^2} + \\frac{n_1^2}{i^2} + \\frac{q_1^2}{d^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{m_1^2}{v^2} = \\frac{n_1^2}{i^2} = \\frac{q_1^2}{d^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} v^2 i^2 d^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} vid}.\n\\]\nEquality is achieved when $(m_1, n_1, q_1)$ is one of the eight points for which $\\frac{m_1^2}{v^2} = \\frac{n_1^2}{i^2} = \\frac{q_1^2}{d^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{v}{\\sqrt{3}}, \\pm \\frac{i}{\\sqrt{3}}, \\pm \\frac{d}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} vid"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "i",
+    "b": "l",
+    "c": "t",
+    "x": "v",
+    "y": "d",
+    "z": "o"
+   },
+   "type": "variable",
+   "problem": "Find the smallest volume bounded by the coordinate planes and by a tangent plane to the ellipsoid\n\\[\n\\frac{v^2}{i^2} + \\frac{d^2}{l^2} + \\frac{o^2}{t^2} = 1.\n\\]",
+   "solution": "The tangent plane to the ellipsoid at the point $(v_1, d_1, z_1)$ has the equation\n\\[\n\\frac{v_1}{i^2} + \\frac{d_1}{l^2} + \\frac{o_1}{t^2} = 1.\n\\]\nIts intercepts on the $v$, $d$, and $o$-axes are respectively $\\frac{i^2}{v_1}$, $\\frac{l^2}{d_1}$, and $\\frac{t^2}{o_1}$. The volume of the solid cut off by the tangent plane and the three coordinate planes is\n\\[\nV = \\frac{1}{6} \\left| \\frac{i^2 l^2 t^2}{v_1 d_1 o_1} \\right|.\n\\]\nUsing the constraint that $(v_1, d_1, o_1)$ is a point on the ellipsoid, we express the volume as:\n\\[\nV^2 = \\frac{1}{36} i^2 l^2 t^2 \\left( \\frac{v_1^2}{i^2} \\cdot \\frac{d_1^2}{l^2} \\cdot \\frac{o_1^2}{t^2} \\right)^{-1}.\n\\]\nUsing the arithmetic-geometric mean inequality:\n\\[\n\\left( \\frac{v_1^2}{i^2} \\cdot \\frac{d_1^2}{l^2} \\cdot \\frac{o_1^2}{t^2} \\right)^{1/3} \\leq \\frac{1}{3} \\left( \\frac{v_1^2}{i^2} + \\frac{d_1^2}{l^2} + \\frac{o_1^2}{t^2} \\right) = \\frac{1}{3}.\n\\]\nEquality holds if and only if $\\frac{v_1^2}{i^2} = \\frac{d_1^2}{l^2} = \\frac{o_1^2}{t^2} = \\frac{1}{3}$. Thus,\n\\[\nV^2 \\geq \\frac{27}{36} i^2 l^2 t^2 \\quad \\text{and} \\quad V \\geq \\boxed{\\frac{1}{2} \\sqrt{3} ilt}.\n\\]\nEquality is achieved when $(v_1, d_1, o_1)$ is one of the eight points for which $\\frac{v_1^2}{i^2} = \\frac{d_1^2}{l^2} = \\frac{o_1^2}{t^2} = \\frac{1}{3}$, namely\n\\[\n(\\pm \\frac{i}{\\sqrt{3}}, \\pm \\frac{l}{\\sqrt{3}}, \\pm \\frac{t}{\\sqrt{3}}).\n\\]",
+   "key": "\\frac{1}{2} \\sqrt{3} ilt"
+  }
+ ]
+}

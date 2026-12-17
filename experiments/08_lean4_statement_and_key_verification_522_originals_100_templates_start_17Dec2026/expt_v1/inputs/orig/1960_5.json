@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1960_5",
+ "index": 140,
+ "problem": "Consider a polynomial $f(x)$ with real coefficients having the property $f(g(x)) = g(f(x))$ for every polynomial $g(x)$ with real coefficients. Determine $f(x)$.",
+ "solution": "Consider a constant function $g$, say $g(x) = a$. Then $f(g(x)) = g(f(x))$ becomes $f(a) = a$. Since this is true for all real $a$, $f$ is the identity function, i.e., $f(x) = \\boxed{x}$.",
+ "answer_type": "algebraic",
+ "key": "x",
+ "problem_type": "Algebra",
+ "source_sha": "a4fe9c3e9a57a53f"
+}

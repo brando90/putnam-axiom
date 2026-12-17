@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1970_B1",
+ "index": 200,
+ "problem": "Evaluate $\\lim_{n \\to \\infty} \\frac{1}{n^4} \\prod_{i=1}^{2n} (n^2 + i^2)^{1/n}.$",
+ "solution": "Let \\[ a_n = \\frac{1}{n^4} \\prod_{i=1}^{2n} (n^2 + i^2)^{1/n}. \\] Then \\[ \\log a_n = \\frac{1}{n} \\sum_{i=1}^{2n} \\log \\left( 1 + \\frac{i^2}{n^2} \\right), \\] and \\[ \\lim_{n \\to \\infty} \\log a_n = \\int_0^2 \\log(1 + x^2)dx = 2 \\log 5 - 4 + 2 \\arctan 2, \\] so \\[ \\lim_{n \\to \\infty} a_n = \\boxed{25e^{2\\arctan 2 - 4}}. \\]",
+ "answer_type": "numerical",
+ "key": "25e^{2\\arctan 2 - 4}",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "c59501196a7ecf35"
+}

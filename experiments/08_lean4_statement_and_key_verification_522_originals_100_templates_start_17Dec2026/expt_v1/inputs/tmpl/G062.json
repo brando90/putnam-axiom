@@ -1,0 +1,144 @@
+{
+ "kind": "tmpl",
+ "item": "G062",
+ "group": 62,
+ "original_id": "2001_A4",
+ "original": {
+  "problem": "Triangle $ABC$ has an area 1.  Points $E,F,G$ lie, respectively, on sides $BC$, $CA$, $AB$ such that $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Find the area of the triangle $RST$.",
+  "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 1-r$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 1 &= [ABE] + [ABF] + [ECF] \\\\ &= 2(1-r) + r(1-s) = 2-r-rs \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = z$, $[ABR] = (BR/BF) [ABF] = z/2$, analogously $[BCS] = [CAT] = z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |1 - 3z/2| = \\boxed{\\frac{7 - 3 \\sqrt{5}}{4}}$.",
+  "key": "\\frac{7 - 3 \\sqrt{5}}{4}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 310,
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 15, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 15(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 15r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 15 &= [ABE] + [ABF] + [ECF] \\\\ &= 2\\cdot 15(1-r) + 15r(1-s) = 15(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 15z$, $[ABR] = (BR/BF) [ABF] = 15z/2$, analogously $[BCS] = [CAT] = 15z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |15 - 3*15z/2| = \\boxed{\\frac{105-45\\sqrt{5}}{4}}$.",
+   "key": "\\frac{105-45\\sqrt{5}}{4}"
+  },
+  {
+   "row": 311,
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 9, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 9(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 9r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 9 &= [ABE] + [ABF] + [ECF] \\\\ &= 2\\cdot 9(1-r) + 9r(1-s) = 9(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 9z$, $[ABR] = (BR/BF) [ABF] = 9z/2$, analogously $[BCS] = [CAT] = 9z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |9 - 3*9z/2| = \\boxed{\\frac{63-27\\sqrt{5}}{4}}$.",
+   "key": "\\frac{63-27\\sqrt{5}}{4}"
+  },
+  {
+   "row": 312,
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 52, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 52(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 52r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 52 &= [ABE] + [ABF] + [ECF] \\\\ &= 2\\cdot 52(1-r) + 52r(1-s) = 52(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 52z$, $[ABR] = (BR/BF) [ABF] = 52z/2$, analogously $[BCS] = [CAT] = 52z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |52 - 3*52z/2| = \\boxed{91-39\\sqrt{5}}$.",
+   "key": "91-39\\sqrt{5}"
+  },
+  {
+   "row": 313,
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 63, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 63(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 63r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 63 &= [ABE] + [ABF] + [ECF] \\\\ &= 2\\cdot 63(1-r) + 63r(1-s) = 63(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 63z$, $[ABR] = (BR/BF) [ABF] = 63z/2$, analogously $[BCS] = [CAT] = 63z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |63 - 3*63z/2| = \\boxed{\\frac{441-189\\sqrt{5}}{4}}$.",
+   "key": "\\frac{441-189\\sqrt{5}}{4}"
+  },
+  {
+   "row": 314,
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 10, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 10(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 10r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 10 &= [ABE] + [ABF] + [ECF] \\\\ &= 2\\cdot 10(1-r) + 10r(1-s) = 10(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 10z$, $[ABR] = (BR/BF) [ABF] = 10z/2$, analogously $[BCS] = [CAT] = 10z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |10 - 3*10z/2| = \\boxed{\\frac{35-15\\sqrt{5}}{2}}$.",
+   "key": "\\frac{35-15\\sqrt{5}}{2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(year='2001', id='A4', \n    generators = {\n        'area' : generators.RandomInt(1, 100),\n    },\n    original_params={\n    'area' : 1\n})\ndef putnam_2001a4(\n    area : int = 1) -> dict:\n\n    functional_q : str = replace_map (\n       (\n        \"In triangle $ABC$ with an area of {area}, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.\"),\n       {'{area}' : area}\n    )\n    \n    if area == 1:\n        functional_ans : str = replace_map (\n            (\"Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 1-r$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = r(1-s)$ \" \n             \"(e.g., by the law of sines). Adding this all up yields \\\\begin{align*} 1 &= [ABE] + [ABF] + [ECF] \\\\\\\\ &= 2(1-r) + r(1-s) = 2-r-rs \\\\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\\\infty) \\\\to [0, \\\\infty)$ be the function given by $f(x) = 1/(1+x)$; \"\n             \"then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\\\sqrt{5})/2$, we must have $r=s=t=z$.  \"\n             \"We now compute $[ABF] = (AF/AC) [ABC] = z$, $[ABR] = (BR/BF) [ABF] = z/2$, analogously $[BCS] = [CAT] = z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |1 - 3z/2| = \\\\boxed{\\\\frac{7 - 3 \\\\sqrt{5}}{4}}$.\"),\n            {'{area}' : area}\n        )\n    else :\n        functional_ans : str = replace_map (\n            (\"Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = {area}(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = {area}r(1-s)$ \" \n             \"(e.g., by the law of sines). Adding this all up yields \\\\begin{align*} {area} &= [ABE] + [ABF] + [ECF] \\\\\\\\ &= 2{area}(1-r) + {area}r(1-s) = {area}(2-r-rs) \\\\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\\\infty) \\\\to [0, \\\\infty)$ be the function given by $f(x) = 1/(1+x)$; \"\n             \"then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\\\sqrt{5})/2$, we must have $r=s=t=z$.  \"\n             \"We now compute $[ABF] = (AF/AC) [ABC] = {area}z$, $[ABR] = (BR/BF) [ABF] = {area}z/2$, analogously $[BCS] = [CAT] = {area}z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |{area} - 3*{area}z/2| = \\\\boxed{\\\\frac{7 - 3*{area} \\\\sqrt{5}}{4}}$.\"),\n            {'{area}' : area}\n        )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "area": 1
+  },
+  "domains": {
+   "area": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "area": 89
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 89, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 89(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 89r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 89 &= [ABE] + [ABF] + [ECF] \\\\ &= 289(1-r) + 89r(1-s) = 89(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 89z$, $[ABR] = (BR/BF) [ABF] = 89z/2$, analogously $[BCS] = [CAT] = 89z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |89 - 3*89z/2| = \\boxed{\\frac{7 - 3*89 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*89 \\sqrt{5}}{4}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "area": 70
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 70, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 70(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 70r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 70 &= [ABE] + [ABF] + [ECF] \\\\ &= 270(1-r) + 70r(1-s) = 70(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 70z$, $[ABR] = (BR/BF) [ABF] = 70z/2$, analogously $[BCS] = [CAT] = 70z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |70 - 3*70z/2| = \\boxed{\\frac{7 - 3*70 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*70 \\sqrt{5}}{4}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "area": 27
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 27, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 27(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 27r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 27 &= [ABE] + [ABF] + [ECF] \\\\ &= 227(1-r) + 27r(1-s) = 27(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 27z$, $[ABR] = (BR/BF) [ABF] = 27z/2$, analogously $[BCS] = [CAT] = 27z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |27 - 3*27z/2| = \\boxed{\\frac{7 - 3*27 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*27 \\sqrt{5}}{4}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "area": 77
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 77, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 77(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 77r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 77 &= [ABE] + [ABF] + [ECF] \\\\ &= 277(1-r) + 77r(1-s) = 77(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 77z$, $[ABR] = (BR/BF) [ABF] = 77z/2$, analogously $[BCS] = [CAT] = 77z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |77 - 3*77z/2| = \\boxed{\\frac{7 - 3*77 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*77 \\sqrt{5}}{4}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "area": 47
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 47, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 47(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 47r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 47 &= [ABE] + [ABF] + [ECF] \\\\ &= 247(1-r) + 47r(1-s) = 47(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 47z$, $[ABR] = (BR/BF) [ABF] = 47z/2$, analogously $[BCS] = [CAT] = 47z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |47 - 3*47z/2| = \\boxed{\\frac{7 - 3*47 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*47 \\sqrt{5}}{4}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "area": 60
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 60, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 60(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 60r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 60 &= [ABE] + [ABF] + [ECF] \\\\ &= 260(1-r) + 60r(1-s) = 60(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 60z$, $[ABR] = (BR/BF) [ABF] = 60z/2$, analogously $[BCS] = [CAT] = 60z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |60 - 3*60z/2| = \\boxed{\\frac{7 - 3*60 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*60 \\sqrt{5}}{4}"
+  },
+  {
+   "kind": "edge_min",
+   "error": "RuntimeError: putnam_2001a4: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "area": 1
+   }
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "area": 100
+   },
+   "type": "constant",
+   "problem": "In triangle $ABC$ with an area of 100, points $E$, $F$, and $G$ are located on sides $BC$, $CA$, and $AB$ respectively. The line segment $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Determine the area of triangle $RST$.",
+   "solution": "Choose $r,s,t$ so that $EC = rBC, FA = sCA, GB = tCB$, and let $[XYZ]$ denote the area of triangle $XYZ$. Then $[ABE] = [AFE]$ since the triangles have the same altitude and base. Also $[ABE] = (BE/BC) [ABC] = 100(1-r)$, and $[ECF] = (EC/BC)(CF/CA)[ABC] = 100r(1-s)$ (e.g., by the law of sines). Adding this all up yields \\begin{align*} 100 &= [ABE] + [ABF] + [ECF] \\\\ &= 2100(1-r) + 100r(1-s) = 100(2-r-rs) \\end{align*} or $r(1+s) = 1$. Similarly $s(1+t) = t(1+r) = 1$.  Let $f: [0, \\infty) \\to [0, \\infty)$ be the function given by $f(x) = 1/(1+x)$; then $f(f(f(r))) = r$. However, $f(x)$ is strictly decreasing in $x$, so $f(f(x))$ is increasing and $f(f(f(x)))$ is decreasing. Thus there is at most one $x$ such that $f(f(f(x))) = x$; in fact, since the equation $f(z) = z$ has a positive root $z = (-1 + \\sqrt{5})/2$, we must have $r=s=t=z$.  We now compute $[ABF] = (AF/AC) [ABC] = 100z$, $[ABR] = (BR/BF) [ABF] = 100z/2$, analogously $[BCS] = [CAT] = 100z/2$, and $[RST] = |[ABC] - [ABR] - [BCS] - [CAT]| = |100 - 3*100z/2| = \\boxed{\\frac{7 - 3*100 \\sqrt{5}}{4}}$.",
+   "key": "\\frac{7 - 3*100 \\sqrt{5}}{4}"
+  }
+ ]
+}

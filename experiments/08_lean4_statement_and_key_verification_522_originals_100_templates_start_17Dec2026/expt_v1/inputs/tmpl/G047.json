@@ -1,0 +1,144 @@
+{
+ "kind": "tmpl",
+ "item": "G047",
+ "group": 47,
+ "original_id": "1975_B5",
+ "original": {
+  "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(1)}{n!} in terms of e.",
+  "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(1)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n}{k! n!} = \\sum_{k=0}^\\infty \\frac{1}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k}{k!} = \\boxed{e^e}. \\]",
+  "key": "e^e",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 235,
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(852)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(852)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n852^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{852^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k852^k}{k!} = \\boxed{e^{852e}}. \\]",
+   "key": "e^{852e}"
+  },
+  {
+   "row": 236,
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(432)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(432)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n432^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{432^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k432^k}{k!} = \\boxed{e^{432e}}. \\]",
+   "key": "e^{432e}"
+  },
+  {
+   "row": 237,
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(259)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(259)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n259^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{259^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k259^k}{k!} = \\boxed{e^{259e}}. \\]",
+   "key": "e^{259e}"
+  },
+  {
+   "row": 238,
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(855)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(855)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n855^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{855^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k855^k}{k!} = \\boxed{e^{855e}}. \\]",
+   "key": "e^{855e}"
+  },
+  {
+   "row": 239,
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_{n+1}(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(84)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(84)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n84^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{84^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k84^k}{k!} = \\boxed{e^{84e}}. \\]",
+   "key": "e^{84e}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1975', id='B5',\n    generators = {\n        'p' : generators.RandomInt(1,1000)\n    },\n    original_params={\n        'p' : 1\n})\ndef putnam_1975b5(\n        p : int = 1\n    ) -> dict:\n    e = f'{p}^k' if p != 1 else ''\n    e1 = f'{p}^k' if p != 1 else '1'\n    eexp = f'{{{p}e}}' if p != 1 else 'e'\n    functional_q : str = f'Let $f_0(x) = e^x$ and $f_n(x) = xf\\'_n(x)$ for $n = 0, 1, 2, \\\\dots$ Find \\\\sum_{{n=0}}^\\\\infty \\\\frac{{f_n({p})}}{{n!}} in terms of e.'\n    functional_ans : str = f'Since $f_0(x) = \\\\sum_{{k=0}}^\\\\infty \\\\frac{{x^k}}{{k!}}$, one easily shows by mathematical induction that \\\\[ f_n(x) = \\\\sum_{{k=0}}^\\\\infty \\\\frac{{k^n x^k}}{{k!}}. \\\\] Then, since all terms are positive, one has \\\\[ \\\\sum_{{n=0}}^\\\\infty \\\\frac{{f_n({p})}}{{n!}} = \\\\sum_{{n=0}}^\\\\infty \\\\sum_{{k=0}}^\\\\infty \\\\frac{{k^n{e}}}{{k! n!}} = \\\\sum_{{k=0}}^\\\\infty \\\\frac{{{e1}}}{{k!}} \\\\sum_{{n=0}}^\\\\infty \\\\frac{{k^n}}{{n!}} = \\\\sum_{{k=0}}^\\\\infty \\\\frac{{e^k{e}}}{{k!}} = \\\\boxed{{e^{eexp}}}. \\\\]'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "p": 1
+  },
+  "domains": {
+   "p": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 1000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "p": 550
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(550)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(550)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n550^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{550^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k550^k}{k!} = \\boxed{e^{550e}}. \\]",
+   "key": "e^{550e}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": 888
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(888)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(888)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n888^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{888^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k888^k}{k!} = \\boxed{e^{888e}}. \\]",
+   "key": "e^{888e}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": 544
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(544)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(544)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n544^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{544^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k544^k}{k!} = \\boxed{e^{544e}}. \\]",
+   "key": "e^{544e}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": 76
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(76)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(76)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n76^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{76^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k76^k}{k!} = \\boxed{e^{76e}}. \\]",
+   "key": "e^{76e}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": 421
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(421)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(421)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n421^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{421^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k421^k}{k!} = \\boxed{e^{421e}}. \\]",
+   "key": "e^{421e}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": 279
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(279)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(279)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n279^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{279^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k279^k}{k!} = \\boxed{e^{279e}}. \\]",
+   "key": "e^{279e}"
+  },
+  {
+   "kind": "edge_min",
+   "error": "RuntimeError: putnam_1975b5: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "p": 1
+   }
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "p": 1000
+   },
+   "type": "constant",
+   "problem": "Let $f_0(x) = e^x$ and $f_n(x) = xf'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{n=0}^\\infty \\frac{f_n(1000)}{n!} in terms of e.",
+   "solution": "Since $f_0(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{k=0}^\\infty \\frac{k^n x^k}{k!}. \\] Then, since all terms are positive, one has \\[ \\sum_{n=0}^\\infty \\frac{f_n(1000)}{n!} = \\sum_{n=0}^\\infty \\sum_{k=0}^\\infty \\frac{k^n1000^k}{k! n!} = \\sum_{k=0}^\\infty \\frac{1000^k}{k!} \\sum_{n=0}^\\infty \\frac{k^n}{n!} = \\sum_{k=0}^\\infty \\frac{e^k1000^k}{k!} = \\boxed{e^{1000e}}. \\]",
+   "key": "e^{1000e}"
+  }
+ ]
+}

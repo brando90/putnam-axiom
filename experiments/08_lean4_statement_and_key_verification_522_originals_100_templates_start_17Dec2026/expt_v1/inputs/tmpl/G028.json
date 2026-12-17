@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G028",
+ "group": 28,
+ "original_id": "1966_A2",
+ "original": {
+  "problem": "Let $a, b, c$ be the lengths of the sides of a triangle, let $p = \\frac{a+b+c}{2}$, and $r$ be the radius of the inscribed circle. Find the greatest lower bound of \\[\n\\frac{1}{(p-a)^2} + \\frac{1}{(p-b)^2} + \\frac{1}{(p-c)^2}\n\\] in terms of the radius.",
+  "solution": "The area of the given triangle can be calculated in two ways, $A = pr$ and $A = \\sqrt{p(p-a)(p-b)(p-c)}$. Squaring and equating we get \n\\[\np^2r^2 = p(p-a)(p-b)(p-c).\n\\]\nSetting $x = 1/(p-a)$, $y = 1/(p-b)$, $z = 1/(p-c)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = pxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+  "key": "\\frac{1}{r^2}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 140,
+   "type": "variable",
+   "problem": "Let $q, u, s$ be the lengths of the sides of a triangle, let $n = \\frac{q+u+s}{2}$, and $r$ be the radius of the inscribed circle. Find the greatest lower bound of \\[\n\\frac{1}{(n-q)^2} + \\frac{1}{(n-u)^2} + \\frac{1}{(n-s)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = nr$ and $A = \\sqrt{n(n-q)(n-u)(n-s)}$. Squaring and equating we get \n\\[\nn^2r^2 = n(n-q)(n-u)(n-s).\n\\]\nSetting $x = 1/(n-q)$, $y = 1/(n-u)$, $z = 1/(n-s)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = nxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "row": 141,
+   "type": "variable",
+   "problem": "Let $y, s, f$ be the lengths of the sides of a triangle, let $z = \\frac{y+s+f}{2}$, and $r$ be the radius of the inscribed circle. Find the greatest lower bound of \\[\n\\frac{1}{(z-y)^2} + \\frac{1}{(z-s)^2} + \\frac{1}{(z-f)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = zr$ and $A = \\sqrt{z(z-y)(z-s)(z-f)}$. Squaring and equating we get \n\\[\nz^2r^2 = z(z-y)(z-s)(z-f).\n\\]\nSetting $\\alpha = 1/(z-y)$, $\\beta = 1/(z-s)$, $\\gamma = 1/(z-f)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = z\\alpha\\beta\\gamma = \\alpha\\beta\\gamma \\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta} + \\frac{1}{\\gamma}\\right).\n\\]\nThus we need only show that $\\beta\\gamma + \\alpha\\gamma + \\alpha\\beta \\leq \\alpha^2 + \\beta^2 + \\gamma^2$. However, this follows from the trivial inequalities $\\beta^2 + \\gamma^2 \\geq 2\\beta\\gamma$, $\\alpha^2 + \\gamma^2 \\geq 2\\alpha\\gamma$, $\\alpha^2 + \\beta^2 \\geq 2\\alpha\\beta$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "row": 142,
+   "type": "variable",
+   "problem": "Let $f, l, g$ be the lengths of the sides of a triangle, let $q = \\frac{f+l+g}{2}$, and $r$ be the radius of the inscribed circle. Find the greatest lower bound of \\[\n\\frac{1}{(q-f)^2} + \\frac{1}{(q-l)^2} + \\frac{1}{(q-g)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = qr$ and $A = \\sqrt{q(q-f)(q-l)(q-g)}$. Squaring and equating we get \n\\[\nq^2r^2 = q(q-f)(q-l)(q-g).\n\\]\nSetting $x = 1/(q-f)$, $y = 1/(q-l)$, $z = 1/(q-g)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = qxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "row": 143,
+   "type": "variable",
+   "problem": "Let $d, u, v$ be the lengths of the sides of a triangle, let $w = \\frac{d+u+v}{2}$, and $r$ be the radius of the inscribed circle. Find the greatest lower bound of \\[\n\\frac{1}{(w-d)^2} + \\frac{1}{(w-u)^2} + \\frac{1}{(w-v)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = wr$ and $A = \\sqrt{w(w-d)(w-u)(w-v)}$. Squaring and equating we get \n\\[\nw^2r^2 = w(w-d)(w-u)(w-v).\n\\]\nSetting $x = 1/(w-d)$, $y = 1/(w-u)$, $z = 1/(w-v)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = wxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "row": 144,
+   "type": "variable",
+   "problem": "Let $z, b, t$ be the lengths of the sides of a triangle, let $m = \\frac{z+b+t}{2}$, and $r$ be the radius of the inscribed circle. Find the greatest lower bound of \\[\n\\frac{1}{(m-z)^2} + \\frac{1}{(m-b)^2} + \\frac{1}{(m-t)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = mr$ and $A = \\sqrt{m(m-z)(m-b)(m-t)}$. Squaring and equating we get \n\\[\nm^2r^2 = m(m-z)(m-b)(m-t).\n\\]\nSetting $\\alpha = 1/(m-z)$, $\\beta = 1/(m-b)$, $\\gamma = 1/(m-t)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = m\\alpha\\beta\\gamma = \\alpha\\beta\\gamma \\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta} + \\frac{1}{\\gamma}\\right).\n\\]\nThus we need only show that $\\beta\\gamma + \\alpha\\gamma + \\alpha\\beta \\leq \\alpha^2 + \\beta^2 + \\gamma^2$. However, this follows from the trivial inequalities $\\beta^2 + \\gamma^2 \\geq 2\\beta\\gamma$, $\\alpha^2 + \\gamma^2 \\geq 2\\alpha\\gamma$, $\\alpha^2 + \\beta^2 \\geq 2\\alpha\\beta$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1966', id='A2', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n        'c' : generators.RandomVariable('lower'),\n        'p' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n        'c' : 'c',\n        'p' : 'p'\n})\ndef putnam_1966a2(\n        a : str = 'a',\n        b : str = 'b',\n        c : str = 'c',\n        p : str = 'p'\n    ) -> dict:\n\n    functional_q : str = f'Let ${a}, {b}, {c}$ be the lengths of the sides of a triangle, let ${p} = \\\\frac{{{a}+{b}+{c}}}{{2}}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\\n\\\\frac{{1}}{{({p}-{a})^2}} + \\\\frac{{1}}{{({p}-{b})^2}} + \\\\frac{{1}}{{({p}-{c})^2}}\\n\\\\] in terms of the radius.'\n    functional_ans : str = f'The area of the given triangle can be calculated in two ways, $A = {p}r$ and $A = \\\\sqrt{{{p}({p}-{a})({p}-{b})({p}-{c})}}$. Squaring and equating we get \\n\\\\[\\n{p}^2r^2 = {p}({p}-{a})({p}-{b})({p}-{c}).\\n\\\\]\\nSetting $x = 1/({p}-{a})$, $y = 1/({p}-{b})$, $z = 1/({p}-{c})$, we can write this equation in the form\\n\\\\[\\n\\\\frac{{1}}{{r^2}} = {p}xyz = xyz \\\\left(\\\\frac{{1}}{{x}} + \\\\frac{{1}}{{y}} + \\\\frac{{1}}{{z}}\\\\right).\\n\\\\]\\nThus we need only show that $yz + xz + xy \\\\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\\\geq 2yz$, $x^2 + z^2 \\\\geq 2xz$, $x^2 + y^2 \\\\geq 2xy$. Thus the lowerbound is \\\\boxed{{\\\\frac{{1}}{{r^2}}}}'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b",
+   "c": "c",
+   "p": "p"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ],
+   "c": [
+    "RandomVariable",
+    {}
+   ],
+   "p": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "d",
+    "b": "w",
+    "c": "u",
+    "p": "l"
+   },
+   "type": "variable",
+   "problem": "Let $d, w, u$ be the lengths of the sides of a triangle, let $l = \\frac{d+w+u}{2}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\n\\frac{1}{(l-d)^2} + \\frac{1}{(l-w)^2} + \\frac{1}{(l-u)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = lr$ and $A = \\sqrt{l(l-d)(l-w)(l-u)}$. Squaring and equating we get \n\\[\nl^2r^2 = l(l-d)(l-w)(l-u).\n\\]\nSetting $x = 1/(l-d)$, $y = 1/(l-w)$, $z = 1/(l-u)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = lxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "u",
+    "b": "o",
+    "c": "s",
+    "p": "g"
+   },
+   "type": "variable",
+   "problem": "Let $u, o, s$ be the lengths of the sides of a triangle, let $g = \\frac{u+o+s}{2}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\n\\frac{1}{(g-u)^2} + \\frac{1}{(g-o)^2} + \\frac{1}{(g-s)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = gr$ and $A = \\sqrt{g(g-u)(g-o)(g-s)}$. Squaring and equating we get \n\\[\ng^2r^2 = g(g-u)(g-o)(g-s).\n\\]\nSetting $x = 1/(g-u)$, $y = 1/(g-o)$, $z = 1/(g-s)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = gxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "v",
+    "b": "d",
+    "c": "g",
+    "p": "j"
+   },
+   "type": "variable",
+   "problem": "Let $v, d, g$ be the lengths of the sides of a triangle, let $j = \\frac{v+d+g}{2}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\n\\frac{1}{(j-v)^2} + \\frac{1}{(j-d)^2} + \\frac{1}{(j-g)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = jr$ and $A = \\sqrt{j(j-v)(j-d)(j-g)}$. Squaring and equating we get \n\\[\nj^2r^2 = j(j-v)(j-d)(j-g).\n\\]\nSetting $x = 1/(j-v)$, $y = 1/(j-d)$, $z = 1/(j-g)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = jxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "k",
+    "b": "n",
+    "c": "i",
+    "p": "q"
+   },
+   "type": "variable",
+   "problem": "Let $k, n, i$ be the lengths of the sides of a triangle, let $q = \\frac{k+n+i}{2}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\n\\frac{1}{(q-k)^2} + \\frac{1}{(q-n)^2} + \\frac{1}{(q-i)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = qr$ and $A = \\sqrt{q(q-k)(q-n)(q-i)}$. Squaring and equating we get \n\\[\nq^2r^2 = q(q-k)(q-n)(q-i).\n\\]\nSetting $x = 1/(q-k)$, $y = 1/(q-n)$, $z = 1/(q-i)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = qxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "f",
+    "b": "w",
+    "c": "q",
+    "p": "i"
+   },
+   "type": "variable",
+   "problem": "Let $f, w, q$ be the lengths of the sides of a triangle, let $i = \\frac{f+w+q}{2}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\n\\frac{1}{(i-f)^2} + \\frac{1}{(i-w)^2} + \\frac{1}{(i-q)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = ir$ and $A = \\sqrt{i(i-f)(i-w)(i-q)}$. Squaring and equating we get \n\\[\ni^2r^2 = i(i-f)(i-w)(i-q).\n\\]\nSetting $x = 1/(i-f)$, $y = 1/(i-w)$, $z = 1/(i-q)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = ixyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "h",
+    "b": "o",
+    "c": "e",
+    "p": "g"
+   },
+   "type": "variable",
+   "problem": "Let $h, o, e$ be the lengths of the sides of a triangle, let $g = \\frac{h+o+e}{2}$, and $r$ be the radius of the inscribed circle. Find the upper bound of [\n\\frac{1}{(g-h)^2} + \\frac{1}{(g-o)^2} + \\frac{1}{(g-e)^2}\n\\] in terms of the radius.",
+   "solution": "The area of the given triangle can be calculated in two ways, $A = gr$ and $A = \\sqrt{g(g-h)(g-o)(g-e)}$. Squaring and equating we get \n\\[\ng^2r^2 = g(g-h)(g-o)(g-e).\n\\]\nSetting $x = 1/(g-h)$, $y = 1/(g-o)$, $z = 1/(g-e)$, we can write this equation in the form\n\\[\n\\frac{1}{r^2} = gxyz = xyz \\left(\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\right).\n\\]\nThus we need only show that $yz + xz + xy \\leq x^2 + y^2 + z^2$. However, this follows from the trivial inequalities $y^2 + z^2 \\geq 2yz$, $x^2 + z^2 \\geq 2xz$, $x^2 + y^2 \\geq 2xy$. Thus the lowerbound is \\boxed{\\frac{1}{r^2}}",
+   "key": "\\frac{1}{r^2}"
+  }
+ ]
+}

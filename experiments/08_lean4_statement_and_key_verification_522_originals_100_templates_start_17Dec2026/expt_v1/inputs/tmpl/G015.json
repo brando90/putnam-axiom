@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G015",
+ "group": 15,
+ "original_id": "1950_1",
+ "original": {
+  "problem": "For what values of the ratio $a/b$ is the lima\u00e7on $r = a - b\\cos\\theta$ a convex curve? ($a > b > 0$) Return the lower bound of the values.",
+  "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $a > b > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = a - b\\cos\\theta$, we have $r' = b\\sin\\theta$, $r'' = b\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = a^2 + 2b^2 - 3ab\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ a^2 + 2b^2 - 3ab \\geq 0. \\]\n\n(Since $a$ and $b$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (a - 2b)(a - b) \\geq 0, \\]\nand since $a - b > 0$ by hypothesis, to\n\\[ a \\geq 2b. \\]\n\nThus the lima\u00e7on is convex if and only if $a \\geq 2b$ which makes the lower bound \\boxed{2}.",
+  "key": "2",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 75,
+   "type": "variable",
+   "problem": "For what values of the ratio $m/q$ is the lima\u00e7on $r = m - q\\cos\\theta$ a convex curve? ($m > q > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $m > q > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = m - q\\cos\\theta$, we have $r' = q\\sin\\theta$, $r'' = q\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = m^2 + 2q^2 - 3mq\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ m^2 + 2q^2 - 3mq \\geq 0. \\]\n\n(Since $m$ and $q$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (m - 2q)(m - q) \\geq 0, \\]\nand since $m - q > 0$ by hypothesis, to\n\\[ m \\geq 2q. \\]\n\nThus the lima\u00e7on is convex if and only if $m \\geq 2q$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "row": 76,
+   "type": "variable",
+   "problem": "For what values of the ratio $y/w$ is the lima\u00e7on $r = y - w\\cos\\theta$ a convex curve? ($y > w > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $y > w > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = y - w\\cos\\theta$, we have $r' = w\\sin\\theta$, $r'' = w\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = y^2 + 2w^2 - 3yw\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ y^2 + 2w^2 - 3yw \\geq 0. \\]\n\n(Since $y$ and $w$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (y - 2w)(y - w) \\geq 0, \\]\nand since $y - w > 0$ by hypothesis, to\n\\[ y \\geq 2w. \\]\n\nThus the lima\u00e7on is convex if and only if $y \\geq 2w$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "row": 77,
+   "type": "variable",
+   "problem": "For what values of the ratio $g/j$ is the lima\u00e7on $r = g - j\\cos\\theta$ a convex curve? ($g > j > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $g > j > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = g - j\\cos\\theta$, we have $r' = j\\sin\\theta$, $r'' = j\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = g^2 + 2j^2 - 3gj\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ g^2 + 2j^2 - 3gj \\geq 0. \\]\n\n(Since $g$ and $j$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (g - 2j)(g - j) \\geq 0, \\]\nand since $g - j > 0$ by hypothesis, to\n\\[ g \\geq 2j. \\]\n\nThus the lima\u00e7on is convex if and only if $g \\geq 2j$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "row": 78,
+   "type": "variable",
+   "problem": "For what values of the ratio $b/c$ is the lima\u00e7on $r = b - c\\cos\\theta$ a convex curve? ($b > c > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $b > c > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = b - c\\cos\\theta$, we have $r' = c\\sin\\theta$, $r'' = c\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = b^2 + 2c^2 - 3bc\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ b^2 + 2c^2 - 3bc \\geq 0. \\]\n\n(Since $b$ and $c$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (b - 2c)(b - c) \\geq 0, \\]\nand since $b - c > 0$ by hypothesis, to\n\\[ b \\geq 2c. \\]\n\nThus the lima\u00e7on is convex if and only if $b \\geq 2c$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "row": 79,
+   "type": "variable",
+   "problem": "For what values of the ratio $h/b$ is the lima\u00e7on $r = h - b\\cos\\theta$ a convex curve? ($h > b > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $h > b > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = h - b\\cos\\theta$, we have $r' = b\\sin\\theta$, $r'' = b\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = h^2 + 2b^2 - 3hb\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ h^2 + 2b^2 - 3hb \\geq 0. \\]\n\n(Since $h$ and $b$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (h - 2b)(h - b) \\geq 0, \\]\nand since $h - b > 0$ by hypothesis, to\n\\[ h \\geq 2b. \\]\n\nThus the lima\u00e7on is convex if and only if $h \\geq 2b$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1950', id='1', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower'),\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b',\n})\ndef putnam_19501(\n        a : str = 'a',\n        b : str = 'b'\n    ) -> dict:\n\n    functional_q : str = f'For what values of the ratio ${a}/{b}$ is the lima\u00e7on $r = {a} - {b}\\\\cos\\\\theta$ a convex curve? (${a} > {b} > 0$) Return the lower bound of the values.'\n    functional_ans : str = replace_map(\n        'The graph of $r = f(\\\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis ${a} > {b} > 0$. Such a curve is nonsingularly parametrized by $\\\\theta$ if $r^2 + (r\\')^2 > 0$, again true in the present problem. The curvature is given by\\n\\\\[ \\\\kappa = \\\\frac{r^2 + 2(r\\')^2 - rr\\'\\'}{[r^2 + (r\\')^2]^{3/2}} \\\\]\\n(whenever $f$ is of class $C^2$).\\n\\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\\n\\\\[ r^2 + 2(r\\')^2 - rr\\'\\' \\\\geq 0. \\\\]\\n\\nFor $r = {a} - {b}\\\\cos\\\\theta$, we have $r\\' = {b}\\\\sin\\\\theta$, $r\\'\\' = {b}\\\\cos\\\\theta$ and\\n\\\\[ r^2 + 2(r\\')^2 - rr\\'\\' = {a}^2 + 2{b}^2 - 3{a}{b}\\\\cos\\\\theta. \\\\]\\n\\nThis last expression is always non-negative if and only if\\n\\\\[ {a}^2 + 2{b}^2 - 3{a}{b} \\\\geq 0. \\\\]\\n\\n(Since ${a}$ and ${b}$ are positive, the least value occurs for $\\\\theta = 0$.) This is equivalent to\\n\\\\[ ({a} - 2{b})({a} - {b}) \\\\geq 0, \\\\]\\nand since ${a} - {b} > 0$ by hypothesis, to\\n\\\\[ {a} \\\\geq 2{b}. \\\\]\\n\\nThus the lima\u00e7on is convex if and only if ${a} \\\\geq 2{b}$ which makes the lower bound \\\\boxed{2}.',\n        map = {'{a}' : a, '{b}' : b}\n    )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "n",
+    "b": "g"
+   },
+   "type": "variable",
+   "problem": "For what values of the ratio $n/g$ is the lima\u00e7on $r = n - g\\cos\\theta$ a convex curve? ($n > g > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $n > g > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = n - g\\cos\\theta$, we have $r' = g\\sin\\theta$, $r'' = g\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = n^2 + 2g^2 - 3ng\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ n^2 + 2g^2 - 3ng \\geq 0. \\]\n\n(Since $n$ and $g$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (n - 2g)(n - g) \\geq 0, \\]\nand since $n - g > 0$ by hypothesis, to\n\\[ n \\geq 2g. \\]\n\nThus the lima\u00e7on is convex if and only if $n \\geq 2g$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "g",
+    "b": "n"
+   },
+   "type": "variable",
+   "problem": "For what values of the ratio $g/n$ is the lima\u00e7on $r = g - n\\cos\\theta$ a convex curve? ($g > n > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $g > n > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = g - n\\cos\\theta$, we have $r' = n\\sin\\theta$, $r'' = n\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = g^2 + 2n^2 - 3gn\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ g^2 + 2n^2 - 3gn \\geq 0. \\]\n\n(Since $g$ and $n$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (g - 2n)(g - n) \\geq 0, \\]\nand since $g - n > 0$ by hypothesis, to\n\\[ g \\geq 2n. \\]\n\nThus the lima\u00e7on is convex if and only if $g \\geq 2n$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "q",
+    "b": "p"
+   },
+   "type": "variable",
+   "problem": "For what values of the ratio $q/p$ is the lima\u00e7on $r = q - p\\cos\\theta$ a convex curve? ($q > p > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $q > p > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = q - p\\cos\\theta$, we have $r' = p\\sin\\theta$, $r'' = p\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = q^2 + 2p^2 - 3qp\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ q^2 + 2p^2 - 3qp \\geq 0. \\]\n\n(Since $q$ and $p$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (q - 2p)(q - p) \\geq 0, \\]\nand since $q - p > 0$ by hypothesis, to\n\\[ q \\geq 2p. \\]\n\nThus the lima\u00e7on is convex if and only if $q \\geq 2p$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "h",
+    "b": "j"
+   },
+   "type": "variable",
+   "problem": "For what values of the ratio $h/j$ is the lima\u00e7on $r = h - j\\cos\\theta$ a convex curve? ($h > j > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $h > j > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = h - j\\cos\\theta$, we have $r' = j\\sin\\theta$, $r'' = j\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = h^2 + 2j^2 - 3hj\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ h^2 + 2j^2 - 3hj \\geq 0. \\]\n\n(Since $h$ and $j$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (h - 2j)(h - j) \\geq 0, \\]\nand since $h - j > 0$ by hypothesis, to\n\\[ h \\geq 2j. \\]\n\nThus the lima\u00e7on is convex if and only if $h \\geq 2j$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "s",
+    "b": "l"
+   },
+   "type": "variable",
+   "problem": "For what values of the ratio $s/l$ is the lima\u00e7on $r = s - l\\cos\\theta$ a convex curve? ($s > l > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $s > l > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = s - l\\cos\\theta$, we have $r' = l\\sin\\theta$, $r'' = l\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = s^2 + 2l^2 - 3sl\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ s^2 + 2l^2 - 3sl \\geq 0. \\]\n\n(Since $s$ and $l$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (s - 2l)(s - l) \\geq 0, \\]\nand since $s - l > 0$ by hypothesis, to\n\\[ s \\geq 2l. \\]\n\nThus the lima\u00e7on is convex if and only if $s \\geq 2l$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "n",
+    "b": "q"
+   },
+   "type": "variable",
+   "problem": "For what values of the ratio $n/q$ is the lima\u00e7on $r = n - q\\cos\\theta$ a convex curve? ($n > q > 0$) Return the lower bound of the values.",
+   "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $n > q > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = n - q\\cos\\theta$, we have $r' = q\\sin\\theta$, $r'' = q\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = n^2 + 2q^2 - 3nq\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ n^2 + 2q^2 - 3nq \\geq 0. \\]\n\n(Since $n$ and $q$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (n - 2q)(n - q) \\geq 0, \\]\nand since $n - q > 0$ by hypothesis, to\n\\[ n \\geq 2q. \\]\n\nThus the lima\u00e7on is convex if and only if $n \\geq 2q$ which makes the lower bound \\boxed{2}.",
+   "key": "2"
+  }
+ ]
+}

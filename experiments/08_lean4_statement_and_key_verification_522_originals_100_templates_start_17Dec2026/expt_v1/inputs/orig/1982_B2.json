@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1982_B2",
+ "index": 269,
+ "problem": "Let $A(x, y)$ denote the number of points $(m, n)$ in the plane with integer coordinates $m$ and $n$ satisfying $m^2 + n^2 \\leq x^2 + y^2$. Let $g = \\sum_{k=0}^\\infty e^{-k^2}$. Express \n\\[\\int_{-\\infty}^\\infty \\int_{-\\infty}^\\infty A(x, y) e^{-x^2-y^2} \\,dx \\,dy\\]\nas a polynomial in $g$.",
+ "solution": "Let $r = \\sqrt{x^2 + y^2}$, $R(m, n) = \\{(x, y) : m^2 + n^2 \\leq x^2 + y^2\\}$, and \n\\[ I = \\int_{-\\infty}^\\infty \\int_{-\\infty}^\\infty A(x, y) e^{-x^2-y^2} \\,dx \\,dy. \\] \nLet $\\Sigma$ and $\\Sigma'$ denote sums over all integers $m$ and over all integers $n$, respectively. Then\n\\[ I = \\Sigma \\Sigma' \\int_{R(m, n)} e^{-x^2-y^2} \\,dx \\,dy \\]\n\\[ = \\Sigma \\Sigma' \\int_0^{2\\pi} \\int_{\\sqrt{m^2+n^2}}^\\infty e^{-r^2} r \\,dr \\,d\\theta \\]\n\\[ = \\Sigma \\Sigma' \\int_0^{2\\pi} \\left[ -\\frac{1}{2} e^{-r^2} \\right]_{\\sqrt{m^2+n^2}}^\\infty \\,d\\theta \\]\n\\[ = \\Sigma \\Sigma' \\int_0^{2\\pi} \\frac{1}{2} e^{-m^2-n^2} \\,d\\theta \\]\n\\[ = \\Sigma \\Sigma' \\pi e^{-m^2-n^2} = \\pi \\left( \\sum e^{-m^2} \\right) \\left( \\sum e^{-n^2} \\right) = \\boxed{\\pi (2g - 1)^2}. \\]",
+ "answer_type": "algebraic",
+ "key": "\\pi (2g - 1)^2",
+ "problem_type": "Algebra Calculus",
+ "source_sha": "ffc14c799314c1ef"
+}

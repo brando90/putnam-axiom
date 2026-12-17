@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1947_11",
+ "index": 58,
+ "problem": "a, b, c, d are distinct integers such that\n\\[ (x - a)(x - b)(x - c)(x - d) - 4 = 0 \\]\nhas an integral root $r$. Find the value of $4r$.",
+ "solution": "Since $r$ is a root,\n\\[ (r - a)(r - b)(r - c)(r - d) = 4, \\]\nand since $a, b, c, d$ are distinct integers, $r - a, r - b, r - c, r - d$ are distinct integers whose product is 4. But the only set of four distinct integers whose product is 4 is the set \\{1, -1, 2, -2\\}. Hence\n\\[ (r - a) + (r - b) + (r - c) + (r - d) = 1 - 1 + 2 - 2 = 0, \\]\nso\n\\[ 4r = \\boxed{a + b + c + d}. \\]",
+ "answer_type": "algebraic",
+ "key": "a + b + c + d",
+ "problem_type": "Algebra Number Theory",
+ "source_sha": "ba0db003a42333ec"
+}

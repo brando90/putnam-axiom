@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1948_5",
+ "index": 64,
+ "problem": "If \\(x_1, x_2, \\ldots, x_n\\) denote the \\(n\\)-th roots of unity, evaluate:\n\\[\n\\prod_{i < j} (x_i - x_j)^2.\n\\]",
+ "solution": "Since\n\\[\nt^n - 1 = (t - x_1)(t - x_2) \\cdots (t - x_n),\n\\]\nwe see that\n\\[\nx_1 x_2 \\cdots x_n = (-1)^{n-1}.\n\\]\n\nDifferentiating, we have\n\\[\nn t^{n-1} = \\sum_{i=1}^n (t - x_1)(t - x_2) \\cdots (t - x_{i-1})(t - x_{i+1}) \\cdots (t - x_n).\n\\]\nEvaluating at \\(t = x_1, x_2, \\ldots, x_n\\), we obtain equations such as\n\\[\nnx_1^{n-1} = (x_1 - x_2)(x_1 - x_3) \\cdots (x_1 - x_n),\n\\]\nand similarly for all other roots. Multiplying these equations gives\n\\[\nn^n(x_1 x_2 \\cdots x_n)^{n-1} = \\prod_{i < j} (-(x_i - x_j)^2),\n\\]\nwhich simplifies to\n\\[\n(-1)^{n(n-1)/2} \\prod_{i < j} (x_i - x_j)^2.\n\\]\nUsing the earlier expression for the product of the roots, \\(x_1 x_2 \\cdots x_n = (-1)^{n-1}\\), we simplify to\n\\[\n\\prod_{i < j} (x_i - x_j)^2 = \\boxed{n^n (-1)^{(n-1)(n-2)/2}}.\n\\]",
+ "answer_type": "algebraic",
+ "key": "n^n (-1)^{(n-1)(n-2)/2}",
+ "problem_type": "Algebra",
+ "source_sha": "ad5d94dfb22f8aa2"
+}

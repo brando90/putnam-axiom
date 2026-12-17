@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G002",
+ "group": 2,
+ "original_id": "1939_2",
+ "original": {
+  "problem": "A point $P$ is taken on the curve $y = x^3$. The tangent at $P$ meets the curve again at $Q$. Given the slope of the curve at $Q$ is $n$ times the slope at $P$ find the value of $n$.",
+  "solution": "Let $P$ have coordinates $(x_0, y_0)$; then the slope at $P$ is $3x_0^2$. The equation of the tangent at $P$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $P$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $n = \\boxed{4}$.",
+  "key": "4",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 10,
+   "type": "variable",
+   "problem": "A point $A$ is taken on the curve $y = x^3$. The tangent at $A$ meets the curve again at $D$. Given the slope of the curve at $D$ is $k$ times the slope at $A$ find the value of $k$.",
+   "solution": "Let $A$ have coordinates $(x_0, y_0)$; then the slope at $A$ is $3x_0^2$. The equation of the tangent at $A$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $A$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $k = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "row": 11,
+   "type": "variable",
+   "problem": "A point $S$ is taken on the curve $y = x^3$. The tangent at $S$ meets the curve again at $E$. Given the slope of the curve at $E$ is $g$ times the slope at $S$ find the value of $g$.",
+   "solution": "Let $S$ have coordinates $(x_0, y_0)$; then the slope at $S$ is $3x_0^2$. The equation of the tangent at $S$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $S$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $g = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "row": 12,
+   "type": "variable",
+   "problem": "A point $D$ is taken on the curve $y = x^3$. The tangent at $D$ meets the curve again at $L$. Given the slope of the curve at $L$ is $t$ times the slope at $D$ find the value of $t$.",
+   "solution": "Let $D$ have coordinates $(x_0, y_0)$; then the slope at $D$ is $3x_0^2$. The equation of the tangent at $D$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $D$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $t = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "row": 13,
+   "type": "variable",
+   "problem": "A point $Z$ is taken on the curve $y = x^3$. The tangent at $Z$ meets the curve again at $N$. Given the slope of the curve at $N$ is $a$ times the slope at $Z$ find the value of $a$.",
+   "solution": "Let $Z$ have coordinates $(x_0, y_0)$; then the slope at $Z$ is $3x_0^2$. The equation of the tangent at $Z$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $Z$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $a = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "row": 14,
+   "type": "variable",
+   "problem": "A point $R$ is taken on the curve $y = x^3$. The tangent at $R$ meets the curve again at $B$. Given the slope of the curve at $B$ is $f$ times the slope at $R$ find the value of $f$.",
+   "solution": "Let $R$ have coordinates $(x_0, y_0)$; then the slope at $R$ is $3x_0^2$. The equation of the tangent at $R$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $R$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $f = \\boxed{4}$.",
+   "key": "4"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1939', id='2', \n    generators = {\n        'P' : generators.RandomVariable('upper'),\n        'Q' : generators.RandomVariable('upper'),\n        'n' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'P' : 'P',\n        'Q' : 'Q',\n        'n' : 'n'\n})\ndef putnam_1939a2(\n        P : str = 'P',\n        Q : str = 'Q',\n        n : str = 'n'\n    ) -> dict:\n\n    functional_q : str = f'A point ${P}$ is taken on the curve $y = x^3$. The tangent at ${P}$ meets the curve again at ${Q}$. Given the slope of the curve at ${Q}$ is ${n}$ times the slope at ${P}$ find the value of ${n}$.'\n    functional_ans : str = f\"Let ${P}$ have coordinates $(x_0, y_0)$; then the slope at ${P}$ is $3x_0^2$. The equation of the tangent at ${P}$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\\\n\\\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\\\]\\\\nwhich is equivalent to\\\\n\\\\[ (x - x_0)^2(x + 2x_0) = 0. \\\\]\\\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at ${P}$, as was to be proved.\\\\n\\\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \\\"again\\\" at $(0,0)$ making ${n} = \\\\boxed{{4}}$.\"\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "P": "P",
+   "Q": "Q",
+   "n": "n"
+  },
+  "domains": {
+   "P": [
+    "RandomVariable",
+    {}
+   ],
+   "Q": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "P": "X",
+    "Q": "C",
+    "n": "w"
+   },
+   "type": "variable",
+   "problem": "A point $X$ is taken on the curve $y = x^3$. The tangent at $X$ meets the curve again at $C$. Given the slope of the curve at $C$ is $w$ times the slope at $X$ find the value of $w$.",
+   "solution": "Let $X$ have coordinates $(x_0, y_0)$; then the slope at $X$ is $3x_0^2$. The equation of the tangent at $X$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $X$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $w = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "P": "S",
+    "Q": "O",
+    "n": "e"
+   },
+   "type": "variable",
+   "problem": "A point $S$ is taken on the curve $y = x^3$. The tangent at $S$ meets the curve again at $O$. Given the slope of the curve at $O$ is $e$ times the slope at $S$ find the value of $e$.",
+   "solution": "Let $S$ have coordinates $(x_0, y_0)$; then the slope at $S$ is $3x_0^2$. The equation of the tangent at $S$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $S$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $e = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "P": "G",
+    "Q": "R",
+    "n": "j"
+   },
+   "type": "variable",
+   "problem": "A point $G$ is taken on the curve $y = x^3$. The tangent at $G$ meets the curve again at $R$. Given the slope of the curve at $R$ is $j$ times the slope at $G$ find the value of $j$.",
+   "solution": "Let $G$ have coordinates $(x_0, y_0)$; then the slope at $G$ is $3x_0^2$. The equation of the tangent at $G$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $G$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $j = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "P": "Z",
+    "Q": "S",
+    "n": "q"
+   },
+   "type": "variable",
+   "problem": "A point $Z$ is taken on the curve $y = x^3$. The tangent at $Z$ meets the curve again at $S$. Given the slope of the curve at $S$ is $q$ times the slope at $Z$ find the value of $q$.",
+   "solution": "Let $Z$ have coordinates $(x_0, y_0)$; then the slope at $Z$ is $3x_0^2$. The equation of the tangent at $Z$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $Z$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $q = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "P": "O",
+    "Q": "E",
+    "n": "f"
+   },
+   "type": "variable",
+   "problem": "A point $O$ is taken on the curve $y = x^3$. The tangent at $O$ meets the curve again at $E$. Given the slope of the curve at $E$ is $f$ times the slope at $O$ find the value of $f$.",
+   "solution": "Let $O$ have coordinates $(x_0, y_0)$; then the slope at $O$ is $3x_0^2$. The equation of the tangent at $O$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $O$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $f = \\boxed{4}$.",
+   "key": "4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "P": "V",
+    "Q": "G",
+    "n": "b"
+   },
+   "type": "variable",
+   "problem": "A point $V$ is taken on the curve $y = x^3$. The tangent at $V$ meets the curve again at $G$. Given the slope of the curve at $G$ is $b$ times the slope at $V$ find the value of $b$.",
+   "solution": "Let $V$ have coordinates $(x_0, y_0)$; then the slope at $V$ is $3x_0^2$. The equation of the tangent at $V$ is $y = 3x_0^2(x - x_0) + x_0^3$. The points of intersection of the tangent and the original curve are determined by the relation\\n\\[ x^3 = 3x_0^2(x - x_0) + x_0^3, \\]\\nwhich is equivalent to\\n\\[ (x - x_0)^2(x + 2x_0) = 0. \\]\\nHence the second point of intersection is $(-2x_0, -8x_0^3)$. The slope at this point is $12x_0^2$, which is four times the slope at $V$, as was to be proved.\\n\\nIf $x_0 = 0$, the tangent does not really meet the curve again. However, since the tangent in this case has a triple point of intersection with the curve, instead of the usual double point of intersection, it is reasonable to say that it meets the curve \"again\" at $(0,0)$ making $b = \\boxed{4}$.",
+   "key": "4"
+  }
+ ]
+}

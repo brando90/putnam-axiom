@@ -1,0 +1,160 @@
+{
+ "kind": "tmpl",
+ "item": "G050",
+ "group": 50,
+ "original_id": "1986_A1",
+ "original": {
+  "problem": "Find, with explanation, the maximum value of $f(x)=x^3-3x$ on the set of all real numbers $x$ satisfying $x^4+36\\leq 13x^2$.",
+  "solution": "The condition that $x^4 + 36 \\leq 13x^2$ is equivalent to \\[ (x - 3)(x - 2)(x + 2)(x + 3) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-3, -2]$ or the closed interval $[2, 3]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-2), f(3)\\} = \\boxed{18}.$",
+  "key": "18",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 250,
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+12390400\\leq 9344x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 12390400 \\leq 9344x^2$ is equivalent to \\[ (x - 88)(x - 40)(x + 40)(x + 88) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-88, -40]$ or the closed interval $[40, 88]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-40), f(88)\\} = \\boxed{681208}.$",
+   "key": "681208"
+  },
+  {
+   "row": 251,
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+6682225\\leq 5234x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 6682225 \\leq 5234x^2$ is equivalent to \\[ (x - 55)(x - 47)(x + 47)(x + 55) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-55, -47]$ or the closed interval $[47, 55]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-47), f(55)\\} = \\boxed{166210}.$",
+   "key": "166210"
+  },
+  {
+   "row": 252,
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+147456\\leq 1168x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 147456 \\leq 1168x^2$ is equivalent to \\[ (x - 32)(x - 12)(x + 12)(x + 32) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-32, -12]$ or the closed interval $[12, 32]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-12), f(32)\\} = \\boxed{32672}.$",
+   "key": "32672"
+  },
+  {
+   "row": 253,
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+135424\\leq 2180x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 135424 \\leq 2180x^2$ is equivalent to \\[ (x - 46)(x - 8)(x + 8)(x + 46) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-46, -8]$ or the closed interval $[8, 46]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-8), f(46)\\} = \\boxed{97198}.$",
+   "key": "97198"
+  },
+  {
+   "row": 254,
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+4761\\leq 538x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 4761 \\leq 538x^2$ is equivalent to \\[ (x - 23)(x - 3)(x + 3)(x + 23) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-23, -3]$ or the closed interval $[3, 23]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-3), f(23)\\} = \\boxed{12098}.$",
+   "key": "12098"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1986', id='A1', \n    generators = {\n        'a' : generators.RandomInt(2,50),\n        'b' : generators.RandomInt(1,50)\n    },\n    original_params={\n        'a' : 2,\n        'b' : 1\n})\ndef putnam_1986a1(\n        a = 2, b = 1) -> dict:\n    b = a + b # makes b > a\n    ans = max((-a)**3 - 3 * (-a), b ** 3 - 3 * b)\n\n    functional_q : str = f'For all real numbers $x$ satisfying $x^4+{a**2 * b**2}\\\\leq {a**2 + b**2}x^2$, what is the maximum value of $f(x)=x^3-3x$?'\n    functional_ans : str = f'The condition that $x^4 + {a**2 * b**2} \\\\leq {a**2 + b**2}x^2$ is equivalent to \\\\[ (x - {b})(x - {a})(x + {a})(x + {b}) \\\\leq 0. \\\\] The latter is satisfied if and only if $x$ is in the closed interval $[-{b}, -{a}]$ or the closed interval $[{a}, {b}]$. The function $f$ is increasing on these intervals because for such $x$, $f\\'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\\\max \\\\{{f(-{a}), f({b})\\\\}} = \\\\boxed{{{ans}}}.$'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "a": 2,
+   "b": 1
+  },
+  "domains": {
+   "a": [
+    "RandomInt",
+    {
+     "min": 2,
+     "max": 50
+    }
+   ],
+   "b": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 50
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": 32,
+    "b": 2
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+1183744\\leq 2180x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 1183744 \\leq 2180x^2$ is equivalent to \\[ (x - 34)(x - 32)(x + 32)(x + 34) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-34, -32]$ or the closed interval $[32, 34]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-32), f(34)\\} = \\boxed{39202}.$",
+   "key": "39202"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": 28,
+    "b": 29
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+2547216\\leq 4033x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 2547216 \\leq 4033x^2$ is equivalent to \\[ (x - 57)(x - 28)(x + 28)(x + 57) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-57, -28]$ or the closed interval $[28, 57]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-28), f(57)\\} = \\boxed{185022}.$",
+   "key": "185022"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": 49,
+    "b": 24
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+12794929\\leq 7730x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 12794929 \\leq 7730x^2$ is equivalent to \\[ (x - 73)(x - 49)(x + 49)(x + 73) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-73, -49]$ or the closed interval $[49, 73]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-49), f(73)\\} = \\boxed{388798}.$",
+   "key": "388798"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": 36,
+    "b": 42
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+7884864\\leq 7380x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 7884864 \\leq 7380x^2$ is equivalent to \\[ (x - 78)(x - 36)(x + 36)(x + 78) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-78, -36]$ or the closed interval $[36, 78]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-36), f(78)\\} = \\boxed{474318}.$",
+   "key": "474318"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": 50,
+    "b": 38
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+19360000\\leq 10244x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 19360000 \\leq 10244x^2$ is equivalent to \\[ (x - 88)(x - 50)(x + 50)(x + 88) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-88, -50]$ or the closed interval $[50, 88]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-50), f(88)\\} = \\boxed{681208}.$",
+   "key": "681208"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": 39,
+    "b": 35
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+8328996\\leq 6997x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 8328996 \\leq 6997x^2$ is equivalent to \\[ (x - 74)(x - 39)(x + 39)(x + 74) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-74, -39]$ or the closed interval $[39, 74]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-39), f(74)\\} = \\boxed{405002}.$",
+   "key": "405002"
+  },
+  {
+   "kind": "edge_min",
+   "error": "RuntimeError: putnam_1986a1: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "a": 2,
+    "b": 1
+   }
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "a": 50,
+    "b": 50
+   },
+   "type": "constant",
+   "problem": "For all real numbers $x$ satisfying $x^4+25000000\\leq 12500x^2$, what is the maximum value of $f(x)=x^3-3x$?",
+   "solution": "The condition that $x^4 + 25000000 \\leq 12500x^2$ is equivalent to \\[ (x - 100)(x - 50)(x + 50)(x + 100) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-100, -50]$ or the closed interval $[50, 100]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-50), f(100)\\} = \\boxed{999700}.$",
+   "key": "999700"
+  }
+ ]
+}

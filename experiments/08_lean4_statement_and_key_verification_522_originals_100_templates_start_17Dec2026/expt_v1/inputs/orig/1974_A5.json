@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1974_A5",
+ "index": 218,
+ "problem": "Consider the two mutually tangent parabolas $y = x^2$ and $y = -x^2$. [These have foci at $(0, 1/4)$ and $(0, -1/4)$, and directrices $y = -1/4$ and $y = 1/4$, respectively.] The upper parabola rolls without slipping around the fixed lower parabola. Find the locus of the focus of the moving parabola.",
+ "solution": "Let $F$ be the fixed focus, $M$ be the moving focus, and $T$ be the (varying) point of mutual tangency. The reflecting property of parabolas tells us that the tangent line at $T$ makes equal angles with $FT$ and with a vertical line. This and congruence of the two parabolas imply that $MT$ is vertical and that the segments $FT$ and $MT$ are equal. Now $M$ must be on the horizontal fixed directrix $\\boxed{y = 1/4}$ by the focus-directrix definition of a parabola.",
+ "answer_type": "algebraic",
+ "key": "y = 1/4",
+ "problem_type": "Geometry",
+ "source_sha": "912ef7b02f868ac5"
+}

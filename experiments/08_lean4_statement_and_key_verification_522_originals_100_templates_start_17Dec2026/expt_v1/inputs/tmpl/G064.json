@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G064",
+ "group": 64,
+ "original_id": "2006_B4",
+ "original": {
+  "problem": "Let $Z$ denote the set of points in $\\mathbb{R}^n$ whose coordinates are 0 or 1. (Thus $Z$ has $2^n$ elements, which are the vertices of a unit hypercube in $\\mathbb{R}^n$.) Given a vector subspace $V$ of $\\mathbb{R}^n$, let $Z(V)$ denote the number of members of $Z$ that lie in $V$. Let $k$ be given, $0 \\leq k \\leq n$. Find the maximum, over all vector subspaces $V \\subseteq \\mathbb{R}^n$ of dimension $k$, of the number of points in $V \\cap Z$. [Editorial note: the proposers probably intended to write $Z(V)$ instead of ``the number of points in $V \\cap Z$'', but this changes nothing.]",
+  "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $Z$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $V$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $V_0$ and $V_1$, respectively. If $V\\cap V_0$ and $V\\cap V_1$ are each at most $(k-1)$-dimensional, then $V\\cap V_0\\cap Z$ and $V\\cap V_1 \\cap Z$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $V\\cap Z$ has at most $2^k$ elements. Otherwise, if $V\\cap V_0$ or $V\\cap V_1$ is $k$-dimensional, then $V \\subset V_0$ or $V\\subset V_1$; now apply the induction hypothesis on $V$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+  "key": "2^k",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 320,
+   "type": "variable",
+   "problem": "Consider the set $Q$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $Q$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $C$ of $\\mathbb{R}^n$, define $Q(C)$ as the count of points in $Q$ that are also in $C$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $Q(C)$ among all $k$-dimensional vector subspaces $C$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $Q(C)$ instead of ``the number of points in $C \\cap Q$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $Q$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $C$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $C_0$ and $C_1$, respectively. If $C\\cap C_0$ and $C\\cap C_1$ are each at most $(k-1)$-dimensional, then $C\\cap C_0\\cap Q$ and $C\\cap C_1 \\cap Q$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $C\\cap Q$ has at most $2^k$ elements. Otherwise, if $C\\cap C_0$ or $C\\cap C_1$ is $k$-dimensional, then $C \\subset C_0$ or $C\\subset C_1$; now apply the induction hypothesis on $C$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "row": 321,
+   "type": "variable",
+   "problem": "Consider the set $Z$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $Z$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $Q$ of $\\mathbb{R}^n$, define $Z(Q)$ as the count of points in $Z$ that are also in $Q$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $Z(Q)$ among all $k$-dimensional vector subspaces $Q$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $Z(Q)$ instead of ``the number of points in $Q \\cap Z$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $Z$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $Q$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $Q_0$ and $Q_1$, respectively. If $Q\\cap Q_0$ and $Q\\cap Q_1$ are each at most $(k-1)$-dimensional, then $Q\\cap Q_0\\cap Z$ and $Q\\cap Q_1 \\cap Z$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $Q\\cap Z$ has at most $2^k$ elements. Otherwise, if $Q\\cap Q_0$ or $Q\\cap Q_1$ is $k$-dimensional, then $Q \\subset Q_0$ or $Q\\subset Q_1$; now apply the induction hypothesis on $Q$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "row": 322,
+   "type": "variable",
+   "problem": "Consider the set $R$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $R$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $D$ of $\\mathbb{R}^n$, define $R(D)$ as the count of points in $R$ that are also in $D$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $R(D)$ among all $k$-dimensional vector subspaces $D$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $R(D)$ instead of ``the number of points in $D \\cap R$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $R$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $D$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $D_0$ and $D_1$, respectively. If $D\\cap D_0$ and $D\\cap D_1$ are each at most $(k-1)$-dimensional, then $D\\cap D_0\\cap R$ and $D\\cap D_1 \\cap R$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $D\\cap R$ has at most $2^k$ elements. Otherwise, if $D\\cap D_0$ or $D\\cap D_1$ is $k$-dimensional, then $D \\subset D_0$ or $D\\subset D_1$; now apply the induction hypothesis on $D$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "row": 323,
+   "type": "variable",
+   "problem": "Consider the set $U$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $U$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $D$ of $\\mathbb{R}^n$, define $U(D)$ as the count of points in $U$ that are also in $D$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $U(D)$ among all $k$-dimensional vector subspaces $D$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $U(D)$ instead of ``the number of points in $D \\cap U$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $U$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $D$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $D_0$ and $D_1$, respectively. If $D\\cap D_0$ and $D\\cap D_1$ are each at most $(k-1)$-dimensional, then $D\\cap D_0\\cap U$ and $D\\cap D_1 \\cap U$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $D\\cap U$ has at most $2^k$ elements. Otherwise, if $D\\cap D_0$ or $D\\cap D_1$ is $k$-dimensional, then $D \\subset D_0$ or $D\\subset D_1$; now apply the induction hypothesis on $D$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "row": 324,
+   "type": "variable",
+   "problem": "Consider the set $L$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $L$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $H$ of $\\mathbb{R}^n$, define $L(H)$ as the count of points in $L$ that are also in $H$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $L(H)$ among all $k$-dimensional vector subspaces $H$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $L(H)$ instead of ``the number of points in $H \\cap L$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $L$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $H$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $H_0$ and $H_1$, respectively. If $H\\cap H_0$ and $H\\cap H_1$ are each at most $(k-1)$-dimensional, then $H\\cap H_0\\cap L$ and $H\\cap H_1 \\cap L$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $H\\cap L$ has at most $2^k$ elements. Otherwise, if $H\\cap H_0$ or $H\\cap H_1$ is $k$-dimensional, then $H \\subset H_0$ or $H\\subset H_1$; now apply the induction hypothesis on $H$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2006', id='B4',\n    generators={\n        'Z' : generators.RandomVariable(\"upper\"),\n        'V' : generators.RandomVariable(\"upper\")\n    },\n    original_params={\n        'Z' : 'Z',\n        'V' : 'V'\n    }\n)\ndef putnam_2006b4(\n    Z: str = 'Z', V: str = 'V'\n) -> dict:\n  functional_q : str = replace_map(\n      (\n        \"Consider the set ${Z}$ consisting of points in $\\\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, ${Z}$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\\\mathbb{R}^n$. \"\n       \"For a given vector subspace ${V}$ of $\\\\mathbb{R}^n$, define ${Z}({V})$ as the count of points in ${Z}$ that are also in ${V}$. Given an integer $k$ such that $0 \\\\leq k \\\\leq n$, \"\n       \"find the maximum possible value of ${Z}({V})$ among all $k$-dimensional vector subspaces ${V}$ of $\\\\mathbb{R}^n$. \"\n       \"[Note: The proposers likely meant to use ${Z}({V})$ instead of ``the number of points in ${V} \\\\cap {Z}$'', but this does not affect the problem.]\"\n       ),\n       {'{Z}' : Z, '{V}' : V}\n  )\n  \n  # -- Now, make the answer string\n  functional_ans: str = replace_map(\n      (\"More generally, we show that any affine $k$-dimensional plane in $\\\\mathbb{R}^n$ can contain at most $2^k$ points in ${Z}$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  \"\n       \"Suppose that ${V}$ is a $k$-plane in $\\\\mathbb{R}^n$. Denote the hyperplanes $\\\\{x_n = 0\\\\}$ and $\\\\{x_n = 1\\\\}$ by ${V}_0$ and ${V}_1$, respectively. If ${V}\\\\cap {V}_0$ and ${V}\\\\cap {V}_1$ are each at most $(k-1)$-dimensional, \"\n       \"then ${V}\\\\cap {V}_0\\\\cap {Z}$ and ${V}\\\\cap {V}_1 \\\\cap {Z}$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence ${V}\\\\cap {Z}$ has at most $2^k$ elements. Otherwise, if ${V}\\\\cap {V}_0$ or ${V}\\\\cap {V}_1$ is $k$-dimensional, \"\n       \"then ${V} \\\\subset {V}_0$ or ${V}\\\\subset {V}_1$; now apply the induction hypothesis on ${V}$, viewed as a subset of $\\\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\\\boxed{2^k}$, achieved for instance by the subspace \\\\[ \\\\{(x_1, \\\\dots, x_n) \\\\in \\\\mathbb{R}^n: x_1 = \\\\cdots = x_{n-k} = 0\\\\}. \\\\]\"),\n      {'{Z}' : Z, '{V}' : V}\n  )\n\n  return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "Z": "Z",
+   "V": "V"
+  },
+  "domains": {
+   "Z": [
+    "RandomVariable",
+    {}
+   ],
+   "V": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "Z": "U",
+    "V": "F"
+   },
+   "type": "variable",
+   "problem": "Consider the set $U$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $U$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $F$ of $\\mathbb{R}^n$, define $U(F)$ as the count of points in $U$ that are also in $F$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $U(F)$ among all $k$-dimensional vector subspaces $F$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $U(F)$ instead of ``the number of points in $F \\cap U$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $U$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $F$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $F_0$ and $F_1$, respectively. If $F\\cap F_0$ and $F\\cap F_1$ are each at most $(k-1)$-dimensional, then $F\\cap F_0\\cap U$ and $F\\cap F_1 \\cap U$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $F\\cap U$ has at most $2^k$ elements. Otherwise, if $F\\cap F_0$ or $F\\cap F_1$ is $k$-dimensional, then $F \\subset F_0$ or $F\\subset F_1$; now apply the induction hypothesis on $F$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "Z": "M",
+    "V": "J"
+   },
+   "type": "variable",
+   "problem": "Consider the set $M$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $M$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $J$ of $\\mathbb{R}^n$, define $M(J)$ as the count of points in $M$ that are also in $J$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $M(J)$ among all $k$-dimensional vector subspaces $J$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $M(J)$ instead of ``the number of points in $J \\cap M$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $M$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $J$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $J_0$ and $J_1$, respectively. If $J\\cap J_0$ and $J\\cap J_1$ are each at most $(k-1)$-dimensional, then $J\\cap J_0\\cap M$ and $J\\cap J_1 \\cap M$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $J\\cap M$ has at most $2^k$ elements. Otherwise, if $J\\cap J_0$ or $J\\cap J_1$ is $k$-dimensional, then $J \\subset J_0$ or $J\\subset J_1$; now apply the induction hypothesis on $J$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "Z": "T",
+    "V": "L"
+   },
+   "type": "variable",
+   "problem": "Consider the set $T$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $T$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $L$ of $\\mathbb{R}^n$, define $T(L)$ as the count of points in $T$ that are also in $L$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $T(L)$ among all $k$-dimensional vector subspaces $L$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $T(L)$ instead of ``the number of points in $L \\cap T$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $T$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $L$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $L_0$ and $L_1$, respectively. If $L\\cap L_0$ and $L\\cap L_1$ are each at most $(k-1)$-dimensional, then $L\\cap L_0\\cap T$ and $L\\cap L_1 \\cap T$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $L\\cap T$ has at most $2^k$ elements. Otherwise, if $L\\cap L_0$ or $L\\cap L_1$ is $k$-dimensional, then $L \\subset L_0$ or $L\\subset L_1$; now apply the induction hypothesis on $L$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "Z": "D",
+    "V": "W"
+   },
+   "type": "variable",
+   "problem": "Consider the set $D$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $D$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $W$ of $\\mathbb{R}^n$, define $D(W)$ as the count of points in $D$ that are also in $W$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $D(W)$ among all $k$-dimensional vector subspaces $W$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $D(W)$ instead of ``the number of points in $W \\cap D$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $D$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $W$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $W_0$ and $W_1$, respectively. If $W\\cap W_0$ and $W\\cap W_1$ are each at most $(k-1)$-dimensional, then $W\\cap W_0\\cap D$ and $W\\cap W_1 \\cap D$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $W\\cap D$ has at most $2^k$ elements. Otherwise, if $W\\cap W_0$ or $W\\cap W_1$ is $k$-dimensional, then $W \\subset W_0$ or $W\\subset W_1$; now apply the induction hypothesis on $W$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "Z": "O",
+    "V": "T"
+   },
+   "type": "variable",
+   "problem": "Consider the set $O$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $O$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $T$ of $\\mathbb{R}^n$, define $O(T)$ as the count of points in $O$ that are also in $T$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $O(T)$ among all $k$-dimensional vector subspaces $T$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $O(T)$ instead of ``the number of points in $T \\cap O$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $O$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $T$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $T_0$ and $T_1$, respectively. If $T\\cap T_0$ and $T\\cap T_1$ are each at most $(k-1)$-dimensional, then $T\\cap T_0\\cap O$ and $T\\cap T_1 \\cap O$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $T\\cap O$ has at most $2^k$ elements. Otherwise, if $T\\cap T_0$ or $T\\cap T_1$ is $k$-dimensional, then $T \\subset T_0$ or $T\\subset T_1$; now apply the induction hypothesis on $T$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "Z": "G",
+    "V": "N"
+   },
+   "type": "variable",
+   "problem": "Consider the set $G$ consisting of points in $\\mathbb{R}^n$ where each coordinate is either 0 or 1. Consequently, $G$ contains $2^n$ points, representing the vertices of a unit hypercube in $\\mathbb{R}^n$. For a given vector subspace $N$ of $\\mathbb{R}^n$, define $G(N)$ as the count of points in $G$ that are also in $N$. Given an integer $k$ such that $0 \\leq k \\leq n$, find the maximum possible value of $G(N)$ among all $k$-dimensional vector subspaces $N$ of $\\mathbb{R}^n$. [Note: The proposers likely meant to use $G(N)$ instead of ``the number of points in $N \\cap G$'', but this does not affect the problem.]",
+   "solution": "More generally, we show that any affine $k$-dimensional plane in $\\mathbb{R}^n$ can contain at most $2^k$ points in $G$. The proof is by induction on $k+n$; the case $k=n=0$ is clearly true.  Suppose that $N$ is a $k$-plane in $\\mathbb{R}^n$. Denote the hyperplanes $\\{x_n = 0\\}$ and $\\{x_n = 1\\}$ by $N_0$ and $N_1$, respectively. If $N\\cap N_0$ and $N\\cap N_1$ are each at most $(k-1)$-dimensional, then $N\\cap N_0\\cap G$ and $N\\cap N_1 \\cap G$ each have cardinality at most $2^{k-1}$ by the induction assumption, and hence $N\\cap G$ has at most $2^k$ elements. Otherwise, if $N\\cap N_0$ or $N\\cap N_1$ is $k$-dimensional, then $N \\subset N_0$ or $N\\subset N_1$; now apply the induction hypothesis on $N$, viewed as a subset of $\\mathbb{R}^{n-1}$ by dropping the last coordinate. The maximum is $\\boxed{2^k}$, achieved for instance by the subspace \\[ \\{(x_1, \\dots, x_n) \\in \\mathbb{R}^n: x_1 = \\cdots = x_{n-k} = 0\\}. \\]",
+   "key": "2^k"
+  }
+ ]
+}

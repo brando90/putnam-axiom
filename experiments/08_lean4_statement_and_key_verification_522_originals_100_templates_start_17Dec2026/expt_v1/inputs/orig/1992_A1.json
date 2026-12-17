@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1992_A1",
+ "index": 328,
+ "problem": "Find the integer-valued function $f(n)$ defined on the integers that satisfies the following conditions. \\begin{itemize} \\item[(i)] $f(f(n)) = n$, for all integers $n$; \\item[(ii)] $f(f(n+2)+2) = n$ for all integers $n$; \\item[(iii)] $f(0) = 1$. \\end{itemize}",
+ "solution": "If $f(n) = 1 - n$, then $f(f(n)) = f(1 - n) = 1 - (1 - n) = n$, so (i) holds. Similarly, $f(f(n + 2) + 2) = f((-n - 1) + 2) = f(1 - n) = n$, so (ii) holds. Clearly (iii) holds, and so $f(n) = 1 - n$ satisfies the conditions.\n\nConversely, suppose $f$ satisfies the three given conditions. From condition (ii), $f(f(f(n + 2) + 2)) = f(n)$, and applying (i) yields $f(n + 2) + 2 = f(n)$ or $f(n + 2) = f(n) - 2$. An easy induction yields\n\n\\[ f(n) = \\begin{cases} f(0) - n & \\text{if } n \\text{ is even,} \\\\ f(1) + 1 - n & \\text{if } n \\text{ is odd.} \\end{cases} \\]\n\nIf $f(0) = 1$, then $f(1) = 0$ by (i), therefore, $f(n) = \\boxed{1 - n}$.",
+ "answer_type": "algebraic",
+ "key": "1 - n",
+ "problem_type": "Number Theory Algebra",
+ "source_sha": "56f42220a0ae9539"
+}

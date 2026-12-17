@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1940_14",
+ "index": 35,
+ "problem": "Prove that \\[ \\begin{vmatrix} a_1^2 + k & a_1a_2 & a_1a_3 & \\cdots & a_1a_n \\\\ a_2a_1 & a_2^2 + k & a_2a_3 & \\cdots & a_2a_n \\\\ \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_na_1 & a_na_2 & a_na_3 & \\cdots & a_n^2 + k \\end{vmatrix} \\] is divisible by $k^{n-1}$ and find its other factor.",
+ "solution": "Let $B$ be the matrix\\n\\[ \\begin{pmatrix} a_1^2 & a_1a_2 & a_1a_3 & \\cdots & a_1a_n \\\\ a_2a_1 & a_2^2 & a_2a_3 & \\cdots & a_2a_n \\\\ \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_na_1 & a_na_2 & a_na_3 & \\cdots & a_n^2 \\end{pmatrix}. \\]\\n\\n$B$ has rank at most one, since any two rows (or columns) are clearly dependent. So there are $(n-1)$ zeros among the eigenvalues of $B$. Therefore the characteristic polynomial of $B$ is divisible by $x^{n-1}$. Hence\\n\\[ \\det(xI - B) = x^n - (\\text{trace } B)x^{n-1} = x^{n-1}(x - a_1^2 - a_2^2 - \\cdots - a_n^2) \\]\\nso\\n\\[ \\det(B + kI) = (-1)^n \\det(-kI - B) = k^{n-1}(k + a_1^2 + a_2^2 + \\cdots + a_n^2), \\]\\nand the other factor is $(\\boxed{k + a_1^2 + a_2^2 + \\cdots + a_n^2})$.",
+ "answer_type": "algebraic",
+ "key": "k + a_1^2 + a_2^2 + \\cdots + a_n^2",
+ "problem_type": "Algebra Linear Algebra",
+ "source_sha": "c59b9b94eb652ac9"
+}

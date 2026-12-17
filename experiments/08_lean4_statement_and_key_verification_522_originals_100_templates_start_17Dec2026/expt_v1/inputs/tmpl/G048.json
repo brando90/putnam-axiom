@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G048",
+ "group": 48,
+ "original_id": "1976_A3",
+ "original": {
+  "problem": "Find all integral solutions of the equation \\[|p^r - q^s| = 1,\\] where $p$ and $q$ are prime numbers and $r$ and $s$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (p, q, r, s) by adding corresponding p, q, r and s values across all solutions and giving the final summed quadruple.",
+  "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(p, r, q, s) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $p$ or $q$ is $2$. Suppose $q = 2$. Then $p$ is an odd prime with $p^r \\pm 1 = 2^s$. If $r$ is odd, $(p^r \\pm 1)/(p \\pm 1)$ is the odd integer $p^{r-1} + p^{r-2} + p^{r-3} + \\cdots + 1$, which is greater than $1$ since $r > 1$; this contradicts the fact that $2^s$ has no such factor.\\\n\nNow we try $r$ as an even integer $2t$. Then $p^r + 1 = 2^s$ leads to \\[ 2^s = (p^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $r = 2t$ and $p^r - 1 = 2^s$ leads to \\[ (p^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^s. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $s = 3$, $p = 3$, and $r = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+  "key": "(5, 5, 5, 5)",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 240,
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|b^i - z^c| = 1,\\] where $b$ and $z$ are prime numbers and $i$ and $c$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (b, z, i, c) by adding corresponding b, z, i and c values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(b, i, z, c) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $b$ or $z$ is $2$. Suppose $z = 2$. Then $b$ is an odd prime with $b^i \\pm 1 = 2^c$. If $i$ is odd, $(b^i \\pm 1)/(b \\pm 1)$ is the odd integer $b^{i-1} + b^{i-2} + b^{i-3} + \\cdots + 1$, which is greater than $1$ since $i > 1$; this contradicts the fact that $2^c$ has no such factor.\\\n\nNow we try $i$ as an even integer $2t$. Then $b^i + 1 = 2^c$ leads to \\[ 2^c = (b^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $i = 2t$ and $b^i - 1 = 2^c$ leads to \\[ (b^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^c. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $c = 3$, $b = 3$, and $i = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "row": 241,
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|h^p - f^b| = 1,\\] where $h$ and $f$ are prime numbers and $p$ and $b$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (h, f, p, b) by adding corresponding h, f, p and b values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(h, p, f, b) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $h$ or $f$ is $2$. Suppose $f = 2$. Then $h$ is an odd prime with $h^p \\pm 1 = 2^b$. If $p$ is odd, $(h^p \\pm 1)/(h \\pm 1)$ is the odd integer $h^{p-1} + h^{p-2} + h^{p-3} + \\cdots + 1$, which is greater than $1$ since $p > 1$; this contradicts the fact that $2^b$ has no such factor.\\\n\nNow we try $p$ as an even integer $2t$. Then $h^p + 1 = 2^b$ leads to \\[ 2^b = (h^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $p = 2t$ and $h^p - 1 = 2^b$ leads to \\[ (h^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^b. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $b = 3$, $h = 3$, and $p = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "row": 242,
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|r^i - y^q| = 1,\\] where $r$ and $y$ are prime numbers and $i$ and $q$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (r, y, i, q) by adding corresponding r, y, i and q values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(r, i, y, q) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $r$ or $y$ is $2$. Suppose $y = 2$. Then $r$ is an odd prime with $r^i \\pm 1 = 2^q$. If $i$ is odd, $(r^i \\pm 1)/(r \\pm 1)$ is the odd integer $r^{i-1} + r^{i-2} + r^{i-3} + \\cdots + 1$, which is greater than $1$ since $i > 1$; this contradicts the fact that $2^q$ has no such factor.\\\n\nNow we try $i$ as an even integer $2t$. Then $r^i + 1 = 2^q$ leads to \\[ 2^q = (r^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $i = 2t$ and $r^i - 1 = 2^q$ leads to \\[ (r^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^q. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $q = 3$, $r = 3$, and $i = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "row": 243,
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|y^u - j^e| = 1,\\] where $y$ and $j$ are prime numbers and $u$ and $e$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (y, j, u, e) by adding corresponding y, j, u and e values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(y, u, j, e) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $y$ or $j$ is $2$. Suppose $j = 2$. Then $y$ is an odd prime with $y^u \\pm 1 = 2^e$. If $u$ is odd, $(y^u \\pm 1)/(y \\pm 1)$ is the odd integer $y^{u-1} + y^{u-2} + y^{u-3} + \\cdots + 1$, which is greater than $1$ since $u > 1$; this contradicts the fact that $2^e$ has no such factor.\\\n\nNow we try $u$ as an even integer $2t$. Then $y^u + 1 = 2^e$ leads to \\[ 2^e = (y^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $u = 2t$ and $y^u - 1 = 2^e$ leads to \\[ (y^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^e. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $e = 3$, $y = 3$, and $u = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "row": 244,
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|x^c - n^w| = 1,\\] where $x$ and $n$ are prime numbers and $c$ and $w$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (x, n, c, w) by adding corresponding x, n, c and w values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(x, c, n, w) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $x$ or $n$ is $2$. Suppose $n = 2$. Then $x$ is an odd prime with $x^c \\pm 1 = 2^w$. If $c$ is odd, $(x^c \\pm 1)/(x \\pm 1)$ is the odd integer $x^{c-1} + x^{c-2} + x^{c-3} + \\cdots + 1$, which is greater than $1$ since $c > 1$; this contradicts the fact that $2^w$ has no such factor.\\\n\nNow we try $c$ as an even integer $2t$. Then $x^c + 1 = 2^w$ leads to \\[ 2^w = (x^t)^2 + 1 = (2m+1)^2 + 1 = 4m^2 + 4m + 2, \\] which is impossible since $4 \\not| (4m^2 + 4m + 2)$.\\\n\nAlso $c = 2t$ and $x^c - 1 = 2^w$ leads to \\[ (x^t)^2 - 1 = (2m+1)^2 - 1 = 4m^2 + 4m = 4m(m+1) = 2^w. \\] Since either $m$ or $m+1$ is odd, this is only possible for $m = 1$, $w = 3$, $x = 3$, and $c = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  }
+ ],
+ "generator": {
+  "note": "generator is registered under 1976 A4 in src/variations/putnam1976.py but produces 1976 A3 variations (known pairing slip, fixed in data on the audit branch)",
+  "source": "@variation(\n    year='1976', id='A4',\n    generators = {\n        'p': generators.RandomVariable('lower'),\n        'q': generators.RandomVariable('lower'),\n        'r': generators.RandomVariable('lower'),\n        's': generators.RandomVariable('lower')\n    },\n    original_params={\n        'p': 'p',\n        'q': 'q',\n        'r': 'r',\n        's': 's'\n})\ndef putnam_1976a4(\n        p : str = 'p',\n        q : str = 'q',\n        r : str = 'r',\n        s : str = 's'\n    ) -> dict:\n    \n    functional_q : str = f'Find all integral solutions of the equation \\\\[|{p}^{r} - {q}^{s}| = 1,\\\\] where ${p}$ and ${q}$ are prime numbers and ${r}$ and ${s}$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples ({p}, {q}, {r}, {s}) by adding corresponding {p}, {q}, {r} and {s} values across all solutions and giving the final summed quadruple.'\n    functional_ans : str = f'We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $({p}, {r}, {q}, {s}) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\\\\n\\nClearly either ${p}$ or ${q}$ is $2$. Suppose ${q} = 2$. Then $p$ is an odd prime with ${p}^{r} \\\\pm 1 = 2^{s}$. If ${r}$ is odd, $({p}^{r} \\\\pm 1)/({p} \\\\pm 1)$ is the odd integer ${p}^{{{r}-1}} + {p}^{{{r}-2}} + {p}^{{{r}-3}} + \\\\cdots + 1$, which is greater than $1$ since ${r} > 1$; this contradicts the fact that $2^{s}$ has no such factor.\\\\\\n\\nNow we try ${r}$ as an even integer $2t$. Then ${p}^{r} + 1 = 2^{s}$ leads to \\\\[ 2^{s} = ({p}^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\\\] which is impossible since $4 \\\\not| (4n^2 + 4n + 2)$.\\\\\\n\\nAlso ${r} = 2t$ and ${p}^{r} - 1 = 2^{s}$ leads to \\\\[ ({p}^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^{s}. \\\\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, ${s} = 3$, ${p} = 3$, and ${r} = 2$. Thus the final quadruple is \\\\boxed{{(5, 5, 5, 5)}}.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "p": "p",
+   "q": "q",
+   "r": "r",
+   "s": "s"
+  },
+  "domains": {
+   "p": [
+    "RandomVariable",
+    {}
+   ],
+   "q": [
+    "RandomVariable",
+    {}
+   ],
+   "r": [
+    "RandomVariable",
+    {}
+   ],
+   "s": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "x",
+    "q": "z",
+    "r": "d",
+    "s": "u"
+   },
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|x^d - z^u| = 1,\\] where $x$ and $z$ are prime numbers and $d$ and $u$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (x, z, d, u) by adding corresponding x, z, d and u values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(x, d, z, u) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $x$ or $z$ is $2$. Suppose $z = 2$. Then $p$ is an odd prime with $x^d \\pm 1 = 2^u$. If $d$ is odd, $(x^d \\pm 1)/(x \\pm 1)$ is the odd integer $x^{d-1} + x^{d-2} + x^{d-3} + \\cdots + 1$, which is greater than $1$ since $d > 1$; this contradicts the fact that $2^u$ has no such factor.\\\n\nNow we try $d$ as an even integer $2t$. Then $x^d + 1 = 2^u$ leads to \\[ 2^u = (x^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $d = 2t$ and $x^d - 1 = 2^u$ leads to \\[ (x^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^u. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $u = 3$, $x = 3$, and $d = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "z",
+    "q": "u",
+    "r": "d",
+    "s": "g"
+   },
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|z^d - u^g| = 1,\\] where $z$ and $u$ are prime numbers and $d$ and $g$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (z, u, d, g) by adding corresponding z, u, d and g values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(z, d, u, g) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $z$ or $u$ is $2$. Suppose $u = 2$. Then $p$ is an odd prime with $z^d \\pm 1 = 2^g$. If $d$ is odd, $(z^d \\pm 1)/(z \\pm 1)$ is the odd integer $z^{d-1} + z^{d-2} + z^{d-3} + \\cdots + 1$, which is greater than $1$ since $d > 1$; this contradicts the fact that $2^g$ has no such factor.\\\n\nNow we try $d$ as an even integer $2t$. Then $z^d + 1 = 2^g$ leads to \\[ 2^g = (z^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $d = 2t$ and $z^d - 1 = 2^g$ leads to \\[ (z^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^g. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $g = 3$, $z = 3$, and $d = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "f",
+    "q": "u",
+    "r": "o",
+    "s": "m"
+   },
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|f^o - u^m| = 1,\\] where $f$ and $u$ are prime numbers and $o$ and $m$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (f, u, o, m) by adding corresponding f, u, o and m values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(f, o, u, m) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $f$ or $u$ is $2$. Suppose $u = 2$. Then $p$ is an odd prime with $f^o \\pm 1 = 2^m$. If $o$ is odd, $(f^o \\pm 1)/(f \\pm 1)$ is the odd integer $f^{o-1} + f^{o-2} + f^{o-3} + \\cdots + 1$, which is greater than $1$ since $o > 1$; this contradicts the fact that $2^m$ has no such factor.\\\n\nNow we try $o$ as an even integer $2t$. Then $f^o + 1 = 2^m$ leads to \\[ 2^m = (f^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $o = 2t$ and $f^o - 1 = 2^m$ leads to \\[ (f^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^m. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $m = 3$, $f = 3$, and $o = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "v",
+    "q": "b",
+    "r": "x",
+    "s": "l"
+   },
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|v^x - b^l| = 1,\\] where $v$ and $b$ are prime numbers and $x$ and $l$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (v, b, x, l) by adding corresponding v, b, x and l values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(v, x, b, l) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $v$ or $b$ is $2$. Suppose $b = 2$. Then $p$ is an odd prime with $v^x \\pm 1 = 2^l$. If $x$ is odd, $(v^x \\pm 1)/(v \\pm 1)$ is the odd integer $v^{x-1} + v^{x-2} + v^{x-3} + \\cdots + 1$, which is greater than $1$ since $x > 1$; this contradicts the fact that $2^l$ has no such factor.\\\n\nNow we try $x$ as an even integer $2t$. Then $v^x + 1 = 2^l$ leads to \\[ 2^l = (v^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $x = 2t$ and $v^x - 1 = 2^l$ leads to \\[ (v^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^l. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $l = 3$, $v = 3$, and $x = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "l",
+    "q": "o",
+    "r": "y",
+    "s": "c"
+   },
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|l^y - o^c| = 1,\\] where $l$ and $o$ are prime numbers and $y$ and $c$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (l, o, y, c) by adding corresponding l, o, y and c values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(l, y, o, c) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $l$ or $o$ is $2$. Suppose $o = 2$. Then $p$ is an odd prime with $l^y \\pm 1 = 2^c$. If $y$ is odd, $(l^y \\pm 1)/(l \\pm 1)$ is the odd integer $l^{y-1} + l^{y-2} + l^{y-3} + \\cdots + 1$, which is greater than $1$ since $y > 1$; this contradicts the fact that $2^c$ has no such factor.\\\n\nNow we try $y$ as an even integer $2t$. Then $l^y + 1 = 2^c$ leads to \\[ 2^c = (l^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $y = 2t$ and $l^y - 1 = 2^c$ leads to \\[ (l^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^c. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $c = 3$, $l = 3$, and $y = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "z",
+    "q": "b",
+    "r": "g",
+    "s": "o"
+   },
+   "type": "variable",
+   "problem": "Find all integral solutions of the equation \\[|z^g - b^o| = 1,\\] where $z$ and $b$ are prime numbers and $g$ and $o$ are positive integers larger than unity. Prove that there are no other solutions. Return the sum of all quadruples (z, b, g, o) by adding corresponding z, b, g and o values across all solutions and giving the final summed quadruple.",
+   "solution": "We show that the only solutions are given by $3^2 - 2^3 = 1$, i.e., $(z, g, b, o) = (3, 2, 2, 3)$ or $(2, 3, 3, 2)$.\\\n\nClearly either $z$ or $b$ is $2$. Suppose $b = 2$. Then $p$ is an odd prime with $z^g \\pm 1 = 2^o$. If $g$ is odd, $(z^g \\pm 1)/(z \\pm 1)$ is the odd integer $z^{g-1} + z^{g-2} + z^{g-3} + \\cdots + 1$, which is greater than $1$ since $g > 1$; this contradicts the fact that $2^o$ has no such factor.\\\n\nNow we try $g$ as an even integer $2t$. Then $z^g + 1 = 2^o$ leads to \\[ 2^o = (z^t)^2 + 1 = (2n+1)^2 + 1 = 4n^2 + 4n + 2, \\] which is impossible since $4 \\not| (4n^2 + 4n + 2)$.\\\n\nAlso $g = 2t$ and $z^g - 1 = 2^o$ leads to \\[ (z^t)^2 - 1 = (2n+1)^2 - 1 = 4n^2 + 4n = 4n(n+1) = 2^o. \\] Since either $n$ or $n+1$ is odd, this is only possible for $n = 1$, $o = 3$, $z = 3$, and $g = 2$. Thus the final quadruple is \\boxed{(5, 5, 5, 5)}.",
+   "key": "(5, 5, 5, 5)"
+  }
+ ]
+}

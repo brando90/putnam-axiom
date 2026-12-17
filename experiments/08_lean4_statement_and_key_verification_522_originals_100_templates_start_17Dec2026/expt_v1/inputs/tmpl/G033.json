@@ -1,0 +1,173 @@
+{
+ "kind": "tmpl",
+ "item": "G033",
+ "group": 33,
+ "original_id": "1968_B1",
+ "original": {
+  "problem": "The temperatures in Chicago and Detroit are $x^\\circ$ and $y^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(x^\\circ = 70^\\circ)$, the probability that the temperature in Chicago is $70^\\circ$, \n\\item[(ii)] $P(y^\\circ = 70^\\circ)$, and \n\\item[(iii)] $P(\\max(x^\\circ, y^\\circ) = 70^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(x^\\circ, y^\\circ) = 70^\\circ)$.",
+  "solution": "Denote the four events $x^\\circ = 70^\\circ$, $y^\\circ = 70^\\circ$, $\\max(x^\\circ, y^\\circ) = 70^\\circ$, and $\\min(x^\\circ, y^\\circ) = 70^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(x^\\circ, y^\\circ) = 70^\\circ) = \\boxed{P(x^\\circ = 70^\\circ) + P(y^\\circ = 70^\\circ) - P(\\max(x^\\circ, y^\\circ) = 70^\\circ)}. \\]",
+  "key": "P(x^\\circ = 70^\\circ) + P(y^\\circ = 70^\\circ) - P(\\max(x^\\circ, y^\\circ) = 70^\\circ)",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 165,
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $e^\\circ$ and $t^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(e^\\circ = 81^\\circ)$, the probability that the temperature in Chicago is $81^\\circ$, \n\\item[(ii)] $P(t^\\circ = 81^\\circ)$, and \n\\item[(iii)] $P(\\max(e^\\circ, t^\\circ) = 81^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(e^\\circ, t^\\circ) = 81^\\circ)$.",
+   "solution": "Denote the four events $e^\\circ = 81^\\circ$, $t^\\circ = 81^\\circ$, $\\max(e^\\circ, t^\\circ) = 81^\\circ$, and $\\min(e^\\circ, t^\\circ) = 81^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(e^\\circ, t^\\circ) = 81^\\circ) = \\boxed{P(e^\\circ = 81^\\circ) + P(t^\\circ = 81^\\circ) - P(\\max(e^\\circ, t^\\circ) = 81^\\circ)}. \\]",
+   "key": "P(e^\\circ = 81^\\circ) + P(t^\\circ = 81^\\circ) - P(\\max(e^\\circ, t^\\circ) = 81^\\circ)"
+  },
+  {
+   "row": 166,
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $p^\\circ$ and $l^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(p^\\circ = 85^\\circ)$, the probability that the temperature in Chicago is $85^\\circ$, \n\\item[(ii)] $P(l^\\circ = 85^\\circ)$, and \n\\item[(iii)] $P(\\max(p^\\circ, l^\\circ) = 85^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(p^\\circ, l^\\circ) = 85^\\circ)$.",
+   "solution": "Denote the four events $p^\\circ = 85^\\circ$, $l^\\circ = 85^\\circ$, $\\max(p^\\circ, l^\\circ) = 85^\\circ$, and $\\min(p^\\circ, l^\\circ) = 85^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(p^\\circ, l^\\circ) = 85^\\circ) = \\boxed{P(p^\\circ = 85^\\circ) + P(l^\\circ = 85^\\circ) - P(\\max(p^\\circ, l^\\circ) = 85^\\circ)}. \\]",
+   "key": "P(p^\\circ = 85^\\circ) + P(l^\\circ = 85^\\circ) - P(\\max(p^\\circ, l^\\circ) = 85^\\circ)"
+  },
+  {
+   "row": 167,
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $z^\\circ$ and $c^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(z^\\circ = 77^\\circ)$, the probability that the temperature in Chicago is $77^\\circ$, \n\\item[(ii)] $P(c^\\circ = 77^\\circ)$, and \n\\item[(iii)] $P(\\max(z^\\circ, c^\\circ) = 77^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(z^\\circ, c^\\circ) = 77^\\circ)$.",
+   "solution": "Denote the four events $z^\\circ = 77^\\circ$, $c^\\circ = 77^\\circ$, $\\max(z^\\circ, c^\\circ) = 77^\\circ$, and $\\min(z^\\circ, c^\\circ) = 77^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(z^\\circ, c^\\circ) = 77^\\circ) = \\boxed{P(z^\\circ = 77^\\circ) + P(c^\\circ = 77^\\circ) - P(\\max(z^\\circ, c^\\circ) = 77^\\circ)}. \\]",
+   "key": "P(z^\\circ = 77^\\circ) + P(c^\\circ = 77^\\circ) - P(\\max(z^\\circ, c^\\circ) = 77^\\circ)"
+  },
+  {
+   "row": 168,
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $t^\\circ$ and $x^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(t^\\circ = 51^\\circ)$, the probability that the temperature in Chicago is $51^\\circ$, \n\\item[(ii)] $P(x^\\circ = 51^\\circ)$, and \n\\item[(iii)] $P(\\max(t^\\circ, x^\\circ) = 51^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(t^\\circ, x^\\circ) = 51^\\circ)$.",
+   "solution": "Denote the four events $t^\\circ = 51^\\circ$, $x^\\circ = 51^\\circ$, $\\max(t^\\circ, x^\\circ) = 51^\\circ$, and $\\min(t^\\circ, x^\\circ) = 51^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(t^\\circ, x^\\circ) = 51^\\circ) = \\boxed{P(t^\\circ = 51^\\circ) + P(x^\\circ = 51^\\circ) - P(\\max(t^\\circ, x^\\circ) = 51^\\circ)}. \\]",
+   "key": "P(t^\\circ = 51^\\circ) + P(x^\\circ = 51^\\circ) - P(\\max(t^\\circ, x^\\circ) = 51^\\circ)"
+  },
+  {
+   "row": 169,
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $l^\\circ$ and $g^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(l^\\circ = 99^\\circ)$, the probability that the temperature in Chicago is $99^\\circ$, \n\\item[(ii)] $P(g^\\circ = 99^\\circ)$, and \n\\item[(iii)] $P(\\max(l^\\circ, g^\\circ) = 99^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(l^\\circ, g^\\circ) = 99^\\circ)$.",
+   "solution": "Denote the four events $l^\\circ = 99^\\circ$, $g^\\circ = 99^\\circ$, $\\max(l^\\circ, g^\\circ) = 99^\\circ$, and $\\min(l^\\circ, g^\\circ) = 99^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(l^\\circ, g^\\circ) = 99^\\circ) = \\boxed{P(l^\\circ = 99^\\circ) + P(g^\\circ = 99^\\circ) - P(\\max(l^\\circ, g^\\circ) = 99^\\circ)}. \\]",
+   "key": "P(l^\\circ = 99^\\circ) + P(g^\\circ = 99^\\circ) - P(\\max(l^\\circ, g^\\circ) = 99^\\circ)"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1968', id='B1', \n    generators = {\n        'x' : generators.RandomVariable('lower'),\n        'y' : generators.RandomVariable('lower'),\n        'k' : generators.RandomInt(2,200),\n    },\n    original_params={\n        'x' : 'x',\n        'y' : 'y',\n        'k' : 70\n})\ndef putnam_1968b1(\n        x : str = 'x',\n        y : str = 'y',\n        k = 70\n    ) -> dict:\n\n    functional_q : str = f'The temperatures in Chicago and Detroit are ${x}^\\\\circ$ and ${y}^\\\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \\n\\\\begin{{itemize}}\\n\\\\item[(i)] $P({x}^\\\\circ = {k}^\\\\circ)$, the probability that the temperature in Chicago is ${k}^\\\\circ$, \\n\\\\item[(ii)] $P({y}^\\\\circ = {k}^\\\\circ)$, and \\n\\\\item[(iii)] $P(\\\\max({x}^\\\\circ, {y}^\\\\circ) = {k}^\\\\circ)$. \\n\\\\end{{itemize}}\\nDetermine $P(\\\\min({x}^\\\\circ, {y}^\\\\circ) = {k}^\\\\circ)$.'\n    functional_ans : str = f'Denote the four events ${x}^\\\\circ = {k}^\\\\circ$, ${y}^\\\\circ = {k}^\\\\circ$, $\\\\max({x}^\\\\circ, {y}^\\\\circ) = {k}^\\\\circ$, and $\\\\min({x}^\\\\circ, {y}^\\\\circ) = {k}^\\\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\\\cup B = C \\\\cup D$, and $A \\\\cap B = C \\\\cap D$. Hence\\n\\\\[ P(A) + P(B) = P(A \\\\cup B) + P(A \\\\cap B) = P(C \\\\cup D) + P(C \\\\cap D) = P(C) + P(D), \\\\]\\nand\\n\\\\[ P(\\\\min({x}^\\\\circ, {y}^\\\\circ) = {k}^\\\\circ) = \\\\boxed{{P({x}^\\\\circ = {k}^\\\\circ) + P({y}^\\\\circ = {k}^\\\\circ) - P(\\\\max({x}^\\\\circ, {y}^\\\\circ) = {k}^\\\\circ)}}. \\\\]'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "x": "x",
+   "y": "y",
+   "k": 70
+  },
+  "domains": {
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "y": [
+    "RandomVariable",
+    {}
+   ],
+   "k": [
+    "RandomInt",
+    {
+     "min": 2,
+     "max": 200
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "z",
+    "y": "v",
+    "k": 176
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $z^\\circ$ and $v^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(z^\\circ = 176^\\circ)$, the probability that the temperature in Chicago is $176^\\circ$, \n\\item[(ii)] $P(v^\\circ = 176^\\circ)$, and \n\\item[(iii)] $P(\\max(z^\\circ, v^\\circ) = 176^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(z^\\circ, v^\\circ) = 176^\\circ)$.",
+   "solution": "Denote the four events $z^\\circ = 176^\\circ$, $v^\\circ = 176^\\circ$, $\\max(z^\\circ, v^\\circ) = 176^\\circ$, and $\\min(z^\\circ, v^\\circ) = 176^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(z^\\circ, v^\\circ) = 176^\\circ) = \\boxed{P(z^\\circ = 176^\\circ) + P(v^\\circ = 176^\\circ) - P(\\max(z^\\circ, v^\\circ) = 176^\\circ)}. \\]",
+   "key": "P(z^\\circ = 176^\\circ) + P(v^\\circ = 176^\\circ) - P(\\max(z^\\circ, v^\\circ) = 176^\\circ)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "u",
+    "y": "a",
+    "k": 10
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $u^\\circ$ and $a^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(u^\\circ = 10^\\circ)$, the probability that the temperature in Chicago is $10^\\circ$, \n\\item[(ii)] $P(a^\\circ = 10^\\circ)$, and \n\\item[(iii)] $P(\\max(u^\\circ, a^\\circ) = 10^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(u^\\circ, a^\\circ) = 10^\\circ)$.",
+   "solution": "Denote the four events $u^\\circ = 10^\\circ$, $a^\\circ = 10^\\circ$, $\\max(u^\\circ, a^\\circ) = 10^\\circ$, and $\\min(u^\\circ, a^\\circ) = 10^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(u^\\circ, a^\\circ) = 10^\\circ) = \\boxed{P(u^\\circ = 10^\\circ) + P(a^\\circ = 10^\\circ) - P(\\max(u^\\circ, a^\\circ) = 10^\\circ)}. \\]",
+   "key": "P(u^\\circ = 10^\\circ) + P(a^\\circ = 10^\\circ) - P(\\max(u^\\circ, a^\\circ) = 10^\\circ)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "f",
+    "y": "u",
+    "k": 140
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $f^\\circ$ and $u^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(f^\\circ = 140^\\circ)$, the probability that the temperature in Chicago is $140^\\circ$, \n\\item[(ii)] $P(u^\\circ = 140^\\circ)$, and \n\\item[(iii)] $P(\\max(f^\\circ, u^\\circ) = 140^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(f^\\circ, u^\\circ) = 140^\\circ)$.",
+   "solution": "Denote the four events $f^\\circ = 140^\\circ$, $u^\\circ = 140^\\circ$, $\\max(f^\\circ, u^\\circ) = 140^\\circ$, and $\\min(f^\\circ, u^\\circ) = 140^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(f^\\circ, u^\\circ) = 140^\\circ) = \\boxed{P(f^\\circ = 140^\\circ) + P(u^\\circ = 140^\\circ) - P(\\max(f^\\circ, u^\\circ) = 140^\\circ)}. \\]",
+   "key": "P(f^\\circ = 140^\\circ) + P(u^\\circ = 140^\\circ) - P(\\max(f^\\circ, u^\\circ) = 140^\\circ)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "n",
+    "y": "w",
+    "k": 108
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $n^\\circ$ and $w^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(n^\\circ = 108^\\circ)$, the probability that the temperature in Chicago is $108^\\circ$, \n\\item[(ii)] $P(w^\\circ = 108^\\circ)$, and \n\\item[(iii)] $P(\\max(n^\\circ, w^\\circ) = 108^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(n^\\circ, w^\\circ) = 108^\\circ)$.",
+   "solution": "Denote the four events $n^\\circ = 108^\\circ$, $w^\\circ = 108^\\circ$, $\\max(n^\\circ, w^\\circ) = 108^\\circ$, and $\\min(n^\\circ, w^\\circ) = 108^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(n^\\circ, w^\\circ) = 108^\\circ) = \\boxed{P(n^\\circ = 108^\\circ) + P(w^\\circ = 108^\\circ) - P(\\max(n^\\circ, w^\\circ) = 108^\\circ)}. \\]",
+   "key": "P(n^\\circ = 108^\\circ) + P(w^\\circ = 108^\\circ) - P(\\max(n^\\circ, w^\\circ) = 108^\\circ)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "z",
+    "y": "t",
+    "k": 67
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $z^\\circ$ and $t^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(z^\\circ = 67^\\circ)$, the probability that the temperature in Chicago is $67^\\circ$, \n\\item[(ii)] $P(t^\\circ = 67^\\circ)$, and \n\\item[(iii)] $P(\\max(z^\\circ, t^\\circ) = 67^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(z^\\circ, t^\\circ) = 67^\\circ)$.",
+   "solution": "Denote the four events $z^\\circ = 67^\\circ$, $t^\\circ = 67^\\circ$, $\\max(z^\\circ, t^\\circ) = 67^\\circ$, and $\\min(z^\\circ, t^\\circ) = 67^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(z^\\circ, t^\\circ) = 67^\\circ) = \\boxed{P(z^\\circ = 67^\\circ) + P(t^\\circ = 67^\\circ) - P(\\max(z^\\circ, t^\\circ) = 67^\\circ)}. \\]",
+   "key": "P(z^\\circ = 67^\\circ) + P(t^\\circ = 67^\\circ) - P(\\max(z^\\circ, t^\\circ) = 67^\\circ)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "j",
+    "y": "f",
+    "k": 17
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $j^\\circ$ and $f^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(j^\\circ = 17^\\circ)$, the probability that the temperature in Chicago is $17^\\circ$, \n\\item[(ii)] $P(f^\\circ = 17^\\circ)$, and \n\\item[(iii)] $P(\\max(j^\\circ, f^\\circ) = 17^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(j^\\circ, f^\\circ) = 17^\\circ)$.",
+   "solution": "Denote the four events $j^\\circ = 17^\\circ$, $f^\\circ = 17^\\circ$, $\\max(j^\\circ, f^\\circ) = 17^\\circ$, and $\\min(j^\\circ, f^\\circ) = 17^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(j^\\circ, f^\\circ) = 17^\\circ) = \\boxed{P(j^\\circ = 17^\\circ) + P(f^\\circ = 17^\\circ) - P(\\max(j^\\circ, f^\\circ) = 17^\\circ)}. \\]",
+   "key": "P(j^\\circ = 17^\\circ) + P(f^\\circ = 17^\\circ) - P(\\max(j^\\circ, f^\\circ) = 17^\\circ)"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "k": 2,
+    "x": "e",
+    "y": "v"
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $e^\\circ$ and $v^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(e^\\circ = 2^\\circ)$, the probability that the temperature in Chicago is $2^\\circ$, \n\\item[(ii)] $P(v^\\circ = 2^\\circ)$, and \n\\item[(iii)] $P(\\max(e^\\circ, v^\\circ) = 2^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(e^\\circ, v^\\circ) = 2^\\circ)$.",
+   "solution": "Denote the four events $e^\\circ = 2^\\circ$, $v^\\circ = 2^\\circ$, $\\max(e^\\circ, v^\\circ) = 2^\\circ$, and $\\min(e^\\circ, v^\\circ) = 2^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(e^\\circ, v^\\circ) = 2^\\circ) = \\boxed{P(e^\\circ = 2^\\circ) + P(v^\\circ = 2^\\circ) - P(\\max(e^\\circ, v^\\circ) = 2^\\circ)}. \\]",
+   "key": "P(e^\\circ = 2^\\circ) + P(v^\\circ = 2^\\circ) - P(\\max(e^\\circ, v^\\circ) = 2^\\circ)"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "k": 200,
+    "x": "m",
+    "y": "t"
+   },
+   "type": "constant",
+   "problem": "The temperatures in Chicago and Detroit are $m^\\circ$ and $t^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(m^\\circ = 200^\\circ)$, the probability that the temperature in Chicago is $200^\\circ$, \n\\item[(ii)] $P(t^\\circ = 200^\\circ)$, and \n\\item[(iii)] $P(\\max(m^\\circ, t^\\circ) = 200^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(m^\\circ, t^\\circ) = 200^\\circ)$.",
+   "solution": "Denote the four events $m^\\circ = 200^\\circ$, $t^\\circ = 200^\\circ$, $\\max(m^\\circ, t^\\circ) = 200^\\circ$, and $\\min(m^\\circ, t^\\circ) = 200^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(m^\\circ, t^\\circ) = 200^\\circ) = \\boxed{P(m^\\circ = 200^\\circ) + P(t^\\circ = 200^\\circ) - P(\\max(m^\\circ, t^\\circ) = 200^\\circ)}. \\]",
+   "key": "P(m^\\circ = 200^\\circ) + P(t^\\circ = 200^\\circ) - P(\\max(m^\\circ, t^\\circ) = 200^\\circ)"
+  }
+ ]
+}

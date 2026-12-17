@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1941_2",
+ "index": 36,
+ "problem": "Find the $n$th derivative with respect to $x$ of \\[ \\int_0^x \\left[1 + \\frac{(x - t)}{1!} + \\frac{(x - t)^2}{2!} + \\cdots + \\frac{(x - t)^{n-1}}{(n-1)!} \\right] e^{nt} dt. \\] If there are ranges and in turn multiple expressions return their sum.",
+ "solution": "Let \\[ \\phi_k(x) = \\int_0^x \\frac{(x - t)^k}{k!} e^{nt} dt. \\] Then, for $k > 0$, \\[ \\phi_k'(x) = \\phi_{k-1}(x). \\] Also \\[ \\phi_0(x) = \\int_0^x e^{nt} dt = \\frac{e^{nx} - 1}{n}. \\] Therefore, \\[ \\left(\\frac{d}{dx}\\right)^n \\phi_k(x) = \\left(\\frac{d}{dx}\\right)^{n-k} \\phi_0(x) = n^{n-k-1} e^{nx} \\text{ for } n > k. \\] Accordingly, the $n$th derivative of the given function is \\[ \\left(\\frac{d}{dx}\\right)^n [\\phi_0(x) + \\phi_1(x) + \\cdots + \\phi_{n-1}(x)] = [n^{n-1} + n^{n-2} + \\cdots + 1] e^{nx} \\] \\[ = \\begin{cases} \\frac{n^n - 1}{n - 1} e^{nx} & \\text{for } n \\neq 1, \\\\ e^x & \\text{for } n = 1. \\end{cases} \\] Thus the final answer is \\boxed{\\frac{n^n - 1}{n - 1} e^{nx} + e^x}.",
+ "answer_type": "algebraic",
+ "key": "\\frac{n^n - 1}{n - 1} e^{nx} + e^x",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "b0b7d65bf053a547"
+}

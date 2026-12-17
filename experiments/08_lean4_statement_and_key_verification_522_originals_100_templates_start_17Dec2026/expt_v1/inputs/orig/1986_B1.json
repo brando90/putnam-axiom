@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1986_B1",
+ "index": 300,
+ "problem": "Inscribe a rectangle of base $b$ and height $h$ in a circle of radius one, and inscribe an isosceles triangle in the region of the circle cut off by one base of the rectangle (with that side as the base of the triangle). For what value of $h$ do the rectangle and triangle have the same area?",
+ "solution": "The altitude of the triangle is $\\frac{1}{2}(2-h)$. Equal area means\\n\\[ h = \\frac{1}{2}(\\text{altitude of triangle}) = \\frac{1}{4}(2-h), \\] so $h = \\boxed{\\frac{2}{5}}.$",
+ "answer_type": "numerical",
+ "key": "\\frac{2}{5}",
+ "problem_type": "Geometry",
+ "source_sha": "cde726a69cd9d455"
+}

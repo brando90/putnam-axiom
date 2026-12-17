@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1990_A4",
+ "index": 318,
+ "problem": "Consider a paper punch that can be centered at any point of the plane and that, when operated, removes from the plane precisely those points whose distance from the center is irrational. How many punches at the very least are needed to remove every point?",
+ "solution": "The answer is certainly greater than 2. Reason: to any two distinct points there corresponds at least one point whose distance from each of the given ones is rational. Proof: draw circles centered at the given points with rational radii; if the circles are not chosen too carelessly, they will intersect. (Choose the radii to be more than half the given distance but less than the whole.)\n\n 3 punches are enough. Indeed: punch twice, at distinct centers. Since each punch leaves countably many circles, the two punches leave their intersections, a countable set. Consider all circles centered at points of that set, with rational radii; their intersections with an arbitrary line form a countable set. A point of that line not in that countable set is at an irrational distance from all remaining points; apply the punch there. Thus the minimumn number of punches needed is \\boxed{3}.",
+ "answer_type": "numerical",
+ "key": "3",
+ "problem_type": "Geometry Analysis",
+ "source_sha": "230ab1a6371d714e"
+}

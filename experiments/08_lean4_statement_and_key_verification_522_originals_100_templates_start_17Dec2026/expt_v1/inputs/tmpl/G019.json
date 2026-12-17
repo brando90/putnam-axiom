@@ -1,0 +1,191 @@
+{
+ "kind": "tmpl",
+ "item": "G019",
+ "group": 19,
+ "original_id": "1955_1",
+ "original": {
+  "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{2} + p\\sqrt{3} = 0.\n\\]",
+  "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{2} + p\\sqrt{3} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{2} = -m/n$ or $\\sqrt{3} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{2} + p\\sqrt{3})^2 = 2n^2 + 3p^2 + 2np\\sqrt{6},\n\\]\nand\n\\[\n\\sqrt{6} = (m^2 - 2n^2 - 3p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt{a} = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+  "key": "0",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 95,
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{3} + p\\sqrt{13} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{3} + p\\sqrt{13} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{3} = -m/n$ or $\\sqrt{13} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{3} + p\\sqrt{13})^2 = 3n^2 + 13p^2 + 2np\\sqrt{39},\n\\]\nand\n\\[\n\\sqrt{39} = (m^2 - 3n^2 - 13p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt3 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "row": 96,
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{23} + p\\sqrt{29} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{23} + p\\sqrt{29} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{23} = -m/n$ or $\\sqrt{29} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{23} + p\\sqrt{29})^2 = 23n^2 + 29p^2 + 2np\\sqrt{667},\n\\]\nand\n\\[\n\\sqrt{667} = (m^2 - 23n^2 - 29p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt23 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "row": 97,
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{53} + p\\sqrt{23} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{53} + p\\sqrt{23} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{53} = -m/n$ or $\\sqrt{23} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{53} + p\\sqrt{23})^2 = 53n^2 + 23p^2 + 2np\\sqrt{1219},\n\\]\nand\n\\[\n\\sqrt{1219} = (m^2 - 53n^2 - 23p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt53 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "row": 98,
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{2} + p\\sqrt{73} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{2} + p\\sqrt{73} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{2} = -m/n$ or $\\sqrt{73} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{2} + p\\sqrt{73})^2 = 2n^2 + 73p^2 + 2np\\sqrt{146},\n\\]\nand\n\\[\n\\sqrt{146} = (m^2 - 2n^2 - 73p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt2 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "row": 99,
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{29} + p\\sqrt{71} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{29} + p\\sqrt{71} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{29} = -m/n$ or $\\sqrt{71} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{29} + p\\sqrt{71})^2 = 29n^2 + 71p^2 + 2np\\sqrt{2059},\n\\]\nand\n\\[\n\\sqrt{2059} = (m^2 - 29n^2 - 71p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt29 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1955', id='1', \n    generators = {\n        'a' : generators.RandomPrime(min = 2, max = 97),\n        'b' : generators.RandomPrime(min = 2, max = 97),\n    },\n    original_params={\n        'a' : 2,\n        'b' : 3\n})\ndef putnam_19551(\n        a : int = 2,\n        b : int = 3\n    ) -> dict:\n    a = a[0]\n    b = b[0]\n    assert a != b, \"The primes cannot be equal.\"\n    functional_q : str = f'Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\\n\\\\[\\nm + n\\\\sqrt{{{a}}} + p\\\\sqrt{{{b}}} = 0.\\n\\\\]'\n    functional_ans : str = f'We recall that $(1)$ if $a$ is a positive integer and $\\\\sqrt{{a}}$ is not an integer, then $\\\\sqrt{{a}}$ is irrational.\\n\\nSuppose that $m$, $n$, $p$ are integers such that\\n\\\\[\\nm + n\\\\sqrt{{{a}}} + p\\\\sqrt{{{b}}} = 0.\\n\\\\]\\n\\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\\\sqrt{{{a}}} = -m/n$ or $\\\\sqrt{{{b}}} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\\n\\\\[\\nm^2 = (n\\\\sqrt{{{a}}} + p\\\\sqrt{{{b}}})^2 = {a}n^2 + {b}p^2 + 2np\\\\sqrt{{{a*b}}},\\n\\\\]\\nand\\n\\\\[\\n\\\\sqrt{{{a*b}}} = (m^2 - {a}n^2 - {b}p^2)/2np,\\n\\\\]\\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\\n\\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\\\sqrt{a} = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\\\sqrt{{a}} = b$, an integer. Thus there exists \\\\boxed{{0}} solutions except (0,0,0).'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "a": 2,
+   "b": 3
+  },
+  "domains": {
+   "a": [
+    "RandomPrime",
+    {
+     "min": 2,
+     "max": 97,
+     "n": 1
+    }
+   ],
+   "b": [
+    "RandomPrime",
+    {
+     "min": 2,
+     "max": 97,
+     "n": 1
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": [
+     41
+    ],
+    "b": [
+     37
+    ]
+   },
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{41} + p\\sqrt{37} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{41} + p\\sqrt{37} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{41} = -m/n$ or $\\sqrt{37} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{41} + p\\sqrt{37})^2 = 41n^2 + 37p^2 + 2np\\sqrt{1517},\n\\]\nand\n\\[\n\\sqrt{1517} = (m^2 - 41n^2 - 37p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt41 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": [
+     7
+    ],
+    "b": [
+     23
+    ]
+   },
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{7} + p\\sqrt{23} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{7} + p\\sqrt{23} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{7} = -m/n$ or $\\sqrt{23} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{7} + p\\sqrt{23})^2 = 7n^2 + 23p^2 + 2np\\sqrt{161},\n\\]\nand\n\\[\n\\sqrt{161} = (m^2 - 7n^2 - 23p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt7 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": [
+     73
+    ],
+    "b": [
+     59
+    ]
+   },
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{73} + p\\sqrt{59} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{73} + p\\sqrt{59} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{73} = -m/n$ or $\\sqrt{59} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{73} + p\\sqrt{59})^2 = 73n^2 + 59p^2 + 2np\\sqrt{4307},\n\\]\nand\n\\[\n\\sqrt{4307} = (m^2 - 73n^2 - 59p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt73 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": [
+     31
+    ],
+    "b": [
+     53
+    ]
+   },
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{31} + p\\sqrt{53} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{31} + p\\sqrt{53} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{31} = -m/n$ or $\\sqrt{53} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{31} + p\\sqrt{53})^2 = 31n^2 + 53p^2 + 2np\\sqrt{1643},\n\\]\nand\n\\[\n\\sqrt{1643} = (m^2 - 31n^2 - 53p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt31 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": [
+     23
+    ],
+    "b": [
+     61
+    ]
+   },
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{23} + p\\sqrt{61} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{23} + p\\sqrt{61} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{23} = -m/n$ or $\\sqrt{61} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{23} + p\\sqrt{61})^2 = 23n^2 + 61p^2 + 2np\\sqrt{1403},\n\\]\nand\n\\[\n\\sqrt{1403} = (m^2 - 23n^2 - 61p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt23 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": [
+     43
+    ],
+    "b": [
+     19
+    ]
+   },
+   "type": "constant",
+   "problem": "Find the number of sets of integers $m$, $n$, $p$ except $0$, $0$, $0$ for which\n\\[\nm + n\\sqrt{43} + p\\sqrt{19} = 0.\n\\]",
+   "solution": "We recall that $(1)$ if $a$ is a positive integer and $\\sqrt{a}$ is not an integer, then $\\sqrt{a}$ is irrational.\n\nSuppose that $m$, $n$, $p$ are integers such that\n\\[\nm + n\\sqrt{43} + p\\sqrt{19} = 0.\n\\]\n\nIf both $n$ and $p$ are zero, so is $m$. If just one of $n$ and $p$ is zero, we have either $\\sqrt{43} = -m/n$ or $\\sqrt{19} = -m/p$, both contrary to $(1)$. If neither $n$ nor $p$ is zero, then\n\\[\nm^2 = (n\\sqrt{43} + p\\sqrt{19})^2 = 43n^2 + 19p^2 + 2np\\sqrt{817},\n\\]\nand\n\\[\n\\sqrt{817} = (m^2 - 43n^2 - 19p^2)/2np,\n\\]\nagain contrary to $(1)$. So the only integer triplet for which $(2)$ is true is $m = 0$, $n = 0$, $p = 0$.\n\nFor completeness we include a proof of $(1)$. Suppose $a$ is a positive integer and $\\sqrt43 = b/c$ where $b$ and $c$ are positive integers. We may assume $b$ and $c$ are relatively prime. Then $ac^2 = b^2$. Consider a prime $q$ that divides $c$. Then $q$ divides $b^2$ and hence $b$; so if there is such a prime $q$, then $b$ and $c$ have a common factor, which is a contradiction. Hence $c$ has no prime factors, so $c = 1$, and $\\sqrt{a} = b$, an integer. Thus there exists \\boxed{0} solutions except (0,0,0).",
+   "key": "0"
+  },
+  {
+   "kind": "edge_min",
+   "error": "RuntimeError: putnam_19551: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "a": [
+     2
+    ],
+    "b": [
+     2
+    ]
+   }
+  },
+  {
+   "kind": "edge_max",
+   "error": "RuntimeError: putnam_19551: every one of 200 draws reproduced the original problem text",
+   "fixed": {
+    "a": [
+     97
+    ],
+    "b": [
+     97
+    ]
+   }
+  }
+ ]
+}

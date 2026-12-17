@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1947_7",
+ "index": 55,
+ "problem": "Let $f(x)$ be a function such that $f(1) = 1$ and for $x \\geq 1$\n\\[ f'(x) = \\frac{1}{x^2 + f^2(x)}. \\]\nProve that\n\\[ \\lim_{x \\to \\infty} f(x) \\]\nexists and find the upper bound for it obtained from the estimate $f'(x) < \\frac{1}{1+x^2}$ for $x > 1$.",
+ "solution": "Since $f'$ is everywhere positive, $f$ is strictly increasing and therefore\n\\[ f(t) > f(1) = 1 \\quad \\text{for } t > 1. \\]\n\nTherefore\n\\[ f'(t) = \\frac{1}{t^2 + f^2(t)} < \\frac{1}{t^2 + 1} \\quad \\text{for } t > 1. \\]\n\nSo\n\\[ f(x) = 1 + \\int_1^x f'(t) dt \\]\n\\[ < 1 + \\int_1^x \\frac{1}{1 + t^2} dt < 1 + \\int_1^\\infty \\frac{dt}{1 + t^2} = 1 + \\pi/4. \\]\n\nSince $f$ is increasing and bounded,\n\\[ \\lim_{x \\to \\infty} f(x) \\]\nexists and is at most $1 + \\pi/4$. Strict inequality also follows from (1) because\n\\[ \\lim_{x \\to \\infty} f(x) = 1 + \\int_1^\\infty f'(t) dt < 1 + \\int_1^\\infty \\frac{1}{1 + t^2} dt = \\boxed{1 + \\pi/4}. \\]",
+ "answer_type": "numerical",
+ "key": "1 + \\pi/4",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "8b16b74f14a2ede0"
+}

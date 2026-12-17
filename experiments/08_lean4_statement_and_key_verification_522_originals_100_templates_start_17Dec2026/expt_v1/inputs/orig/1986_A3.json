@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1986_A3",
+ "index": 298,
+ "problem": "Evaluate $\\sum_{n=0}^\\infty \\mathrm{Arccot}(n^2+n+1)$, where $\\mathrm{Arccot}\\,t$ for $t \\geq 0$ denotes the number $\\theta$ in the interval $0 < \\theta \\leq \\pi/2$ with $\\cot \\theta = t$.",
+ "solution": "Using \\[ \\cot(\\alpha - \\beta) = \\frac{\\cot \\alpha \\cot \\beta + 1}{\\cot \\beta - \\cot \\alpha}, \\] one sees that \\[ \\mathrm{Arccot}(1 + n + n^2) = \\mathrm{Arccot} \\, n - \\mathrm{Arccot} (n + 1). \\] Then the series telescopes to \\[ \\lim_{n \\to \\infty} (\\mathrm{Arccot} \\, 0 - \\mathrm{Arccot} (n + 1)) = \\boxed{\\frac{\\pi}{2}}. \\]",
+ "answer_type": "numerical",
+ "key": "\\frac{\\pi}{2}",
+ "problem_type": "Calculus Trigonometry",
+ "source_sha": "b7e7424c461e43ed"
+}

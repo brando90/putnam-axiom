@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1974_A6",
+ "index": 219,
+ "problem": "It is well known that the value of the polynomial $(x+1)(x+2)\\cdots(x+n)$ is exactly divisible by $n$ for every integer $x$. Given $n$, let $k=k(n)$ be the minimal degree of any monic integral polynomial \n\\[ f(x) = x^k + a_{k-1}x^{k-1} + \\cdots + a_0 \\]\n(with integer coefficients and leading coefficient $1$) such that the value of $f(x)$ is exactly divisible by $n$ for every integer $x$. \n\nFind the relationship between $n$ and $k=k(n)$. In particular, find the value of $k$ corresponding to $n=1,000,000.$",
+ "solution": "Let $p(k, x)$ be the monic polynomial $(x+1)(x+2)\\cdots(x+k)$ and let $m$ be an integer. Then $p(k, m)$ is exactly divisible by $k!$ since the absolute value of the quotient is a binomial coefficient (even when $m$ is negative). Hence, if $n\\mid k!$ there is a monic integral polynomial $f(x)$ of degree $k$ with $n\\mid f(m)$ for all integers $m$. Conversely, the condition $n\\mid k!$ is necessary since the $k$-th difference $k!$ of a monic integral polynomial of degree $k$ is divisible by any common divisor of all the values $f(m)$. \n\nIn particular, $k(10^6) = k(5^6 2^6) = 25$ since the smallest $s$ with $5^6\\mid s!$ is $s=25$. Hence $\\boxed{k(n)=\\min\\{r\\in\\mathbb{Z}_{\\ge 0} : n \\mid r!\\},\\ k(10^6)=25}$.",
+ "answer_type": "numerical",
+ "key": "k(n)=\\min\\{r\\in\\mathbb{Z}_{\\ge 0} : n \\mid r!\\},\\ k(10^6)=25",
+ "problem_type": "Algebra Number Theory",
+ "source_sha": "0abc7147c11cb480"
+}

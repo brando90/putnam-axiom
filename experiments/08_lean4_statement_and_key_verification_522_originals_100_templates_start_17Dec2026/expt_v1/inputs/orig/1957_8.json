@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1957_8",
+ "index": 113,
+ "problem": "Consider the determinant $|a_{ij}|$ of order 100 with $a_{ij} = i \\times j$. Given that the absolute value of each of the 100! terms in the expansion of this determinant is divided by 101, find the maximum remainder across all cases.",
+ "solution": "Solution. Each term in the expansion of the given determinant is, except for sign, the product of all possible row indices and all possible column indices, that is, $(100!)^2$, and this is the absolute value of every term.\n\nNow 101 is a prime, so by Wilson's theorem $100! \\equiv -1 \\pmod{101}$. Hence $(100!)^2 \\equiv (-1)^2 \\equiv 1 \\pmod{101}$, as required. Thus the remainder will be \\boxed{1}.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Number Theory Linear Algebra",
+ "source_sha": "37260d19326a7a5f"
+}

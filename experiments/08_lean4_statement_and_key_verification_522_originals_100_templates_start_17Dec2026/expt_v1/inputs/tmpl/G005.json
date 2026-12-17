@@ -1,0 +1,124 @@
+{
+ "kind": "tmpl",
+ "item": "G005",
+ "group": 5,
+ "original_id": "1940_4",
+ "original": {
+  "problem": "The parabola $y^2 = -4px$ rolls without slipping around the parabola $y^2 = 4px$. Find the equation of the locus of the vertex of the rolling parabola.",
+  "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $p > 0$. Suppose that $Q$ is the point $(4pt^2, 4pt)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4pt^2}{1+4t^2}, \\frac{8pt^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8pt^2}{1+4t^2}, \\frac{16pt^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8pt^2}{1+4t^2}, \\quad y = \\frac{16pt^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2p\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2py^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+  "key": "(x^2 + y^2)x + 2py^2 = 0",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 25,
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4wx$ rolls without slipping around the parabola $y^2 = 4wx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $w > 0$. Suppose that $Q$ is the point $(4wt^2, 4wt)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2wt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4wt^2}{1+4t^2}, \\frac{8wt^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8wt^2}{1+4t^2}, \\frac{16wt^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8wt^2}{1+4t^2}, \\quad y = \\frac{16wt^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2w\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2wy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2wy^2 = 0"
+  },
+  {
+   "row": 26,
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4zx$ rolls without slipping around the parabola $y^2 = 4zx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $z > 0$. Suppose that $Q$ is the point $(4zt^2, 4zt)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2zt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4zt^2}{1+4t^2}, \\frac{8zt^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8zt^2}{1+4t^2}, \\frac{16zt^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8zt^2}{1+4t^2}, \\quad y = \\frac{16zt^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2z\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2zy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2zy^2 = 0"
+  },
+  {
+   "row": 27,
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4hx$ rolls without slipping around the parabola $y^2 = 4hx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $h > 0$. Suppose that $Q$ is the point $(4ht^2, 4ht)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2ht. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4ht^2}{1+4t^2}, \\frac{8ht^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8ht^2}{1+4t^2}, \\frac{16ht^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8ht^2}{1+4t^2}, \\quad y = \\frac{16ht^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2h\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2hy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2hy^2 = 0"
+  },
+  {
+   "row": 28,
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4tx$ rolls without slipping around the parabola $y^2 = 4tx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $t > 0$. Suppose that $Q$ is the point $(4tu^2, 4tu)$. [Any point on the fixed parabola will have this form for a unique $u$.] The slope of the tangent at $Q$ is $1/(2u)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2u}x + 2tu. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2ux. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4tu^2}{1+4u^2}, \\frac{8tu^3}{1+4u^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8tu^2}{1+4u^2}, \\frac{16tu^3}{1+4u^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8tu^2}{1+4u^2}, \\quad y = \\frac{16tu^3}{1+4u^2} \\]\nfor the path of the point $V$. Since $-2u = y/x$ (if $x \\neq 0$), the elimination of $u$ gives \n\\[ x = \\frac{-2t\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2ty^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $u(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2ty^2 = 0"
+  },
+  {
+   "row": 29,
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4ex$ rolls without slipping around the parabola $y^2 = 4ex$. Here $e$ denotes a nonzero real parameter (not Euler's number). Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $e > 0$. Suppose that $Q$ is the point $(4et^2, 4et)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2et. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4et^2}{1+4t^2}, \\frac{8et^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8et^2}{1+4t^2}, \\frac{16et^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8et^2}{1+4t^2}, \\quad y = \\frac{16et^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2e\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2ey^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2ey^2 = 0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1940', id='4', \n    generators = {\n        'p' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'p' : 'p'\n})\ndef putnam_1940a4(\n        p : str = 'p'\n    ) -> dict:\n\n    functional_q : str = f'The parabola $y^2 = -4{p}x$ rolls without slipping around the parabola $y^2 = 4{p}x$. Find the equation of the locus of the vertex of the rolling parabola.'\n    functional_ans : str = f\"If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \\n\\nIn the sketch, we have tacitly assumed ${p} > 0$. Suppose that $Q$ is the point $(4{p}t^2, 4{p}t)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \\n\\\\[ y = \\\\frac{{1}}{{2t}}x + 2pt. \\\\]\\n\\nThe perpendicular on this line through the origin has the equation \\n\\\\[ y = -2tx. \\\\]\\n\\nThese lines intersect at \\n\\\\[ \\\\left( \\\\frac{{-4{p}t^2}}{{1+4t^2}}, \\\\frac{{8{p}t^3}}{{1+4t^2}} \\\\right) \\\\]\\nso the vertex $V$ is at\\n\\\\[ \\\\left( \\\\frac{{-8{p}t^2}}{{1+4t^2}}, \\\\frac{{16{p}t^3}}{{1+4t^2}} \\\\right). \\\\]\\n\\nThis gives us the parametric equations\\n\\\\[ x = \\\\frac{{-8{p}t^2}}{{1+4t^2}}, \\\\quad y = \\\\frac{{16{p}t^3}}{{1+4t^2}} \\\\]\\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\\\neq 0$), the elimination of $t$ gives \\n\\\\[ x = \\\\frac{{-2{p}\\\\left(\\\\frac{{y}}{{x}}\\\\right)^2}}{{1+\\\\left(\\\\frac{{y}}{{x}}\\\\right)^2}} \\\\]\\nso that \\n\\\\[ \\\\boxed{{(x^2 + y^2)x + 2{p}y^2 = 0}} \\\\tag{{1}} \\\\]\\n\\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.\"\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "p": "p"
+  },
+  "domains": {
+   "p": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "k"
+   },
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4kx$ rolls without slipping around the parabola $y^2 = 4kx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $k > 0$. Suppose that $Q$ is the point $(4kt^2, 4kt)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4kt^2}{1+4t^2}, \\frac{8kt^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8kt^2}{1+4t^2}, \\frac{16kt^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8kt^2}{1+4t^2}, \\quad y = \\frac{16kt^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2k\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2ky^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2ky^2 = 0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "h"
+   },
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4hx$ rolls without slipping around the parabola $y^2 = 4hx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $h > 0$. Suppose that $Q$ is the point $(4ht^2, 4ht)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4ht^2}{1+4t^2}, \\frac{8ht^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8ht^2}{1+4t^2}, \\frac{16ht^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8ht^2}{1+4t^2}, \\quad y = \\frac{16ht^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2h\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2hy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2hy^2 = 0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "s"
+   },
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4sx$ rolls without slipping around the parabola $y^2 = 4sx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $s > 0$. Suppose that $Q$ is the point $(4st^2, 4st)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4st^2}{1+4t^2}, \\frac{8st^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8st^2}{1+4t^2}, \\frac{16st^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8st^2}{1+4t^2}, \\quad y = \\frac{16st^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2s\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2sy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2sy^2 = 0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "b"
+   },
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4bx$ rolls without slipping around the parabola $y^2 = 4bx$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $b > 0$. Suppose that $Q$ is the point $(4bt^2, 4bt)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4bt^2}{1+4t^2}, \\frac{8bt^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8bt^2}{1+4t^2}, \\frac{16bt^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8bt^2}{1+4t^2}, \\quad y = \\frac{16bt^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2b\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2by^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2by^2 = 0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "o"
+   },
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4ox$ rolls without slipping around the parabola $y^2 = 4ox$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $o > 0$. Suppose that $Q$ is the point $(4ot^2, 4ot)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4ot^2}{1+4t^2}, \\frac{8ot^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8ot^2}{1+4t^2}, \\frac{16ot^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8ot^2}{1+4t^2}, \\quad y = \\frac{16ot^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2o\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2oy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2oy^2 = 0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "i"
+   },
+   "type": "variable",
+   "problem": "The parabola $y^2 = -4ix$ rolls without slipping around the parabola $y^2 = 4ix$. Find the equation of the locus of the vertex of the rolling parabola.",
+   "solution": "If the rolling parabola and the fixed parabola are tangent at the point $Q$, it is obvious from symmetry that the vertex $V$ of the rolling parabola is the reflection of the origin (the vertex of the fixed parabola) in the tangent line at $Q$. \n\nIn the sketch, we have tacitly assumed $i > 0$. Suppose that $Q$ is the point $(4it^2, 4it)$. [Any point on the fixed parabola will have this form for a unique $t$.] The slope of the tangent at $Q$ is $1/(2t)$ and the equation of the tangent is \n\\[ y = \\frac{1}{2t}x + 2pt. \\]\n\nThe perpendicular on this line through the origin has the equation \n\\[ y = -2tx. \\]\n\nThese lines intersect at \n\\[ \\left( \\frac{-4it^2}{1+4t^2}, \\frac{8it^3}{1+4t^2} \\right) \\]\nso the vertex $V$ is at\n\\[ \\left( \\frac{-8it^2}{1+4t^2}, \\frac{16it^3}{1+4t^2} \\right). \\]\n\nThis gives us the parametric equations\n\\[ x = \\frac{-8it^2}{1+4t^2}, \\quad y = \\frac{16it^3}{1+4t^2} \\]\nfor the path of the point $V$. Since $-2t = y/x$ (if $x \\neq 0$), the elimination of $t$ gives \n\\[ x = \\frac{-2i\\left(\\frac{y}{x}\\right)^2}{1+\\left(\\frac{y}{x}\\right)^2} \\]\nso that \n\\[ \\boxed{(x^2 + y^2)x + 2iy^2 = 0} \\tag{1} \\]\n\nis an equation satisfied by all points of the locus (including $(0, 0)$). Conversely, any point $(x, y)$ other than the origin satisfying (1) leads to a value of $t(= -y/2x)$ and is therefore on the locus. Thus (1) describes the locus precisely.",
+   "key": "(x^2 + y^2)x + 2iy^2 = 0"
+  }
+ ]
+}

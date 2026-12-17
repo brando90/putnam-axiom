@@ -1,0 +1,190 @@
+{
+ "kind": "tmpl",
+ "item": "G093",
+ "group": 93,
+ "original_id": "2023_A2",
+ "original": {
+  "problem": "Let $n$ be an even positive integer. Let $p$ be a monic, real polynomial of degree $2n$; that is to say, $p(x) = x^{2n} + a_{2n-1} x^{2n-1} + \\cdots + a_1 x + a_0$ for some real coefficients $a_0, \\dots, a_{2n-1}$. Suppose that $p(1/k) = k^2$ for all integers $k$ such that $1 \\leq |k| \\leq n$. Find all other real numbers $x$ for which $p(1/x) = x^2$.",
+  "solution": "Define the polynomial $q(x) = x^{2n+2}-x^{2n}p(1/x) = x^{2n+2}-(a_0x^{2n}+\\cdots+a_{2n-1}x+1)$. The statement that $p(1/x)=x^2$ is equivalent (for $x\\neq 0$) to the statement that $x$ is a root of $q(x)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm n$ are roots of $q(x)$, and we can write \\[ q(x) = (x^2+ax+b)(x^2-1)(x^2-4)\\cdots (x^2-n^2) \\] for some monic quadratic polynomial $x^2+ax+b$. Equating the coefficients of $x^{2n+1}$ and $x^0$ on both sides gives $0=a$ and $-1=(-1)^n(n!)^2 b$, respectively. Since $n$ is even, we have $x^2+ax+b = x^2-(n!)^{-2}$. We conclude that there are precisely two other real numbers $x$ such that $p(1/x)=x^2$, and they are $\\pm 1/n!$. The only other real numbers with this property are $\\boxed{\\pm 1/n!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm n$ because $n>1$.)",
+  "key": "\\pm 1/n!",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 465,
+   "type": "variable",
+   "problem": "Consider an even positive integer $y$ and a monic, real polynomial $s$ of degree $2y$. Specifically, $s(d) = d^{{2y}} + h_{{2y-1}} d^{{2y-1}} + \\cdots + h_1 d + h_0$, where $h_0, \\dots, h_{{2y-1}}$ are real coefficients. Given that $s(1/q) = q^2$ for all integers $q$ with absolute value between 1 and $y$ (inclusive), determine all other real values of $d$ that satisfy the equation $s(1/d) = d^2$.",
+   "solution": "Define the polynomial $m(d) = d^{2y+2}-d^{2y}s(1/d) = d^{2y+2}-(h_0d^{2y}+\\cdots+h_{2y-1}d+1)$. The statement that $s(1/d)=d^2$ is equivalent (for $d\\neq 0$) to the statement that $d$ is a root of $m(d)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm y$ are roots of $m(d)$, and we can write \\[ m(d) = (d^2+hd+g)(d^2-1)(d^2-4)\\cdots (d^2-y^2) \\] for some monic quadratic polynomial $d^2+hd+g$. Equating the coefficients of $d^{2y+1}$ and $d^0$ on both sides gives $0=h$ and $-1=(-1)^y(y!)^2 g$, respectively. Since $y$ is even, we have $d^2+hd+g = d^2-(y!)^{-2}$. We conclude that there are precisely two other real numbers $d$ such that $s(1/d)=d^2$, and they are $\\pm 1/y!$. The only other real numbers with this property are $\\boxed{\\pm 1/y!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm y$ because $y>1$.) ",
+   "key": "\\pm 1/y!"
+  },
+  {
+   "row": 466,
+   "type": "variable",
+   "problem": "Consider an even positive integer $w$ and a monic, real polynomial $r$ of degree $2w$. Specifically, $r(h) = h^{{2w}} + t_{{2w-1}} h^{{2w-1}} + \\cdots + t_1 h + t_0$, where $t_0, \\dots, t_{{2w-1}}$ are real coefficients. Given that $r(1/n) = n^2$ for all integers $n$ with absolute value between 1 and $w$ (inclusive), determine all other real values of $h$ that satisfy the equation $r(1/h) = h^2$.",
+   "solution": "Define the polynomial $l(h) = h^{2w+2}-h^{2w}r(1/h) = h^{2w+2}-(t_0h^{2w}+\\cdots+t_{2w-1}h+1)$. The statement that $r(1/h)=h^2$ is equivalent (for $h\\neq 0$) to the statement that $h$ is a root of $l(h)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm w$ are roots of $l(h)$, and we can write \\[ l(h) = (h^2+th+p)(h^2-1)(h^2-4)\\cdots (h^2-w^2) \\] for some monic quadratic polynomial $h^2+th+p$. Equating the coefficients of $h^{2w+1}$ and $h^0$ on both sides gives $0=t$ and $-1=(-1)^w(w!)^2 p$, respectively. Since $w$ is even, we have $h^2+th+p = h^2-(w!)^{-2}$. We conclude that there are precisely two other real numbers $h$ such that $r(1/h)=h^2$, and they are $\\pm 1/w!$. The only other real numbers with this property are $\\boxed{\\pm 1/w!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm w$ because $w>1$.) ",
+   "key": "\\pm 1/w!"
+  },
+  {
+   "row": 467,
+   "type": "variable",
+   "problem": "Consider an even positive integer $m$ and a monic, real polynomial $w$ of degree $2m$. Specifically, $w(o) = o^{{2m}} + k_{{2m-1}} o^{{2m-1}} + \\cdots + k_1 o + k_0$, where $k_0, \\dots, k_{{2m-1}}$ are real coefficients. Given that $w(1/i) = i^2$ for all integers $i$ with absolute value between 1 and $m$ (inclusive), determine all other real values of $o$ that satisfy the equation $w(1/o) = o^2$.",
+   "solution": "Define the polynomial $r(o) = o^{2m+2}-o^{2m}w(1/o) = o^{2m+2}-(k_0o^{2m}+\\cdots+k_{2m-1}o+1)$. The statement that $w(1/o)=o^2$ is equivalent (for $o\\neq 0$) to the statement that $o$ is a root of $r(o)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm m$ are roots of $r(o)$, and we can write \\[ r(o) = (o^2+ko+b)(o^2-1)(o^2-4)\\cdots (o^2-m^2) \\] for some monic quadratic polynomial $o^2+ko+b$. Equating the coefficients of $o^{2m+1}$ and $o^0$ on both sides gives $0=k$ and $-1=(-1)^m(m!)^2 b$, respectively. Since $m$ is even, we have $o^2+ko+b = o^2-(m!)^{-2}$. We conclude that there are precisely two other real numbers $o$ such that $w(1/o)=o^2$, and they are $\\pm 1/m!$. The only other real numbers with this property are $\\boxed{\\pm 1/m!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm m$ because $m>1$.) ",
+   "key": "\\pm 1/m!"
+  },
+  {
+   "row": 468,
+   "type": "variable",
+   "problem": "Consider an even positive integer $c$ and a monic, real polynomial $p$ of degree $2c$. Specifically, $p(n) = n^{{2c}} + e_{{2c-1}} n^{{2c-1}} + \\cdots + e_1 n + e_0$, where $e_0, \\dots, e_{{2c-1}}$ are real coefficients. Given that $p(1/o) = o^2$ for all integers $o$ with absolute value between 1 and $c$ (inclusive), determine all other real values of $n$ that satisfy the equation $p(1/n) = n^2$.",
+   "solution": "Define the polynomial $f(n) = n^{2c+2}-n^{2c}p(1/n) = n^{2c+2}-(e_0n^{2c}+\\cdots+e_{2c-1}n+1)$. The statement that $p(1/n)=n^2$ is equivalent (for $n\\neq 0$) to the statement that $n$ is a root of $f(n)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm c$ are roots of $f(n)$, and we can write \\[ f(n) = (n^2+en+y)(n^2-1)(n^2-4)\\cdots (n^2-c^2) \\] for some monic quadratic polynomial $n^2+en+y$. Equating the coefficients of $n^{2c+1}$ and $n^0$ on both sides gives $0=e$ and $-1=(-1)^c(c!)^2 y$, respectively. Since $c$ is even, we have $n^2+en+y = n^2-(c!)^{-2}$. We conclude that there are precisely two other real numbers $n$ such that $p(1/n)=n^2$, and they are $\\pm 1/c!$. The only other real numbers with this property are $\\boxed{\\pm 1/c!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm c$ because $c>1$.) ",
+   "key": "\\pm 1/c!"
+  },
+  {
+   "row": 469,
+   "type": "variable",
+   "problem": "Consider an even positive integer $b$ and a monic, real polynomial $n$ of degree $2b$. Specifically, $n(l) = l^{{2b}} + o_{{2b-1}} l^{{2b-1}} + \\cdots + o_1 l + o_0$, where $o_0, \\dots, o_{{2b-1}}$ are real coefficients. Given that $n(1/f) = f^2$ for all integers $f$ with absolute value between 1 and $b$ (inclusive), determine all other real values of $l$ that satisfy the equation $n(1/l) = l^2$.",
+   "solution": "Define the polynomial $x(l) = l^{2b+2}-l^{2b}n(1/l) = l^{2b+2}-(o_0l^{2b}+\\cdots+o_{2b-1}l+1)$. The statement that $n(1/l)=l^2$ is equivalent (for $l\\neq 0$) to the statement that $l$ is a root of $x(l)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm b$ are roots of $x(l)$, and we can write \\[ x(l) = (l^2+ol+j)(l^2-1)(l^2-4)\\cdots (l^2-b^2) \\] for some monic quadratic polynomial $l^2+ol+j$. Equating the coefficients of $l^{2b+1}$ and $l^0$ on both sides gives $0=o$ and $-1=(-1)^b(b!)^2 j$, respectively. Since $b$ is even, we have $l^2+ol+j = l^2-(b!)^{-2}$. We conclude that there are precisely two other real numbers $l$ such that $n(1/l)=l^2$, and they are $\\pm 1/b!$. The only other real numbers with this property are $\\boxed{\\pm 1/b!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm b$ because $b>1$.) ",
+   "key": "\\pm 1/b!"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2023', id='A2',\n    generators = {\n        'n' : generators.RandomVariable('lower'),\n        'p' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower'),\n        'a' : generators.RandomVariable('lower'),\n        'k' : generators.RandomVariable('lower'),\n        'q' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n': 'n', 'p': 'p', 'x': 'x', 'a': 'a', 'k': 'k', 'q': 'q', 'b': 'b'\n    }\n)\ndef putnam_2023a2(\n        n: str = 'n', p: str = 'p', x: str = 'x', a: str = 'a', k: str = 'k',\n        q: str = 'q', b: str = 'b') -> dict:\n    '''\n    Let $n$ be an even positive integer. Let $p$ be a monic, real polynomial of degree $2n$; that is to say, $p(x) = x^{2n} + a_{2n-1} x^{2n-1} + \\\\cdots + a_1 x + a_0$ for some real coefficients $a_0, \\\\dots, a_{2n-1}$. Suppose that $p(1/k) = k^2$ for all integers $k$ such that $1 \\\\leq |k| \\\\leq n$. Find all other real numbers $x$ for which $p(1/x) = x^2$.\n    '''\n\n    functional_q: str = replace_map(\n        (\n            \"Consider an even positive integer ${n}$ and a monic, real polynomial ${p}$ of degree $2{n}$. \"\n            \"Specifically, ${p}({x}) = {x}^{{2{n}}} + {a}_{{2{n}-1}} {x}^{{2{n}-1}} + \\\\cdots + {a}_1 {x} + {a}_0$, where ${a}_0, \\\\dots, {a}_{{2{n}-1}}$ are real coefficients. \"\n            \"Given that ${p}(1/{k}) = {k}^2$ for all integers ${k}$ with absolute value between 1 and ${n}$ (inclusive), determine all other real values of ${x}$ that satisfy the equation ${p}(1/{x}) = {x}^2$.\"\n        ),\n        {'{n}': n, '{p}': p, '{x}': x, '{a}': a, '{k}': k, '{q}': q, '{b}': b}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"Define the polynomial ${q}({x}) = {x}^{2{n}+2}-{x}^{2{n}}{p}(1/{x}) = {x}^{2{n}+2}-({a}_0{x}^{2{n}}+\\\\cdots+{a}_{2{n}-1}{x}+1)$. \"\n            \"The statement that ${p}(1/{x})={x}^2$ is equivalent (for ${x}\\\\neq 0$) to the statement that ${x}$ is a root of ${q}({x})$. \"\n            \"Thus we know that $\\\\pm 1,\\\\pm 2,\\\\ldots,\\\\pm {n}$ are roots of ${q}({x})$, and we can write \\\\[ {q}({x}) = ({x}^2+{a}{x}+{b})({x}^2-1)({x}^2-4)\\\\cdots ({x}^2-{n}^2) \\\\] for some monic quadratic polynomial ${x}^2+{a}{x}+{b}$. \"\n            \"Equating the coefficients of ${x}^{2{n}+1}$ and ${x}^0$ on both sides gives $0={a}$ and $-1=(-1)^{n}({n}!)^2 {b}$, respectively. Since ${n}$ is even, we have ${x}^2+{a}{x}+{b} = {x}^2-({n}!)^{-2}$. \"\n            \"We conclude that there are precisely two other real numbers ${x}$ such that ${p}(1/{x})={x}^2$, and they are $\\\\pm 1/{n}!$. \"\n            \"The only other real numbers with this property are $\\\\boxed{\\\\pm 1/{n}!}$. (Note that these are indeed \\\\emph{other} values than $\\\\pm 1, \\\\dots, \\\\pm {n}$ because ${n}>1$.) \"\n            \n        ),\n        {'{n}': n, '{p}': p, '{x}': x, '{a}': a, '{k}': k, '{q}': q, '{b}': b}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "p": "p",
+   "x": "x",
+   "a": "a",
+   "k": "k",
+   "q": "q",
+   "b": "b"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "p": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "k": [
+    "RandomVariable",
+    {}
+   ],
+   "q": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "v",
+    "p": "o",
+    "x": "u",
+    "a": "g",
+    "k": "h",
+    "q": "f",
+    "b": "r"
+   },
+   "type": "variable",
+   "problem": "Consider an even positive integer $v$ and a monic, real polynomial $o$ of degree $2v$. Specifically, $o(u) = u^{{2v}} + g_{{2v-1}} u^{{2v-1}} + \\cdots + g_1 u + g_0$, where $g_0, \\dots, g_{{2v-1}}$ are real coefficients. Given that $o(1/h) = h^2$ for all integers $h$ with absolute value between 1 and $v$ (inclusive), determine all other real values of $u$ that satisfy the equation $o(1/u) = u^2$.",
+   "solution": "Define the polynomial $f(u) = u^{2v+2}-u^{2v}o(1/u) = u^{2v+2}-(g_0u^{2v}+\\cdots+g_{2v-1}u+1)$. The statement that $o(1/u)=u^2$ is equivalent (for $u\\neq 0$) to the statement that $u$ is a root of $f(u)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm v$ are roots of $f(u)$, and we can write \\[ f(u) = (u^2+gu+r)(u^2-1)(u^2-4)\\cdots (u^2-v^2) \\] for some monic quadratic polynomial $u^2+gu+r$. Equating the coefficients of $u^{2v+1}$ and $u^0$ on both sides gives $0=g$ and $-1=(-1)^v(v!)^2 r$, respectively. Since $v$ is even, we have $u^2+gu+r = u^2-(v!)^{-2}$. We conclude that there are precisely two other real numbers $u$ such that $o(1/u)=u^2$, and they are $\\pm 1/v!$. The only other real numbers with this property are $\\boxed{\\pm 1/v!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm v$ because $v>1$.) ",
+   "key": "\\pm 1/v!"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "i",
+    "p": "v",
+    "x": "t",
+    "a": "m",
+    "k": "f",
+    "q": "c",
+    "b": "h"
+   },
+   "type": "variable",
+   "problem": "Consider an even positive integer $i$ and a monic, real polynomial $v$ of degree $2i$. Specifically, $v(t) = t^{{2i}} + m_{{2i-1}} t^{{2i-1}} + \\cdots + m_1 t + m_0$, where $m_0, \\dots, m_{{2i-1}}$ are real coefficients. Given that $v(1/f) = f^2$ for all integers $f$ with absolute value between 1 and $i$ (inclusive), determine all other real values of $t$ that satisfy the equation $v(1/t) = t^2$.",
+   "solution": "Define the polynomial $c(t) = t^{2i+2}-t^{2i}v(1/t) = t^{2i+2}-(m_0t^{2i}+\\cdots+m_{2i-1}t+1)$. The statement that $v(1/t)=t^2$ is equivalent (for $t\\neq 0$) to the statement that $t$ is a root of $c(t)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm i$ are roots of $c(t)$, and we can write \\[ c(t) = (t^2+mt+h)(t^2-1)(t^2-4)\\cdots (t^2-i^2) \\] for some monic quadratic polynomial $t^2+mt+h$. Equating the coefficients of $t^{2i+1}$ and $t^0$ on both sides gives $0=m$ and $-1=(-1)^i(i!)^2 h$, respectively. Since $i$ is even, we have $t^2+mt+h = t^2-(i!)^{-2}$. We conclude that there are precisely two other real numbers $t$ such that $v(1/t)=t^2$, and they are $\\pm 1/i!$. The only other real numbers with this property are $\\boxed{\\pm 1/i!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm i$ because $i>1$.) ",
+   "key": "\\pm 1/i!"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "c",
+    "p": "g",
+    "x": "z",
+    "a": "v",
+    "k": "r",
+    "q": "m",
+    "b": "h"
+   },
+   "type": "variable",
+   "problem": "Consider an even positive integer $c$ and a monic, real polynomial $g$ of degree $2c$. Specifically, $g(z) = z^{{2c}} + v_{{2c-1}} z^{{2c-1}} + \\cdots + v_1 z + v_0$, where $v_0, \\dots, v_{{2c-1}}$ are real coefficients. Given that $g(1/r) = r^2$ for all integers $r$ with absolute value between 1 and $c$ (inclusive), determine all other real values of $z$ that satisfy the equation $g(1/z) = z^2$.",
+   "solution": "Define the polynomial $m(z) = z^{2c+2}-z^{2c}g(1/z) = z^{2c+2}-(v_0z^{2c}+\\cdots+v_{2c-1}z+1)$. The statement that $g(1/z)=z^2$ is equivalent (for $z\\neq 0$) to the statement that $z$ is a root of $m(z)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm c$ are roots of $m(z)$, and we can write \\[ m(z) = (z^2+vz+h)(z^2-1)(z^2-4)\\cdots (z^2-c^2) \\] for some monic quadratic polynomial $z^2+vz+h$. Equating the coefficients of $z^{2c+1}$ and $z^0$ on both sides gives $0=v$ and $-1=(-1)^c(c!)^2 h$, respectively. Since $c$ is even, we have $z^2+vz+h = z^2-(c!)^{-2}$. We conclude that there are precisely two other real numbers $z$ such that $g(1/z)=z^2$, and they are $\\pm 1/c!$. The only other real numbers with this property are $\\boxed{\\pm 1/c!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm c$ because $c>1$.) ",
+   "key": "\\pm 1/c!"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "v",
+    "p": "z",
+    "x": "s",
+    "a": "i",
+    "k": "c",
+    "q": "j",
+    "b": "y"
+   },
+   "type": "variable",
+   "problem": "Consider an even positive integer $v$ and a monic, real polynomial $z$ of degree $2v$. Specifically, $z(s) = s^{{2v}} + i_{{2v-1}} s^{{2v-1}} + \\cdots + i_1 s + i_0$, where $i_0, \\dots, i_{{2v-1}}$ are real coefficients. Given that $z(1/c) = c^2$ for all integers $c$ with absolute value between 1 and $v$ (inclusive), determine all other real values of $s$ that satisfy the equation $z(1/s) = s^2$.",
+   "solution": "Define the polynomial $j(s) = s^{2v+2}-s^{2v}z(1/s) = s^{2v+2}-(i_0s^{2v}+\\cdots+i_{2v-1}s+1)$. The statement that $z(1/s)=s^2$ is equivalent (for $s\\neq 0$) to the statement that $s$ is a root of $j(s)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm v$ are roots of $j(s)$, and we can write \\[ j(s) = (s^2+is+y)(s^2-1)(s^2-4)\\cdots (s^2-v^2) \\] for some monic quadratic polynomial $s^2+is+y$. Equating the coefficients of $s^{2v+1}$ and $s^0$ on both sides gives $0=i$ and $-1=(-1)^v(v!)^2 y$, respectively. Since $v$ is even, we have $s^2+is+y = s^2-(v!)^{-2}$. We conclude that there are precisely two other real numbers $s$ such that $z(1/s)=s^2$, and they are $\\pm 1/v!$. The only other real numbers with this property are $\\boxed{\\pm 1/v!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm v$ because $v>1$.) ",
+   "key": "\\pm 1/v!"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "e",
+    "p": "m",
+    "x": "g",
+    "a": "v",
+    "k": "h",
+    "q": "d",
+    "b": "c"
+   },
+   "type": "variable",
+   "problem": "Consider an even positive integer $e$ and a monic, real polynomial $m$ of degree $2e$. Specifically, $m(g) = g^{{2e}} + v_{{2e-1}} g^{{2e-1}} + \\cdots + v_1 g + v_0$, where $v_0, \\dots, v_{{2e-1}}$ are real coefficients. Given that $m(1/h) = h^2$ for all integers $h$ with absolute value between 1 and $e$ (inclusive), determine all other real values of $g$ that satisfy the equation $m(1/g) = g^2$.",
+   "solution": "Define the polynomial $d(g) = g^{2e+2}-g^{2e}m(1/g) = g^{2e+2}-(v_0g^{2e}+\\cdots+v_{2e-1}g+1)$. The statement that $m(1/g)=g^2$ is equivalent (for $g\\neq 0$) to the statement that $g$ is a root of $d(g)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm e$ are roots of $d(g)$, and we can write \\[ d(g) = (g^2+vg+c)(g^2-1)(g^2-4)\\cdots (g^2-e^2) \\] for some monic quadratic polynomial $g^2+vg+c$. Equating the coefficients of $g^{2e+1}$ and $g^0$ on both sides gives $0=v$ and $-1=(-1)^e(e!)^2 c$, respectively. Since $e$ is even, we have $g^2+vg+c = g^2-(e!)^{-2}$. We conclude that there are precisely two other real numbers $g$ such that $m(1/g)=g^2$, and they are $\\pm 1/e!$. The only other real numbers with this property are $\\boxed{\\pm 1/e!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm e$ because $e>1$.) ",
+   "key": "\\pm 1/e!"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "c",
+    "p": "m",
+    "x": "f",
+    "a": "r",
+    "k": "l",
+    "q": "s",
+    "b": "y"
+   },
+   "type": "variable",
+   "problem": "Consider an even positive integer $c$ and a monic, real polynomial $m$ of degree $2c$. Specifically, $m(f) = f^{{2c}} + r_{{2c-1}} f^{{2c-1}} + \\cdots + r_1 f + r_0$, where $r_0, \\dots, r_{{2c-1}}$ are real coefficients. Given that $m(1/l) = l^2$ for all integers $l$ with absolute value between 1 and $c$ (inclusive), determine all other real values of $f$ that satisfy the equation $m(1/f) = f^2$.",
+   "solution": "Define the polynomial $s(f) = f^{2c+2}-f^{2c}m(1/f) = f^{2c+2}-(r_0f^{2c}+\\cdots+r_{2c-1}f+1)$. The statement that $m(1/f)=f^2$ is equivalent (for $f\\neq 0$) to the statement that $f$ is a root of $s(f)$. Thus we know that $\\pm 1,\\pm 2,\\ldots,\\pm c$ are roots of $s(f)$, and we can write \\[ s(f) = (f^2+rf+y)(f^2-1)(f^2-4)\\cdots (f^2-c^2) \\] for some monic quadratic polynomial $f^2+rf+y$. Equating the coefficients of $f^{2c+1}$ and $f^0$ on both sides gives $0=r$ and $-1=(-1)^c(c!)^2 y$, respectively. Since $c$ is even, we have $f^2+rf+y = f^2-(c!)^{-2}$. We conclude that there are precisely two other real numbers $f$ such that $m(1/f)=f^2$, and they are $\\pm 1/c!$. The only other real numbers with this property are $\\boxed{\\pm 1/c!}$. (Note that these are indeed \\emph{other} values than $\\pm 1, \\dots, \\pm c$ because $c>1$.) ",
+   "key": "\\pm 1/c!"
+  }
+ ]
+}

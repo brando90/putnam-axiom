@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G007",
+ "group": 7,
+ "original_id": "1942_2",
+ "original": {
+  "problem": "If a polynomial $f(x)$ is divided by $(x - a)^2(x - b)$, where $a \\neq b$, derive a formula for the remainder.",
+  "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - a)^2(x - b)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - a)(x - b)Q(x) + (x - a)^2Q(x) + (x - a)^2(x - b)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(a) = Aa^2 + Ba + C \\] \\[ f(b) = Ab^2 + Bb + C \\] \\[ f'(a) = 2Aa + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(b - a)^2} \\big[f(b) - f(a) - (b - a)f'(a)\\big], \\] \\[ B = \\frac{-1}{(b - a)^2} \\big[2a\\big(f(b) - f(a)\\big) - (b^2 - a^2)f'(a)\\big], \\] \\[ C = \\frac{1}{(b - a)^2} \\big[(b - a)^2f(a) + a^2\\big(f(b) - f(a)\\big) + ab(a - b)f'(a)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(b - a)^2} \\Big\\{\\big[f(b) - f(a) - (b - a)f'(a)\\big]x^2 \\] \\[ - \\big[2a(f(b) - f(a)) - (b^2 - a^2)f'(a)\\big]x \\] \\[ + \\big[(b - a)^2f(a) + a^2(f(b) - f(a)) + ab(a - b)f'(a)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(a) + \\frac{f(b) - f(a)}{(b - a)^2}(x - a)^2 - \\frac{f'(a)}{b - a}(x - a)(x - b)}. \\]",
+  "key": "f(a) + \\frac{f(b) - f(a)}{(b - a)^2}(x - a)^2 - \\frac{f'(a)}{b - a}(x - a)(x - b)",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 35,
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - w)^2(x - l)$, where $w \\neq l$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - w)^2(x - l)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - w)(x - l)Q(x) + (x - w)^2Q(x) + (x - w)^2(x - l)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(w) = Aw^2 + Bw + C \\] \\[ f(l) = Al^2 + Bl + C \\] \\[ f'(w) = 2Aw + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(l - w)^2} \\big[f(l) - f(w) - (l - w)f'(w)\\big], \\] \\[ B = \\frac{-1}{(l - w)^2} \\big[2w\\big(f(l) - f(w)\\big) - (l^2 - w^2)f'(w)\\big], \\] \\[ C = \\frac{1}{(l - w)^2} \\big[(l - w)^2f(w) + w^2\\big(f(l) - f(w)\\big) + wl(w - l)f'(w)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(l - w)^2} \\Big\\{\\big[f(l) - f(w) - (l - w)f'(w)\\big]x^2 \\] \\[ - \\big[2w(f(l) - f(w)) - (l^2 - w^2)f'(w)\\big]x \\] \\[ + \\big[(l - w)^2f(w) + w^2(f(l) - f(w)) + wl(w - l)f'(w)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(w) + \\frac{f(l) - f(w)}{(l - w)^2}(x - w)^2 - \\frac{f'(w)}{l - w}(x - w)(x - l)}. \\]",
+   "key": "f(w) + \\frac{f(l) - f(w)}{(l - w)^2}(x - w)^2 - \\frac{f'(w)}{l - w}(x - w)(x - l)"
+  },
+  {
+   "row": 36,
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - i)^2(x - o)$, where $i$ and $o$ are arbitrary constants (here $i$ is not the imaginary unit) with $i \\neq o$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - i)^2(x - o)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - i)(x - o)Q(x) + (x - i)^2Q(x) + (x - i)^2(x - o)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(i) = Ai^2 + Bi + C \\] \\[ f(o) = Ao^2 + Bo + C \\] \\[ f'(i) = 2Ai + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(o - i)^2} \\big[f(o) - f(i) - (o - i)f'(i)\\big], \\] \\[ B = \\frac{-1}{(o - i)^2} \\big[2i\\big(f(o) - f(i)\\big) - (o^2 - i^2)f'(i)\\big], \\] \\[ C = \\frac{1}{(o - i)^2} \\big[(o - i)^2f(i) + i^2\\big(f(o) - f(i)\\big) + io(i - o)f'(i)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(o - i)^2} \\Big\\{\\big[f(o) - f(i) - (o - i)f'(i)\\big]x^2 \\] \\[ - \\big[2i(f(o) - f(i)) - (o^2 - i^2)f'(i)\\big]x \\] \\[ + \\big[(o - i)^2f(i) + i^2(f(o) - f(i)) + io(i - o)f'(i)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(i) + \\frac{f(o) - f(i)}{(o - i)^2}(x - i)^2 - \\frac{f'(i)}{o - i}(x - i)(x - o)}. \\]",
+   "key": "f(i) + \\frac{f(o) - f(i)}{(o - i)^2}(x - i)^2 - \\frac{f'(i)}{o - i}(x - i)(x - o)"
+  },
+  {
+   "row": 37,
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - j)^2(x - v)$, where $j \\neq v$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - j)^2(x - v)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - j)(x - v)Q(x) + (x - j)^2Q(x) + (x - j)^2(x - v)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(j) = Aj^2 + Bj + C \\] \\[ f(v) = Av^2 + Bv + C \\] \\[ f'(j) = 2Aj + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(v - j)^2} \\big[f(v) - f(j) - (v - j)f'(j)\\big], \\] \\[ B = \\frac{-1}{(v - j)^2} \\big[2j\\big(f(v) - f(j)\\big) - (v^2 - j^2)f'(j)\\big], \\] \\[ C = \\frac{1}{(v - j)^2} \\big[(v - j)^2f(j) + j^2\\big(f(v) - f(j)\\big) + jv(j - v)f'(j)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(v - j)^2} \\Big\\{\\big[f(v) - f(j) - (v - j)f'(j)\\big]x^2 \\] \\[ - \\big[2j(f(v) - f(j)) - (v^2 - j^2)f'(j)\\big]x \\] \\[ + \\big[(v - j)^2f(j) + j^2(f(v) - f(j)) + jv(j - v)f'(j)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(j) + \\frac{f(v) - f(j)}{(v - j)^2}(x - j)^2 - \\frac{f'(j)}{v - j}(x - j)(x - v)}. \\]",
+   "key": "f(j) + \\frac{f(v) - f(j)}{(v - j)^2}(x - j)^2 - \\frac{f'(j)}{v - j}(x - j)(x - v)"
+  },
+  {
+   "row": 38,
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - u)^2(x - z)$, where $u \\neq z$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - u)^2(x - z)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - u)(x - z)Q(x) + (x - u)^2Q(x) + (x - u)^2(x - z)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(u) = Au^2 + Bu + C \\] \\[ f(z) = Az^2 + Bz + C \\] \\[ f'(u) = 2Au + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(z - u)^2} \\big[f(z) - f(u) - (z - u)f'(u)\\big], \\] \\[ B = \\frac{-1}{(z - u)^2} \\big[2u\\big(f(z) - f(u)\\big) - (z^2 - u^2)f'(u)\\big], \\] \\[ C = \\frac{1}{(z - u)^2} \\big[(z - u)^2f(u) + u^2\\big(f(z) - f(u)\\big) + uz(u - z)f'(u)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(z - u)^2} \\Big\\{\\big[f(z) - f(u) - (z - u)f'(u)\\big]x^2 \\] \\[ - \\big[2u(f(z) - f(u)) - (z^2 - u^2)f'(u)\\big]x \\] \\[ + \\big[(z - u)^2f(u) + u^2(f(z) - f(u)) + uz(u - z)f'(u)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(u) + \\frac{f(z) - f(u)}{(z - u)^2}(x - u)^2 - \\frac{f'(u)}{z - u}(x - u)(x - z)}. \\]",
+   "key": "f(u) + \\frac{f(z) - f(u)}{(z - u)^2}(x - u)^2 - \\frac{f'(u)}{z - u}(x - u)(x - z)"
+  },
+  {
+   "row": 39,
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - v)^2(x - s)$, where $v \\neq s$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - v)^2(x - s)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - v)(x - s)Q(x) + (x - v)^2Q(x) + (x - v)^2(x - s)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(v) = Av^2 + Bv + C \\] \\[ f(s) = As^2 + Bs + C \\] \\[ f'(v) = 2Av + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(s - v)^2} \\big[f(s) - f(v) - (s - v)f'(v)\\big], \\] \\[ B = \\frac{-1}{(s - v)^2} \\big[2v\\big(f(s) - f(v)\\big) - (s^2 - v^2)f'(v)\\big], \\] \\[ C = \\frac{1}{(s - v)^2} \\big[(s - v)^2f(v) + v^2\\big(f(s) - f(v)\\big) + vs(v - s)f'(v)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(s - v)^2} \\Big\\{\\big[f(s) - f(v) - (s - v)f'(v)\\big]x^2 \\] \\[ - \\big[2v(f(s) - f(v)) - (s^2 - v^2)f'(v)\\big]x \\] \\[ + \\big[(s - v)^2f(v) + v^2(f(s) - f(v)) + vs(v - s)f'(v)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(v) + \\frac{f(s) - f(v)}{(s - v)^2}(x - v)^2 - \\frac{f'(v)}{s - v}(x - v)(x - s)}. \\]",
+   "key": "f(v) + \\frac{f(s) - f(v)}{(s - v)^2}(x - v)^2 - \\frac{f'(v)}{s - v}(x - v)(x - s)"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1942', id='2', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'b' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'b' : 'b'\n})\ndef putnam_1942a2(\n        a : str = 'a',\n        b : str = 'b'\n    ) -> dict:\n\n    functional_q : str = f'If a polynomial $f(x)$ is divided by $(x - {a})^2(x - {b})$, where ${a} \\\\neq {b}$, derive a formula for the remainder.'\n    functional_ans : str = f\"Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\\\[ R(x) = Ax^2 + Bx + C. \\\\]\\n\\nThen\\\\[ f(x) = (x - {a})^2(x - {b})Q(x) + Ax^2 + Bx + C \\\\] and \\\\[ f'(x) = 2(x - {a})(x - {b})Q(x) + (x - {a})^2Q(x) + (x - {a})^2(x - {b})Q'(x) + 2Ax + B. \\\\]\\n\\nFrom these relations one gets \\\\[ f({a}) = A{a}^2 + B{a} + C \\\\] \\\\[ f({b}) = A{b}^2 + B{b} + C \\\\] \\\\[ f'({a}) = 2A{a} + B. \\\\]\\n\\nSolving for $A$, $B$, $C$ one gets \\\\[ A = \\\\frac{{1}}{{({b} - {a})^2}} \\\\big[f({b}) - f({a}) - ({b} - {a})f'({a})\\\\big], \\\\] \\\\[ B = \\\\frac{{-1}}{{({b} - {a})^2}} \\\\big[2{a}\\\\big(f({b}) - f({a})\\\\big) - ({b}^2 - {a}^2)f'({a})\\\\big], \\\\] \\\\[ C = \\\\frac{{1}}{{({b} - {a})^2}} \\\\big[({b} - {a})^2f({a}) + {a}^2\\\\big(f({b}) - f({a})\\\\big) + {a}{b}({a} - {b})f'({a})\\\\big]. \\\\]\\n\\nHence \\\\[ R(x) = \\\\frac{{1}}{{({b} - {a})^2}} \\\\Big\\\\{{\\\\big[f({b}) - f({a}) - ({b} - {a})f'({a})\\\\big]x^2 \\\\] \\\\[ - \\\\big[2{a}(f({b}) - f({a})) + ({b}^2 - {a}^2)f'({a})\\\\big]x \\\\] \\\\[ + \\\\big[({b} - {a})^2f({a}) + {a}^2(f({b}) - f({a})) + {a}{b}({a} - {b})f'({a})\\\\big]\\\\Big\\\\}}. \\\\]\\n\\nThis is easier to check if written in the form \\\\[ R(x) = \\\\boxed{{f({a}) + \\\\frac{{f({b}) - f({a})}}{{({b} - {a})^2}}(x - {a})^2 - \\\\frac{{f'({a})}}{{{b} - {a}}}(x - {a})(x - {b})}}. \\\\]\"\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "g",
+    "b": "c"
+   },
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - g)^2(x - c)$, where $g \\neq c$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - g)^2(x - c)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - g)(x - c)Q(x) + (x - g)^2Q(x) + (x - g)^2(x - c)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(g) = Ag^2 + Bg + C \\] \\[ f(c) = Ac^2 + Bc + C \\] \\[ f'(g) = 2Ag + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(c - g)^2} \\big[f(c) - f(g) - (c - g)f'(g)\\big], \\] \\[ B = \\frac{-1}{(c - g)^2} \\big[2g\\big(f(c) - f(g)\\big) - (c^2 - g^2)f'(g)\\big], \\] \\[ C = \\frac{1}{(c - g)^2} \\big[(c - g)^2f(g) + g^2\\big(f(c) - f(g)\\big) + gc(g - c)f'(g)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(c - g)^2} \\Big\\{\\big[f(c) - f(g) - (c - g)f'(g)\\big]x^2 \\] \\[ - \\big[2g(f(c) - f(g)) + (c^2 - g^2)f'(g)\\big]x \\] \\[ + \\big[(c - g)^2f(g) + g^2(f(c) - f(g)) + gc(g - c)f'(g)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(g) + \\frac{f(c) - f(g)}{(c - g)^2}(x - g)^2 - \\frac{f'(g)}{c - g}(x - g)(x - c)}. \\]",
+   "key": "f(g) + \\frac{f(c) - f(g)}{(c - g)^2}(x - g)^2 - \\frac{f'(g)}{c - g}(x - g)(x - c)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "p",
+    "b": "l"
+   },
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - p)^2(x - l)$, where $p \\neq l$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - p)^2(x - l)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - p)(x - l)Q(x) + (x - p)^2Q(x) + (x - p)^2(x - l)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(p) = Ap^2 + Bp + C \\] \\[ f(l) = Al^2 + Bl + C \\] \\[ f'(p) = 2Ap + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(l - p)^2} \\big[f(l) - f(p) - (l - p)f'(p)\\big], \\] \\[ B = \\frac{-1}{(l - p)^2} \\big[2p\\big(f(l) - f(p)\\big) - (l^2 - p^2)f'(p)\\big], \\] \\[ C = \\frac{1}{(l - p)^2} \\big[(l - p)^2f(p) + p^2\\big(f(l) - f(p)\\big) + pl(p - l)f'(p)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(l - p)^2} \\Big\\{\\big[f(l) - f(p) - (l - p)f'(p)\\big]x^2 \\] \\[ - \\big[2p(f(l) - f(p)) + (l^2 - p^2)f'(p)\\big]x \\] \\[ + \\big[(l - p)^2f(p) + p^2(f(l) - f(p)) + pl(p - l)f'(p)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(p) + \\frac{f(l) - f(p)}{(l - p)^2}(x - p)^2 - \\frac{f'(p)}{l - p}(x - p)(x - l)}. \\]",
+   "key": "f(p) + \\frac{f(l) - f(p)}{(l - p)^2}(x - p)^2 - \\frac{f'(p)}{l - p}(x - p)(x - l)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "w",
+    "b": "z"
+   },
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - w)^2(x - z)$, where $w \\neq z$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - w)^2(x - z)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - w)(x - z)Q(x) + (x - w)^2Q(x) + (x - w)^2(x - z)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(w) = Aw^2 + Bw + C \\] \\[ f(z) = Az^2 + Bz + C \\] \\[ f'(w) = 2Aw + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(z - w)^2} \\big[f(z) - f(w) - (z - w)f'(w)\\big], \\] \\[ B = \\frac{-1}{(z - w)^2} \\big[2w\\big(f(z) - f(w)\\big) - (z^2 - w^2)f'(w)\\big], \\] \\[ C = \\frac{1}{(z - w)^2} \\big[(z - w)^2f(w) + w^2\\big(f(z) - f(w)\\big) + wz(w - z)f'(w)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(z - w)^2} \\Big\\{\\big[f(z) - f(w) - (z - w)f'(w)\\big]x^2 \\] \\[ - \\big[2w(f(z) - f(w)) + (z^2 - w^2)f'(w)\\big]x \\] \\[ + \\big[(z - w)^2f(w) + w^2(f(z) - f(w)) + wz(w - z)f'(w)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(w) + \\frac{f(z) - f(w)}{(z - w)^2}(x - w)^2 - \\frac{f'(w)}{z - w}(x - w)(x - z)}. \\]",
+   "key": "f(w) + \\frac{f(z) - f(w)}{(z - w)^2}(x - w)^2 - \\frac{f'(w)}{z - w}(x - w)(x - z)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "w",
+    "b": "p"
+   },
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - w)^2(x - p)$, where $w \\neq p$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - w)^2(x - p)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - w)(x - p)Q(x) + (x - w)^2Q(x) + (x - w)^2(x - p)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(w) = Aw^2 + Bw + C \\] \\[ f(p) = Ap^2 + Bp + C \\] \\[ f'(w) = 2Aw + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(p - w)^2} \\big[f(p) - f(w) - (p - w)f'(w)\\big], \\] \\[ B = \\frac{-1}{(p - w)^2} \\big[2w\\big(f(p) - f(w)\\big) - (p^2 - w^2)f'(w)\\big], \\] \\[ C = \\frac{1}{(p - w)^2} \\big[(p - w)^2f(w) + w^2\\big(f(p) - f(w)\\big) + wp(w - p)f'(w)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(p - w)^2} \\Big\\{\\big[f(p) - f(w) - (p - w)f'(w)\\big]x^2 \\] \\[ - \\big[2w(f(p) - f(w)) + (p^2 - w^2)f'(w)\\big]x \\] \\[ + \\big[(p - w)^2f(w) + w^2(f(p) - f(w)) + wp(w - p)f'(w)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(w) + \\frac{f(p) - f(w)}{(p - w)^2}(x - w)^2 - \\frac{f'(w)}{p - w}(x - w)(x - p)}. \\]",
+   "key": "f(w) + \\frac{f(p) - f(w)}{(p - w)^2}(x - w)^2 - \\frac{f'(w)}{p - w}(x - w)(x - p)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "s",
+    "b": "d"
+   },
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - s)^2(x - d)$, where $s \\neq d$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - s)^2(x - d)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - s)(x - d)Q(x) + (x - s)^2Q(x) + (x - s)^2(x - d)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(s) = As^2 + Bs + C \\] \\[ f(d) = Ad^2 + Bd + C \\] \\[ f'(s) = 2As + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(d - s)^2} \\big[f(d) - f(s) - (d - s)f'(s)\\big], \\] \\[ B = \\frac{-1}{(d - s)^2} \\big[2s\\big(f(d) - f(s)\\big) - (d^2 - s^2)f'(s)\\big], \\] \\[ C = \\frac{1}{(d - s)^2} \\big[(d - s)^2f(s) + s^2\\big(f(d) - f(s)\\big) + sd(s - d)f'(s)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(d - s)^2} \\Big\\{\\big[f(d) - f(s) - (d - s)f'(s)\\big]x^2 \\] \\[ - \\big[2s(f(d) - f(s)) + (d^2 - s^2)f'(s)\\big]x \\] \\[ + \\big[(d - s)^2f(s) + s^2(f(d) - f(s)) + sd(s - d)f'(s)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(s) + \\frac{f(d) - f(s)}{(d - s)^2}(x - s)^2 - \\frac{f'(s)}{d - s}(x - s)(x - d)}. \\]",
+   "key": "f(s) + \\frac{f(d) - f(s)}{(d - s)^2}(x - s)^2 - \\frac{f'(s)}{d - s}(x - s)(x - d)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "n",
+    "b": "s"
+   },
+   "type": "variable",
+   "problem": "If a polynomial $f(x)$ is divided by $(x - n)^2(x - s)$, where $n \\neq s$, derive a formula for the remainder.",
+   "solution": "Since $f(x)$ is divided by a cubic polynomial, the remainder $R(x)$ will be of degree at most two in $x$, say \\[ R(x) = Ax^2 + Bx + C. \\]\n\nThen\\[ f(x) = (x - n)^2(x - s)Q(x) + Ax^2 + Bx + C \\] and \\[ f'(x) = 2(x - n)(x - s)Q(x) + (x - n)^2Q(x) + (x - n)^2(x - s)Q'(x) + 2Ax + B. \\]\n\nFrom these relations one gets \\[ f(n) = An^2 + Bn + C \\] \\[ f(s) = As^2 + Bs + C \\] \\[ f'(n) = 2An + B. \\]\n\nSolving for $A$, $B$, $C$ one gets \\[ A = \\frac{1}{(s - n)^2} \\big[f(s) - f(n) - (s - n)f'(n)\\big], \\] \\[ B = \\frac{-1}{(s - n)^2} \\big[2n\\big(f(s) - f(n)\\big) - (s^2 - n^2)f'(n)\\big], \\] \\[ C = \\frac{1}{(s - n)^2} \\big[(s - n)^2f(n) + n^2\\big(f(s) - f(n)\\big) + ns(n - s)f'(n)\\big]. \\]\n\nHence \\[ R(x) = \\frac{1}{(s - n)^2} \\Big\\{\\big[f(s) - f(n) - (s - n)f'(n)\\big]x^2 \\] \\[ - \\big[2n(f(s) - f(n)) + (s^2 - n^2)f'(n)\\big]x \\] \\[ + \\big[(s - n)^2f(n) + n^2(f(s) - f(n)) + ns(n - s)f'(n)\\big]\\Big\\}. \\]\n\nThis is easier to check if written in the form \\[ R(x) = \\boxed{f(n) + \\frac{f(s) - f(n)}{(s - n)^2}(x - n)^2 - \\frac{f'(n)}{s - n}(x - n)(x - s)}. \\]",
+   "key": "f(n) + \\frac{f(s) - f(n)}{(s - n)^2}(x - n)^2 - \\frac{f'(n)}{s - n}(x - n)(x - s)"
+  }
+ ]
+}

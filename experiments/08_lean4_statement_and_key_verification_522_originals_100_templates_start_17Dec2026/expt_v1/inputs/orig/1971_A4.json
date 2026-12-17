@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1971_A4",
+ "index": 203,
+ "problem": "Show that for $0 < \\varepsilon < 1$ the expression $(x+y)^n (x^2 - (2-\\varepsilon)xy + y^2)$ is a polynomial with positive coefficients for $n$ sufficiently large and integral. For $\\varepsilon = .002$ find the smallest admissible value of $n$.",
+ "solution": "In the expansion of $(x+y)^n(x^2-(2-\\varepsilon)xy+y^2)$ the coefficient of $x^k y^{n+1-k}$ is\n\\[\n\\binom{n}{k-1}-(2-\\varepsilon)\\binom{n}{k}+\\binom{n}{k+1}.\n\\]\n\\[= \\binom{n}{k}\\left[\\frac{k}{n-k+1}+\\frac{n-k}{k+1}-(2-\\varepsilon)\\right].\\]\nNow for fixed $n$ consider the expression\n\\[\n\\phi(k) = \\frac{k}{n-k+1} + \\frac{n-k}{k+1} - (2-\\varepsilon).\n\\]\nIf $k$ is taken to be a continuous positive variable,\n\\[\n\\phi'(k) = \\frac{(n+1)((k+1)^2 - (n-k+1)^2)}{(n-k+1)^2(k+1)^2}.\n\\]\nHence $\\phi'(k) = 0$ at $k = n/2$ and it follows easily that $\\phi(k)$ is minimum at $k = n/2$.\n\nWe needn't consider end point minima since it easily follows that for $n > 2$ the polynomial has its first two and last two coefficients positive. We may also note that if the two mid-terms in the expansion are non-positive for a given odd value of $n$ then for the next larger value of $n$ the mid-term remains non-positive. Hence if the mid-coefficients become positive, the first value of $n$ for which this occurs is odd. Now if\n\\[\nn \\text{ is odd and } k = \\frac{1}{2}(n+1), \\phi(k) = \\frac{n-1}{n+3} - 1 + \\varepsilon, \\text{ and } \\phi(k) > 0 \\text{ for } n > \\frac{4}{\\varepsilon} - 3.\n\\]\nIf $\\varepsilon = .002, n > 1997 \\text{ and } n \\text{ is odd.}$ Hence the minimum $n$ for which all terms are positive is $\\boxed{1999}$.",
+ "answer_type": "numerical",
+ "key": "1999",
+ "problem_type": "Algebra",
+ "source_sha": "c32ee4547c5a2969"
+}

@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G058",
+ "group": 58,
+ "original_id": "1993_B3",
+ "original": {
+  "problem": "Two real numbers $x$ and $y$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $x/y$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+  "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $x/y$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $x$, the closest integer to $x/y$ is even if either $x/y < .5$ or $2n - .5 < x/y < 2n + .5$ for some positive integer $n$.\n\nThe event $x/y < .5$, or $2x < y$, can occur only if $x < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2x\\right) dx = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < x/y < 2n + .5$, i.e., that $2x/(4n + 1) < y < 2x/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2x}{4n - 1} - \\frac{2x}{4n + 1} \\right) dx = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+  "key": "(5 - \\pi)/4",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 290,
+   "type": "variable",
+   "problem": "Two real numbers $c$ and $t$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $c/t$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $c/t$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $c$, the closest integer to $c/t$ is even if either $c/t < .5$ or $2n - .5 < c/t < 2n + .5$ for some positive integer $n$.\n\nThe event $c/t < .5$, or $2c < t$, can occur only if $c < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2c\\right) dc = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < c/t < 2n + .5$, i.e., that $2c/(4n + 1) < t < 2c/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2c}{4n - 1} - \\frac{2c}{4n + 1} \\right) dc = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "row": 291,
+   "type": "variable",
+   "problem": "Two real numbers $r$ and $g$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $r/g$ is even? Express the answer in the form $a+b\\pi$, where $a$ and $b$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $a = 5/4$, $b = -1/4$).\n\nNote that the probability that $r/g$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $r$, the closest integer to $r/g$ is even if either $r/g < .5$ or $2n - .5 < r/g < 2n + .5$ for some positive integer $n$.\n\nThe event $r/g < .5$, or $2r < g$, can occur only if $r < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2r\\right) dr = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < r/g < 2n + .5$, i.e., that $2r/(4n + 1) < g < 2r/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2r}{4n - 1} - \\frac{2r}{4n + 1} \\right) dr = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "row": 292,
+   "type": "variable",
+   "problem": "Two real numbers $u$ and $q$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $u/q$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $u/q$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $u$, the closest integer to $u/q$ is even if either $u/q < .5$ or $2n - .5 < u/q < 2n + .5$ for some positive integer $n$.\n\nThe event $u/q < .5$, or $2u < q$, can occur only if $u < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2u\\right) du = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < u/q < 2n + .5$, i.e., that $2u/(4n + 1) < q < 2u/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2u}{4n - 1} - \\frac{2u}{4n + 1} \\right) du = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "row": 293,
+   "type": "variable",
+   "problem": "Two real numbers $s$ and $r$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $s/r$ is even? Express the answer in the form $a+b\\pi$, where $a$ and $b$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $a = 5/4$, $b = -1/4$).\n\nNote that the probability that $s/r$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $s$, the closest integer to $s/r$ is even if either $s/r < .5$ or $2n - .5 < s/r < 2n + .5$ for some positive integer $n$.\n\nThe event $s/r < .5$, or $2s < r$, can occur only if $s < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2s\\right) ds = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < s/r < 2n + .5$, i.e., that $2s/(4n + 1) < r < 2s/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2s}{4n - 1} - \\frac{2s}{4n + 1} \\right) ds = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "row": 294,
+   "type": "variable",
+   "problem": "Two real numbers $o$ and $w$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $o/w$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $o/w$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $o$, the closest integer to $o/w$ is even if either $o/w < .5$ or $2n - .5 < o/w < 2n + .5$ for some positive integer $n$.\n\nThe event $o/w < .5$, or $2o < w$, can occur only if $o < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2o\\right) do = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < o/w < 2n + .5$, i.e., that $2o/(4n + 1) < w < 2o/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2o}{4n - 1} - \\frac{2o}{4n + 1} \\right) do = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1993', id='B3',\n    generators={\n        'x': generators.RandomVariable(\"lower\"),\n        'y': generators.RandomVariable(\"lower\")\n    },\n    original_params={\n        'x': 'x', 'y' : 'y'\n    }\n)\ndef putnam_1993b3(\n        x : str = 'x',\n        y : str = 'y'\n) -> dict:\n    functional_q: str = replace_map(\n        (\n            \"Two real numbers ${x}$ and ${y}$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to ${x}/{y}$ is even? Express the answer in the form $r+s\\\\pi$, where $r$ and $s$ are rational numbers.\"\n        ),\n        {'{x}' : x, '{y}' : y}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"The limit is $(5 - \\\\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\\n\\nNote that the probability that ${x}/{y}$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\\n\\nFor any choice of ${x}$, the closest integer to ${x}/{y}$ is even if either ${x}/{y} < .5$ or $2n - .5 < {x}/{y} < 2n + .5$ \"\n            \"for some positive integer $n$.\\n\\nThe event ${x}/{y} < .5$, or $2{x} < {y}$, can occur only if ${x} < .5$. Thus its probability is\\n\\n\\\\[ \\\\int_0^{.5} \\\\left(1 - 2{x}\\\\right) d{x} = \\\\frac{1}{4}. \\\\]\\n\\nFor a positive integer $n$, the probability that $2n - .5 < {x}/{y} < 2n + .5$, i.e., \"\n            \"that $2{x}/(4n + 1) < {y} < 2{x}/(4n - 1)$, is\\n\\n\\\\[ \\\\int_0^1 \\\\left( \\\\frac{2{x}}{4n - 1} - \\\\frac{2{x}}{4n + 1} \\\\right) d{x} = \\\\frac{1}{4n - 1} - \\\\frac{1}{4n + 1}. \\\\]\\n\\nSumming from $n = 1$ to $\\\\infty$, we get\\n\\n\\\\[ \\\\sum_{k=1}^{\\\\infty} \\\\left(-1\\\\right)^{k+1} \\\\frac{1}{2k + 1} = 1 - \\\\arctan 1 = 1 - \\\\frac{\\\\pi}{4}. \\\\]\\n\\n\"\n            \"The total probability then is $1/4 + 1 - \\\\pi/4 = \\\\boxed{(5 - \\\\pi)/4}$.\"\n        ),\n        {'{x}' : x, '{y}' : y}\n    )\n\n    return {\n        'problem': functional_q,\n        'solution': functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "x": "x",
+   "y": "y"
+  },
+  "domains": {
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "y": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "u",
+    "y": "v"
+   },
+   "type": "variable",
+   "problem": "Two real numbers $u$ and $v$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $u/v$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $u/v$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $u$, the closest integer to $u/v$ is even if either $u/v < .5$ or $2n - .5 < u/v < 2n + .5$ for some positive integer $n$.\n\nThe event $u/v < .5$, or $2u < v$, can occur only if $u < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2u\\right) du = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < u/v < 2n + .5$, i.e., that $2u/(4n + 1) < v < 2u/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2u}{4n - 1} - \\frac{2u}{4n + 1} \\right) du = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "h",
+    "y": "b"
+   },
+   "type": "variable",
+   "problem": "Two real numbers $h$ and $b$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $h/b$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $h/b$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $h$, the closest integer to $h/b$ is even if either $h/b < .5$ or $2n - .5 < h/b < 2n + .5$ for some positive integer $n$.\n\nThe event $h/b < .5$, or $2h < b$, can occur only if $h < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2h\\right) dh = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < h/b < 2n + .5$, i.e., that $2h/(4n + 1) < b < 2h/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2h}{4n - 1} - \\frac{2h}{4n + 1} \\right) dh = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "u",
+    "y": "o"
+   },
+   "type": "variable",
+   "problem": "Two real numbers $u$ and $o$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $u/o$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $u/o$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $u$, the closest integer to $u/o$ is even if either $u/o < .5$ or $2n - .5 < u/o < 2n + .5$ for some positive integer $n$.\n\nThe event $u/o < .5$, or $2u < o$, can occur only if $u < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2u\\right) du = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < u/o < 2n + .5$, i.e., that $2u/(4n + 1) < o < 2u/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2u}{4n - 1} - \\frac{2u}{4n + 1} \\right) du = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "b",
+    "y": "q"
+   },
+   "type": "variable",
+   "problem": "Two real numbers $b$ and $q$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $b/q$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $b/q$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $b$, the closest integer to $b/q$ is even if either $b/q < .5$ or $2n - .5 < b/q < 2n + .5$ for some positive integer $n$.\n\nThe event $b/q < .5$, or $2b < q$, can occur only if $b < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2b\\right) db = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < b/q < 2n + .5$, i.e., that $2b/(4n + 1) < q < 2b/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2b}{4n - 1} - \\frac{2b}{4n + 1} \\right) db = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "q",
+    "y": "g"
+   },
+   "type": "variable",
+   "problem": "Two real numbers $q$ and $g$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $q/g$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $q/g$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $q$, the closest integer to $q/g$ is even if either $q/g < .5$ or $2n - .5 < q/g < 2n + .5$ for some positive integer $n$.\n\nThe event $q/g < .5$, or $2q < g$, can occur only if $q < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2q\\right) dq = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < q/g < 2n + .5$, i.e., that $2q/(4n + 1) < g < 2q/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2q}{4n - 1} - \\frac{2q}{4n + 1} \\right) dq = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "o",
+    "y": "v"
+   },
+   "type": "variable",
+   "problem": "Two real numbers $o$ and $v$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $o/v$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+   "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $o/v$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $o$, the closest integer to $o/v$ is even if either $o/v < .5$ or $2n - .5 < o/v < 2n + .5$ for some positive integer $n$.\n\nThe event $o/v < .5$, or $2o < v$, can occur only if $o < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2o\\right) do = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < o/v < 2n + .5$, i.e., that $2o/(4n + 1) < v < 2o/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2o}{4n - 1} - \\frac{2o}{4n + 1} \\right) do = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+   "key": "(5 - \\pi)/4"
+  }
+ ]
+}

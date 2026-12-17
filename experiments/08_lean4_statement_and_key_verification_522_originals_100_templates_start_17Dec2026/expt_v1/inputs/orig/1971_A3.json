@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1971_A3",
+ "index": 202,
+ "problem": "The three vertices of a triangle of sides $a, b, \\text{and } c$ are lattice points and lie on a circle of radius $R$. Find the largest constant $k$ such that $abc \\geq kR$ for every such triangle. (Lattice points are points in the Euclidean plane with integral coordinates.)",
+ "solution": "For a triangle with sides $a, b, c$, area $= A$ and circumradius $= R$ we have $abc = 4RA$. But if the vertices are lattice points the determinant formula (or Pick\u2019s Theorem or direct calculation) for the area shows that $2A$ is an integer. Hence $2A \\geq 1$, so that $abc \\geq 2R$, with equality for the lattice triangle $(0,0),(1,0),(0,1)$ (sides $1,1,\\sqrt2$, $R=\\tfrac{\\sqrt2}{2}$, $abc=\\sqrt2=2R$), so the largest constant is $k = \\boxed{2}$. To obtain the formula $abc = 4RA$ note that if $\\alpha$ is the angle opposite side $a$, then side $a$ subtends an angle $2\\alpha$ at the center and $a = 2R \\sin \\alpha$, $A = \\frac{1}{2} bc \\sin \\alpha$.",
+ "answer_type": "algebraic",
+ "key": "2",
+ "problem_type": "Geometry Number Theory",
+ "source_sha": "ab83d24f1f245c44"
+}

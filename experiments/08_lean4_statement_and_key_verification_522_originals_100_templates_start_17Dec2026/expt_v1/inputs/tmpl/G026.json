@@ -1,0 +1,124 @@
+{
+ "kind": "tmpl",
+ "item": "G026",
+ "group": 26,
+ "original_id": "1965_A5",
+ "original": {
+  "problem": "In how many ways can the integers from 1 to $n$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+  "solution": "On the basis of the first few cases we conjecture the answer is $2^{n-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $n$-arrangement ends in 1 or $n$. Note that when $n$ is deleted from an $n$-arrangement, the result is an $(n-1)$-arrangement. If an $n$-arrangement does not end in 1 or $n$, deletion of $n$ produces an $(n-1)$-arrangement ending (by induction) in $(n-1)$. This implies the $n$-arrangement ended in $n$ because $n$ cannot precede $(n-1)$.\n\nFor any $n$-arrangement $(a_1, a_2, \\cdots, a_n)$ there is another $n$-arrangement $(a_1', a_2', \\cdots, a_n')$, where $a_i' = n+1-a_i$. If one of these ends in $n$, the other ends in 1 and consequently exactly half of the $n$-arrangements end in $n$.\n\nAll of the $n$-arrangements which end in $n$ can be obtained by adjoining an $n$ to the end of all $(n-1)$-arrangements, and by induction there are $2^{n-2}$ of these. Hence, there are $\\boxed{2^{n-1}}$ $n$-arrangements.",
+  "key": "2^{n-1}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 130,
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $m$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{m-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $m$-arrangement ends in 1 or $m$. Note that when $m$ is deleted from an $m$-arrangement, the result is an $(m-1)$-arrangement. If an $m$-arrangement does not end in 1 or $m$, deletion of $m$ produces an $(m-1)$-arrangement ending (by induction) in $(m-1)$. This implies the $m$-arrangement ended in $m$ because $m$ cannot precede $(m-1)$.\n\nFor any $m$-arrangement $(a_1, a_2, \\cdots, a_m)$ there is another $m$-arrangement $(a_1', a_2', \\cdots, a_m')$, where $a_i' = m+1-a_i$. If one of these ends in $m$, the other ends in 1 and consequently exactly half of the $m$-arrangements end in $m$.\n\nAll of the $m$-arrangements which end in $m$ can be obtained by adjoining an $m$ to the end of all $(m-1)$-arrangements, and by induction there are $2^{m-2}$ of these. Hence, there are $\\boxed{2^{m-1}}$ $m$-arrangements.",
+   "key": "2^{m-1}"
+  },
+  {
+   "row": 131,
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $t$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{t-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $t$-arrangement ends in 1 or $t$. Note that when $t$ is deleted from an $t$-arrangement, the result is an $(t-1)$-arrangement. If an $t$-arrangement does not end in 1 or $t$, deletion of $t$ produces an $(t-1)$-arrangement ending (by induction) in $(t-1)$. This implies the $t$-arrangement ended in $t$ because $t$ cannot precede $(t-1)$.\n\nFor any $t$-arrangement $(a_1, a_2, \\cdots, a_t)$ there is another $t$-arrangement $(a_1', a_2', \\cdots, a_t')$, where $a_i' = t+1-a_i$. If one of these ends in $t$, the other ends in 1 and consequently exactly half of the $t$-arrangements end in $t$.\n\nAll of the $t$-arrangements which end in $t$ can be obtained by adjoining an $t$ to the end of all $(t-1)$-arrangements, and by induction there are $2^{t-2}$ of these. Hence, there are $\\boxed{2^{t-1}}$ $t$-arrangements.",
+   "key": "2^{t-1}"
+  },
+  {
+   "row": 132,
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $x$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{x-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $x$-arrangement ends in 1 or $x$. Note that when $x$ is deleted from an $x$-arrangement, the result is an $(x-1)$-arrangement. If an $x$-arrangement does not end in 1 or $x$, deletion of $x$ produces an $(x-1)$-arrangement ending (by induction) in $(x-1)$. This implies the $x$-arrangement ended in $x$ because $x$ cannot precede $(x-1)$.\n\nFor any $x$-arrangement $(a_1, a_2, \\cdots, a_x)$ there is another $x$-arrangement $(a_1', a_2', \\cdots, a_x')$, where $a_i' = x+1-a_i$. If one of these ends in $x$, the other ends in 1 and consequently exactly half of the $x$-arrangements end in $x$.\n\nAll of the $x$-arrangements which end in $x$ can be obtained by adjoining an $x$ to the end of all $(x-1)$-arrangements, and by induction there are $2^{x-2}$ of these. Hence, there are $\\boxed{2^{x-1}}$ $x$-arrangements.",
+   "key": "2^{x-1}"
+  },
+  {
+   "row": 133,
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $l$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{l-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $l$-arrangement ends in 1 or $l$. Note that when $l$ is deleted from an $l$-arrangement, the result is an $(l-1)$-arrangement. If an $l$-arrangement does not end in 1 or $l$, deletion of $l$ produces an $(l-1)$-arrangement ending (by induction) in $(l-1)$. This implies the $l$-arrangement ended in $l$ because $l$ cannot precede $(l-1)$.\n\nFor any $l$-arrangement $(a_1, a_2, \\cdots, a_l)$ there is another $l$-arrangement $(a_1', a_2', \\cdots, a_l')$, where $a_i' = l+1-a_i$. If one of these ends in $l$, the other ends in 1 and consequently exactly half of the $l$-arrangements end in $l$.\n\nAll of the $l$-arrangements which end in $l$ can be obtained by adjoining an $l$ to the end of all $(l-1)$-arrangements, and by induction there are $2^{l-2}$ of these. Hence, there are $\\boxed{2^{l-1}}$ $l$-arrangements.",
+   "key": "2^{l-1}"
+  },
+  {
+   "row": 134,
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $b$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{b-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $b$-arrangement ends in 1 or $b$. Note that when $b$ is deleted from an $b$-arrangement, the result is an $(b-1)$-arrangement. If an $b$-arrangement does not end in 1 or $b$, deletion of $b$ produces an $(b-1)$-arrangement ending (by induction) in $(b-1)$. This implies the $b$-arrangement ended in $b$ because $b$ cannot precede $(b-1)$.\n\nFor any $b$-arrangement $(a_1, a_2, \\cdots, a_b)$ there is another $b$-arrangement $(a_1', a_2', \\cdots, a_b')$, where $a_i' = b+1-a_i$. If one of these ends in $b$, the other ends in 1 and consequently exactly half of the $b$-arrangements end in $b$.\n\nAll of the $b$-arrangements which end in $b$ can be obtained by adjoining an $b$ to the end of all $(b-1)$-arrangements, and by induction there are $2^{b-2}$ of these. Hence, there are $\\boxed{2^{b-1}}$ $b$-arrangements.",
+   "key": "2^{b-1}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1965', id='A5', \n    generators = {\n        'n' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n' : 'n'\n})\ndef putnam_1965a5(\n        n : str = 'n'\n    ) -> dict:\n\n    functional_q : str = f'In how many ways can the integers from 1 to ${n}$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?'\n    functional_ans : str = f'On the basis of the first few cases we conjecture the answer is $2^{{{n}-1}}$ and proceed by induction.\\n\\nWe first show (also by induction) that an ${n}$-arrangement ends in 1 or ${n}$. Note that when ${n}$ is deleted from an ${n}$-arrangement, the result is an $({n}-1)$-arrangement. If an ${n}$-arrangement does not end in 1 or ${n}$, deletion of ${n}$ produces an $({n}-1)$-arrangement ending (by induction) in $({n}-1)$. This implies the ${n}$-arrangement ended in ${n}$ because ${n}$ cannot precede $({n}-1)$.\\n\\nFor any ${n}$-arrangement $(a_1, a_2, \\\\cdots, a_{n})$ there is another ${n}$-arrangement $(a_1\\', a_2\\', \\\\cdots, a_{n}\\')$, where $a_i\\' = {n}+1-a_i$. If one of these ends in ${n}$, the other ends in 1 and consequently exactly half of the ${n}$-arrangements end in ${n}$.\\n\\nAll of the ${n}$-arrangements which end in ${n}$ can be obtained by adjoining an ${n}$ to the end of all $({n}-1)$-arrangements, and by induction there are $2^{{{n}-2}}$ of these. Hence, there are $\\\\boxed{{2^{{{n}-1}}}}$ ${n}$-arrangements.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "f"
+   },
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $f$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{f-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $f$-arrangement ends in 1 or $f$. Note that when $f$ is deleted from an $f$-arrangement, the result is an $(f-1)$-arrangement. If an $f$-arrangement does not end in 1 or $f$, deletion of $f$ produces an $(f-1)$-arrangement ending (by induction) in $(f-1)$. This implies the $f$-arrangement ended in $f$ because $f$ cannot precede $(f-1)$.\n\nFor any $f$-arrangement $(a_1, a_2, \\cdots, a_f)$ there is another $f$-arrangement $(a_1', a_2', \\cdots, a_f')$, where $a_i' = f+1-a_i$. If one of these ends in $f$, the other ends in 1 and consequently exactly half of the $f$-arrangements end in $f$.\n\nAll of the $f$-arrangements which end in $f$ can be obtained by adjoining an $f$ to the end of all $(f-1)$-arrangements, and by induction there are $2^{f-2}$ of these. Hence, there are $\\boxed{2^{f-1}}$ $f$-arrangements.",
+   "key": "2^{f-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "g"
+   },
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $g$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{g-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $g$-arrangement ends in 1 or $g$. Note that when $g$ is deleted from an $g$-arrangement, the result is an $(g-1)$-arrangement. If an $g$-arrangement does not end in 1 or $g$, deletion of $g$ produces an $(g-1)$-arrangement ending (by induction) in $(g-1)$. This implies the $g$-arrangement ended in $g$ because $g$ cannot precede $(g-1)$.\n\nFor any $g$-arrangement $(a_1, a_2, \\cdots, a_g)$ there is another $g$-arrangement $(a_1', a_2', \\cdots, a_g')$, where $a_i' = g+1-a_i$. If one of these ends in $g$, the other ends in 1 and consequently exactly half of the $g$-arrangements end in $g$.\n\nAll of the $g$-arrangements which end in $g$ can be obtained by adjoining an $g$ to the end of all $(g-1)$-arrangements, and by induction there are $2^{g-2}$ of these. Hence, there are $\\boxed{2^{g-1}}$ $g$-arrangements.",
+   "key": "2^{g-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "h"
+   },
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $h$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{h-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $h$-arrangement ends in 1 or $h$. Note that when $h$ is deleted from an $h$-arrangement, the result is an $(h-1)$-arrangement. If an $h$-arrangement does not end in 1 or $h$, deletion of $h$ produces an $(h-1)$-arrangement ending (by induction) in $(h-1)$. This implies the $h$-arrangement ended in $h$ because $h$ cannot precede $(h-1)$.\n\nFor any $h$-arrangement $(a_1, a_2, \\cdots, a_h)$ there is another $h$-arrangement $(a_1', a_2', \\cdots, a_h')$, where $a_i' = h+1-a_i$. If one of these ends in $h$, the other ends in 1 and consequently exactly half of the $h$-arrangements end in $h$.\n\nAll of the $h$-arrangements which end in $h$ can be obtained by adjoining an $h$ to the end of all $(h-1)$-arrangements, and by induction there are $2^{h-2}$ of these. Hence, there are $\\boxed{2^{h-1}}$ $h$-arrangements.",
+   "key": "2^{h-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "p"
+   },
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $p$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{p-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $p$-arrangement ends in 1 or $p$. Note that when $p$ is deleted from an $p$-arrangement, the result is an $(p-1)$-arrangement. If an $p$-arrangement does not end in 1 or $p$, deletion of $p$ produces an $(p-1)$-arrangement ending (by induction) in $(p-1)$. This implies the $p$-arrangement ended in $p$ because $p$ cannot precede $(p-1)$.\n\nFor any $p$-arrangement $(a_1, a_2, \\cdots, a_p)$ there is another $p$-arrangement $(a_1', a_2', \\cdots, a_p')$, where $a_i' = p+1-a_i$. If one of these ends in $p$, the other ends in 1 and consequently exactly half of the $p$-arrangements end in $p$.\n\nAll of the $p$-arrangements which end in $p$ can be obtained by adjoining an $p$ to the end of all $(p-1)$-arrangements, and by induction there are $2^{p-2}$ of these. Hence, there are $\\boxed{2^{p-1}}$ $p$-arrangements.",
+   "key": "2^{p-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "g"
+   },
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $g$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{g-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $g$-arrangement ends in 1 or $g$. Note that when $g$ is deleted from an $g$-arrangement, the result is an $(g-1)$-arrangement. If an $g$-arrangement does not end in 1 or $g$, deletion of $g$ produces an $(g-1)$-arrangement ending (by induction) in $(g-1)$. This implies the $g$-arrangement ended in $g$ because $g$ cannot precede $(g-1)$.\n\nFor any $g$-arrangement $(a_1, a_2, \\cdots, a_g)$ there is another $g$-arrangement $(a_1', a_2', \\cdots, a_g')$, where $a_i' = g+1-a_i$. If one of these ends in $g$, the other ends in 1 and consequently exactly half of the $g$-arrangements end in $g$.\n\nAll of the $g$-arrangements which end in $g$ can be obtained by adjoining an $g$ to the end of all $(g-1)$-arrangements, and by induction there are $2^{g-2}$ of these. Hence, there are $\\boxed{2^{g-1}}$ $g$-arrangements.",
+   "key": "2^{g-1}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "w"
+   },
+   "type": "variable",
+   "problem": "In how many ways can the integers from 1 to $w$ be ordered subject to the condition that, except for the first integer on the left, every integer differs by 1 from some integer to the left of it?",
+   "solution": "On the basis of the first few cases we conjecture the answer is $2^{w-1}$ and proceed by induction.\n\nWe first show (also by induction) that an $w$-arrangement ends in 1 or $w$. Note that when $w$ is deleted from an $w$-arrangement, the result is an $(w-1)$-arrangement. If an $w$-arrangement does not end in 1 or $w$, deletion of $w$ produces an $(w-1)$-arrangement ending (by induction) in $(w-1)$. This implies the $w$-arrangement ended in $w$ because $w$ cannot precede $(w-1)$.\n\nFor any $w$-arrangement $(a_1, a_2, \\cdots, a_w)$ there is another $w$-arrangement $(a_1', a_2', \\cdots, a_w')$, where $a_i' = w+1-a_i$. If one of these ends in $w$, the other ends in 1 and consequently exactly half of the $w$-arrangements end in $w$.\n\nAll of the $w$-arrangements which end in $w$ can be obtained by adjoining an $w$ to the end of all $(w-1)$-arrangements, and by induction there are $2^{w-2}$ of these. Hence, there are $\\boxed{2^{w-1}}$ $w$-arrangements.",
+   "key": "2^{w-1}"
+  }
+ ]
+}

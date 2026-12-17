@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1958_9_Sp",
+ "index": 130,
+ "problem": "Given a set of $n+1$ positive integers, none of which exceeds $2n$, find the least number of elements of the set such that one divide another member of the set.",
+ "solution": "Every positive integer can be written uniquely in the form $2^p q$ where $p$ is a non-negative integer and $q$ is a positive odd integer, the odd part of $n$. The odd part of an integer in the set $S = \\{1, 2, 3, \\dots, 2n\\}$ must be one of the $n$ integers $1, 3, 5, \\dots, (2n-1)$. Given $(n+1)$ integers in $S$, at least two must have the same odd part, that is they must be of the form\n\n\\[ 2^{p_1}q \\text{ and } 2^{p_2}q, \\]\n\nwhere $p_1 \\neq p_2$. We can choose the notation so that $p_1 < p_2$; then $2^{p_1}q$ divides $2^{p_2}q$. Thus the least number is \\boxed{1}.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Combinatorics Number Theory",
+ "source_sha": "5f7ed13af8a4bcf8"
+}

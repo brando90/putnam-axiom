@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1952_1",
+ "index": 85,
+ "problem": "Let \\[ f(x) = \\sum_{i=0}^n a_i x^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $a_0$, $a_n$, and $f(1)$ are odd, find the number of rational roots of $f(x) = 0$.",
+ "solution": "Suppose $f(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n f\\left(\\frac{p}{q}\\right) = a_0 p^n + q a_1 p^{n-1} + \\cdots + q^{n-1} a_{n-1} p + q^n a_n = 0. \\] It follows that $q$ divides $a_0$ and $p$ divides $a_n$. Therefore $p$ and $q$ are both odd. Hence \\[ a_0 p^n + q a_1 p^{n-1} + \\cdots + q^{n-1} a_{n-1} p + q^n a_n \\equiv a_0 + a_1 + \\cdots + a_{n-1} + a_n \\equiv f(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Algebra Number Theory",
+ "source_sha": "4769c311f0560c33"
+}

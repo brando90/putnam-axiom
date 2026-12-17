@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1976_B5",
+ "index": 231,
+ "problem": "Evaluate \\[ \\sum_{k=0}^n (-1)^k \\binom{n}{k} (x-k)^n. \\]",
+ "solution": "The sum is \\( n! \\) since it is an \\( n \\)-th difference of a monic polynomial, \\( x^n \\), of degree \\( n \\) The final answer is \\boxed{n!}.",
+ "answer_type": "numerical",
+ "key": "n!",
+ "problem_type": "Algebra",
+ "source_sha": "3905735e005e2286"
+}

@@ -1,0 +1,199 @@
+{
+ "kind": "tmpl",
+ "item": "G051",
+ "group": 51,
+ "original_id": "1988_B3",
+ "original": {
+  "problem": "For every $n$ in the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers, let $r_n$ be the minimum value of $|c-d\\sqrt{3}|$ for all nonnegative integers $c$ and $d$ with $c+d=n$. Find, with proof, the smallest positive real number $g$ with $r_n \\leq g$ for all $n \\in \\mathrm{N}$.",
+  "solution": "Let $g = (1 + \\sqrt{3})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{3}, n - 2 - 2\\sqrt{3}, \\dots, -n\\sqrt{3}\\] is an arithmetic progression with $-2g$ as common difference, there is a unique term $x_n$ in it with $-g < x_n < g$. Clearly $r_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $r_t, r_{2t}, r_{3t}, \\dots$, there is an $r_{kt}$ such that $g - \\varepsilon < r_{kt} \\leq g$. Hence $g = \\boxed{(1 + \\sqrt{3})/2}$ is the desired least upper bound of the $r_n$.",
+  "key": "(1 + \\sqrt{3})/2",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 255,
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $r_n$ be the minimum value of $|h-k\\sqrt{728}|$ for all nonnegative integers $h$ and $k$ such that $h+k=n$. Find the smallest positive real number $g$ with $r_n \\leq g$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $g = (1 + \\sqrt{728})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{728}, n - 2 - 2\\sqrt{728}, \\dots, -n\\sqrt{728}\\] is an arithmetic progression with $-2g$ as common difference, there is a unique term $x_n$ in it with $-g < x_n < g$. Clearly $r_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $r_t, r_{2t}, r_{3t}, \\dots$, there is an $r_{mt}$ such that $g - \\varepsilon < r_{mt} \\leq g$. Hence $g = \\boxed{(1 + \\sqrt{728})/2}$ is the desired least upper bound of the $r_n$.",
+   "key": "(1 + \\sqrt{728})/2"
+  },
+  {
+   "row": 256,
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $d_n$ be the minimum value of $|w-c\\sqrt{1088}|$ for all nonnegative integers $w$ and $c$ such that $w+c=n$. Find the smallest positive real number $r$ with $d_n \\leq r$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $r = (1 + \\sqrt{1088})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{1088}, n - 2 - 2\\sqrt{1088}, \\dots, -n\\sqrt{1088}\\] is an arithmetic progression with $-2r$ as common difference, there is a unique term $x_n$ in it with $-r < x_n < r$. Clearly $d_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $d_t, d_{2t}, d_{3t}, \\dots$, there is an $d_{kt}$ such that $r - \\varepsilon < d_{kt} \\leq r$. Hence $r = \\boxed{(1 + \\sqrt{1088})/2}$ is the desired least upper bound of the $d_n$.",
+   "key": "(1 + \\sqrt{1088})/2"
+  },
+  {
+   "row": 257,
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $k_n$ be the minimum value of $|f-w\\sqrt{6083}|$ for all nonnegative integers $f$ and $w$ such that $f+w=n$. Find the smallest positive real number $b$ with $k_n \\leq b$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $b = (1 + \\sqrt{6083})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{6083}, n - 2 - 2\\sqrt{6083}, \\dots, -n\\sqrt{6083}\\] is an arithmetic progression with $-2b$ as common difference, there is a unique term $x_n$ in it with $-b < x_n < b$. Clearly $k_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $p$ and $q$ with $p \\neq q$ and $|x_p - x_q| < \\varepsilon$. Let $t = |p - q|$. In the sequence $k_t, k_{2t}, k_{3t}, \\dots$, there is a $k_{mt}$ such that $b - \\varepsilon < k_{mt} \\leq b$. Hence $b = \\boxed{(1 + \\sqrt{6083})/2}$ is the desired least upper bound of the $k_n$.",
+   "key": "(1 + \\sqrt{6083})/2"
+  },
+  {
+   "row": 258,
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $c_n$ be the minimum value of $|t-l\\sqrt{2115}|$ for all nonnegative integers $t$ and $l$ such that $t+l=n$. Find the smallest positive real number $v$ with $c_n \\leq v$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $v = (1 + \\sqrt{2115})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{2115}, n - 2 - 2\\sqrt{2115}, \\dots, -n\\sqrt{2115}\\] is an arithmetic progression with $-2v$ as common difference, there is a unique term $x_n$ in it with $-v < x_n < v$. Clearly $c_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $s = |a - b|$. In the sequence $c_s, c_{2s}, c_{3s}, \\dots$, there is a $c_{ks}$ such that $v - \\varepsilon < c_{ks} \\leq v$. Hence $v = \\boxed{(1 + \\sqrt{2115})/2}$ is the desired least upper bound of the $c_n$.",
+   "key": "(1 + \\sqrt{2115})/2"
+  },
+  {
+   "row": 259,
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $d_n$ be the minimum value of $|h-p\\sqrt{99}|$ for all nonnegative integers $h$ and $p$ such that $h+p=n$. Find the smallest positive real number $y$ with $d_n \\leq y$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $y = (1 + \\sqrt{99})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{99}, n - 2 - 2\\sqrt{99}, \\dots, -n\\sqrt{99}\\] is an arithmetic progression with $-2y$ as common difference, there is a unique term $x_n$ in it with $-y < x_n < y$. Clearly $d_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $d_t, d_{2t}, d_{3t}, \\dots$, there is an $d_{kt}$ such that $y - \\varepsilon < d_{kt} \\leq y$. Hence $y = \\boxed{(1 + \\sqrt{99})/2}$ is the desired least upper bound of the $d_n$.",
+   "key": "(1 + \\sqrt{99})/2"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1988', id='B3', \n    generators = {\n        'num' : generators.RandomInt(2,100),\n        'c' : generators.RandomVariable('lower'),\n        'd' : generators.RandomVariable('lower'),\n        'r' : generators.RandomVariable('lower'),\n        'g' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'num' : 2,\n        'c' : 'c',\n        'd' : 'd',\n        'r' : 'r',\n        'g' : 'g'\n})\ndef putnam_1988b3(\n        num = 2, c = 'c', d = 'd', r = 'r', g = 'g') -> dict:\n    \n    num = num ** 2 - 1 # To ensure that num is NOT a perfect square.\n    functional_q : str = f'For every natural number $n$ (a natural number is of the set $\\\\mathrm{{N}} = \\\\{{1,2,\\\\dots \\\\}}$ of positive integers), let ${r}_n$ be the minimum value of $|{c}-{d}\\\\sqrt{{{num}}}|$ for all nonnegative integers ${c}$ and ${d}$ such that ${c}+{d}=n$. Find the smallest positive real number ${g}$ with ${r}_n \\\\leq {g}$ for all $n \\\\in \\\\mathrm{{N}}$, with proof.'\n    functional_ans : str = f'Let ${g} = (1 + \\\\sqrt{{{num}}})/2$. Since for each fixed value of $n$ the sequence \\\\[n, n - 1 - \\\\sqrt{{{num}}}, n - 2 - 2\\\\sqrt{{{num}}}, \\\\dots, -n\\\\sqrt{{{num}}}\\\\] is an arithmetic progression with $-2{g}$ as common difference, there is a unique term $x_n$ in it with $-{g} < x_n < {g}$. Clearly ${r}_n = |x_n|$. Let $\\\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\\\neq b$ and $|x_a - x_b| < \\\\varepsilon$. Let $t = |a - b|$. In the sequence ${r}_t, {r}_{{2t}}, {r}_{{3t}}, \\\\dots$, there is an ${r}_{{kt}}$ such that ${g} - \\\\varepsilon < {r}_{{kt}} \\\\leq {g}$. Hence ${g} = \\\\boxed{{(1 + \\\\sqrt{{{num}}})/2}}$ is the desired least upper bound of the ${r}_n$.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "num": 2,
+   "c": "c",
+   "d": "d",
+   "r": "r",
+   "g": "g"
+  },
+  "domains": {
+   "num": [
+    "RandomInt",
+    {
+     "min": 2,
+     "max": 100
+    }
+   ],
+   "c": [
+    "RandomVariable",
+    {}
+   ],
+   "d": [
+    "RandomVariable",
+    {}
+   ],
+   "r": [
+    "RandomVariable",
+    {}
+   ],
+   "g": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "num": 42,
+    "c": "z",
+    "d": "o",
+    "r": "i",
+    "g": "u"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $i_n$ be the minimum value of $|z-o\\sqrt{1763}|$ for all nonnegative integers $z$ and $o$ such that $z+o=n$. Find the smallest positive real number $u$ with $i_n \\leq u$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $u = (1 + \\sqrt{1763})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{1763}, n - 2 - 2\\sqrt{1763}, \\dots, -n\\sqrt{1763}\\] is an arithmetic progression with $-2u$ as common difference, there is a unique term $x_n$ in it with $-u < x_n < u$. Clearly $i_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $i_t, i_{2t}, i_{3t}, \\dots$, there is an $i_{kt}$ such that $u - \\varepsilon < i_{kt} \\leq u$. Hence $u = \\boxed{(1 + \\sqrt{1763})/2}$ is the desired least upper bound of the $i_n$.",
+   "key": "(1 + \\sqrt{1763})/2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "num": 29,
+    "c": "i",
+    "d": "l",
+    "r": "u",
+    "g": "z"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $u_n$ be the minimum value of $|i-l\\sqrt{840}|$ for all nonnegative integers $i$ and $l$ such that $i+l=n$. Find the smallest positive real number $z$ with $u_n \\leq z$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $z = (1 + \\sqrt{840})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{840}, n - 2 - 2\\sqrt{840}, \\dots, -n\\sqrt{840}\\] is an arithmetic progression with $-2z$ as common difference, there is a unique term $x_n$ in it with $-z < x_n < z$. Clearly $u_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $u_t, u_{2t}, u_{3t}, \\dots$, there is an $u_{kt}$ such that $z - \\varepsilon < u_{kt} \\leq z$. Hence $z = \\boxed{(1 + \\sqrt{840})/2}$ is the desired least upper bound of the $u_n$.",
+   "key": "(1 + \\sqrt{840})/2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "num": 37,
+    "c": "w",
+    "d": "u",
+    "r": "h",
+    "g": "i"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $h_n$ be the minimum value of $|w-u\\sqrt{1368}|$ for all nonnegative integers $w$ and $u$ such that $w+u=n$. Find the smallest positive real number $i$ with $h_n \\leq i$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $i = (1 + \\sqrt{1368})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{1368}, n - 2 - 2\\sqrt{1368}, \\dots, -n\\sqrt{1368}\\] is an arithmetic progression with $-2i$ as common difference, there is a unique term $x_n$ in it with $-i < x_n < i$. Clearly $h_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $h_t, h_{2t}, h_{3t}, \\dots$, there is an $h_{kt}$ such that $i - \\varepsilon < h_{kt} \\leq i$. Hence $i = \\boxed{(1 + \\sqrt{1368})/2}$ is the desired least upper bound of the $h_n$.",
+   "key": "(1 + \\sqrt{1368})/2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "num": 27,
+    "c": "h",
+    "d": "y",
+    "r": "f",
+    "g": "m"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $f_n$ be the minimum value of $|h-y\\sqrt{728}|$ for all nonnegative integers $h$ and $y$ such that $h+y=n$. Find the smallest positive real number $m$ with $f_n \\leq m$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $m = (1 + \\sqrt{728})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{728}, n - 2 - 2\\sqrt{728}, \\dots, -n\\sqrt{728}\\] is an arithmetic progression with $-2m$ as common difference, there is a unique term $x_n$ in it with $-m < x_n < m$. Clearly $f_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $f_t, f_{2t}, f_{3t}, \\dots$, there is an $f_{kt}$ such that $m - \\varepsilon < f_{kt} \\leq m$. Hence $m = \\boxed{(1 + \\sqrt{728})/2}$ is the desired least upper bound of the $f_n$.",
+   "key": "(1 + \\sqrt{728})/2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "num": 72,
+    "c": "m",
+    "d": "k",
+    "r": "u",
+    "g": "e"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $u_n$ be the minimum value of $|m-k\\sqrt{5183}|$ for all nonnegative integers $m$ and $k$ such that $m+k=n$. Find the smallest positive real number $e$ with $u_n \\leq e$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $e = (1 + \\sqrt{5183})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{5183}, n - 2 - 2\\sqrt{5183}, \\dots, -n\\sqrt{5183}\\] is an arithmetic progression with $-2e$ as common difference, there is a unique term $x_n$ in it with $-e < x_n < e$. Clearly $u_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $u_t, u_{2t}, u_{3t}, \\dots$, there is an $u_{kt}$ such that $e - \\varepsilon < u_{kt} \\leq e$. Hence $e = \\boxed{(1 + \\sqrt{5183})/2}$ is the desired least upper bound of the $u_n$.",
+   "key": "(1 + \\sqrt{5183})/2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "num": 53,
+    "c": "v",
+    "d": "j",
+    "r": "o",
+    "g": "k"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $o_n$ be the minimum value of $|v-j\\sqrt{2808}|$ for all nonnegative integers $v$ and $j$ such that $v+j=n$. Find the smallest positive real number $k$ with $o_n \\leq k$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $k = (1 + \\sqrt{2808})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{2808}, n - 2 - 2\\sqrt{2808}, \\dots, -n\\sqrt{2808}\\] is an arithmetic progression with $-2k$ as common difference, there is a unique term $x_n$ in it with $-k < x_n < k$. Clearly $o_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $o_t, o_{2t}, o_{3t}, \\dots$, there is an $o_{kt}$ such that $k - \\varepsilon < o_{kt} \\leq k$. Hence $k = \\boxed{(1 + \\sqrt{2808})/2}$ is the desired least upper bound of the $o_n$.",
+   "key": "(1 + \\sqrt{2808})/2"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "num": 2,
+    "c": "m",
+    "d": "e",
+    "r": "l",
+    "g": "j"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $l_n$ be the minimum value of $|m-e\\sqrt{3}|$ for all nonnegative integers $m$ and $e$ such that $m+e=n$. Find the smallest positive real number $j$ with $l_n \\leq j$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $j = (1 + \\sqrt{3})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{3}, n - 2 - 2\\sqrt{3}, \\dots, -n\\sqrt{3}\\] is an arithmetic progression with $-2j$ as common difference, there is a unique term $x_n$ in it with $-j < x_n < j$. Clearly $l_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $l_t, l_{2t}, l_{3t}, \\dots$, there is an $l_{kt}$ such that $j - \\varepsilon < l_{kt} \\leq j$. Hence $j = \\boxed{(1 + \\sqrt{3})/2}$ is the desired least upper bound of the $l_n$.",
+   "key": "(1 + \\sqrt{3})/2"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "num": 100,
+    "c": "s",
+    "d": "h",
+    "r": "o",
+    "g": "j"
+   },
+   "type": "constant",
+   "problem": "For every natural number $n$ (a natural number is of the set $\\mathrm{N} = \\{1,2,\\dots \\}$ of positive integers), let $o_n$ be the minimum value of $|s-h\\sqrt{9999}|$ for all nonnegative integers $s$ and $h$ such that $s+h=n$. Find the smallest positive real number $j$ with $o_n \\leq j$ for all $n \\in \\mathrm{N}$, with proof.",
+   "solution": "Let $j = (1 + \\sqrt{9999})/2$. Since for each fixed value of $n$ the sequence \\[n, n - 1 - \\sqrt{9999}, n - 2 - 2\\sqrt{9999}, \\dots, -n\\sqrt{9999}\\] is an arithmetic progression with $-2j$ as common difference, there is a unique term $x_n$ in it with $-j < x_n < j$. Clearly $o_n = |x_n|$. Let $\\varepsilon > 0$. By the pigeonhole principle, there exist $a$ and $b$ with $a \\neq b$ and $|x_a - x_b| < \\varepsilon$. Let $t = |a - b|$. In the sequence $o_t, o_{2t}, o_{3t}, \\dots$, there is an $o_{kt}$ such that $j - \\varepsilon < o_{kt} \\leq j$. Hence $j = \\boxed{(1 + \\sqrt{9999})/2}$ is the desired least upper bound of the $o_n$.",
+   "key": "(1 + \\sqrt{9999})/2"
+  }
+ ]
+}

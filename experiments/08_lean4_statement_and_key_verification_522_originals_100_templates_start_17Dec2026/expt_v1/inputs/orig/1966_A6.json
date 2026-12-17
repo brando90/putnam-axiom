@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1966_A6",
+ "index": 177,
+ "problem": "Find the upper bound of \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + 4\\sqrt{1 + 5\\sqrt{1 + \\cdots}}}}}.",
+ "solution": "We understand the statement to mean that\n\\[\n3 = \\lim_{n \\to \\infty} \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + \\cdots \\sqrt{1 + (n-1)\\sqrt{1 + n}}}}}.\n\\]\nWe see that\n\\[\n3 = \\sqrt{1 + 2 \\cdot 4} = \\sqrt{1 + 2\\sqrt{16}} = \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{25}}} = \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + 4\\sqrt{36}}}}.\n\\]\nThis leads us to conjecture the relation\n\\[\n3 = \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + \\cdots + \\sqrt{1 + n\\sqrt{(n+2)^2}}}}}\n\\]\nfor all $n \\geq 1$. Proceeding by induction, we verify that $(n+2)^2 = n^2 + 4n + 4 = 1 + (n+1)\\sqrt{(n+3)^2}$. This given, we must have\n\\[\n3 \\geq \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + \\cdots + \\sqrt{1 + (n-1)\\sqrt{1 + n}}}}}.\n\\]\nTo set an inequality in the other direction, observe that for any $\\alpha > 1$\n\\[\n\\sqrt{1 + n\\alpha} \\leq \\sqrt{\\alpha\\sqrt{1 + n}}.\n\\]\nA repetition of this inequality gives then\n\\[\n3 \\leq (n+2)^\\alpha \\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + \\cdots + \\sqrt{1 + (n-1)\\sqrt{1 + n}}}}}, \\quad \\text{where } \\alpha = 2^{1-n}.\n\\]This makes the upper bound \\boxed{3}.",
+ "answer_type": "numerical",
+ "key": "3",
+ "problem_type": "Analysis",
+ "source_sha": "9d91f17a46c4879f"
+}

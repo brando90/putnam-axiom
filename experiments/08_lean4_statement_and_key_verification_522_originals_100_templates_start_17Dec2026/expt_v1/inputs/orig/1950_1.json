@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1950_1",
+ "index": 74,
+ "problem": "For what values of the ratio $a/b$ is the lima\u00e7on $r = a - b\\cos\\theta$ a convex curve? ($a > b > 0$) Return the lower bound of the values.",
+ "solution": "The graph of $r = f(\\theta)$ in polar coordinates is a simple closed curve surrounding the origin if $f$ is periodic with period $2\\pi$ and everywhere positive. This is the case in the present problem, since by hypothesis $a > b > 0$. Such a curve is nonsingularly parametrized by $\\theta$ if $r^2 + (r')^2 > 0$, again true in the present problem. The curvature is given by\n\\[ \\kappa = \\frac{r^2 + 2(r')^2 - rr''}{[r^2 + (r')^2]^{3/2}} \\]\n(whenever $f$ is of class $C^2$).\n\nThe curve is convex if and only if the curvature is everywhere non-negative, i.e., if and only if\n\\[ r^2 + 2(r')^2 - rr'' \\geq 0. \\]\n\nFor $r = a - b\\cos\\theta$, we have $r' = b\\sin\\theta$, $r'' = b\\cos\\theta$ and\n\\[ r^2 + 2(r')^2 - rr'' = a^2 + 2b^2 - 3ab\\cos\\theta. \\]\n\nThis last expression is always non-negative if and only if\n\\[ a^2 + 2b^2 - 3ab \\geq 0. \\]\n\n(Since $a$ and $b$ are positive, the least value occurs for $\\theta = 0$.) This is equivalent to\n\\[ (a - 2b)(a - b) \\geq 0, \\]\nand since $a - b > 0$ by hypothesis, to\n\\[ a \\geq 2b. \\]\n\nThus the lima\u00e7on is convex if and only if $a \\geq 2b$ which makes the lower bound \\boxed{2}.",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Geometry Analysis",
+ "source_sha": "4ca66bf8a648a1a3"
+}

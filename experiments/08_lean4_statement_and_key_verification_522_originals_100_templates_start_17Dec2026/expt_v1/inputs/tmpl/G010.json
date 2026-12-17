@@ -1,0 +1,173 @@
+{
+ "kind": "tmpl",
+ "item": "G010",
+ "group": 10,
+ "original_id": "1947_2",
+ "original": {
+  "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{x^2 + y^2}) = f(x)f(y). \\]\nFind the value of f(x) in terms of f(1). \\]",
+  "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $x$ and $y$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(x)f(y_0) = f(\\sqrt{x^2 + y_0^2}) = f(-x)f(y_0), \\]\nwe have $f(x) = f(-x) = f(|x|)$ for all $x$. We now show by induction that for any positive integer $n$ and any real number $x$, we have\n\\[ f(\\sqrt{n}x) = [f(x)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}x) = f(\\sqrt{k+1}|x|) = f(\\sqrt{(\\sqrt{k}x)^2 + x^2}) = f(\\sqrt{k}x)f(x) \\]\n\\[ = [f(x)]^k f(x) = [f(x)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(1) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(x) = 0$ for all rational $x$, hence for all real $x$.\n\nFinally we show that $f(1) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $x$, and therefore $f(x) \\geq 0$ for all $x$; in particular, $f(1) \\geq 0$. This makes the final answer \\boxed{f(1)^{x^2}}.",
+  "key": "f(1)^{x^2}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 50,
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $r$ and $b$ the functional equation \n\\[ f(\\sqrt{r^2 + b^2}) = f(r)f(b). \\]\nFind the value of f(x) in terms of f(15). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $r$ and $b$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(r)f(y_0) = f(\\sqrt{r^2 + y_0^2}) = f(-r)f(y_0), \\]\nwe have $f(r) = f(-r) = f(|r|)$ for all $r$. We now show by induction that for any positive integer $n$ and any real number $r$, we have\n\\[ f(\\sqrt{n}r) = [f(r)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}r) = f(\\sqrt{k+1}|r|) = f(\\sqrt{(\\sqrt{k}r)^2 + r^2}) = f(\\sqrt{k}r)f(r) \\]\n\\[ = [f(r)]^k f(r) = [f(r)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(15) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(r) = 0$ for all rational $r$, hence for all real $x$.\n\nFinally we show that $f(15) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $r$, and therefore $f(r) \\geq 0$ for all $r$; in particular, $f(15) \\geq 0$. This makes the final answer \\boxed{f(15)^{(x/15)^2}}.",
+   "key": "f(15)^{(x/15)^2}"
+  },
+  {
+   "row": 51,
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $p$ the functional equation \n\\[ f(\\sqrt{x^2 + p^2}) = f(x)f(p). \\]\nFind the value of f(x) in terms of f(21). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $x$ and $p$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(x)f(y_0) = f(\\sqrt{x^2 + y_0^2}) = f(-x)f(y_0), \\]\nwe have $f(x) = f(-x) = f(|x|)$ for all $x$. We now show by induction that for any positive integer $n$ and any real number $x$, we have\n\\[ f(\\sqrt{n}x) = [f(x)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}x) = f(\\sqrt{k+1}|x|) = f(\\sqrt{(\\sqrt{k}x)^2 + x^2}) = f(\\sqrt{k}x)f(x) \\]\n\\[ = [f(x)]^k f(x) = [f(x)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(21) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(x) = 0$ for all rational $x$, hence for all real $x$.\n\nFinally we show that $f(21) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $x$, and therefore $f(x) \\geq 0$ for all $x$; in particular, $f(21) \\geq 0$. This makes the final answer \\boxed{f(21)^{(x/21)^2}}.",
+   "key": "f(21)^{(x/21)^2}"
+  },
+  {
+   "row": 52,
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{x^2 + y^2}) = f(x)f(y). \\]\nFind the value of $f(x)$ in terms of $f(55)$.",
+   "solution": "If $f \\equiv 0$ the equation holds trivially (and $f(x)=0$ for all $x$). Assume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(x)f(y_0) = f(\\sqrt{x^2 + y_0^2}) = f(-x)f(y_0), \\]\nwe have $f(x) = f(-x) = f(|x|)$ for all $x$. By induction on $n$, for every positive integer $n$ and real $x$,\n\\[ f(\\sqrt{n}x) = [f(x)]^n, \\]\nsince $f(\\sqrt{m+1}x) = f(\\sqrt{(\\sqrt{m}x)^2 + x^2}) = f(\\sqrt{m}x)f(x) = [f(x)]^{m+1}$. Taking $n=2$ shows $f(\\sqrt{2}x)=[f(x)]^2 \\ge 0$, so $f \\ge 0$ everywhere. For non-zero integers $p,q$ and $t=55p/q$ we get $[f(t)]^{q^2} = f(55|p|) = [f(55)]^{p^2}$, hence, when $f(55)>0$, $f(t) = f(55)^{p^2/q^2} = f(55)^{(t/55)^2}$ on a dense set, and by continuity for all real $t$. If $f(55)=0$ the same relation forces $f=0$ on a dense set, hence everywhere. Therefore the final answer is \\boxed{f(55)^{(x/55)^2}}.",
+   "key": "f(55)^{(x/55)^2}"
+  },
+  {
+   "row": 53,
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $k$ and $h$ the functional equation \n\\[ f(\\sqrt{k^2 + h^2}) = f(k)f(h). \\]\nFind the value of f(x) in terms of f(50). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $k$ and $h$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(k)f(y_0) = f(\\sqrt{k^2 + y_0^2}) = f(-k)f(y_0), \\]\nwe have $f(k) = f(-k) = f(|k|)$ for all $k$. We now show by induction that for any positive integer $n$ and any real number $k$, we have\n\\[ f(\\sqrt{n}k) = [f(k)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = m$ we have\n\\[ f(\\sqrt{m+1}k) = f(\\sqrt{m+1}|k|) = f(\\sqrt{(\\sqrt{m}k)^2 + k^2}) = f(\\sqrt{m}k)f(k) \\]\n\\[ = [f(k)]^m f(k) = [f(k)]^{m+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(50) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(k) = 0$ for all rational $k$, hence for all real $x$.\n\nFinally we show that $f(50) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $k$, and therefore $f(k) \\geq 0$ for all $k$; in particular, $f(50) \\geq 0$. This makes the final answer \\boxed{f(50)^{(x/50)^2}}.",
+   "key": "f(50)^{(x/50)^2}"
+  },
+  {
+   "row": 54,
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $z$ and $j$ the functional equation \n\\[ f(\\sqrt{z^2 + j^2}) = f(z)f(j). \\]\nFind the value of f(x) in terms of f(60). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $z$ and $j$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(z)f(y_0) = f(\\sqrt{z^2 + y_0^2}) = f(-z)f(y_0), \\]\nwe have $f(z) = f(-z) = f(|z|)$ for all $z$. We now show by induction that for any positive integer $n$ and any real number $z$, we have\n\\[ f(\\sqrt{n}z) = [f(z)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}z) = f(\\sqrt{k+1}|z|) = f(\\sqrt{(\\sqrt{k}z)^2 + z^2}) = f(\\sqrt{k}z)f(z) \\]\n\\[ = [f(z)]^k f(z) = [f(z)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(60) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(z) = 0$ for all rational $z$, hence for all real $x$.\n\nFinally we show that $f(60) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $z$, and therefore $f(z) \\geq 0$ for all $z$; in particular, $f(60) \\geq 0$. This makes the final answer \\boxed{f(60)^{(x/60)^2}}.",
+   "key": "f(60)^{(x/60)^2}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1947', id='2', \n    generators = {\n        'x' : generators.RandomVariable('lower'),\n        'y' : generators.RandomVariable('lower'),\n        'i' : generators.RandomInt(1,100)\n    },\n    original_params={\n        'x' : 'x',\n        'y' : 'y',\n        'i' : 1\n})\ndef putnam_1947a2(\n        x : str = 'x',\n        y : str = 'y',\n        i : int = 1\n    ) -> dict:\n\n    functional_q : str = f'A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \\n\\\\[ f(\\\\sqrt{{{x}^2 + {y}^2}}) = f({x})f({y}). \\\\]\\nFind the value of f(x) in terms of f({i}). \\\\]'\n    functional_ans : str = f'A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\\\equiv 0$ satisfies the functional equation for all real ${x}$ and ${y}$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\\n\\nAssume then that for some $y_0$, $f(y_0) \\\\neq 0$. Since\\n\\\\[ f({x})f(y_0) = f(\\\\sqrt{{{x}^2 + y_0^2}}) = f(-{x})f(y_0), \\\\]\\nwe have $f({x}) = f(-{x}) = f(|{x}|)$ for all ${x}$. We now show by induction that for any positive integer $n$ and any real number ${x}$, we have\\n\\\\[ f(\\\\sqrt{{n}}{x}) = [f({x})]^n. \\\\]\\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\\n\\\\[ f(\\\\sqrt{{k+1}}{x}) = f(\\\\sqrt{{k+1}}|{x}|) = f(\\\\sqrt{{(\\\\sqrt{{k}}{x})^2 + {x}^2}}) = f(\\\\sqrt{{k}}{x})f({x}) \\\\]\\n\\\\[ = [f({x})]^k f({x}) = [f({x})]^{{k+1}}. \\\\]\\nTherefore (1) is true for all positive integers $n$.\\n\\nIf $p$ and $q$ are non-zero integers, then\\n\\\\[ f(p) = f(|p|) = f(\\\\sqrt{{p^2 \\\\cdot 1}}) = [f(1)]^{{p^2}} \\\\]\\nand\\n\\\\[ f(|p|) = f\\\\left(\\\\sqrt{{\\\\frac{{q^2}}{{q^2}}|p|^2}}\\\\right) = \\\\left[f\\\\left(\\\\frac{{|p|}}{{q}}\\\\right)\\\\right]^{{q^2}}. \\\\]\\nFrom these two relations it follows that\\n\\\\[ \\\\left[f\\\\left(\\\\frac{{p}}{{q}}\\\\right)\\\\right]^{{q^2}} = [f(1)]^{{p^2}}. \\\\]\\nIf $f(1) > 0$ it then follows that\\n\\\\[ \\\\left[f\\\\left(\\\\frac{{p}}{{q}}\\\\right)\\\\right] = [f(1)]^{{p^2/q^2}}; \\\\]\\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\\n\\nIf $f({i}) = 0$, then (2) implies that $f(\\\\frac{{p}}{{q}}) = 0$ for all non-zero integers $p$ and $q$, and thus $f({x}) = 0$ for all rational ${x}$, hence for all real $x$.\\n\\nFinally we show that $f({i}) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\\\frac{{p}}{{q}}) > 0$. Hence $f(x) > 0$ for a dense set of ${x}$, and therefore $f({x}) \\\\geq 0$ for all ${x}$; in particular, $f({i}) \\\\geq 0$. This makes the final answer \\\\boxed{{f({i})^{{{str(x) if i == 1 else '(' + str(x) + '/' + str(i) + ')^2'}}}}}.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "x": "x",
+   "y": "y",
+   "i": 1
+  },
+  "domains": {
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "y": [
+    "RandomVariable",
+    {}
+   ],
+   "i": [
+    "RandomInt",
+    {
+     "min": 1,
+     "max": 100
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "h",
+    "y": "w",
+    "i": 25
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{h^2 + w^2}) = f(h)f(w). \\]\nFind the value of f(x) in terms of f(25). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $h$ and $w$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(h)f(y_0) = f(\\sqrt{h^2 + y_0^2}) = f(-h)f(y_0), \\]\nwe have $f(h) = f(-h) = f(|h|)$ for all $h$. We now show by induction that for any positive integer $n$ and any real number $h$, we have\n\\[ f(\\sqrt{n}h) = [f(h)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}h) = f(\\sqrt{k+1}|h|) = f(\\sqrt{(\\sqrt{k}h)^2 + h^2}) = f(\\sqrt{k}h)f(h) \\]\n\\[ = [f(h)]^k f(h) = [f(h)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(25) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(h) = 0$ for all rational $h$, hence for all real $x$.\n\nFinally we show that $f(25) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $h$, and therefore $f(h) \\geq 0$ for all $h$; in particular, $f(25) \\geq 0$. This makes the final answer \\boxed{f(25)^{(h/25)^2}}.",
+   "key": "f(25)^{(h/25)^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "w",
+    "y": "b",
+    "i": 13
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{w^2 + b^2}) = f(w)f(b). \\]\nFind the value of f(x) in terms of f(13). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $w$ and $b$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(w)f(y_0) = f(\\sqrt{w^2 + y_0^2}) = f(-w)f(y_0), \\]\nwe have $f(w) = f(-w) = f(|w|)$ for all $w$. We now show by induction that for any positive integer $n$ and any real number $w$, we have\n\\[ f(\\sqrt{n}w) = [f(w)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}w) = f(\\sqrt{k+1}|w|) = f(\\sqrt{(\\sqrt{k}w)^2 + w^2}) = f(\\sqrt{k}w)f(w) \\]\n\\[ = [f(w)]^k f(w) = [f(w)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(13) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(w) = 0$ for all rational $w$, hence for all real $x$.\n\nFinally we show that $f(13) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $w$, and therefore $f(w) \\geq 0$ for all $w$; in particular, $f(13) \\geq 0$. This makes the final answer \\boxed{f(13)^{(w/13)^2}}.",
+   "key": "f(13)^{(w/13)^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "v",
+    "y": "g",
+    "i": 40
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{v^2 + g^2}) = f(v)f(g). \\]\nFind the value of f(x) in terms of f(40). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $v$ and $g$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(v)f(y_0) = f(\\sqrt{v^2 + y_0^2}) = f(-v)f(y_0), \\]\nwe have $f(v) = f(-v) = f(|v|)$ for all $v$. We now show by induction that for any positive integer $n$ and any real number $v$, we have\n\\[ f(\\sqrt{n}v) = [f(v)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}v) = f(\\sqrt{k+1}|v|) = f(\\sqrt{(\\sqrt{k}v)^2 + v^2}) = f(\\sqrt{k}v)f(v) \\]\n\\[ = [f(v)]^k f(v) = [f(v)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(40) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(v) = 0$ for all rational $v$, hence for all real $x$.\n\nFinally we show that $f(40) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $v$, and therefore $f(v) \\geq 0$ for all $v$; in particular, $f(40) \\geq 0$. This makes the final answer \\boxed{f(40)^{(v/40)^2}}.",
+   "key": "f(40)^{(v/40)^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "t",
+    "y": "c",
+    "i": 24
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{t^2 + c^2}) = f(t)f(c). \\]\nFind the value of f(x) in terms of f(24). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $t$ and $c$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(t)f(y_0) = f(\\sqrt{t^2 + y_0^2}) = f(-t)f(y_0), \\]\nwe have $f(t) = f(-t) = f(|t|)$ for all $t$. We now show by induction that for any positive integer $n$ and any real number $t$, we have\n\\[ f(\\sqrt{n}t) = [f(t)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}t) = f(\\sqrt{k+1}|t|) = f(\\sqrt{(\\sqrt{k}t)^2 + t^2}) = f(\\sqrt{k}t)f(t) \\]\n\\[ = [f(t)]^k f(t) = [f(t)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(24) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(t) = 0$ for all rational $t$, hence for all real $x$.\n\nFinally we show that $f(24) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $t$, and therefore $f(t) \\geq 0$ for all $t$; in particular, $f(24) \\geq 0$. This makes the final answer \\boxed{f(24)^{(t/24)^2}}.",
+   "key": "f(24)^{(t/24)^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "d",
+    "y": "l",
+    "i": 45
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{d^2 + l^2}) = f(d)f(l). \\]\nFind the value of f(x) in terms of f(45). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $d$ and $l$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(d)f(y_0) = f(\\sqrt{d^2 + y_0^2}) = f(-d)f(y_0), \\]\nwe have $f(d) = f(-d) = f(|d|)$ for all $d$. We now show by induction that for any positive integer $n$ and any real number $d$, we have\n\\[ f(\\sqrt{n}d) = [f(d)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}d) = f(\\sqrt{k+1}|d|) = f(\\sqrt{(\\sqrt{k}d)^2 + d^2}) = f(\\sqrt{k}d)f(d) \\]\n\\[ = [f(d)]^k f(d) = [f(d)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(45) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(d) = 0$ for all rational $d$, hence for all real $x$.\n\nFinally we show that $f(45) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $d$, and therefore $f(d) \\geq 0$ for all $d$; in particular, $f(45) \\geq 0$. This makes the final answer \\boxed{f(45)^{(d/45)^2}}.",
+   "key": "f(45)^{(d/45)^2}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "s",
+    "y": "u",
+    "i": 30
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{s^2 + u^2}) = f(s)f(u). \\]\nFind the value of f(x) in terms of f(30). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $s$ and $u$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(s)f(y_0) = f(\\sqrt{s^2 + y_0^2}) = f(-s)f(y_0), \\]\nwe have $f(s) = f(-s) = f(|s|)$ for all $s$. We now show by induction that for any positive integer $n$ and any real number $s$, we have\n\\[ f(\\sqrt{n}s) = [f(s)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}s) = f(\\sqrt{k+1}|s|) = f(\\sqrt{(\\sqrt{k}s)^2 + s^2}) = f(\\sqrt{k}s)f(s) \\]\n\\[ = [f(s)]^k f(s) = [f(s)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(30) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(s) = 0$ for all rational $s$, hence for all real $x$.\n\nFinally we show that $f(30) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $s$, and therefore $f(s) \\geq 0$ for all $s$; in particular, $f(30) \\geq 0$. This makes the final answer \\boxed{f(30)^{(s/30)^2}}.",
+   "key": "f(30)^{(s/30)^2}"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "i": 1,
+    "x": "z",
+    "y": "t"
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{z^2 + t^2}) = f(z)f(t). \\]\nFind the value of f(x) in terms of f(1). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $z$ and $t$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(z)f(y_0) = f(\\sqrt{z^2 + y_0^2}) = f(-z)f(y_0), \\]\nwe have $f(z) = f(-z) = f(|z|)$ for all $z$. We now show by induction that for any positive integer $n$ and any real number $z$, we have\n\\[ f(\\sqrt{n}z) = [f(z)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}z) = f(\\sqrt{k+1}|z|) = f(\\sqrt{(\\sqrt{k}z)^2 + z^2}) = f(\\sqrt{k}z)f(z) \\]\n\\[ = [f(z)]^k f(z) = [f(z)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(1) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(z) = 0$ for all rational $z$, hence for all real $x$.\n\nFinally we show that $f(1) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $z$, and therefore $f(z) \\geq 0$ for all $z$; in particular, $f(1) \\geq 0$. This makes the final answer \\boxed{f(1)^{z}}.",
+   "key": "f(1)^{z}"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "i": 100,
+    "x": "i",
+    "y": "h"
+   },
+   "type": "constant",
+   "problem": "A real valued continuous function satisfies for all real $x$ and $y$ the functional equation \n\\[ f(\\sqrt{i^2 + h^2}) = f(i)f(h). \\]\nFind the value of f(x) in terms of f(100). \\]",
+   "solution": "A slight qualification in the statement of the problem is needed since the real valued continuous function $f(x) \\equiv 0$ satisfies the functional equation for all real $i$ and $h$, but does not satisfy the relation $f(0) = [f(1)]^0$, since $0^0$ is undefined.\n\nAssume then that for some $y_0$, $f(y_0) \\neq 0$. Since\n\\[ f(i)f(y_0) = f(\\sqrt{i^2 + y_0^2}) = f(-i)f(y_0), \\]\nwe have $f(i) = f(-i) = f(|i|)$ for all $i$. We now show by induction that for any positive integer $n$ and any real number $i$, we have\n\\[ f(\\sqrt{n}i) = [f(i)]^n. \\]\nThis is certainly true for $n = 1$, and assuming it true for $n = k$ we have\n\\[ f(\\sqrt{k+1}i) = f(\\sqrt{k+1}|i|) = f(\\sqrt{(\\sqrt{k}i)^2 + i^2}) = f(\\sqrt{k}i)f(i) \\]\n\\[ = [f(i)]^k f(i) = [f(i)]^{k+1}. \\]\nTherefore (1) is true for all positive integers $n$.\n\nIf $p$ and $q$ are non-zero integers, then\n\\[ f(p) = f(|p|) = f(\\sqrt{p^2 \\cdot 1}) = [f(1)]^{p^2} \\]\nand\n\\[ f(|p|) = f\\left(\\sqrt{\\frac{q^2}{q^2}|p|^2}\\right) = \\left[f\\left(\\frac{|p|}{q}\\right)\\right]^{q^2}. \\]\nFrom these two relations it follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right]^{q^2} = [f(1)]^{p^2}. \\]\nIf $f(1) > 0$ it then follows that\n\\[ \\left[f\\left(\\frac{p}{q}\\right)\\right] = [f(1)]^{p^2/q^2}; \\]\nthat is, the required equation is valid for all rational values of $x$ except, perhaps, $x = 0$. By continuity it follows for all values of $x$.\n\nIf $f(100) = 0$, then (2) implies that $f(\\frac{p}{q}) = 0$ for all non-zero integers $p$ and $q$, and thus $f(i) = 0$ for all rational $i$, hence for all real $x$.\n\nFinally we show that $f(100) < 0$ is impossible. If $p$ is even and $q$ is odd, equation (2) implies that $f(\\frac{p}{q}) > 0$. Hence $f(x) > 0$ for a dense set of $i$, and therefore $f(i) \\geq 0$ for all $i$; in particular, $f(100) \\geq 0$. This makes the final answer \\boxed{f(100)^{(i/100)^2}}.",
+   "key": "f(100)^{(i/100)^2}"
+  }
+ ]
+}

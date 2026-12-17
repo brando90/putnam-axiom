@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1980_A3",
+ "index": 250,
+ "problem": "Evaluate \\[ \\int_0^{\\pi/2} \\frac{dx}{1 + (\\tan x)^\\sqrt{2}}. \\]",
+ "solution": "Let $I$ be the given definite integral and $\\sqrt{2} = r$. We show that $I = \\pi/4$. Using $x = (\\pi/2) - u$, one has \\[ I = \\int_0^{\\pi/2} \\frac{\\tan' u \\; du}{\\tan' u + 1}. \\] Hence \\[ 2I = \\int_0^{\\pi/2} \\frac{1 + \\tan^r x}{1 + \\tan^r x} dx = \\pi/2 \\; \\text{and} \\; I = \\boxed{\\pi/4}. \\]",
+ "answer_type": "numerical",
+ "key": "\\pi/4",
+ "problem_type": "Calculus",
+ "source_sha": "06725f2cf25ddcfe"
+}

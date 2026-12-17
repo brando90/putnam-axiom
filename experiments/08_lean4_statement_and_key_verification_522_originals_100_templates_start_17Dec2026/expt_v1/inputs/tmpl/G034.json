@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G034",
+ "group": 34,
+ "original_id": "1968_B5",
+ "original": {
+  "problem": "Let $p$ be a prime number. Let $J$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, p-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $J$ has.",
+  "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{p}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2p-1$ distinct solutions to $bc \\equiv 0 \\pmod{p}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4p-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{p}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $p$ form a field. Hence for each $a$ in this case, there are $p-1$ solutions. The total number of solutions is $4p-2+(p-2)(p-1)=\\boxed{p^2+p}$.",
+  "key": "p^2+p",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 170,
+   "type": "variable",
+   "problem": "Let $u$ be a prime number. Let $C$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, u-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{u}$ and $ad-bc \\equiv 0 \\pmod{u}$. Determine how many members $C$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{u}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2u-1$ distinct solutions to $bc \\equiv 0 \\pmod{u}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4u-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{u}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $u$ form a field. Hence for each $a$ in this case, there are $u-1$ solutions. The total number of solutions is $4u-2+(u-2)(u-1)=\\boxed{u^2+u}$.",
+   "key": "u^2+u"
+  },
+  {
+   "row": 171,
+   "type": "variable",
+   "problem": "Let $m$ be a prime number. Let $Q$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, m-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{m}$ and $ad-bc \\equiv 0 \\pmod{m}$. Determine how many members $Q$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{m}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2m-1$ distinct solutions to $bc \\equiv 0 \\pmod{m}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4m-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{m}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $m$ form a field. Hence for each $a$ in this case, there are $m-1$ solutions. The total number of solutions is $4m-2+(m-2)(m-1)=\\boxed{m^2+m}$.",
+   "key": "m^2+m"
+  },
+  {
+   "row": 172,
+   "type": "variable",
+   "problem": "Let $z$ be a prime number. Let $S$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, z-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{z}$ and $ad-bc \\equiv 0 \\pmod{z}$. Determine how many members $S$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{z}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2z-1$ distinct solutions to $bc \\equiv 0 \\pmod{z}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4z-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{z}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $z$ form a field. Hence for each $a$ in this case, there are $z-1$ solutions. The total number of solutions is $4z-2+(z-2)(z-1)=\\boxed{z^2+z}$.",
+   "key": "z^2+z"
+  },
+  {
+   "row": 173,
+   "type": "variable",
+   "problem": "Let $y$ be a prime number. Let $Q$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, y-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{y}$ and $ad-bc \\equiv 0 \\pmod{y}$. Determine how many members $Q$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{y}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2y-1$ distinct solutions to $bc \\equiv 0 \\pmod{y}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4y-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{y}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $y$ form a field. Hence for each $a$ in this case, there are $y-1$ solutions. The total number of solutions is $4y-2+(y-2)(y-1)=\\boxed{y^2+y}$.",
+   "key": "y^2+y"
+  },
+  {
+   "row": 174,
+   "type": "variable",
+   "problem": "Let $e$ be a prime number. Let $E$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, e-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{e}$ and $ad-bc \\equiv 0 \\pmod{e}$. Determine how many members $E$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{e}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2e-1$ distinct solutions to $bc \\equiv 0 \\pmod{e}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4e-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{e}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $e$ form a field. Hence for each $a$ in this case, there are $e-1$ solutions. The total number of solutions is $4e-2+(e-2)(e-1)=\\boxed{e^2+e}$.",
+   "key": "e^2+e"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1968', id='B5', \n    generators = {\n        'p' : generators.RandomVariable('lower'),\n        'J' : generators.RandomVariable('upper')\n    },\n    original_params={\n        'p' : 'p',\n        'J' : 'J'\n})\ndef putnam_1968b5(\n        p : str = 'p',\n        J : str = 'J'\n    ) -> dict:\n\n    functional_q : str = f'Let ${p}$ be a prime number. Let ${J}$ be the set of all $2 \\\\times 2$ matrices \\\\( \\\\begin{{bmatrix}} a & b \\\\\\\\ c & d \\\\end{{bmatrix}} \\\\) whose entries are chosen from $\\\\{{0, 1, 2, \\\\dots, {p}-1\\\\}}$ and satisfy the conditions $a+d \\\\equiv 1 \\\\pmod{{p}}$ and $ad-bc \\\\equiv 0 \\\\pmod{{p}}$. Determine how many members ${J}$ has.'\n    functional_ans : str = f'If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\\\equiv 0 \\\\pmod{{{p}}}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2{p}-1$ distinct solutions to $bc \\\\equiv 0 \\\\pmod{{{p}}}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4{p}-2$ solutions. If $a \\\\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\\\equiv ad \\\\pmod{{{p}}}$ implies that for each $b \\\\neq 0$, there is a unique $c$, since the integers mod ${p}$ form a field. Hence for each $a$ in this case, there are ${p}-1$ solutions. The total number of solutions is $4{p}-2+({p}-2)({p}-1)=\\\\boxed{{{p}^2+{p}}}$.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "p": "p",
+   "J": "J"
+  },
+  "domains": {
+   "p": [
+    "RandomVariable",
+    {}
+   ],
+   "J": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "y",
+    "J": "W"
+   },
+   "type": "variable",
+   "problem": "Let $y$ be a prime number. Let $W$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, y-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $W$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{y}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2y-1$ distinct solutions to $bc \\equiv 0 \\pmod{y}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4y-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{y}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $y$ form a field. Hence for each $a$ in this case, there are $y-1$ solutions. The total number of solutions is $4y-2+(y-2)(y-1)=\\boxed{y^2+y}$.",
+   "key": "y^2+y"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "m",
+    "J": "E"
+   },
+   "type": "variable",
+   "problem": "Let $m$ be a prime number. Let $E$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, m-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $E$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{m}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2m-1$ distinct solutions to $bc \\equiv 0 \\pmod{m}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4m-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{m}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $m$ form a field. Hence for each $a$ in this case, there are $m-1$ solutions. The total number of solutions is $4m-2+(m-2)(m-1)=\\boxed{m^2+m}$.",
+   "key": "m^2+m"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "x",
+    "J": "O"
+   },
+   "type": "variable",
+   "problem": "Let $x$ be a prime number. Let $O$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, x-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $O$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{x}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2x-1$ distinct solutions to $bc \\equiv 0 \\pmod{x}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4x-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{x}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $x$ form a field. Hence for each $a$ in this case, there are $x-1$ solutions. The total number of solutions is $4x-2+(x-2)(x-1)=\\boxed{x^2+x}$.",
+   "key": "x^2+x"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "t",
+    "J": "T"
+   },
+   "type": "variable",
+   "problem": "Let $t$ be a prime number. Let $T$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, t-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $T$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{t}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2t-1$ distinct solutions to $bc \\equiv 0 \\pmod{t}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4t-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{t}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $t$ form a field. Hence for each $a$ in this case, there are $t-1$ solutions. The total number of solutions is $4t-2+(t-2)(t-1)=\\boxed{t^2+t}$.",
+   "key": "t^2+t"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "l",
+    "J": "S"
+   },
+   "type": "variable",
+   "problem": "Let $l$ be a prime number. Let $S$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, l-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $S$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{l}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2l-1$ distinct solutions to $bc \\equiv 0 \\pmod{l}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4l-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{l}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $l$ form a field. Hence for each $a$ in this case, there are $l-1$ solutions. The total number of solutions is $4l-2+(l-2)(l-1)=\\boxed{l^2+l}$.",
+   "key": "l^2+l"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "p": "y",
+    "J": "V"
+   },
+   "type": "variable",
+   "problem": "Let $y$ be a prime number. Let $V$ be the set of all $2 \\times 2$ matrices \\( \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} \\) whose entries are chosen from $\\{0, 1, 2, \\dots, y-1\\}$ and satisfy the conditions $a+d \\equiv 1 \\pmod{p}$ and $ad-bc \\equiv 0 \\pmod{p}$. Determine how many members $V$ has.",
+   "solution": "If $a=0$ then $d=1$, and if $a=1$ then $d=0$. In either case $bc \\equiv 0 \\pmod{y}$ and $b$ or $c$ is $0$, while the other is arbitrary. There are $2y-1$ distinct solutions to $bc \\equiv 0 \\pmod{y}$, and thus the case $a=0$ or $a=1$ accounts for a total of $4y-2$ solutions. If $a \\neq 0$ or $1$, then $d$ is uniquely determined and $bc \\equiv ad \\pmod{y}$ implies that for each $b \\neq 0$, there is a unique $c$, since the integers mod $y$ form a field. Hence for each $a$ in this case, there are $y-1$ solutions. The total number of solutions is $4y-2+(y-2)(y-1)=\\boxed{y^2+y}$.",
+   "key": "y^2+y"
+  }
+ ]
+}

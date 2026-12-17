@@ -1,0 +1,179 @@
+{
+ "kind": "tmpl",
+ "item": "G045",
+ "group": 45,
+ "original_id": "1973_A1",
+ "original": {
+  "problem": "Let $ABC$ be any triangle. Let $X, Y, Z$ be points on the sides $BC, CA, AB$ respectively. Suppose the distances $BX \\leq XC, CY \\leq YA, AZ \\leq ZB$. Given that the area of the triangle $XYZ$ is $\\geq n$ (area of triangle $ABC$) find the largest value of $n$ for which this holds for every such triangle and choice of points.",
+  "solution": "(a) If $X, Y, Z$ are at the midpoints of the sides, the area of $\\triangle XYZ$ is one fourth of the area of $\\triangle ABC$. Also, as long as $BX \\leq XC, CY \\leq YA$ and $AZ \\leq ZB$, moving one of $X, Y, Z$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle XYZ$ since the altitude to the fixed base of $\\triangle XYZ$ decreases or remains constant. This gives us \\boxed{\\frac{1}{4}}.",
+  "key": "\\frac{1}{4}",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 225,
+   "type": "variable",
+   "problem": "Let $ICN$ be any triangle. Let $A, B, V$ be points on the sides $CN, NI, IC$ respectively. Suppose the distances $CA \\leq AN, NB \\leq BI, IV \\leq VC$. Given that the area of the triangle $ABV$ is $\\geq n$ (area of triangle $ICN$) find the largest value of $n$ for which this holds for every such triangle and choice of points.",
+   "solution": "(a) If $A, B, V$ are at the midpoints of the sides, the area of $\\triangle ABV$ is one fourth of the area of $\\triangle ICN$. Also, as long as $CA \\leq AN, NB \\leq BI$ and $IV \\leq VC$, moving one of $A, B, V$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle ABV$ since the altitude to the fixed base of $\\triangle ABV$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "row": 226,
+   "type": "variable",
+   "problem": "Let $ZAG$ be any triangle. Let $M, O, S$ be points on the sides $AG, GZ, ZA$ respectively. Suppose the distances $AM \\leq MG, GO \\leq OZ, ZS \\leq SA$. Given that the area of the triangle $MOS$ is $\\geq n$ (area of triangle $ZAG$) find the largest value of $n$ for which this holds for every such triangle and choice of points.",
+   "solution": "(a) If $M, O, S$ are at the midpoints of the sides, the area of $\\triangle MOS$ is one fourth of the area of $\\triangle ZAG$. Also, as long as $AM \\leq MG, GO \\leq OZ$ and $ZS \\leq SA$, moving one of $M, O, S$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle MOS$ since the altitude to the fixed base of $\\triangle MOS$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "row": 227,
+   "type": "variable",
+   "problem": "Let $LPT$ be any triangle. Let $J, Y, D$ be points on the sides $PT, TL, LP$ respectively. Suppose the distances $PJ \\leq JT, TY \\leq YL, LD \\leq DP$. Given that the area of the triangle $JYD$ is $\\geq n$ (area of triangle $LPT$) find the largest value of $n$ for which this holds for every such triangle and choice of points.",
+   "solution": "(a) If $J, Y, D$ are at the midpoints of the sides, the area of $\\triangle JYD$ is one fourth of the area of $\\triangle LPT$. Also, as long as $PJ \\leq JT, TY \\leq YL$ and $LD \\leq DP$, moving one of $J, Y, D$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle JYD$ since the altitude to the fixed base of $\\triangle JYD$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "row": 228,
+   "type": "variable",
+   "problem": "Let $GZD$ be any triangle. Let $X, I, U$ be points on the sides $ZD, DG, GZ$ respectively. Suppose the distances $ZX \\leq XD, DI \\leq IG, GU \\leq UZ$. Given that the area of the triangle $XIU$ is $\\geq n$ (area of triangle $GZD$) find the largest value of $n$ for which this holds for every such triangle and choice of points.",
+   "solution": "(a) If $X, I, U$ are at the midpoints of the sides, the area of $\\triangle XIU$ is one fourth of the area of $\\triangle GZD$. Also, as long as $ZX \\leq XD, DI \\leq IG$ and $GU \\leq UZ$, moving one of $X, I, U$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle XIU$ since the altitude to the fixed base of $\\triangle XIU$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "row": 229,
+   "type": "variable",
+   "problem": "Let $FXM$ be any triangle. Let $P, S, N$ be points on the sides $XM, MF, FX$ respectively. Suppose the distances $XP \\leq PM, MS \\leq SF, FN \\leq NX$. Given that the area of the triangle $PSN$ is $\\geq n$ (area of triangle $FXM$) find the largest value of $n$ for which this holds for every such triangle and choice of points.",
+   "solution": "(a) If $P, S, N$ are at the midpoints of the sides, the area of $\\triangle PSN$ is one fourth of the area of $\\triangle FXM$. Also, as long as $XP \\leq PM, MS \\leq SF$ and $FN \\leq NX$, moving one of $P, S, N$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle PSN$ since the altitude to the fixed base of $\\triangle PSN$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1973', id='A1', \n    generators = {\n        'A' : generators.RandomVariable('upper'),\n        'B' : generators.RandomVariable('upper'),\n        'C' : generators.RandomVariable('upper'),\n        'X' : generators.RandomVariable('upper'),\n        'Y' : generators.RandomVariable('upper'),\n        'Z' : generators.RandomVariable('upper')\n    },\n    original_params={\n        'A' : 'A',\n        'B' : 'B',\n        'C' : 'C',\n        'X' : 'X',\n        'Y' : 'Y',\n        'Z' : 'Z'\n})\ndef putnam_1973a1(\n        A : str = 'A',\n        B : str = 'B',\n        C : str = 'C',\n        X : str = 'X',\n        Y : str = 'Y',\n        Z : str = 'Z'\n    ) -> dict:\n\n    functional_q : str = f'Let ${A}{B}{C}$ be any triangle. Let ${X}, {Y}, {Z}$ be points on the sides ${B}{C}, {C}{A}, {A}{B}$ respectively. Suppose the distances ${B}{X} \\\\leq {X}{C}, {C}{Y} \\\\leq {Y}{A}, {A}{Z} \\\\leq {Z}{B}$. Given that the area of the triangle ${X}{Y}{Z}$ is $\\\\geq n$ (area of triangle ${A}{B}{C}$) find the lowest non-zero value of $n$.'\n    functional_ans : str = f'(a) If ${X}, {Y}, {Z}$ are at the midpoints of the sides, the area of $\\\\triangle {X}{Y}{Z}$ is one fourth of the area of $\\\\triangle {A}{B}{C}$. Also, as long as ${B}{X} \\\\leq {X}{C}, {C}{Y} \\\\leq {Y}{A}$ and ${A}{Z} \\\\leq {Z}{B}$, moving one of ${X}, {Y}, {Z}$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\\\triangle {X}{Y}{Z}$ since the altitude to the fixed base of $\\\\triangle {X}{Y}{Z}$ decreases or remains constant. This gives us \\\\boxed{{\\\\frac{1}{4}}}.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "A": "A",
+   "B": "B",
+   "C": "C",
+   "X": "X",
+   "Y": "Y",
+   "Z": "Z"
+  },
+  "domains": {
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "B": [
+    "RandomVariable",
+    {}
+   ],
+   "C": [
+    "RandomVariable",
+    {}
+   ],
+   "X": [
+    "RandomVariable",
+    {}
+   ],
+   "Y": [
+    "RandomVariable",
+    {}
+   ],
+   "Z": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "U",
+    "B": "F",
+    "C": "V",
+    "X": "N",
+    "Y": "T",
+    "Z": "J"
+   },
+   "type": "variable",
+   "problem": "Let $UFV$ be any triangle. Let $N, T, J$ be points on the sides $FV, VU, UF$ respectively. Suppose the distances $FN \\leq NV, VT \\leq TU, UJ \\leq JF$. Given that the area of the triangle $NTJ$ is $\\geq n$ (area of triangle $UFV$) find the lowest non-zero value of $n$.",
+   "solution": "(a) If $N, T, J$ are at the midpoints of the sides, the area of $\\triangle NTJ$ is one fourth of the area of $\\triangle UFV$. Also, as long as $FN \\leq NV, VT \\leq TU$ and $UJ \\leq JF$, moving one of $N, T, J$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle NTJ$ since the altitude to the fixed base of $\\triangle NTJ$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "H",
+    "B": "L",
+    "C": "A",
+    "X": "V",
+    "Y": "W",
+    "Z": "E"
+   },
+   "type": "variable",
+   "problem": "Let $HLA$ be any triangle. Let $V, W, E$ be points on the sides $LA, AH, HL$ respectively. Suppose the distances $LV \\leq VA, AW \\leq WH, HE \\leq EL$. Given that the area of the triangle $VWE$ is $\\geq n$ (area of triangle $HLA$) find the lowest non-zero value of $n$.",
+   "solution": "(a) If $V, W, E$ are at the midpoints of the sides, the area of $\\triangle VWE$ is one fourth of the area of $\\triangle HLA$. Also, as long as $LV \\leq VA, AW \\leq WH$ and $HE \\leq EL$, moving one of $V, W, E$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle VWE$ since the altitude to the fixed base of $\\triangle VWE$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "H",
+    "B": "C",
+    "C": "U",
+    "X": "R",
+    "Y": "I",
+    "Z": "P"
+   },
+   "type": "variable",
+   "problem": "Let $HCU$ be any triangle. Let $R, I, P$ be points on the sides $CU, UH, HC$ respectively. Suppose the distances $CR \\leq RU, UI \\leq IH, HP \\leq PC$. Given that the area of the triangle $RIP$ is $\\geq n$ (area of triangle $HCU$) find the lowest non-zero value of $n$.",
+   "solution": "(a) If $R, I, P$ are at the midpoints of the sides, the area of $\\triangle RIP$ is one fourth of the area of $\\triangle HCU$. Also, as long as $CR \\leq RU, UI \\leq IH$ and $HP \\leq PC$, moving one of $R, I, P$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle RIP$ since the altitude to the fixed base of $\\triangle RIP$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "R",
+    "B": "N",
+    "C": "C",
+    "X": "S",
+    "Y": "M",
+    "Z": "W"
+   },
+   "type": "variable",
+   "problem": "Let $RNC$ be any triangle. Let $S, M, W$ be points on the sides $NC, CR, RN$ respectively. Suppose the distances $NS \\leq SC, CM \\leq MR, RW \\leq WN$. Given that the area of the triangle $SMW$ is $\\geq n$ (area of triangle $RNC$) find the lowest non-zero value of $n$.",
+   "solution": "(a) If $S, M, W$ are at the midpoints of the sides, the area of $\\triangle SMW$ is one fourth of the area of $\\triangle RNC$. Also, as long as $NS \\leq SC, CM \\leq MR$ and $RW \\leq WN$, moving one of $S, M, W$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle SMW$ since the altitude to the fixed base of $\\triangle SMW$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "M",
+    "B": "J",
+    "C": "W",
+    "X": "C",
+    "Y": "K",
+    "Z": "R"
+   },
+   "type": "variable",
+   "problem": "Let $MJW$ be any triangle. Let $C, K, R$ be points on the sides $JW, WM, MJ$ respectively. Suppose the distances $JC \\leq CW, WK \\leq KM, MR \\leq RJ$. Given that the area of the triangle $CKR$ is $\\geq n$ (area of triangle $MJW$) find the lowest non-zero value of $n$.",
+   "solution": "(a) If $C, K, R$ are at the midpoints of the sides, the area of $\\triangle CKR$ is one fourth of the area of $\\triangle MJW$. Also, as long as $JC \\leq CW, WK \\leq KM$ and $MR \\leq RJ$, moving one of $C, K, R$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle CKR$ since the altitude to the fixed base of $\\triangle CKR$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "L",
+    "B": "P",
+    "C": "O",
+    "X": "F",
+    "Y": "J",
+    "Z": "S"
+   },
+   "type": "variable",
+   "problem": "Let $LPO$ be any triangle. Let $F, J, S$ be points on the sides $PO, OL, LP$ respectively. Suppose the distances $PF \\leq FO, OJ \\leq JL, LS \\leq SP$. Given that the area of the triangle $FJS$ is $\\geq n$ (area of triangle $LPO$) find the lowest non-zero value of $n$.",
+   "solution": "(a) If $F, J, S$ are at the midpoints of the sides, the area of $\\triangle FJS$ is one fourth of the area of $\\triangle LPO$. Also, as long as $PF \\leq FO, OJ \\leq JL$ and $LS \\leq SP$, moving one of $F, J, S$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle FJS$ since the altitude to the fixed base of $\\triangle FJS$ decreases or remains constant. This gives us \\boxed{\\frac14}.",
+   "key": "\\frac14"
+  }
+ ]
+}

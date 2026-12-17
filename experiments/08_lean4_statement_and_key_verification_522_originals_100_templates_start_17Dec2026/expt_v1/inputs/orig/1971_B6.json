@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1971_B6",
+ "index": 208,
+ "problem": "Let $\\delta(x)$ be the greatest odd divisor of the positive integer $x$. Find the upper bound of \\left| \\sum_{n=1}^x \\frac{\\delta(n)}{n} - \\frac{2x}{3} \\right| for all positive integers $x$.",
+ "solution": "Set \\[ S(x) = \\sum_{n=1}^x \\frac{\\delta(n)}{n}. \\] Note that $\\delta(2m+1) = 2m+1$, $\\delta(2m) = \\delta(m)$, and that $S(2x+1) = S(2x) + 1$. Dividing the summation for $S(2x)$ into even and odd values of the index produces the following relation: \\[ S(2x) = \\sum_{m=1}^x \\frac{\\delta(2m)}{2m} + \\sum_{m=1}^x \\frac{\\delta(2m-1)}{2m-1} = \\frac{1}{2}S(x) + x. \\] If we denote $S(x) - \\frac{2x}{3}$ by $F(x)$, the above relations translate into \\[ F(2x) = \\frac{1}{2}F(x), \\quad \\text{and} \\quad F(2x+1) = F(2x) + \\frac{1}{3}. \\] Now induction can be used to show that $0 < F(x) < \\boxed{\\frac{2}{3}}$, for all positive integers $x$. This result is sharper than that requested.",
+ "answer_type": "numerical",
+ "key": "\\frac{2}{3}",
+ "problem_type": "Number Theory Analysis",
+ "source_sha": "fc6b7f56e3026669"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1958_8_ii",
+ "index": 122,
+ "problem": "Given any acute-angled triangle $ABC$ and one altitude $AH$, select any point $D$ on $AH$, then draw $BD$ and extend until it intersects $AC$ in $E$, and draw $CD$ and extend until it intersects $AB$ in $F$. Find the difference in value between $\\angle AHE$ and $\\angle AHF$.",
+ "solution": "Draw $l$ through $A$ parallel to $BC$. Since angles $ABC$ and $ACB$ are acute, the foot $H$ of the altitude falls between $B$ and $C$. Assuming $D \\neq A, H$, which are trivial cases, complete the diagram as shown.\n\nConsidering several pairs of similar triangles, we see that \\[ \\frac{|AX|}{|BH|} = \\frac{|AF|}{|BF|} = \\frac{|AW|}{|BC|}, \\quad \\frac{|AY|}{|CH|} = \\frac{|AE|}{|CE|} = \\frac{|AZ|}{|CB|}, \\] and \\[ \\frac{|AW|}{|HC|} = \\frac{|AD|}{|HD|} = \\frac{|AZ|}{|HB|}. \\] \n\nTherefore, \\[ |AX| \\cdot |BC| = |AW| \\cdot |BH| = |AZ| \\cdot |HC| = |AY| \\cdot |BC|, \\] whence $|AX| = |AY|$. So right triangles $AHX$ and $AHY$ are congruent and $\\angle AHX = \\angle AHY$, as required making the difference \\boxed{0}.",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Geometry Trigonometry",
+ "source_sha": "8dca221b70fddb6d"
+}

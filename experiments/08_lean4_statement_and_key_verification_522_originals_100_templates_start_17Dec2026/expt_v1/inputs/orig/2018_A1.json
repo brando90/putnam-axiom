@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2018_A1",
+ "index": 468,
+ "problem": "Consider all ordered pairs $(a,b)$ of positive integers for which \\[ \\frac{1}{a} + \\frac{1}{b} = \\frac{3}{2018} \\] and determine the ratio of the sum of all a's to the sum of all b's. ",
+ "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3a-2018)(3b-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$. There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$. However, all of these lead to pairs where $a \\leq 0$ or $b \\leq 0$. These lead to the $6$ possible pairs: $(a,b) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Algebra Number Theory",
+ "source_sha": "b53e01ea78d511f2"
+}

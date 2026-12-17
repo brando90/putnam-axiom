@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1970_A6",
+ "index": 199,
+ "problem": "Three numbers are chosen independently at random, one from each of the three intervals $[0, L_i]$ $(i=1, 2, 3)$, where $0 < L_1 \\leq L_2 \\leq L_3$. If the distribution of each random number is uniform with respect to length in the interval it is chosen from, determine the expected value of the smallest of the three numbers chosen.",
+ "solution": "Let $x$ be selected from $[0, L_1]$, $y$ from $[0, L_2]$, and $z$ from $[0, L_3]$, and assume $L_3 \\geq L_2 \\geq L_1$. Let $X = \\min(x, y, z)$. The expected value is given by \\[ E[X] = \\frac{1}{L_1 L_2 L_3}\\int_0^{L_1} \\int_0^{L_2} \\int_0^{L_3} X \\; dz \\; dy \\; dx. \\] Breaking this into components, we compute the integral \\[ L_1 L_2 L_3 E[X] = \\int_0^{L_1} \\int_0^{L_2} \\left( \\int_0^\\mu z \\; dz + \\int_\\mu^{L_3} \\mu \\; dz \\right) dy \\; dx, \\] where $\\mu = \\min(x, y)$. This evaluates to \\[ \\int_0^{L_1} \\int_0^{L_2} \\{ L_3 \\mu - \\frac{1}{2} \\mu^2 \\} dy \\; dx. \\] Further, we split the integral and calculate the contributions for $x$ and $y$, leading to \\[ \\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4. \\] Dividing by $L_1 L_2 L_3$, the expected value is \\[ \\boxed{\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}}. \\]",
+ "answer_type": "algebraic",
+ "key": "\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}",
+ "problem_type": "Probability Calculus",
+ "source_sha": "24031ef5cac3d743"
+}

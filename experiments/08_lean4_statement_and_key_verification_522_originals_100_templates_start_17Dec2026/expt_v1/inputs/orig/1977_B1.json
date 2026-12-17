@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1977_B1",
+ "index": 235,
+ "problem": "Evaluate the infinite product \\[ \\prod_{n=2}^{\\infty} \\frac{n^3 - 1}{n^3 + 1}. \\]",
+ "solution": "\\[ \\prod_{n=2}^{\\infty} \\frac{n^3 - 1}{n^3 + 1} = \\lim_{k \\to \\infty} \\left[ \\frac{2^3 - 1}{2^3 + 1} \\cdot \\frac{3^3 - 1}{3^3 + 1} \\cdot \\ldots \\cdot \\frac{k^3 - 1}{k^3 + 1} \\right] \\\\ = \\lim_{k \\to \\infty} \\left[ \\frac{1 \\cdot 7 \\cdot 2 \\cdot 13 \\cdot 3 \\cdot 21 \\cdots (k-1)(k^2 + k + 1)}{3 \\cdot 3 \\cdot 4 \\cdot 7 \\cdot 5 \\cdot 13 \\cdots (k+1)(k^2 - k + 1)} \\right] \\\\ = \\lim_{k \\to \\infty} \\left[ \\frac{2}{3} \\cdot \\frac{k^2 + k + 1}{k(k+1)} \\right] = \\boxed{\\frac{2}{3}}. \\]",
+ "answer_type": "numerical",
+ "key": "\\frac{2}{3}",
+ "problem_type": "Calculus Algebra",
+ "source_sha": "eb9c1d935b99792b"
+}

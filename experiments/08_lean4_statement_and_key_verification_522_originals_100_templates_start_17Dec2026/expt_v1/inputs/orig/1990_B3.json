@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1990_B3",
+ "index": 321,
+ "problem": "Let $S$ be a set of $2 \\times 2$ integer matrices whose entries $a_{ij}$ (1) are all squares of integers and, (2) satisfy $a_{ij} \\leq 200$. Given that if $S$ has more than 50387 ($= 15^4 - 15^2 - 15 + 2$) elements, how many elements commute?",
+ "solution": "Let $U$ be all such $2 \\times 2$ matrices, $D$ the diagonal ones, and $J$ those that are multiples of $\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$. Note that (i) any two from $D$ commute, (ii) any two from $J$ commute, and (iii) $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ and $\\begin{pmatrix} 1 & 4 \\\\ 0 & 1 \\end{pmatrix}$ commute. Clearly,\n\\[ |U \\cap (D \\cup J)^c| = |U| - |D| - |J| + |D \\cap J| = 15^4 - 15^2 - 15 + 1. \\]\nSuppose that no two elements of $S$ commute, and write\n\\[ S = (S \\cap (D \\cup J)) \\cup (S \\cap (D \\cup J)^c). \\]\nClearly, $|S \\cap (D \\cup J)| \\leq 2$ and (by (iii) above)\n\\[ |S \\cap (D \\cup J)^c| < |U \\cap (D \\cup J)^c| \\leq 15^4 - 15^2 - 15 + 1. \\]\nThe result follows giving us \\boxed{2} elements that commute. (Here $X^c$ denotes the complement of $X$.)",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Linear Algebra Combinatorics",
+ "source_sha": "e2b382fc81c24738"
+}

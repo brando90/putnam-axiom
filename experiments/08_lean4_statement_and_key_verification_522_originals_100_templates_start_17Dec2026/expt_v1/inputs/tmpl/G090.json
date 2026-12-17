@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G090",
+ "group": 90,
+ "original_id": "2021_A5",
+ "original": {
+  "problem": "Let $A$ be the set of all integers $n$ such that $1 \\leq n \\leq 2021$ and $\\gcd(n, 2021) = 1$. For every nonnegative integer $j$, let \\[ S(j) = \\sum_{n \\in A} n^j. \\] Determine the maximum value of $j$ less than 2021 such that $S(j)$ is a multiple of 2021.",
+  "solution": "We first check that for $p$ prime, \\[ \\sum_{n=1}^{p-1} n^j \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $j \\equiv 0 \\pmod{p-1}$, then $n^j \\equiv 1 \\pmod{p}$ for each $n$, so $\\sum_{n=1}^{p-1} n^j \\equiv p-1 \\pmod{p}$. If $j \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^j \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{n=1}^{p-1} n^j \\equiv \\sum_{n=1}^{p-1} (mn)^j = m^j \\sum_{n=1}^{p-1} n^j \\pmod{p}, \\] which is only possible if $\\sum_{n=1}^{p-1} n^j \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $S(j)$ is divisible by each of 43 and 47. We have \\begin{align*} S(j) &\\equiv 46 \\sum_{n=1}^{42} n^j \\pmod{43} \\\\ S(j) &\\equiv 42 \\sum_{n=1}^{46} n^j \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} S(j) \\equiv 0 \\pmod{43} \\Leftrightarrow j \\not\\equiv 0 \\pmod{42} \\\\ S(j) \\equiv 0 \\pmod{47} \\Leftrightarrow j \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $j$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+  "key": "2020",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 450,
+   "type": "variable",
+   "problem": "Consider the set $R$ containing all integers $c$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $J(r)$ for non-negative integers $r$ as follows: \\[ J(r) = \\sum_{c \\in R} c^r. \\] What is the largest value of $r$ below 2021 for which $J(r)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{c=1}^{p-1} c^r \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $r \\equiv 0 \\pmod{p-1}$, then $c^r \\equiv 1 \\pmod{p}$ for each $c$, so $\\sum_{c=1}^{p-1} c^r \\equiv p-1 \\pmod{p}$. If $r \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^r \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{c=1}^{p-1} c^r \\equiv \\sum_{c=1}^{p-1} (mc)^r = m^r \\sum_{c=1}^{p-1} c^r \\pmod{p}, \\] which is only possible if $\\sum_{c=1}^{p-1} c^r \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $J(r)$ is divisible by each of 43 and 47. We have \\begin{align*} J(r) &\\equiv 46 \\sum_{c=1}^{42} c^r \\pmod{43} \\\\ J(r) &\\equiv 42 \\sum_{c=1}^{46} c^r \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} J(r) \\equiv 0 \\pmod{43} \\Leftrightarrow r \\not\\equiv 0 \\pmod{42} \\\\ J(r) \\equiv 0 \\pmod{47} \\Leftrightarrow r \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $r$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "row": 451,
+   "type": "variable",
+   "problem": "Consider the set $Z$ containing all integers $j$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $A(w)$ for non-negative integers $w$ as follows: \\[ A(w) = \\sum_{j \\in Z} j^w. \\] What is the largest value of $w$ below 2021 for which $A(w)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{j=1}^{p-1} j^w \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $w \\equiv 0 \\pmod{p-1}$, then $j^w \\equiv 1 \\pmod{p}$ for each $j$, so $\\sum_{j=1}^{p-1} j^w \\equiv p-1 \\pmod{p}$. If $w \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^w \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{j=1}^{p-1} j^w \\equiv \\sum_{j=1}^{p-1} (mj)^w = m^w \\sum_{j=1}^{p-1} j^w \\pmod{p}, \\] which is only possible if $\\sum_{j=1}^{p-1} j^w \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $A(w)$ is divisible by each of 43 and 47. We have \\begin{align*} A(w) &\\equiv 46 \\sum_{j=1}^{42} j^w \\pmod{43} \\\\ A(w) &\\equiv 42 \\sum_{j=1}^{46} j^w \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} A(w) \\equiv 0 \\pmod{43} \\Leftrightarrow w \\not\\equiv 0 \\pmod{42} \\\\ A(w) \\equiv 0 \\pmod{47} \\Leftrightarrow w \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $w$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "row": 452,
+   "type": "variable",
+   "problem": "Consider the set $C$ containing all integers $l$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $U(i)$ for non-negative integers $i$ as follows: \\[ U(i) = \\sum_{l \\in C} l^i. \\] What is the largest value of $i$ below 2021 for which $U(i)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{l=1}^{p-1} l^i \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $i \\equiv 0 \\pmod{p-1}$, then $l^i \\equiv 1 \\pmod{p}$ for each $l$, so $\\sum_{l=1}^{p-1} l^i \\equiv p-1 \\pmod{p}$. If $i \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^i \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{l=1}^{p-1} l^i \\equiv \\sum_{l=1}^{p-1} (ml)^i = m^i \\sum_{l=1}^{p-1} l^i \\pmod{p}, \\] which is only possible if $\\sum_{l=1}^{p-1} l^i \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $U(i)$ is divisible by each of 43 and 47. We have \\begin{align*} U(i) &\\equiv 46 \\sum_{l=1}^{42} l^i \\pmod{43} \\\\ U(i) &\\equiv 42 \\sum_{l=1}^{46} l^i \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} U(i) \\equiv 0 \\pmod{43} \\Leftrightarrow i \\not\\equiv 0 \\pmod{42} \\\\ U(i) \\equiv 0 \\pmod{47} \\Leftrightarrow i \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $i$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "row": 453,
+   "type": "variable",
+   "problem": "Consider the set $Y$ containing all integers $v$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $M(s)$ for non-negative integers $s$ as follows: \\[ M(s) = \\sum_{v \\in Y} v^s. \\] What is the largest value of $s$ below 2021 for which $M(s)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{v=1}^{p-1} v^s \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $s \\equiv 0 \\pmod{p-1}$, then $v^s \\equiv 1 \\pmod{p}$ for each $v$, so $\\sum_{v=1}^{p-1} v^s \\equiv p-1 \\pmod{p}$. If $s \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^s \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{v=1}^{p-1} v^s \\equiv \\sum_{v=1}^{p-1} (mv)^s = m^s \\sum_{v=1}^{p-1} v^s \\pmod{p}, \\] which is only possible if $\\sum_{v=1}^{p-1} v^s \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $M(s)$ is divisible by each of 43 and 47. We have \\begin{align*} M(s) &\\equiv 46 \\sum_{v=1}^{42} v^s \\pmod{43} \\\\ M(s) &\\equiv 42 \\sum_{v=1}^{46} v^s \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} M(s) \\equiv 0 \\pmod{43} \\Leftrightarrow s \\not\\equiv 0 \\pmod{42} \\\\ M(s) \\equiv 0 \\pmod{47} \\Leftrightarrow s \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $s$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "row": 454,
+   "type": "variable",
+   "problem": "Consider the set $M$ containing all integers $q$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $H(z)$ for non-negative integers $z$ as follows: \\[ H(z) = \\sum_{q \\in M} q^z. \\] What is the largest value of $z$ below 2021 for which $H(z)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{q=1}^{p-1} q^z \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $z \\equiv 0 \\pmod{p-1}$, then $q^z \\equiv 1 \\pmod{p}$ for each $q$, so $\\sum_{q=1}^{p-1} q^z \\equiv p-1 \\pmod{p}$. If $z \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^z \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{q=1}^{p-1} q^z \\equiv \\sum_{q=1}^{p-1} (mq)^z = m^z \\sum_{q=1}^{p-1} q^z \\pmod{p}, \\] which is only possible if $\\sum_{q=1}^{p-1} q^z \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $H(z)$ is divisible by each of 43 and 47. We have \\begin{align*} H(z) &\\equiv 46 \\sum_{q=1}^{42} q^z \\pmod{43} \\\\ H(z) &\\equiv 42 \\sum_{q=1}^{46} q^z \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} H(z) \\equiv 0 \\pmod{43} \\Leftrightarrow z \\not\\equiv 0 \\pmod{42} \\\\ H(z) \\equiv 0 \\pmod{47} \\Leftrightarrow z \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $z$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(year='2021', id='A5', \n    generators = {\n        'A' : generators.RandomVariable('upper'),\n        'n' : generators.RandomVariable('lower'),\n        'j' : generators.RandomVariable('lower'),\n        'S' : generators.RandomVariable('upper')\n    },\n    original_params={\n    'A' : 'A', 'n' : 'n', 'j' : 'j', 'S' : 'S'\n})\ndef putnam_2021a5(\n        A: str = 'A', n : str = 'n', j: str = 'j', S: str = 'S') -> dict:\n\n    functional_q : str = f'Consider the set ${A}$ containing all integers ${n}$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function ${S}({j})$ for non-negative integers ${j}$ as follows: \\\\[ {S}({j}) = \\\\sum_{{{n} \\\\in {A}}} {n}^{j}. \\\\] What is the largest value of ${j}$ below 2021 for which ${S}({j})$ is divisible by 2021?'\n\n    functional_ans : str = f'We first check that for $p$ prime, \\\\[ \\\\sum_{{{n}=1}}^{{p-1}} {n}^{j} \\\\equiv 0 \\\\pmod{{p}} \\\\Leftrightarrow j \\\\not\\\\equiv 0 \\\\pmod{{p-1}}. \\\\] If ${j} \\\\equiv 0 \\\\pmod{{p-1}}$, then ${n}^{j} \\\\equiv 1 \\\\pmod{{p}}$ for each ${n}$, so $\\\\sum_{{{n}=1}}^{{p-1}} {n}^{j} \\\\equiv p-1 \\\\pmod{{p}}$. If ${j} \\\\not\\\\equiv 0 \\\\pmod{{p-1}}$, we can pick a primitive root $m$ modulo $p$, observe that $m^{j} \\\\not\\\\equiv 1 \\\\pmod{{p}}$, and then note that \\\\[ \\\\sum_{{{n}=1}}^{{p-1}} {n}^{j} \\\\equiv \\\\sum_{{{n}=1}}^{{p-1}} (m{n})^{j} = m^{j} \\\\sum_{{{n}=1}}^{{p-1}} {n}^{j} \\\\pmod{{p}}, \\\\] which is only possible if $\\\\sum_{{{n}=1}}^{{p-1}} {n}^{j} \\\\equiv 0 \\\\pmod{{p}}$.  We now note that the prime factorization of 2021 is $43 \\\\times 47$, so it suffices to determine when ${S}({j})$ is divisible by each of 43 and 47. We have \\\\begin{{align*}} {S}({j}) &\\\\equiv 46 \\\\sum_{{{n}=1}}^{{42}} {n}^{j} \\\\pmod{{43}} \\\\\\\\ {S}({j}) &\\\\equiv 42 \\\\sum_{{{n}=1}}^{{46}} {n}^{j} \\\\pmod{{47}}. \\\\end{{align*}} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\\\begin{{gather*}} {S}({j}) \\\\equiv 0 \\\\pmod{{43}} \\\\Leftrightarrow {j} \\\\not\\\\equiv 0 \\\\pmod{{42}} \\\\\\\\ {S}({j}) \\\\equiv 0 \\\\pmod{{47}} \\\\Leftrightarrow {j} \\\\not\\\\equiv 0 \\\\pmod{{46}}. \\\\end{{gather*}} This yields the claimed result. The values of ${j}$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\\\boxed{{2020}}.'\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "A": "A",
+   "n": "n",
+   "j": "j",
+   "S": "S"
+  },
+  "domains": {
+   "A": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "j": [
+    "RandomVariable",
+    {}
+   ],
+   "S": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "V",
+    "n": "k",
+    "j": "v",
+    "S": "B"
+   },
+   "type": "variable",
+   "problem": "Consider the set $V$ containing all integers $k$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $B(v)$ for non-negative integers $v$ as follows: \\[ B(v) = \\sum_{k \\in V} k^v. \\] What is the largest value of $v$ below 2021 for which $B(v)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{k=1}^{p-1} k^v \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $v \\equiv 0 \\pmod{p-1}$, then $k^v \\equiv 1 \\pmod{p}$ for each $k$, so $\\sum_{k=1}^{p-1} k^v \\equiv p-1 \\pmod{p}$. If $v \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^v \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{k=1}^{p-1} k^v \\equiv \\sum_{k=1}^{p-1} (mk)^v = m^v \\sum_{k=1}^{p-1} k^v \\pmod{p}, \\] which is only possible if $\\sum_{k=1}^{p-1} k^v \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $B(v)$ is divisible by each of 43 and 47. We have \\begin{align*} B(v) &\\equiv 46 \\sum_{k=1}^{42} k^v \\pmod{43} \\\\ B(v) &\\equiv 42 \\sum_{k=1}^{46} k^v \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} B(v) \\equiv 0 \\pmod{43} \\Leftrightarrow v \\not\\equiv 0 \\pmod{42} \\\\ B(v) \\equiv 0 \\pmod{47} \\Leftrightarrow v \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $v$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "P",
+    "n": "t",
+    "j": "u",
+    "S": "F"
+   },
+   "type": "variable",
+   "problem": "Consider the set $P$ containing all integers $t$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $F(u)$ for non-negative integers $u$ as follows: \\[ F(u) = \\sum_{t \\in P} t^u. \\] What is the largest value of $u$ below 2021 for which $F(u)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{t=1}^{p-1} t^u \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $u \\equiv 0 \\pmod{p-1}$, then $t^u \\equiv 1 \\pmod{p}$ for each $t$, so $\\sum_{t=1}^{p-1} t^u \\equiv p-1 \\pmod{p}$. If $u \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^u \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{t=1}^{p-1} t^u \\equiv \\sum_{t=1}^{p-1} (mt)^u = m^u \\sum_{t=1}^{p-1} t^u \\pmod{p}, \\] which is only possible if $\\sum_{t=1}^{p-1} t^u \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $F(u)$ is divisible by each of 43 and 47. We have \\begin{align*} F(u) &\\equiv 46 \\sum_{t=1}^{42} t^u \\pmod{43} \\\\ F(u) &\\equiv 42 \\sum_{t=1}^{46} t^u \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} F(u) \\equiv 0 \\pmod{43} \\Leftrightarrow u \\not\\equiv 0 \\pmod{42} \\\\ F(u) \\equiv 0 \\pmod{47} \\Leftrightarrow u \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $u$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "K",
+    "n": "k",
+    "j": "u",
+    "S": "V"
+   },
+   "type": "variable",
+   "problem": "Consider the set $K$ containing all integers $k$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $V(u)$ for non-negative integers $u$ as follows: \\[ V(u) = \\sum_{k \\in K} k^u. \\] What is the largest value of $u$ below 2021 for which $V(u)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{k=1}^{p-1} k^u \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $u \\equiv 0 \\pmod{p-1}$, then $k^u \\equiv 1 \\pmod{p}$ for each $k$, so $\\sum_{k=1}^{p-1} k^u \\equiv p-1 \\pmod{p}$. If $u \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^u \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{k=1}^{p-1} k^u \\equiv \\sum_{k=1}^{p-1} (mk)^u = m^u \\sum_{k=1}^{p-1} k^u \\pmod{p}, \\] which is only possible if $\\sum_{k=1}^{p-1} k^u \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $V(u)$ is divisible by each of 43 and 47. We have \\begin{align*} V(u) &\\equiv 46 \\sum_{k=1}^{42} k^u \\pmod{43} \\\\ V(u) &\\equiv 42 \\sum_{k=1}^{46} k^u \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} V(u) \\equiv 0 \\pmod{43} \\Leftrightarrow u \\not\\equiv 0 \\pmod{42} \\\\ V(u) \\equiv 0 \\pmod{47} \\Leftrightarrow u \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $u$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "L",
+    "n": "w",
+    "j": "d",
+    "S": "B"
+   },
+   "type": "variable",
+   "problem": "Consider the set $L$ containing all integers $w$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $B(d)$ for non-negative integers $d$ as follows: \\[ B(d) = \\sum_{w \\in L} w^d. \\] What is the largest value of $d$ below 2021 for which $B(d)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{w=1}^{p-1} w^d \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $d \\equiv 0 \\pmod{p-1}$, then $w^d \\equiv 1 \\pmod{p}$ for each $w$, so $\\sum_{w=1}^{p-1} w^d \\equiv p-1 \\pmod{p}$. If $d \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^d \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{w=1}^{p-1} w^d \\equiv \\sum_{w=1}^{p-1} (mw)^d = m^d \\sum_{w=1}^{p-1} w^d \\pmod{p}, \\] which is only possible if $\\sum_{w=1}^{p-1} w^d \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $B(d)$ is divisible by each of 43 and 47. We have \\begin{align*} B(d) &\\equiv 46 \\sum_{w=1}^{42} w^d \\pmod{43} \\\\ B(d) &\\equiv 42 \\sum_{w=1}^{46} w^d \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} B(d) \\equiv 0 \\pmod{43} \\Leftrightarrow d \\not\\equiv 0 \\pmod{42} \\\\ B(d) \\equiv 0 \\pmod{47} \\Leftrightarrow d \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $d$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "F",
+    "n": "l",
+    "j": "o",
+    "S": "V"
+   },
+   "type": "variable",
+   "problem": "Consider the set $F$ containing all integers $l$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $V(o)$ for non-negative integers $o$ as follows: \\[ V(o) = \\sum_{l \\in F} l^o. \\] What is the largest value of $o$ below 2021 for which $V(o)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{l=1}^{p-1} l^o \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $o \\equiv 0 \\pmod{p-1}$, then $l^o \\equiv 1 \\pmod{p}$ for each $l$, so $\\sum_{l=1}^{p-1} l^o \\equiv p-1 \\pmod{p}$. If $o \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^o \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{l=1}^{p-1} l^o \\equiv \\sum_{l=1}^{p-1} (ml)^o = m^o \\sum_{l=1}^{p-1} l^o \\pmod{p}, \\] which is only possible if $\\sum_{l=1}^{p-1} l^o \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $V(o)$ is divisible by each of 43 and 47. We have \\begin{align*} V(o) &\\equiv 46 \\sum_{l=1}^{42} l^o \\pmod{43} \\\\ V(o) &\\equiv 42 \\sum_{l=1}^{46} l^o \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} V(o) \\equiv 0 \\pmod{43} \\Leftrightarrow o \\not\\equiv 0 \\pmod{42} \\\\ V(o) \\equiv 0 \\pmod{47} \\Leftrightarrow o \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $o$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "A": "R",
+    "n": "q",
+    "j": "t",
+    "S": "U"
+   },
+   "type": "variable",
+   "problem": "Consider the set $R$ containing all integers $q$ between 1 and 2021 (inclusive) that are coprime to 2021. Define a function $U(t)$ for non-negative integers $t$ as follows: \\[ U(t) = \\sum_{q \\in R} q^t. \\] What is the largest value of $t$ below 2021 for which $U(t)$ is divisible by 2021?",
+   "solution": "We first check that for $p$ prime, \\[ \\sum_{q=1}^{p-1} q^t \\equiv 0 \\pmod{p} \\Leftrightarrow j \\not\\equiv 0 \\pmod{p-1}. \\] If $t \\equiv 0 \\pmod{p-1}$, then $q^t \\equiv 1 \\pmod{p}$ for each $q$, so $\\sum_{q=1}^{p-1} q^t \\equiv p-1 \\pmod{p}$. If $t \\not\\equiv 0 \\pmod{p-1}$, we can pick a primitive root $m$ modulo $p$, observe that $m^t \\not\\equiv 1 \\pmod{p}$, and then note that \\[ \\sum_{q=1}^{p-1} q^t \\equiv \\sum_{q=1}^{p-1} (mq)^t = m^t \\sum_{q=1}^{p-1} q^t \\pmod{p}, \\] which is only possible if $\\sum_{q=1}^{p-1} q^t \\equiv 0 \\pmod{p}$.  We now note that the prime factorization of 2021 is $43 \\times 47$, so it suffices to determine when $U(t)$ is divisible by each of 43 and 47. We have \\begin{align*} U(t) &\\equiv 46 \\sum_{q=1}^{42} q^t \\pmod{43} \\\\ U(t) &\\equiv 42 \\sum_{q=1}^{46} q^t \\pmod{47}. \\end{align*} Since 46 and 42 are coprime to 43 and 47, respectively,  we have  \\begin{gather*} U(t) \\equiv 0 \\pmod{43} \\Leftrightarrow t \\not\\equiv 0 \\pmod{42} \\\\ U(t) \\equiv 0 \\pmod{47} \\Leftrightarrow t \\not\\equiv 0 \\pmod{46}. \\end{gather*} This yields the claimed result. The values of $t$ in question are those not divisible by either $42$ or $46$, making the maximum value less than 2021, \\boxed{2020}.",
+   "key": "2020"
+  }
+ ]
+}

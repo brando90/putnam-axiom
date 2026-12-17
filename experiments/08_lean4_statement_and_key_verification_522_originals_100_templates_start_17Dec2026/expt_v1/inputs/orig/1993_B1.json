@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1993_B1",
+ "index": 339,
+ "problem": "Find the smallest positive integer $n$ such that for every integer $m$ with $0 < m < 1993$, there exists an integer $k$ for which \\[ \\frac{m}{1993} < \\frac{k}{n} < \\frac{m+1}{1994}. \\]",
+ "solution": "First, it is easily verified that\n\n\\[ \\frac{m}{1993} < \\frac{2m + 1}{1993 + 1994} < \\frac{m + 1}{1994}, \\]\n\nso $n = 1993 + 1994 = 3987$ suffices. Now consider $m = 1992$ and suppose\n\n\\[ \\frac{1992}{1993} < \\frac{k}{n} < \\frac{1993}{1994}. \\]\n\nSince $x/(x + 1)$ is strictly increasing for $x > 0$, we must have $k \\leq n - 2$ (note: $n > 1994$). However,\n\n\\[ \\frac{1992}{1993} < \\frac{n - 2}{n} \\]\n\nimplies $3986 < n$, so $n \\geq \\boxed{3987}$, completing the proof.",
+ "answer_type": "numerical",
+ "key": "3987",
+ "problem_type": "Number Theory Analysis",
+ "source_sha": "1c6337beb6a560d3"
+}

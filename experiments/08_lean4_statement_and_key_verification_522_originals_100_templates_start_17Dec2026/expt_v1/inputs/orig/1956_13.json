@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1956_13",
+ "index": 109,
+ "problem": "Given $T_1 = 2$, $T_{n+1} = T_n^2 - T_n + 1$, $n > 0$, find the value of $\\sum_{i=1}^\\infty \\frac{1}{T_i}$.",
+ "solution": "The first few members of the sequences are $T_1 = 2$, $T_2 = 3$, $T_3 = 7$. We shall prove by induction that\n\\[ T_{n+1} = 1 + \\prod_{i=1}^n T_i \\text{ for } n \\geq 1. \\]\nThis is true for $n=1$. Suppose it is true for $n=k$. Then\n\\[ T_{k+2} = 1 + T_{k+1}(T_{k+1} - 1) = 1 + T_{k+1} \\left[ \\prod_{i=1}^k T_i \\right] = 1 + \\prod_{i=1}^{k+1} T_i. \\]\n(The first step by the given recursion, the second by the inductive hypothesis.) This completes the inductive proof of (1).\n\nNow suppose $m \\neq n$, say $m < n$. Then (1) shows that $T_m$ divides $T_n - 1$, so $T_m$ and $T_n$ are relatively prime. This is (i).\n\nNext we prove by induction that\n\\[ \\sum_{i=1}^n \\frac{1}{T_i} = 1 - \\frac{1}{T_{n+1} - 1} \\text{ for all } n. \\]\nThis is true for $n=1$ and, if it is true for $n=k$, we have\n\\[ \\sum_{i=1}^{k+1} \\frac{1}{T_i} = 1 - \\frac{1}{T_{k+1} - 1} + \\frac{1}{T_{k+1}} = 1 - \\frac{1}{T_{k+1}(T_{k+1} - 1)} = 1 - \\frac{1}{T_{k+2} - 1}. \\]\nThus (2) is established.\n\nSince $T_n \\to \\infty$ as $n \\to \\infty$, it follows from (2) that\n\\[ \\sum_{i=1}^\\infty \\frac{1}{T_i} = \\boxed{1}, \\]\nas required.",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Number Theory",
+ "source_sha": "2fdedaebca047f3e"
+}

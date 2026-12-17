@@ -1,0 +1,147 @@
+{
+ "kind": "tmpl",
+ "item": "G087",
+ "group": 87,
+ "original_id": "2021_A1",
+ "original": {
+  "problem": "A grasshopper starts at the origin in the coordinate plane and makes a sequence of hops. Each hop has length $5$, and after each hop the grasshopper is at a point whose coordinates are both integers; thus, there are $12$ possible locations for the grasshopper after the first hop. What is the smallest number of hops needed for the grasshopper to reach the point $(2021, 2021)$?",
+  "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(2021,2021) = 288(3,4)+288(4,3)+(0,5)+(5,0)$, the grasshopper can reach $(2021,2021)$ in $288+288+1+1=578$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=4042$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $4042 > 577 \\times 7$; it follows immediately that the grasshopper must take more than $577$ hops to get from $(0,0)$ to $(2021,2021)$. The answer is $\\boxed{578}$.",
+  "key": "578",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 435,
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(1824, 1824)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(1824,1824) = 257(3,4)+264(4,3)+(-3,4)$, the grasshopper can reach $(1824,1824)$ in $257+264+1=522$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=3648$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $3648 > 521 \\times 7$; it follows immediately that the grasshopper must take more than $521$ hops to get from $(0,0)$ to $(1824,1824)$. The answer is $\\boxed{522}$.",
+   "key": "522"
+  },
+  {
+   "row": 436,
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(34663, 34663)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(34663,34663) = 4949(3,4)+4954(4,3)+(0,5)$, the grasshopper can reach $(34663,34663)$ in $4949+4954+1=9904$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=69326$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $69326 > 9903 \\times 7$; it follows immediately that the grasshopper must take more than $9903$ hops to get from $(0,0)$ to $(34663,34663)$. The answer is $\\boxed{9904}$.",
+   "key": "9904"
+  },
+  {
+   "row": 437,
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(70329, 70329)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(70329,70329) = 10047(3,4)+10047(4,3)$, the grasshopper can reach $(70329,70329)$ in $10047+10047=20094$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=140658$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $140658 > 20093 \\times 7$; it follows immediately that the grasshopper must take more than $20093$ hops to get from $(0,0)$ to $(70329,70329)$. The answer is $\\boxed{20094}$.",
+   "key": "20094"
+  },
+  {
+   "row": 438,
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(16199, 16199)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(16199,16199) = 2307(3,4)+2321(4,3)+2(-3,4)$, the grasshopper can reach $(16199,16199)$ in $2307+2321+2=4630$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=32398$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by an odd amount of absolute value at most $7$, and $32398 > 4628 \\times 7$; hence the number of hops exceeds $4628$ and, since $32398$ is even, the number of hops is even, so the grasshopper must take more than $4629$ hops to get from $(0,0)$ to $(16199,16199)$. The answer is $\\boxed{4630}$.",
+   "key": "4630"
+  },
+  {
+   "row": 439,
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(59609, 59609)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(59609,59609) = 8512(3,4)+8519(4,3)+(-3,4)$, the grasshopper can reach $(59609,59609)$ in $8512+8519+1=17032$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=119218$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $119218 > 17031 \\times 7$; it follows immediately that the grasshopper must take more than $17031$ hops to get from $(0,0)$ to $(59609,59609)$. The answer is $\\boxed{17032}$.",
+   "key": "17032"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(year='2021', id='A1', \n    generators = {\n        'n' : generators.RandomInt(0,100000)\n    },\n    original_params={\n    'n' : 2021\n})\ndef putnam_2021a1(\n        n : int = 2021) -> dict:\n    ''' \n    A grasshopper starts at the origin in the coordinate plane and makes a sequence of hops. Each hop has length $5$, and after each hop the grasshopper is at a point whose coordinates are both integers; thus, there are $12$ possible locations for the grasshopper after the first hop. What is the smallest number of hops needed for the grasshopper to reach the point $(2021, 2021)$?\n    '''\n\n    functional_q : str = replace_map(\n        (\"Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $({n}, {n})$.\"),\n        {'{n}' : n}\n    )\n\n    # -- boxed answer\n    a, b = 0, 0\n    while (7 * (a + 1) < n) :\n        a += 1\n    \n    b = math.ceil((n - 7 * a) / 5)\n\n    sum = 2 * a + 2 * b\n    sum_minus_one = sum - 1\n    two_n = 2 * n\n\n    if a == 1:\n        functional_ans : str = replace_map(\n            (\"Each hop corresponds to adding one of the $12$ vectors $(0,\\\\pm 5)$, $(\\\\pm 5,0)$, $(\\\\pm 3,\\\\pm 4)$, $(\\\\pm 4,\\\\pm 3)$ to the position of the grasshopper. \" \n            \"Since $({n},{n}) = (3,4)+(4,3)+{b}(0,5)+{b}(5,0)$, the grasshopper can reach $({n},{n})$ in ${a}+{a}+{b}+{b}={sum}$ hops.  \"\n            \"On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z={two_n}$. \"\n            \"Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and ${two_n} > {sum_minus_one} \\\\times 7$; \"\n            \"it follows immediately that the grasshopper must take more than ${sum_minus_one}$ hops to get from $(0,0)$ to $({n},{n})$. \"\n            \"The answer is $\\\\boxed{{sum}}$.\"),\n            {'{n}' : n, '{a}' : a, '{b}' : b, '{sum}' : sum, '{two_n}' : two_n, '{sum_minus_one}' : sum_minus_one}\n        )\n    elif b == 1:\n        functional_ans : str = replace_map(\n            (\"Each hop corresponds to adding one of the $12$ vectors $(0,\\\\pm 5)$, $(\\\\pm 5,0)$, $(\\\\pm 3,\\\\pm 4)$, $(\\\\pm 4,\\\\pm 3)$ to the position of the grasshopper. \" \n            \"Since $({n},{n}) = {a}(3,4)+{a}(4,3)+(0,5)+(5,0)$, the grasshopper can reach $({n},{n})$ in ${a}+{a}+{b}+{b}={sum}$ hops.  \"\n            \"On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z={two_n}$. \"\n            \"Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and ${two_n} > {sum_minus_one} \\\\times 7$; \"\n            \"it follows immediately that the grasshopper must take more than ${sum_minus_one}$ hops to get from $(0,0)$ to $({n},{n})$. \"\n            \"The answer is $\\\\boxed{{sum}}$.\"),\n            {'{n}' : n, '{a}' : a, '{b}' : b, '{sum}' : sum, '{two_n}' : two_n, '{sum_minus_one}' : sum_minus_one}\n        )\n    else:\n        functional_ans : str = replace_map(\n            (\"Each hop corresponds to adding one of the $12$ vectors $(0,\\\\pm 5)$, $(\\\\pm 5,0)$, $(\\\\pm 3,\\\\pm 4)$, $(\\\\pm 4,\\\\pm 3)$ to the position of the grasshopper. \" \n            \"Since $({n},{n}) = {a}(3,4)+{a}(4,3)+{b}(0,5)+{b}(5,0)$, the grasshopper can reach $({n},{n})$ in ${a}+{a}+{b}+{b}={sum}$ hops.  \"\n            \"On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z={two_n}$. \"\n            \"Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and ${two_n} > {sum_minus_one} \\\\times 7$; \"\n            \"it follows immediately that the grasshopper must take more than ${sum_minus_one}$ hops to get from $(0,0)$ to $({n},{n})$. \"\n            \"The answer is $\\\\boxed{{sum}}$.\"),\n            {'{n}' : n, '{a}' : a, '{b}' : b, '{sum}' : sum, '{two_n}' : two_n, '{sum_minus_one}' : sum_minus_one}\n        )\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"constant\"\n    }\n",
+  "original_params": {
+   "n": 2021
+  },
+  "domains": {
+   "n": [
+    "RandomInt",
+    {
+     "min": 0,
+     "max": 100000
+    }
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": 53268
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(53268, 53268)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(53268,53268) = 7609(3,4)+7609(4,3)+(0,5)+(5,0)$, the grasshopper can reach $(53268,53268)$ in $7609+7609+1+1=15220$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=106536$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $106536 > 15219 \\times 7$; it follows immediately that the grasshopper must take more than $15219$ hops to get from $(0,0)$ to $(53268,53268)$. The answer is $\\boxed{15220}$.",
+   "key": "15220"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": 20258
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(20258, 20258)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(20258,20258) = 2893(3,4)+2893(4,3)+2(0,5)+2(5,0)$, the grasshopper can reach $(20258,20258)$ in $2893+2893+2+2=5790$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=40516$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $40516 > 5789 \\times 7$; it follows immediately that the grasshopper must take more than $5789$ hops to get from $(0,0)$ to $(20258,20258)$. The answer is $\\boxed{5790}$.",
+   "key": "5790"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": 84131
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(84131, 84131)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(84131,84131) = 12018(3,4)+12018(4,3)+(0,5)+(5,0)$, the grasshopper can reach $(84131,84131)$ in $12018+12018+1+1=24038$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=168262$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $168262 > 24037 \\times 7$; it follows immediately that the grasshopper must take more than $24037$ hops to get from $(0,0)$ to $(84131,84131)$. The answer is $\\boxed{24038}$.",
+   "key": "24038"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": 52885
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(52885, 52885)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(52885,52885) = 7554(3,4)+7554(4,3)+2(0,5)+2(5,0)$, the grasshopper can reach $(52885,52885)$ in $7554+7554+2+2=15112$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=105770$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $105770 > 15111 \\times 7$; it follows immediately that the grasshopper must take more than $15111$ hops to get from $(0,0)$ to $(52885,52885)$. The answer is $\\boxed{15112}$.",
+   "key": "15112"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": 59425
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(59425, 59425)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(59425,59425) = 8489(3,4)+8489(4,3)+(0,5)+(5,0)$, the grasshopper can reach $(59425,59425)$ in $8489+8489+1+1=16980$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=118850$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $118850 > 16979 \\times 7$; it follows immediately that the grasshopper must take more than $16979$ hops to get from $(0,0)$ to $(59425,59425)$. The answer is $\\boxed{16980}$.",
+   "key": "16980"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": 62491
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(62491, 62491)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(62491,62491) = 8927(3,4)+8927(4,3)+(0,5)+(5,0)$, the grasshopper can reach $(62491,62491)$ in $8927+8927+1+1=17856$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=124982$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $124982 > 17855 \\times 7$; it follows immediately that the grasshopper must take more than $17855$ hops to get from $(0,0)$ to $(62491,62491)$. The answer is $\\boxed{17856}$.",
+   "key": "17856"
+  },
+  {
+   "kind": "edge_min",
+   "params": {
+    "n": 0
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(0, 0)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(0,0) = 0(3,4)+0(4,3)+0(0,5)+0(5,0)$, the grasshopper can reach $(0,0)$ in $0+0+0+0=0$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=0$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $0 > -1 \\times 7$; it follows immediately that the grasshopper must take more than $-1$ hops to get from $(0,0)$ to $(0,0)$. The answer is $\\boxed{0}$.",
+   "key": "0"
+  },
+  {
+   "kind": "edge_max",
+   "params": {
+    "n": 100000
+   },
+   "type": "constant",
+   "problem": "Consider a grasshopper positioned initially at (0, 0) on a coordinate grid. The insect can jump in various directions, covering a distance of exactly 5 units with each leap. After every jump, the grasshopper lands on a point with integer coordinates. This results in 12 potential landing spots following its first jump. Determine the minimum number of such jumps required for the grasshopper to precisely reach the coordinates $(100000, 100000)$.",
+   "solution": "Each hop corresponds to adding one of the $12$ vectors $(0,\\pm 5)$, $(\\pm 5,0)$, $(\\pm 3,\\pm 4)$, $(\\pm 4,\\pm 3)$ to the position of the grasshopper. Since $(100000,100000) = 14285(3,4)+14285(4,3)+(0,5)+(5,0)$, the grasshopper can reach $(100000,100000)$ in $14285+14285+1+1=28572$ hops.  On the other hand, let $z=x+y$ denote the sum of the $x$ and $y$ coordinates of the grasshopper, so that it starts at $z=0$ and ends at $z=200000$. Each hop changes the sum of the $x$ and $y$ coordinates of the grasshopper by at most $7$, and $200000 > 28571 \\times 7$; it follows immediately that the grasshopper must take more than $28571$ hops to get from $(0,0)$ to $(100000,100000)$. The answer is $\\boxed{28572}$.",
+   "key": "28572"
+  }
+ ]
+}

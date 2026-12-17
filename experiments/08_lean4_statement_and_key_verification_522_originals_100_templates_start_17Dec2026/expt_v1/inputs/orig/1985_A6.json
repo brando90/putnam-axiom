@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1985_A6",
+ "index": 291,
+ "problem": "If $p(x)= a_0 + a_1 x + \\cdots + a_m x^m$ is a polynomial with real coefficients $a_i$, then set \\[ \\Gamma(p(x)) = a_0^2 + a_1^2 + \\cdots + a_m^2. \\] Let $f(x) = 3x^2+7x+2$. Find, with proof, a polynomial $g(x)$ with real coefficients such that \\begin{enumerate} \\item[(i)] $g(0)=1$, and \\item[(ii)] $\\Gamma(f(x)^n) = \\Gamma(g(x)^n)$ \\end{enumerate} for every integer $n \\geq 1$.",
+ "solution": "Note that $\\Gamma(p(x)) = \\int_0^1 |p(e(\\theta))|^2 d\\theta$, where $e(\\theta) = e^{2\\pi i \\theta}$. Thus, \\[ \\Gamma(f(x)^n) = \\int_0^1 |f(e(\\theta))|^{2n} d\\theta = \\int_0^1 |3e(\\theta) + 1|^{2n}|e(\\theta) + 2|^{2n} d\\theta. \\] But \\[ |e(\\theta) + 2| = |e(\\theta)| \\cdot |1 + 2e^{-\\theta}| = |1 + 2e^{-\\theta}| = \\sqrt{1 + 4\\cos^2(\\theta)}. \\] Therefore, \\[ \\Gamma(f(x)^n) = \\int_0^1 |3e(\\theta) + 1|^{2n} |1 + 2e(\\theta)|^{2n} d\\theta = \\Gamma(g(x)^n), \\] where we have set $g(x) = \\boxed{6x^2 + 5x + 1}$.",
+ "answer_type": "algebraic",
+ "key": "6x^2 + 5x + 1",
+ "problem_type": "Algebra Analysis",
+ "source_sha": "07f175f3cc6435a9"
+}

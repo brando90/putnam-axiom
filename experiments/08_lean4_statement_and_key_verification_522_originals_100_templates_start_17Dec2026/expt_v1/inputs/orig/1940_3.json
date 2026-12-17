@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1940_3",
+ "index": 27,
+ "problem": "Find $f(x)$ such that \n\\[ \\int [f(x)]^n dx = \\left(\\int f(x) dx\\right)^n, \\]\nwhen constants of integration ($c$) are suitably chosen.",
+ "solution": "We assume that only real-valued continuous functions $f$ defined on an interval are to be considered. If we put $g(x) = \\int f(x)^n dx$ and $h(x) = \\int f(x) dx$, we are asked to find all pairs of $C^1$-functions $g$ and $h$ defined on an interval such that \n\\[ g(x) = h(x)^n \\tag{1} \\]\nand\n\\[ g'(x) = h'(x)^n. \\tag{2} \\]\n\nIf $n = 1$, then obviously any continuous function $f$ and corresponding functions $g$ and $h$ solve the problem, so we assume from now on that $n \\neq 1$. \n\nWe proceed formally. Differentiate (1) to get\n\\[ g'(x) = nh(x)^{n-1}h'(x), \\tag{3} \\]\nwhence\n\\[ h'(x)^n = nh(x)^{n-1}h'(x) \\tag{4} \\]\n\\[ h'(x)^{n-1} = nh(x)^{n-1} \\tag{5} \\]\n\\[ h'(x) = Ah(x) \\tag{6} \\]\nwhere $A = n^{1/(n-1)}$. Hence\n\\[ h(x) = ce^{Ax} \\tag{7} \\]\nfor some constant $c$. Finally\n\\[ f(x) = h'(x) = \\boxed{cAe^{Ax}}. \\tag{8} \\]",
+ "answer_type": "algebraic",
+ "key": "cAe^{Ax}",
+ "problem_type": "Analysis Algebra",
+ "source_sha": "87558416de5e559f"
+}

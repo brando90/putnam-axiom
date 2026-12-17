@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1970_B2",
+ "index": 201,
+ "problem": "The time-varying temperature of a certain body is given by a polynomial in the time of degree at most three. Given that the average temperature of the body between $9 \\text{A.M.}$ and $3 \\text{P.M.}$ can always be found by taking the average of the temperatures at two fixed times, which are independent of which polynomial occurs find these times to the nearest minute and return the sums of both hour and minute values when expressed in 24-hour format.",
+ "solution": "Let $P(t) = at^3 + bt^2 + ct + d$. The equation \n\\[ \\frac{1}{2T} \\int_{-T}^T P(t) \\, dt = \\frac{1}{2} \\{P(t_1) + P(t_2)\\} \\] \nis satisfied for all values of $a, b, c, \\text{ and } d$ if and only if $t_2 = -t_1 = \\pm T/\\sqrt{3}$. If $T = 3 \\text{ hrs}, T/\\sqrt{3} \\approx 1 \\text{ hr}, 43.92 \\text{ min}$. Therefore, in the case considered, the critical times are $1 \\text{ hour } 44 \\text{ minutes}$ each side of noon. With this information the final answer becomes \\boxed{83}.",
+ "answer_type": "numerical",
+ "key": "83",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "4f4c91a19e4bc614"
+}

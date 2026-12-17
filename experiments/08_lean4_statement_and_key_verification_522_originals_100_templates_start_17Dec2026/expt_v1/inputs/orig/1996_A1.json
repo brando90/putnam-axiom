@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1996_A1",
+ "index": 353,
+ "problem": "Find the least number $A$ such that for any two squares of combined area 1, a rectangle of area $A$ exists such that the two squares can be packed in the rectangle (without interior overlap). You may assume that the sides of the squares are parallel to the sides of the rectangle.",
+ "solution": "If $x$ and $y$ are the sides of two squares with combined area 1, then $x^2 + y^2 = 1$. Suppose without loss of generality that $x \\geq y$. Then the shorter side of a rectangle containing both squares without overlap must be at least $x$, and the longer side must be at least $x+y$. Hence the desired value of $A$ is the maximum of $x(x+y)$.  To find this maximum, we let $x = \\cos \\theta, y = \\sin \\theta$ with $\\theta \\in [0, \\pi/4]$. Then we are to maximize \\begin{align*} \\cos^2 \\theta + \\sin \\theta \\cos \\theta &= \\frac 12 (1 + \\cos 2\\theta + \\sin 2\\theta) \\\\ &= \\frac 12 + \\frac{\\sqrt{2}}{2} \\cos (2\\theta - \\pi/4) \\\\ &\\leq \\frac{1 + \\sqrt{2}}{2}, \\end{align*} with equality for $\\theta = \\pi/8$. Hence the desired value is $A = \\boxed{\\frac{1+\\sqrt{2}}{2}}$.",
+ "answer_type": "numerical",
+ "key": "\\frac{1+\\sqrt{2}}{2}",
+ "problem_type": "Calculus Geometry Trigonometry",
+ "source_sha": "bd62da2183ec48ff"
+}

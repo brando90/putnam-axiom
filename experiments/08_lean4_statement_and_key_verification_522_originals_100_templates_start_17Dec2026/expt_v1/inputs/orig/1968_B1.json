@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1968_B1",
+ "index": 189,
+ "problem": "The temperatures in Chicago and Detroit are $x^\\circ$ and $y^\\circ$, respectively. These temperatures are not assumed to be independent; namely, we are given: \n\\begin{itemize}\n\\item[(i)] $P(x^\\circ = 70^\\circ)$, the probability that the temperature in Chicago is $70^\\circ$, \n\\item[(ii)] $P(y^\\circ = 70^\\circ)$, and \n\\item[(iii)] $P(\\max(x^\\circ, y^\\circ) = 70^\\circ)$. \n\\end{itemize}\nDetermine $P(\\min(x^\\circ, y^\\circ) = 70^\\circ)$.",
+ "solution": "Denote the four events $x^\\circ = 70^\\circ$, $y^\\circ = 70^\\circ$, $\\max(x^\\circ, y^\\circ) = 70^\\circ$, and $\\min(x^\\circ, y^\\circ) = 70^\\circ$ by $A$, $B$, $C$, $D$, respectively. Then $A \\cup B = C \\cup D$, and $A \\cap B = C \\cap D$. Hence\n\\[ P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = P(C \\cup D) + P(C \\cap D) = P(C) + P(D), \\]\nand\n\\[ P(\\min(x^\\circ, y^\\circ) = 70^\\circ) = \\boxed{P(x^\\circ = 70^\\circ) + P(y^\\circ = 70^\\circ) - P(\\max(x^\\circ, y^\\circ) = 70^\\circ)}. \\]",
+ "answer_type": "algebraic",
+ "key": "P(x^\\circ = 70^\\circ) + P(y^\\circ = 70^\\circ) - P(\\max(x^\\circ, y^\\circ) = 70^\\circ)",
+ "problem_type": "Probability",
+ "source_sha": "85900b2861c01971"
+}

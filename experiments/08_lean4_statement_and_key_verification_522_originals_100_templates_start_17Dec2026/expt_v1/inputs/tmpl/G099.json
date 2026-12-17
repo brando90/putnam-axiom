@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G099",
+ "group": 99,
+ "original_id": "2023_B3",
+ "original": {
+  "problem": "A sequence $y_1,y_2,\\dots,y_k$ of real numbers is called \\emph{zigzag} if $k=1$, or if $y_2-y_1, y_3-y_2, \\dots, y_k-y_{k-1}$ are nonzero and alternate in sign. Let $X_1,X_2,\\dots,X_n$ be chosen independently from the uniform distribution on $[0,1]$. Let $a(X_1,X_2,\\dots,X_n)$ be the largest value of $k$ for which there exists an increasing sequence of integers $i_1,i_2,\\dots,i_k$ such that $X_{i_1},X_{i_2},\\dots,X_{i_k}$ is zigzag. Find the expected value of $a(X_1,X_2,\\dots,X_n)$ for $n \\geq 2$.",
+  "solution": "Divide the sequence $X_1,\\dots,X_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(X_1,\\dots,X_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $X_{i_1},\\dots, X_{i_m}$, we can view it as a sequence obtained from $X_1,\\dots,X_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(X_1,\\dots,X_n) - a(X_2,\\dots,X_{n})$ is 0 if $X_1, X_2, X_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $X_1,X_2,X_3$ are equally likely, \\[ \\mathbf{E}(a(X_1,\\dots,X_n) - a(X_1,\\dots,X_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(X_1, X_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(X_1,\\dots,X_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+  "key": "\\frac{2n+2}{3}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 495,
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $q_1,q_2,\\dots,q_m$. We define it as \\emph{zigzag} when either $m=1$, or the differences $q_2-q_1, q_3-q_2, \\dots, q_m-q_{m-1}$ are non-zero and have alternating signs. Now, imagine $S_1,S_2,\\dots,S_p$ are independently selected from a uniform distribution over $[0,1]$. Define $a(S_1,S_2,\\dots,S_p)$ as the maximum value of $m$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_m$ where $S_{i_1},S_{i_2},\\dots,S_{i_m}$ forms a zigzag sequence. What is the expected value of $a(S_1,S_2,\\dots,S_p)$ when $p \\geq 2$?",
+   "solution": "Write $n=p$. Divide the sequence $S_1,\\dots,S_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(S_1,\\dots,S_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $S_{i_1},\\dots, S_{i_m}$, we can view it as a sequence obtained from $S_1,\\dots,S_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(S_1,\\dots,S_n) - a(S_2,\\dots,S_{n})$ is 0 if $S_1, S_2, S_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $S_1,S_2,S_3$ are equally likely, \\[ \\mathbf{E}(a(S_1,\\dots,S_n) - a(S_1,\\dots,S_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(S_1, S_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(S_1,\\dots,S_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2p+2}{3}}$.",
+   "key": "\\frac{2p+2}{3}"
+  },
+  {
+   "row": 496,
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $k_1,k_2,\\dots,k_g$. We define it as \\emph{zigzag} when either $g=1$, or the differences $k_2-k_1, k_3-k_2, \\dots, k_g-k_{g-1}$ are non-zero and have alternating signs. Now, imagine $D_1,D_2,\\dots,D_t$ are independently selected from a uniform distribution over $[0,1]$. Define $a(D_1,D_2,\\dots,D_t)$ as the maximum value of $g$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_g$ where $D_{i_1},D_{i_2},\\dots,D_{i_g}$ forms a zigzag sequence. What is the expected value of $a(D_1,D_2,\\dots,D_t)$ when $t \\geq 2$?",
+   "solution": "Write $n=t$. Divide the sequence $D_1,\\dots,D_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(D_1,\\dots,D_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $D_{i_1},\\dots, D_{i_m}$, we can view it as a sequence obtained from $D_1,\\dots,D_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(D_1,\\dots,D_n) - a(D_2,\\dots,D_{n})$ is 0 if $D_1, D_2, D_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $D_1,D_2,D_3$ are equally likely, \\[ \\mathbf{E}(a(D_1,\\dots,D_n) - a(D_1,\\dots,D_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(D_1, D_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(D_1,\\dots,D_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2t+2}{3}}$.",
+   "key": "\\frac{2t+2}{3}"
+  },
+  {
+   "row": 497,
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $y_1,y_2,\\dots,y_j$. We define it as \\emph{zigzag} when either $j=1$, or the differences $y_2-y_1, y_3-y_2, \\dots, y_j-y_{j-1}$ are non-zero and have alternating signs. Now, imagine $X_1,X_2,\\dots,X_r$ are independently selected from a uniform distribution over $[0,1]$. Define $a(X_1,X_2,\\dots,X_r)$ as the maximum value of $j$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_j$ where $X_{i_1},X_{i_2},\\dots,X_{i_j}$ forms a zigzag sequence. What is the expected value of $a(X_1,X_2,\\dots,X_r)$ when $r \\geq 2$?",
+   "solution": "Write $n=r$. Divide the sequence $X_1,\\dots,X_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(X_1,\\dots,X_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $X_{i_1},\\dots, X_{i_m}$, we can view it as a sequence obtained from $X_1,\\dots,X_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(X_1,\\dots,X_n) - a(X_2,\\dots,X_{n})$ is 0 if $X_1, X_2, X_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $X_1,X_2,X_3$ are equally likely, \\[ \\mathbf{E}(a(X_1,\\dots,X_n) - a(X_1,\\dots,X_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(X_1, X_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(X_1,\\dots,X_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2r+2}{3}}$.",
+   "key": "\\frac{2r+2}{3}"
+  },
+  {
+   "row": 498,
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $u_1,u_2,\\dots,u_y$. We define it as \\emph{zigzag} when either $y=1$, or the differences $u_2-u_1, u_3-u_2, \\dots, u_y-u_{y-1}$ are non-zero and have alternating signs. Now, imagine $P_1,P_2,\\dots,P_d$ are independently selected from a uniform distribution over $[0,1]$. Define $a(P_1,P_2,\\dots,P_d)$ as the maximum value of $y$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_y$ where $P_{i_1},P_{i_2},\\dots,P_{i_y}$ forms a zigzag sequence. What is the expected value of $a(P_1,P_2,\\dots,P_d)$ when $d \\geq 2$?",
+   "solution": "Write $n=d$. Divide the sequence $P_1,\\dots,P_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(P_1,\\dots,P_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $P_{i_1},\\dots, P_{i_m}$, we can view it as a sequence obtained from $P_1,\\dots,P_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(P_1,\\dots,P_n) - a(P_2,\\dots,P_{n})$ is 0 if $P_1, P_2, P_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $P_1,P_2,P_3$ are equally likely, \\[ \\mathbf{E}(a(P_1,\\dots,P_n) - a(P_1,\\dots,P_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(P_1, P_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(P_1,\\dots,P_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2d+2}{3}}$.",
+   "key": "\\frac{2d+2}{3}"
+  },
+  {
+   "row": 499,
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $g_1,g_2,\\dots,g_f$. We define it as \\emph{zigzag} when either $f=1$, or the differences $g_2-g_1, g_3-g_2, \\dots, g_f-g_{f-1}$ are non-zero and have alternating signs. Now, imagine $Q_1,Q_2,\\dots,Q_d$ are independently selected from a uniform distribution over $[0,1]$. Define $a(Q_1,Q_2,\\dots,Q_d)$ as the maximum value of $f$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_f$ where $Q_{i_1},Q_{i_2},\\dots,Q_{i_f}$ forms a zigzag sequence. What is the expected value of $a(Q_1,Q_2,\\dots,Q_d)$ when $d \\geq 2$?",
+   "solution": "Write $n=d$. Divide the sequence $Q_1,\\dots,Q_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(Q_1,\\dots,Q_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $Q_{i_1},\\dots, Q_{i_m}$, we can view it as a sequence obtained from $Q_1,\\dots,Q_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(Q_1,\\dots,Q_n) - a(Q_2,\\dots,Q_{n})$ is 0 if $Q_1, Q_2, Q_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $Q_1,Q_2,Q_3$ are equally likely, \\[ \\mathbf{E}(a(Q_1,\\dots,Q_n) - a(Q_1,\\dots,Q_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(Q_1, Q_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(Q_1,\\dots,Q_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2d+2}{3}}$.",
+   "key": "\\frac{2d+2}{3}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2023', id='B3',\n    generators = {\n        'var_y' : generators.RandomVariable('lower'),\n        'var_k' : generators.RandomVariable('lower'),\n        'var_X' : generators.RandomVariable('upper'),\n        'var_n' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'var_y': 'y', 'var_k': 'k', 'var_X': 'X', 'var_n': 'n'\n    }\n)\n\ndef putnam_2023b3(\n        var_y: str = 'y', var_k: str = 'k', var_X: str = 'X', var_n: str = 'n'\n) -> dict:\n    '''\n    A sequence $y_1,y_2,\\\\dots,y_k$ of real numbers is called \\\\emph{zigzag} if $k=1$, or if $y_2-y_1, y_3-y_2, \\\\dots, y_k-y_{k-1}$ are nonzero and alternate in sign. Let $X_1,X_2,\\\\dots,X_n$ be chosen independently from the uniform distribution on $[0,1]$. Let $a(X_1,X_2,\\\\dots,X_n)$ be the largest value of $k$ for which there exists an increasing sequence of integers $i_1,i_2,\\\\dots,i_k$ such that $X_{i_1},X_{i_2},\\\\dots,X_{i_k}$ is zigzag. Find the expected value of $a(X_1,X_2,\\\\dots,X_n)$ for $n \\\\geq 2$.\n    '''\n\n    # -- question\n    original_q: str = 'A sequence $y_1,y_2,\\\\dots,y_k$ of real numbers is called \\\\emph{zigzag} if $k=1$, or if $y_2-y_1, y_3-y_2, \\\\dots, y_k-y_{k-1}$ are nonzero and alternate in sign. Let $X_1,X_2,\\\\dots,X_n$ be chosen independently from the uniform distribution on $[0,1]$. Let $a(X_1,X_2,\\\\dots,X_n)$ be the largest value of $k$ for which there exists an increasing sequence of integers $i_1,i_2,\\\\dots,i_k$ such that $X_{i_1},X_{i_2},\\\\dots,X_{i_k}$ is zigzag. Find the expected value of $a(X_1,X_2,\\\\dots,X_n)$ for $n \\\\geq 2$.'\n    functional_q: str = f'''Consider a sequence of real numbers ${var_y}_1,{var_y}_2,\\\\dots,{var_y}_{var_k}$. We define it as \\\\emph{{zigzag}} when either ${var_k}=1$, or the differences ${var_y}_2-{var_y}_1, {var_y}_3-{var_y}_2, \\\\dots, {var_y}_{var_k}-{var_y}_{{{var_k}-1}}$ are non-zero and have alternating signs. Now, imagine ${var_X}_1,{var_X}_2,\\\\dots,{var_X}_{var_n}$ are independently selected from a uniform distribution over $[0,1]$. Define $a({var_X}_1,{var_X}_2,\\\\dots,{var_X}_{var_n})$ as the maximum value of ${var_k}$ for which we can find an increasing sequence of integers $i_1,i_2,\\\\dots,i_{var_k}$ where ${var_X}_{{i_1}},{var_X}_{{i_2}},\\\\dots,{var_X}_{{i_{var_k}}}$ forms a zigzag sequence. What is the expected value of $a({var_X}_1,{var_X}_2,\\\\dots,{var_X}_{var_n})$ when ${var_n} \\\\geq 2$?'''\n\n    # -- solution\n    original_ans: str = '''The expected value is $\\\\boxed{\\\\frac{2n+2}{3}}$.  Divide the sequence $X_1,\\\\dots,X_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(X_1,\\\\dots,X_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $X_{i_1},\\\\dots, X_{i_m}$, we can view it as a sequence obtained from $X_1,\\\\dots,X_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\\\geq 3$, $a(X_1,\\\\dots,X_n) - a(X_2,\\\\dots,X_{n})$ is 0 if $X_1, X_2, X_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $X_1,X_2,X_3$ are equally likely, \\\\[ \\\\mathbf{E}(a(X_1,\\\\dots,X_n) - a(X_1,\\\\dots,X_{n-1})) = \\\\frac{2}{3}. \\\\] Moreover, we always have $a(X_1, X_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\\\mathbf{E}(a(X_1,\\\\dots,X_n)) = \\\\frac{2n+2}{3}$ as claimed.'''\n    functional_ans: str = f'''Divide the sequence ${var_X}_1,\\\\dots,{var_X}_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a({var_X}_1,\\\\dots,{var_X}_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag ${var_X}_{{i_1}},\\\\dots, {var_X}_{{i_m}}$, we can view it as a sequence obtained from ${var_X}_1,\\\\dots,{var_X}_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\\\geq 3$, $a({var_X}_1,\\\\dots,{var_X}_n) - a({var_X}_2,\\\\dots,{var_X}_{{n}})$ is 0 if ${var_X}_1, {var_X}_2, {var_X}_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of ${var_X}_1,{var_X}_2,{var_X}_3$ are equally likely, \\\\[ \\\\mathbf{{E}}(a({var_X}_1,\\\\dots,{var_X}_n) - a({var_X}_1,\\\\dots,{var_X}_{{n-1}})) = \\\\frac{{2}}{{3}}. \\\\] Moreover, we always have $a({var_X}_1, {var_X}_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\\\mathbf{{E}}(a({var_X}_1,\\\\dots,{var_X}_n)) = \\\\frac{{2n+2}}{{3}}$ as claimed. The expected value is $\\\\boxed{{\\\\frac{{2n+2}}{{3}}}}$.'''\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "var_y": "y",
+   "var_k": "k",
+   "var_X": "X",
+   "var_n": "n"
+  },
+  "domains": {
+   "var_y": [
+    "RandomVariable",
+    {}
+   ],
+   "var_k": [
+    "RandomVariable",
+    {}
+   ],
+   "var_X": [
+    "RandomVariable",
+    {}
+   ],
+   "var_n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "var_y": "r",
+    "var_k": "t",
+    "var_X": "T",
+    "var_n": "d"
+   },
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $r_1,r_2,\\dots,r_t$. We define it as \\emph{zigzag} when either $t=1$, or the differences $r_2-r_1, r_3-r_2, \\dots, r_t-r_{t-1}$ are non-zero and have alternating signs. Now, imagine $T_1,T_2,\\dots,T_d$ are independently selected from a uniform distribution over $[0,1]$. Define $a(T_1,T_2,\\dots,T_d)$ as the maximum value of $t$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_t$ where $T_{i_1},T_{i_2},\\dots,T_{i_t}$ forms a zigzag sequence. What is the expected value of $a(T_1,T_2,\\dots,T_d)$ when $d \\geq 2$?",
+   "solution": "Divide the sequence $T_1,\\dots,T_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(T_1,\\dots,T_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $T_{i_1},\\dots, T_{i_m}$, we can view it as a sequence obtained from $T_1,\\dots,T_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(T_1,\\dots,T_n) - a(T_2,\\dots,T_{n})$ is 0 if $T_1, T_2, T_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $T_1,T_2,T_3$ are equally likely, \\[ \\mathbf{E}(a(T_1,\\dots,T_n) - a(T_1,\\dots,T_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(T_1, T_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(T_1,\\dots,T_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+   "key": "\\frac{2n+2}{3}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_y": "e",
+    "var_k": "r",
+    "var_X": "W",
+    "var_n": "w"
+   },
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $e_1,e_2,\\dots,e_r$. We define it as \\emph{zigzag} when either $r=1$, or the differences $e_2-e_1, e_3-e_2, \\dots, e_r-e_{r-1}$ are non-zero and have alternating signs. Now, imagine $W_1,W_2,\\dots,W_w$ are independently selected from a uniform distribution over $[0,1]$. Define $a(W_1,W_2,\\dots,W_w)$ as the maximum value of $r$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_r$ where $W_{i_1},W_{i_2},\\dots,W_{i_r}$ forms a zigzag sequence. What is the expected value of $a(W_1,W_2,\\dots,W_w)$ when $w \\geq 2$?",
+   "solution": "Divide the sequence $W_1,\\dots,W_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(W_1,\\dots,W_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $W_{i_1},\\dots, W_{i_m}$, we can view it as a sequence obtained from $W_1,\\dots,W_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(W_1,\\dots,W_n) - a(W_2,\\dots,W_{n})$ is 0 if $W_1, W_2, W_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $W_1,W_2,W_3$ are equally likely, \\[ \\mathbf{E}(a(W_1,\\dots,W_n) - a(W_1,\\dots,W_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(W_1, W_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(W_1,\\dots,W_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+   "key": "\\frac{2n+2}{3}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_y": "q",
+    "var_k": "z",
+    "var_X": "Y",
+    "var_n": "o"
+   },
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $q_1,q_2,\\dots,q_z$. We define it as \\emph{zigzag} when either $z=1$, or the differences $q_2-q_1, q_3-q_2, \\dots, q_z-q_{z-1}$ are non-zero and have alternating signs. Now, imagine $Y_1,Y_2,\\dots,Y_o$ are independently selected from a uniform distribution over $[0,1]$. Define $a(Y_1,Y_2,\\dots,Y_o)$ as the maximum value of $z$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_z$ where $Y_{i_1},Y_{i_2},\\dots,Y_{i_z}$ forms a zigzag sequence. What is the expected value of $a(Y_1,Y_2,\\dots,Y_o)$ when $o \\geq 2$?",
+   "solution": "Divide the sequence $Y_1,\\dots,Y_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(Y_1,\\dots,Y_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $Y_{i_1},\\dots, Y_{i_m}$, we can view it as a sequence obtained from $Y_1,\\dots,Y_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(Y_1,\\dots,Y_n) - a(Y_2,\\dots,Y_{n})$ is 0 if $Y_1, Y_2, Y_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $Y_1,Y_2,Y_3$ are equally likely, \\[ \\mathbf{E}(a(Y_1,\\dots,Y_n) - a(Y_1,\\dots,Y_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(Y_1, Y_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(Y_1,\\dots,Y_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+   "key": "\\frac{2n+2}{3}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_y": "l",
+    "var_k": "q",
+    "var_X": "I",
+    "var_n": "j"
+   },
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $l_1,l_2,\\dots,l_q$. We define it as \\emph{zigzag} when either $q=1$, or the differences $l_2-l_1, l_3-l_2, \\dots, l_q-l_{q-1}$ are non-zero and have alternating signs. Now, imagine $I_1,I_2,\\dots,I_j$ are independently selected from a uniform distribution over $[0,1]$. Define $a(I_1,I_2,\\dots,I_j)$ as the maximum value of $q$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_q$ where $I_{i_1},I_{i_2},\\dots,I_{i_q}$ forms a zigzag sequence. What is the expected value of $a(I_1,I_2,\\dots,I_j)$ when $j \\geq 2$?",
+   "solution": "Divide the sequence $I_1,\\dots,I_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(I_1,\\dots,I_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $I_{i_1},\\dots, I_{i_m}$, we can view it as a sequence obtained from $I_1,\\dots,I_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(I_1,\\dots,I_n) - a(I_2,\\dots,I_{n})$ is 0 if $I_1, I_2, I_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $I_1,I_2,I_3$ are equally likely, \\[ \\mathbf{E}(a(I_1,\\dots,I_n) - a(I_1,\\dots,I_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(I_1, I_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(I_1,\\dots,I_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+   "key": "\\frac{2n+2}{3}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_y": "e",
+    "var_k": "t",
+    "var_X": "K",
+    "var_n": "o"
+   },
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $e_1,e_2,\\dots,e_t$. We define it as \\emph{zigzag} when either $t=1$, or the differences $e_2-e_1, e_3-e_2, \\dots, e_t-e_{t-1}$ are non-zero and have alternating signs. Now, imagine $K_1,K_2,\\dots,K_o$ are independently selected from a uniform distribution over $[0,1]$. Define $a(K_1,K_2,\\dots,K_o)$ as the maximum value of $t$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_t$ where $K_{i_1},K_{i_2},\\dots,K_{i_t}$ forms a zigzag sequence. What is the expected value of $a(K_1,K_2,\\dots,K_o)$ when $o \\geq 2$?",
+   "solution": "Divide the sequence $K_1,\\dots,K_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(K_1,\\dots,K_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $K_{i_1},\\dots, K_{i_m}$, we can view it as a sequence obtained from $K_1,\\dots,K_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(K_1,\\dots,K_n) - a(K_2,\\dots,K_{n})$ is 0 if $K_1, K_2, K_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $K_1,K_2,K_3$ are equally likely, \\[ \\mathbf{E}(a(K_1,\\dots,K_n) - a(K_1,\\dots,K_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(K_1, K_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(K_1,\\dots,K_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+   "key": "\\frac{2n+2}{3}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "var_y": "p",
+    "var_k": "h",
+    "var_X": "D",
+    "var_n": "q"
+   },
+   "type": "variable",
+   "problem": "Consider a sequence of real numbers $p_1,p_2,\\dots,p_h$. We define it as \\emph{zigzag} when either $h=1$, or the differences $p_2-p_1, p_3-p_2, \\dots, p_h-p_{h-1}$ are non-zero and have alternating signs. Now, imagine $D_1,D_2,\\dots,D_q$ are independently selected from a uniform distribution over $[0,1]$. Define $a(D_1,D_2,\\dots,D_q)$ as the maximum value of $h$ for which we can find an increasing sequence of integers $i_1,i_2,\\dots,i_h$ where $D_{i_1},D_{i_2},\\dots,D_{i_h}$ forms a zigzag sequence. What is the expected value of $a(D_1,D_2,\\dots,D_q)$ when $q \\geq 2$?",
+   "solution": "Divide the sequence $D_1,\\dots,D_n$ into alternating increasing and decreasing segments, with $N$ segments in all. Note that removing one term cannot increase $N$: if the removed term is interior to some segment then the number remains unchanged, whereas if it separates two segments then one of those decreases in length by 1 (and possibly disappears). From this it follows that $a(D_1,\\dots,D_n) = N+1$: in one direction, the endpoints of the segments form a zigzag of length $N+1$; in the other, for any zigzag $D_{i_1},\\dots, D_{i_m}$, we can view it as a sequence obtained from $D_1,\\dots,D_n$ by removing terms, so its number of segments (which is manifestly $m-1$) cannot exceed $N$.  For $n \\geq 3$, $a(D_1,\\dots,D_n) - a(D_2,\\dots,D_{n})$ is 0 if $D_1, D_2, D_3$ form a monotone sequence and 1 otherwise. Since the six possible orderings of $D_1,D_2,D_3$ are equally likely, \\[ \\mathbf{E}(a(D_1,\\dots,D_n) - a(D_1,\\dots,D_{n-1})) = \\frac{2}{3}. \\] Moreover, we always have $a(D_1, D_2) = 2$ because any sequence of two distinct elements is a zigzag. By linearity of expectation plus induction on $n$, we obtain $\\mathbf{E}(a(D_1,\\dots,D_n)) = \\frac{2n+2}{3}$ as claimed. The expected value is $\\boxed{\\frac{2n+2}{3}}$.",
+   "key": "\\frac{2n+2}{3}"
+  }
+ ]
+}

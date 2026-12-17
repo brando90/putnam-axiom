@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G037",
+ "group": 37,
+ "original_id": "1969_B5",
+ "original": {
+  "problem": "Let $a_1 < a_2 < a_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{a_n} \\] be convergent. For any number $x$, let $k(x)$ be the number of the $a_n$'s which do not exceed $x$. Find the value of \\lim_{x \\to \\infty} \\frac{k(x)}{x}.",
+  "solution": "The following proof shows it is not necessary to stipulate that the $a_n$ be integers. Suppose for some $\\epsilon > 0$ there are $x_j \\to \\infty$ with $k(x_j)/x_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(x_j)$, then (because the $a_n$ increase) \\[ a_n \\leq a_{k(x_j)} \\leq x_j \\] and \\[ \\frac{1}{a_n} \\geq \\frac{1}{x_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{a_n} \\geq \\sup_j \\sum_{n=N}^{k(x_j)} \\frac{1}{a_n} \\geq \\sup_j \\frac{k(x_j) - N}{x_j} \\geq \\sup_j \\epsilon - \\frac{N}{x_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{a_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{a_n} = \\boxed{0}. \\]",
+  "key": "0",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 185,
+   "type": "variable",
+   "problem": "Let $r_1 < r_2 < r_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{r_n} \\] be convergent. For any number $h$, let $k(h)$ be the number of the $r_n$'s which do not exceed $h$. Find the value of \\lim_{h \\to \\infty} \\frac{k(h)}{h}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $r_n$ be integers. Suppose for some $\\epsilon > 0$ there are $h_j \\to \\infty$ with $k(h_j)/h_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(h_j)$, then (because the $r_n$ increase) \\[ r_n \\leq r_{k(h_j)} \\leq h_j \\] and \\[ \\frac{1}{r_n} \\geq \\frac{1}{h_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{r_n} \\geq \\sup_j \\sum_{n=N}^{k(h_j)} \\frac{1}{r_n} \\geq \\sup_j \\frac{k(h_j) - N}{h_j} \\geq \\sup_j \\epsilon - \\frac{N}{h_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{r_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{r_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "row": 186,
+   "type": "variable",
+   "problem": "Let $a_1 < a_2 < a_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{a_n} \\] be convergent. For any number $l$, let $k(l)$ be the number of the $a_n$'s which do not exceed $l$. Find the value of \\lim_{l \\to \\infty} \\frac{k(l)}{l}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $a_n$ be integers. Suppose for some $\\epsilon > 0$ there are $l_j \\to \\infty$ with $k(l_j)/l_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(l_j)$, then (because the $a_n$ increase) \\[ a_n \\leq a_{k(l_j)} \\leq l_j \\] and \\[ \\frac{1}{a_n} \\geq \\frac{1}{l_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{a_n} \\geq \\sup_j \\sum_{n=N}^{k(l_j)} \\frac{1}{a_n} \\geq \\sup_j \\frac{k(l_j) - N}{l_j} \\geq \\sup_j \\epsilon - \\frac{N}{l_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{a_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{a_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "row": 187,
+   "type": "variable",
+   "problem": "Let $j_1 < j_2 < j_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{j_n} \\] be convergent. For any number $m$, let $k(m)$ be the number of the $j_n$'s which do not exceed $m$. Find the value of \\lim_{m \\to \\infty} \\frac{k(m)}{m}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $j_n$ be integers. Suppose for some $\\epsilon > 0$ there are $m_j \\to \\infty$ with $k(m_j)/m_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(m_j)$, then (because the $j_n$ increase) \\[ j_n \\leq j_{k(m_j)} \\leq m_j \\] and \\[ \\frac{1}{j_n} \\geq \\frac{1}{m_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{j_n} \\geq \\sup_j \\sum_{n=N}^{k(m_j)} \\frac{1}{j_n} \\geq \\sup_j \\frac{k(m_j) - N}{m_j} \\geq \\sup_j \\epsilon - \\frac{N}{m_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{j_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{j_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "row": 188,
+   "type": "variable",
+   "problem": "Let $s_1 < s_2 < s_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{s_n} \\] be convergent. For any number $c$, let $k(c)$ be the number of the $s_n$'s which do not exceed $c$. Find the value of \\lim_{c \\to \\infty} \\frac{k(c)}{c}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $s_n$ be integers. Suppose for some $\\epsilon > 0$ there are $c_j \\to \\infty$ with $k(c_j)/c_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(c_j)$, then (because the $s_n$ increase) \\[ s_n \\leq s_{k(c_j)} \\leq c_j \\] and \\[ \\frac{1}{s_n} \\geq \\frac{1}{c_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{s_n} \\geq \\sup_j \\sum_{n=N}^{k(c_j)} \\frac{1}{s_n} \\geq \\sup_j \\frac{k(c_j) - N}{c_j} \\geq \\sup_j \\epsilon - \\frac{N}{c_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{s_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{s_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "row": 189,
+   "type": "variable",
+   "problem": "Let $g_1 < g_2 < g_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{g_n} \\] be convergent. For any number $z$, let $k(z)$ be the number of the $g_n$'s which do not exceed $z$. Find the value of \\lim_{z \\to \\infty} \\frac{k(z)}{z}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $g_n$ be integers. Suppose for some $\\epsilon > 0$ there are $z_j \\to \\infty$ with $k(z_j)/z_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(z_j)$, then (because the $g_n$ increase) \\[ g_n \\leq g_{k(z_j)} \\leq z_j \\] and \\[ \\frac{1}{g_n} \\geq \\frac{1}{z_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{g_n} \\geq \\sup_j \\sum_{n=N}^{k(z_j)} \\frac{1}{g_n} \\geq \\sup_j \\frac{k(z_j) - N}{z_j} \\geq \\sup_j \\epsilon - \\frac{N}{z_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{g_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{g_n} = \\boxed{0}. \\]",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1969', id='B5', \n    generators = {\n        'a' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'a' : 'a',\n        'x' : 'x'\n})\ndef putnam_1969b5(\n        a : str = 'a',\n        x : str = 'x'\n    ) -> dict:\n\n    functional_q : str = f'Let ${a}_1 < {a}_2 < {a}_3 < \\\\cdots$ be an increasing sequence of positive integers. Let the series \\\\[ \\\\sum_{{n=1}}^{{\\\\infty}} \\\\frac{{1}}{{{a}_n}} \\\\] be convergent. For any number ${x}$, let $k({x})$ be the number of the ${a}_n$\\'s which do not exceed ${x}$. Find the value of \\\\lim_{{{x} \\\\to \\\\infty}} \\\\frac{{k({x})}}{{{x}}}.'\n    functional_ans : str = f'The following proof shows it is not necessary to stipulate that the ${a}_n$ be integers. Suppose for some $\\\\epsilon > 0$ there are ${x}_j \\\\to \\\\infty$ with $k({x}_j)/{x}_j \\\\geq \\\\epsilon$. Note that if $1 \\\\leq n \\\\leq k({x}_j)$, then (because the ${a}_n$ increase) \\\\[ {a}_n \\\\leq {a}_{{k({x}_j)}} \\\\leq {x}_j \\\\] and \\\\[ \\\\frac{{1}}{{{a}_n}} \\\\geq \\\\frac{{1}}{{{x}_j}}. \\\\] Now for any positive integer $N$, \\\\[ \\\\sum_{{n=N}}^{{\\\\infty}} \\\\frac{{1}}{{{a}_n}} \\\\geq \\\\sup_j \\\\sum_{{n=N}}^{{k({x}_j)}} \\\\frac{{1}}{{{a}_n}} \\\\geq \\\\sup_j \\\\frac{{k({x}_j) - N}}{{{x}_j}} \\\\geq \\\\sup_j \\\\epsilon - \\\\frac{{N}}{{{x}_j}} = \\\\epsilon. \\\\] But this contradicts the convergence of $\\\\sum_{{n=1}}^{{\\\\infty}} \\\\frac{{1}}{{{a}_n}}$, which implies \\\\[ \\\\lim_{{N \\\\to \\\\infty}} \\\\sum_{{n=N}}^{{\\\\infty}} \\\\frac{{1}}{{{a}_n}} = \\\\boxed{{0}}. \\\\]'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "x": "x"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "b",
+    "x": "g"
+   },
+   "type": "variable",
+   "problem": "Let $b_1 < b_2 < b_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{b_n} \\] be convergent. For any number $g$, let $k(g)$ be the number of the $b_n$'s which do not exceed $g$. Find the value of \\lim_{g \\to \\infty} \\frac{k(g)}{g}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $b_n$ be integers. Suppose for some $\\epsilon > 0$ there are $g_j \\to \\infty$ with $k(g_j)/g_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(g_j)$, then (because the $b_n$ increase) \\[ b_n \\leq b_{k(g_j)} \\leq g_j \\] and \\[ \\frac{1}{b_n} \\geq \\frac{1}{g_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{b_n} \\geq \\sup_j \\sum_{n=N}^{k(g_j)} \\frac{1}{b_n} \\geq \\sup_j \\frac{k(g_j) - N}{g_j} \\geq \\sup_j \\epsilon - \\frac{N}{g_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{b_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{b_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "l",
+    "x": "g"
+   },
+   "type": "variable",
+   "problem": "Let $l_1 < l_2 < l_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{l_n} \\] be convergent. For any number $g$, let $k(g)$ be the number of the $l_n$'s which do not exceed $g$. Find the value of \\lim_{g \\to \\infty} \\frac{k(g)}{g}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $l_n$ be integers. Suppose for some $\\epsilon > 0$ there are $g_j \\to \\infty$ with $k(g_j)/g_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(g_j)$, then (because the $l_n$ increase) \\[ l_n \\leq l_{k(g_j)} \\leq g_j \\] and \\[ \\frac{1}{l_n} \\geq \\frac{1}{g_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{l_n} \\geq \\sup_j \\sum_{n=N}^{k(g_j)} \\frac{1}{l_n} \\geq \\sup_j \\frac{k(g_j) - N}{g_j} \\geq \\sup_j \\epsilon - \\frac{N}{g_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{l_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{l_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "e",
+    "x": "m"
+   },
+   "type": "variable",
+   "problem": "Let $e_1 < e_2 < e_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{e_n} \\] be convergent. For any number $m$, let $k(m)$ be the number of the $e_n$'s which do not exceed $m$. Find the value of \\lim_{m \\to \\infty} \\frac{k(m)}{m}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $e_n$ be integers. Suppose for some $\\epsilon > 0$ there are $m_j \\to \\infty$ with $k(m_j)/m_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(m_j)$, then (because the $e_n$ increase) \\[ e_n \\leq e_{k(m_j)} \\leq m_j \\] and \\[ \\frac{1}{e_n} \\geq \\frac{1}{m_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{e_n} \\geq \\sup_j \\sum_{n=N}^{k(m_j)} \\frac{1}{e_n} \\geq \\sup_j \\frac{k(m_j) - N}{m_j} \\geq \\sup_j \\epsilon - \\frac{N}{m_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{e_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{e_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "m",
+    "x": "c"
+   },
+   "type": "variable",
+   "problem": "Let $m_1 < m_2 < m_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{m_n} \\] be convergent. For any number $c$, let $k(c)$ be the number of the $m_n$'s which do not exceed $c$. Find the value of \\lim_{c \\to \\infty} \\frac{k(c)}{c}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $m_n$ be integers. Suppose for some $\\epsilon > 0$ there are $c_j \\to \\infty$ with $k(c_j)/c_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(c_j)$, then (because the $m_n$ increase) \\[ m_n \\leq m_{k(c_j)} \\leq c_j \\] and \\[ \\frac{1}{m_n} \\geq \\frac{1}{c_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{m_n} \\geq \\sup_j \\sum_{n=N}^{k(c_j)} \\frac{1}{m_n} \\geq \\sup_j \\frac{k(c_j) - N}{c_j} \\geq \\sup_j \\epsilon - \\frac{N}{c_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{m_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{m_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "f",
+    "x": "o"
+   },
+   "type": "variable",
+   "problem": "Let $f_1 < f_2 < f_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{f_n} \\] be convergent. For any number $o$, let $k(o)$ be the number of the $f_n$'s which do not exceed $o$. Find the value of \\lim_{o \\to \\infty} \\frac{k(o)}{o}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $f_n$ be integers. Suppose for some $\\epsilon > 0$ there are $o_j \\to \\infty$ with $k(o_j)/o_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(o_j)$, then (because the $f_n$ increase) \\[ f_n \\leq f_{k(o_j)} \\leq o_j \\] and \\[ \\frac{1}{f_n} \\geq \\frac{1}{o_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{f_n} \\geq \\sup_j \\sum_{n=N}^{k(o_j)} \\frac{1}{f_n} \\geq \\sup_j \\frac{k(o_j) - N}{o_j} \\geq \\sup_j \\epsilon - \\frac{N}{o_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{f_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{f_n} = \\boxed{0}. \\]",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "i",
+    "x": "g"
+   },
+   "type": "variable",
+   "problem": "Let $i_1 < i_2 < i_3 < \\cdots$ be an increasing sequence of positive integers. Let the series \\[ \\sum_{n=1}^{\\infty} \\frac{1}{i_n} \\] be convergent. For any number $g$, let $k(g)$ be the number of the $i_n$'s which do not exceed $g$. Find the value of \\lim_{g \\to \\infty} \\frac{k(g)}{g}.",
+   "solution": "The following proof shows it is not necessary to stipulate that the $i_n$ be integers. Suppose for some $\\epsilon > 0$ there are $g_j \\to \\infty$ with $k(g_j)/g_j \\geq \\epsilon$. Note that if $1 \\leq n \\leq k(g_j)$, then (because the $i_n$ increase) \\[ i_n \\leq i_{k(g_j)} \\leq g_j \\] and \\[ \\frac{1}{i_n} \\geq \\frac{1}{g_j}. \\] Now for any positive integer $N$, \\[ \\sum_{n=N}^{\\infty} \\frac{1}{i_n} \\geq \\sup_j \\sum_{n=N}^{k(g_j)} \\frac{1}{i_n} \\geq \\sup_j \\frac{k(g_j) - N}{g_j} \\geq \\sup_j \\epsilon - \\frac{N}{g_j} = \\epsilon. \\] But this contradicts the convergence of $\\sum_{n=1}^{\\infty} \\frac{1}{i_n}$, which implies \\[ \\lim_{N \\to \\infty} \\sum_{n=N}^{\\infty} \\frac{1}{i_n} = \\boxed{0}. \\]",
+   "key": "0"
+  }
+ ]
+}

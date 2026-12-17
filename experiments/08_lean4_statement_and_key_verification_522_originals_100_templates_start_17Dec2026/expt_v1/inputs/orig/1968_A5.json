@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1968_A5",
+ "index": 187,
+ "problem": "Let $V$ be the collection of all quadratic polynomials $P$ with real coefficients such that $|P(x)| \\leq 1$ for all $x$ on the closed interval $[0, 1]$. Determine \\[ \\sup\\{|P'(0)| : P \\in V\\}. \\]",
+ "solution": "Let $f(x) = ax^2 + bx + c$ be an arbitrary quadratic polynomial. Then $f(0) = c$, $f(\\frac{1}{2}) = \\frac{1}{4}a + \\frac{1}{2}b + c$, and $f(1) = a + b + c$. $f'(0) = b = 4f(\\frac{1}{2}) - 3f(0) - f(1)$. Using the given conditions, \\[|P'(0)| \\leq 4|P(\\frac{1}{2})| + 3|P(0)| + |P(1)| \\leq 8. \\] Furthermore, $P(x) = 8x^2 - 8x + 1$ satisfies the given conditions and has $|P'(0)| = \\boxed{8}$.",
+ "answer_type": "numerical",
+ "key": "8",
+ "problem_type": "Analysis Algebra",
+ "source_sha": "3426bc7e422b2281"
+}

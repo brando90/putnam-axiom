@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1963_11",
+ "index": 160,
+ "problem": "Let \\{a_n\\} be a sequence of real numbers satisfying the inequalities \\[ 0 \\leq a_k \\leq 100a_n \\quad \\text{for} \\quad n \\leq k \\leq 2n \\quad \\text{and} \\quad n = 1, 2, \\dots, \\] and such that the series \\[ \\sum_{n=0}^\\infty a_n \\] converges. Find the value of \\[ \\lim_{n \\to \\infty} na_n. \\]",
+ "solution": "For each positive integer $k$, let \\[ S_k = \\sum_{n \\geq k/2}^k a_n. \\] Since $\\sum a_n$ converges, we have $S_k \\to 0$ as $k \\to \\infty$.\\nRewriting the given condition slightly we have \\[ 0 \\leq a_k \\leq 100a_n \\quad \\text{for} \\quad \\frac{1}{2}k \\leq n \\leq k. \\] For each $k$ there are at least $k/2$ integers $n$ satisfying this double inequality.\\nAdding these inequalities we have, therefore, \\[ \\frac{1}{2}ka_k \\leq 100S_k. \\] Hence \\[ \\limsup ka_k \\leq 200 \\lim S_k = 0. \\] Since $a_k \\geq 0$, we conclude $\\lim ka_k = \\boxed{0}$.",
+ "answer_type": "numerical",
+ "key": "0",
+ "problem_type": "Analysis",
+ "source_sha": "4a969bde39eeccd1"
+}

@@ -1,0 +1,146 @@
+{
+ "kind": "tmpl",
+ "item": "G018",
+ "group": 18,
+ "original_id": "1952_1",
+ "original": {
+  "problem": "Let \\[ f(x) = \\sum_{i=0}^n a_i x^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $a_0$, $a_n$, and $f(1)$ are odd, find the number of rational roots of $f(x) = 0$.",
+  "solution": "Suppose $f(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n f\\left(\\frac{p}{q}\\right) = a_0 p^n + q a_1 p^{n-1} + \\cdots + q^{n-1} a_{n-1} p + q^n a_n = 0. \\] It follows that $q$ divides $a_0$ and $p$ divides $a_n$. Therefore $p$ and $q$ are both odd. Hence \\[ a_0 p^n + q a_1 p^{n-1} + \\cdots + q^{n-1} a_{n-1} p + q^n a_n \\equiv a_0 + a_1 + \\cdots + a_{n-1} + a_n \\equiv f(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+  "key": "0",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 90,
+   "type": "variable",
+   "problem": "Let \\[ f(b) = \\sum_{i=0}^n l_i b^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $l_0$, $l_n$, and $f(1)$ are odd, find the number of rational roots of $f(b) = 0$.",
+   "solution": "Suppose $f(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n f\\left(\\frac{p}{q}\\right) = l_0 p^n + q l_1 p^{n-1} + \\cdots + q^{n-1} l_{n-1} p + q^n l_n = 0. \\] It follows that $q$ divides $l_0$ and $p$ divides $l_n$. Therefore $p$ and $q$ are both odd. Hence \\[ l_0 p^n + q l_1 p^{n-1} + \\cdots + q^{n-1} l_{n-1} p + q^n l_n \\equiv l_0 + l_1 + \\cdots + l_{n-1} + l_n \\equiv f(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 91,
+   "type": "variable",
+   "problem": "Let \\[ i(d) = \\sum_{j=0}^n w_j d^{n-j} \\] be a polynomial of degree $n$ with integral coefficients. If $w_0$, $w_n$, and $i(1)$ are odd, find the number of rational roots of $i(d) = 0$.",
+   "solution": "Suppose $i(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n i\\left(\\frac{p}{q}\\right) = w_0 p^n + q w_1 p^{n-1} + \\cdots + q^{n-1} w_{n-1} p + q^n w_n = 0. \\] It follows that $q$ divides $w_0$ and $p$ divides $w_n$. Therefore $p$ and $q$ are both odd. Hence \\[ w_0 p^n + q w_1 p^{n-1} + \\cdots + q^{n-1} w_{n-1} p + q^n w_n \\equiv w_0 + w_1 + \\cdots + w_{n-1} + w_n \\equiv i(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 92,
+   "type": "variable",
+   "problem": "Let \\[ k(s) = \\sum_{i=0}^n q_i s^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $q_0$, $q_n$, and $k(1)$ are odd, find the number of rational roots of $k(s) = 0$.",
+   "solution": "Suppose $k(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n k\\left(\\frac{p}{q}\\right) = q_0 p^n + q q_1 p^{n-1} + \\cdots + q^{n-1} q_{n-1} p + q^n q_n = 0. \\] It follows that $q$ divides $q_0$ and $p$ divides $q_n$. Therefore $p$ and $q$ are both odd. Hence \\[ q_0 p^n + q q_1 p^{n-1} + \\cdots + q^{n-1} q_{n-1} p + q^n q_n \\equiv q_0 + q_1 + \\cdots + q_{n-1} + q_n \\equiv k(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 93,
+   "type": "variable",
+   "problem": "Let \\[ o(a) = \\sum_{i=0}^n x_i a^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $x_0$, $x_n$, and $o(1)$ are odd, find the number of rational roots of $o(a) = 0$.",
+   "solution": "Suppose $o(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n o\\left(\\frac{p}{q}\\right) = x_0 p^n + q x_1 p^{n-1} + \\cdots + q^{n-1} x_{n-1} p + q^n x_n = 0. \\] It follows that $q$ divides $x_0$ and $p$ divides $x_n$. Therefore $p$ and $q$ are both odd. Hence \\[ x_0 p^n + q x_1 p^{n-1} + \\cdots + q^{n-1} x_{n-1} p + q^n x_n \\equiv x_0 + x_1 + \\cdots + x_{n-1} + x_n \\equiv o(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "row": 94,
+   "type": "variable",
+   "problem": "Let \\[ h(u) = \\sum_{i=0}^n e_i u^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $e_0$, $e_n$, and $h(1)$ are odd, find the number of rational roots of $h(u) = 0$.",
+   "solution": "Suppose $h(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n h\\left(\\frac{p}{q}\\right) = e_0 p^n + q e_1 p^{n-1} + \\cdots + q^{n-1} e_{n-1} p + q^n e_n = 0. \\] It follows that $q$ divides $e_0$ and $p$ divides $e_n$. Therefore $p$ and $q$ are both odd. Hence \\[ e_0 p^n + q e_1 p^{n-1} + \\cdots + q^{n-1} e_{n-1} p + q^n e_n \\equiv e_0 + e_1 + \\cdots + e_{n-1} + e_n \\equiv h(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1952', id='1', \n    generators = {\n        'x' : generators.RandomVariable('lower'),\n        'a' : generators.RandomVariable('lower'),\n        'f' : generators.RandomVariable('lower'),\n    },\n    original_params={\n        'x' : 'x',\n        'a' : 'a',\n        'f' : 'f'\n})\ndef putnam_19501(\n        x : str = 'x',\n        a : str = 'a',\n        f : str = 'f'\n    ) -> dict:\n\n    functional_q : str = f'Let \\\\[ {f}({x}) = \\\\sum_{{i=0}}^n {a}_i {x}^{{n-i}} \\\\] be a polynomial of degree $n$ with integral coefficients. If ${a}_0$, ${a}_n$, and ${f}(1)$ are odd, find the number of rational roots of ${f}({x}) = 0'\n    functional_ans : str = replace_map(\n        'Suppose ${f}(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\\\[ q^n {f}\\\\left(\\\\frac{p}{q}\\\\right) = {a}_0 p^n + q {a}_1 p^{n-1} + \\\\cdots + q^{n-1} {a}_{n-1} p + q^n {a}_n = 0. \\\\] It follows that $q$ divides ${a}_0$ and $p$ divides ${a}_n$. Therefore $p$ and $q$ are both odd. Hence \\\\[ {a}_0 p^n + q {a}_1 p^{n-1} + \\\\cdots + q^{n-1} {a}_{n-1} p + q^n {a}_n \\\\equiv {a}_0 + {a}_1 + \\\\cdots + {a}_{n-1} + {a}_n \\\\equiv {f}(1) \\\\equiv 1 \\\\pmod{2}, \\\\] contradicting $(1)$. This makes the answer \\\\boxed{0}.',\n        map = {'{a}' : a, '{f}' : f, '{x}' : x}\n    )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "x": "x",
+   "a": "a",
+   "f": "f"
+  },
+  "domains": {
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "f": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "e",
+    "a": "y",
+    "f": "l"
+   },
+   "type": "variable",
+   "problem": "Let \\[ l(e) = \\sum_{i=0}^n y_i e^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $y_0$, $y_n$, and $l(1)$ are odd, find the number of rational roots of $l(e) = 0",
+   "solution": "Suppose $l(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n l\\left(\\frac{p}{q}\\right) = y_0 p^n + q y_1 p^{n-1} + \\cdots + q^{n-1} y_{n-1} p + q^n y_n = 0. \\] It follows that $q$ divides $y_0$ and $p$ divides $y_n$. Therefore $p$ and $q$ are both odd. Hence \\[ y_0 p^n + q y_1 p^{n-1} + \\cdots + q^{n-1} y_{n-1} p + q^n y_n \\equiv y_0 + y_1 + \\cdots + y_{n-1} + y_n \\equiv l(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "z",
+    "a": "h",
+    "f": "g"
+   },
+   "type": "variable",
+   "problem": "Let \\[ g(z) = \\sum_{i=0}^n h_i z^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $h_0$, $h_n$, and $g(1)$ are odd, find the number of rational roots of $g(z) = 0",
+   "solution": "Suppose $g(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n g\\left(\\frac{p}{q}\\right) = h_0 p^n + q h_1 p^{n-1} + \\cdots + q^{n-1} h_{n-1} p + q^n h_n = 0. \\] It follows that $q$ divides $h_0$ and $p$ divides $h_n$. Therefore $p$ and $q$ are both odd. Hence \\[ h_0 p^n + q h_1 p^{n-1} + \\cdots + q^{n-1} h_{n-1} p + q^n h_n \\equiv h_0 + h_1 + \\cdots + h_{n-1} + h_n \\equiv g(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "s",
+    "a": "j",
+    "f": "v"
+   },
+   "type": "variable",
+   "problem": "Let \\[ v(s) = \\sum_{i=0}^n j_i s^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $j_0$, $j_n$, and $v(1)$ are odd, find the number of rational roots of $v(s) = 0",
+   "solution": "Suppose $v(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n v\\left(\\frac{p}{q}\\right) = j_0 p^n + q j_1 p^{n-1} + \\cdots + q^{n-1} j_{n-1} p + q^n j_n = 0. \\] It follows that $q$ divides $j_0$ and $p$ divides $j_n$. Therefore $p$ and $q$ are both odd. Hence \\[ j_0 p^n + q j_1 p^{n-1} + \\cdots + q^{n-1} j_{n-1} p + q^n j_n \\equiv j_0 + j_1 + \\cdots + j_{n-1} + j_n \\equiv v(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "w",
+    "a": "t",
+    "f": "d"
+   },
+   "type": "variable",
+   "problem": "Let \\[ d(w) = \\sum_{i=0}^n t_i w^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $t_0$, $t_n$, and $d(1)$ are odd, find the number of rational roots of $d(w) = 0",
+   "solution": "Suppose $d(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n d\\left(\\frac{p}{q}\\right) = t_0 p^n + q t_1 p^{n-1} + \\cdots + q^{n-1} t_{n-1} p + q^n t_n = 0. \\] It follows that $q$ divides $t_0$ and $p$ divides $t_n$. Therefore $p$ and $q$ are both odd. Hence \\[ t_0 p^n + q t_1 p^{n-1} + \\cdots + q^{n-1} t_{n-1} p + q^n t_n \\equiv t_0 + t_1 + \\cdots + t_{n-1} + t_n \\equiv d(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "w",
+    "a": "y",
+    "f": "l"
+   },
+   "type": "variable",
+   "problem": "Let \\[ l(w) = \\sum_{i=0}^n y_i w^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $y_0$, $y_n$, and $l(1)$ are odd, find the number of rational roots of $l(w) = 0",
+   "solution": "Suppose $l(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n l\\left(\\frac{p}{q}\\right) = y_0 p^n + q y_1 p^{n-1} + \\cdots + q^{n-1} y_{n-1} p + q^n y_n = 0. \\] It follows that $q$ divides $y_0$ and $p$ divides $y_n$. Therefore $p$ and $q$ are both odd. Hence \\[ y_0 p^n + q y_1 p^{n-1} + \\cdots + q^{n-1} y_{n-1} p + q^n y_n \\equiv y_0 + y_1 + \\cdots + y_{n-1} + y_n \\equiv l(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "d",
+    "a": "b",
+    "f": "u"
+   },
+   "type": "variable",
+   "problem": "Let \\[ u(d) = \\sum_{i=0}^n b_i d^{n-i} \\] be a polynomial of degree $n$ with integral coefficients. If $b_0$, $b_n$, and $u(1)$ are odd, find the number of rational roots of $u(d) = 0",
+   "solution": "Suppose $u(p/q) = 0$ where $p$ and $q$ are integers having no common factor. Then \\[ q^n u\\left(\\frac{p}{q}\\right) = b_0 p^n + q b_1 p^{n-1} + \\cdots + q^{n-1} b_{n-1} p + q^n b_n = 0. \\] It follows that $q$ divides $b_0$ and $p$ divides $b_n$. Therefore $p$ and $q$ are both odd. Hence \\[ b_0 p^n + q b_1 p^{n-1} + \\cdots + q^{n-1} b_{n-1} p + q^n b_n \\equiv b_0 + b_1 + \\cdots + b_{n-1} + b_n \\equiv u(1) \\equiv 1 \\pmod{2}, \\] contradicting $(1)$. This makes the answer \\boxed{0}.",
+   "key": "0"
+  }
+ ]
+}

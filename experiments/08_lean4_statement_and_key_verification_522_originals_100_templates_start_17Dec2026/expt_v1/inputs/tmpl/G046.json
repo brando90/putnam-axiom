@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G046",
+ "group": 46,
+ "original_id": "1975_A4",
+ "original": {
+  "problem": "Let $n = 2m$, where $m$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / n}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $n$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+  "solution": "Let $n = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^n - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $n$-th root of unity with $n > 2k + 1$ and $n > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = 1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}$ (with $2k = m-1$) as one sees from (A); that is, $(1-\\theta)^{-1} = \\boxed{\\sum_{j=0}^{(m-1)/2} \\theta^{2j}}$.",
+  "key": "\\sum_{j=0}^{(m-1)/2} \\theta^{2j}",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 230,
+   "type": "variable",
+   "problem": "Let $z = 2d$, where $d$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / z}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $z$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $z = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^z - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $z$-th root of unity with $z > 2k + 1$ and $z > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (z - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = 1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}$ (with $2k = d-1$) as one sees from (A); that is, $(1-\\theta)^{-1} = \\boxed{\\sum_{j=0}^{(d-1)/2} \\theta^{2j}}$.",
+   "key": "\\sum_{j=0}^{(d-1)/2} \\theta^{2j}"
+  },
+  {
+   "row": 231,
+   "type": "variable",
+   "problem": "Let $s = 2o$, where $o$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / s}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $s$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $s = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^s - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $s$-th root of unity with $s > 2k + 1$ and $s > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (s - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = 1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}$ (with $2k = o-1$) as one sees from (A); that is, $(1-\\theta)^{-1} = \\boxed{\\sum_{j=0}^{(o-1)/2} \\theta^{2j}}$.",
+   "key": "\\sum_{j=0}^{(o-1)/2} \\theta^{2j}"
+  },
+  {
+   "row": 232,
+   "type": "variable",
+   "problem": "Let $d = 2v$, where $v$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / d}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $d$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $d = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^d - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $d$-th root of unity with $d > 2k + 1$ and $d > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (d - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = 1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}$ (with $2k = v-1$) as one sees from (A); that is, $(1-\\theta)^{-1} = \\boxed{\\sum_{j=0}^{(v-1)/2} \\theta^{2j}}$.",
+   "key": "\\sum_{j=0}^{(v-1)/2} \\theta^{2j}"
+  },
+  {
+   "row": 233,
+   "type": "variable",
+   "problem": "Let $r = 2z$, where $z$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / r}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $r$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $r = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^r - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $r$-th root of unity with $r > 2k + 1$ and $r > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (r - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = 1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}$ (with $2k = z-1$) as one sees from (A); that is, $(1-\\theta)^{-1} = \\boxed{\\sum_{j=0}^{(z-1)/2} \\theta^{2j}}$.",
+   "key": "\\sum_{j=0}^{(z-1)/2} \\theta^{2j}"
+  },
+  {
+   "row": 234,
+   "type": "variable",
+   "problem": "Let $q = 2f$, where $f$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / q}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $q$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $q = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^q - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $q$-th root of unity with $q > 2k + 1$ and $q > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (q - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = 1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}$ (with $2k = f-1$) as one sees from (A); that is, $(1-\\theta)^{-1} = \\boxed{\\sum_{j=0}^{(f-1)/2} \\theta^{2j}}$.",
+   "key": "\\sum_{j=0}^{(f-1)/2} \\theta^{2j}"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1975', id='A4',\n    generators = {\n        'n' : generators.RandomVariable('lower'),\n        'm' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n' : 'n',\n        'm' : 'm'\n})\ndef putnam_1975a4(\n        n : str = 'n',\n        m : str = 'm'\n    ) -> dict:\n    \n    functional_q : str = f'Let ${n} = 2{m}$, where ${m}$ is an odd integer greater than 1. Let $\\\\theta = e^{{2\\\\pi i / {n}}}$. Express $(1-\\\\theta)^{{-1}}$ explicitly as a polynomial in $\\\\theta$, \\n\\n$a_k \\\\theta^k + a_{{k-1}} \\\\theta^{{k-1}} + \\\\cdots + a_1 \\\\theta + a_0$, \\n\\nwith integer coefficients $a_i$. \\n\\n[Note that $\\\\theta$ is a primitive ${n}$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]'\n    functional_ans : str = f'Let ${n} = 4k + 2$ with $k > 0$. Then\\n\\n$$0 = \\\\theta^{n} - 1 = \\\\theta^{{4k+2}} - 1 = (\\\\theta^{{2k+1}} - 1)(\\\\theta + 1)(\\\\theta^{{2k}} - \\\\theta^{{2k-1}} + \\\\theta^{{2k-2}} - \\\\cdots - \\\\theta + 1).$$\\n\\nSince $\\\\theta$ is a primitive ${n}$-th root of unity with ${n} > 2k + 1$ and ${n} > 2$,\\n\\n$$(\\\\theta^{{2k+1}} - 1)(\\\\theta + 1) \\\\neq 0.$$ \\n\\nHence\\n\\n(A)\\n$$\\\\theta^{{2k}} - \\\\theta^{{2k-1}} + \\\\theta^{{2k-2}} - \\\\cdots + \\\\theta^2 - \\\\theta + 1 = 0,$$\\n\\n$$1 = \\\\theta - \\\\theta^2 + \\\\theta^3 - \\\\cdots - \\\\theta^{{2k}} = (1 - \\\\theta)(\\\\theta + \\\\theta^2 + \\\\theta^3 + \\\\cdots + \\\\theta^{{2k-1}}),$$\\n\\n$$(1 - \\\\theta)^{{-1}} = \\\\theta + \\\\theta^3 + \\\\cdots + \\\\theta^{{2k-1}} \\\\quad \\\\text{{[where $2k - 1 = (n - 4)/2$]}}.$$ \\n\\nAnother solution is $(1 - \\\\theta)^{{-1}} = \\\\boxed{{1 + \\\\theta^2 + \\\\theta^4 + \\\\cdots + \\\\theta^{{2k}}}}$ as one sees from (A).'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "m": "m"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "m": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "q",
+    "m": "r"
+   },
+   "type": "variable",
+   "problem": "Let $q = 2r$, where $r$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / q}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $q$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $q = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^q - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $q$-th root of unity with $q > 2k + 1$ and $q > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^2 + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = \\boxed{1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}}$ as one sees from (A).",
+   "key": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "l",
+    "m": "b"
+   },
+   "type": "variable",
+   "problem": "Let $l = 2b$, where $b$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / l}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $l$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $l = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^l - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $l$-th root of unity with $l > 2k + 1$ and $l > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^2 + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = \\boxed{1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}}$ as one sees from (A).",
+   "key": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "d",
+    "m": "v"
+   },
+   "type": "variable",
+   "problem": "Let $d = 2v$, where $v$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / d}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $d$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $d = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^d - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $d$-th root of unity with $d > 2k + 1$ and $d > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^2 + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = \\boxed{1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}}$ as one sees from (A).",
+   "key": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "w",
+    "m": "r"
+   },
+   "type": "variable",
+   "problem": "Let $w = 2r$, where $r$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / w}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $w$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $w = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^w - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $w$-th root of unity with $w > 2k + 1$ and $w > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^2 + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = \\boxed{1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}}$ as one sees from (A).",
+   "key": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "s",
+    "m": "g"
+   },
+   "type": "variable",
+   "problem": "Let $s = 2g$, where $g$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / s}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $s$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $s = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^s - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $s$-th root of unity with $s > 2k + 1$ and $s > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^2 + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = \\boxed{1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}}$ as one sees from (A).",
+   "key": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "t",
+    "m": "l"
+   },
+   "type": "variable",
+   "problem": "Let $t = 2l$, where $l$ is an odd integer greater than 1. Let $\\theta = e^{2\\pi i / t}$. Express $(1-\\theta)^{-1}$ explicitly as a polynomial in $\\theta$, \n\n$a_k \\theta^k + a_{k-1} \\theta^{k-1} + \\cdots + a_1 \\theta + a_0$, \n\nwith integer coefficients $a_i$. \n\n[Note that $\\theta$ is a primitive $t$-th root of unity, and thus it satisfies all of the identities which hold for such roots.]",
+   "solution": "Let $t = 4k + 2$ with $k > 0$. Then\n\n$$0 = \\theta^t - 1 = \\theta^{4k+2} - 1 = (\\theta^{2k+1} - 1)(\\theta + 1)(\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots - \\theta + 1).$$\n\nSince $\\theta$ is a primitive $t$-th root of unity with $t > 2k + 1$ and $t > 2$,\n\n$$(\\theta^{2k+1} - 1)(\\theta + 1) \\neq 0.$$ \n\nHence\n\n(A)\n$$\\theta^{2k} - \\theta^{2k-1} + \\theta^{2k-2} - \\cdots + \\theta^2 - \\theta + 1 = 0,$$\n\n$$1 = \\theta - \\theta^2 + \\theta^3 - \\cdots - \\theta^{2k} = (1 - \\theta)(\\theta + \\theta^2 + \\theta^3 + \\cdots + \\theta^{2k-1}),$$\n\n$$(1 - \\theta)^{-1} = \\theta + \\theta^3 + \\cdots + \\theta^{2k-1} \\quad \\text{[where $2k - 1 = (n - 4)/2$]}.$$ \n\nAnother solution is $(1 - \\theta)^{-1} = \\boxed{1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}}$ as one sees from (A).",
+   "key": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}"
+  }
+ ]
+}

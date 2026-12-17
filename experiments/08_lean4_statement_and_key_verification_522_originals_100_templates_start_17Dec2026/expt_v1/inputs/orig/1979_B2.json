@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1979_B2",
+ "index": 244,
+ "problem": "Let $0 < a < b$. Evaluate \\[ \\lim_{t \\to 0} \\left( \\int_0^1 [bx + a(1-x)]^t \\, dx \\right)^{1/t}. \\] [The final answer should not involve any operations other than addition, subtraction, multiplication, division, and exponentiation.]",
+ "solution": "Let $u = bx + a(1-x)$; then the definite integral becomes \\[ I(t) = \\frac{1}{b-a} \\int_a^b u^t \\, du = \\frac{b^{t+1} - a^{t+1}}{(1+t)(b-a)}. \\] Using standard calculus methods for evaluating limits of indeterminate expressions, one finds that \\[ \\left[ I(t) \\right]^{1/t} \\to \\boxed{e^{-1} (b^b / a^a)^{1/(b-a)}} \\text{ as } t \\to 0. \\]",
+ "answer_type": "algebraic",
+ "key": "e^{-1} (b^b / a^a)^{1/(b-a)}",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "e302cb34491d1e67"
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2010_A2",
+ "index": 421,
+ "problem": "Find the differentiable function $f:\\mathbb{R} \\to \\mathbb{R}$ such that \\[ f'(x) = \\frac{f(x+n)-f(x)}{n} \\] for all real numbers $x$ and all positive integers $n$, given that $f(1) = 1$ and $f(2) = 2$.",
+ "solution": "To see this, suppose that $f$ has the desired property. Then for any $x \\in \\RR$, \\begin{align*} 2f'(x) &= f(x+2)-f(x) \\\\ &= (f(x+2) - f(x+1)) + (f(x+1) - f(x)) \\\\ &= f'(x+1) + f'(x). \\end{align*} Consequently, $f'(x+1) = f'(x)$.  Define the function $g: \\RR \\to \\RR$ by $g(x) = f(x+1) - f(x)$, and put $c = g(0)$, $d = f(0)$. For all $x \\in \\RR$, $g'(x) = f'(x+1) -f'(x) = 0$, so $g(x) = c$ identically, and $f'(x) = f(x+1)-f(x) = g(x) = c$, so $f(x) = cx+d$ identically as desired. The only such functions are those of the form $f(x) = cx+d$ for some real numbers $c,d$ (for which the property is obviously satisfied) with the final answer given the constraints being $f(x) = \\boxed{x}$.",
+ "answer_type": "algebraic",
+ "key": "x",
+ "problem_type": "Analysis Calculus",
+ "source_sha": "aefd8531cb5ab634"
+}

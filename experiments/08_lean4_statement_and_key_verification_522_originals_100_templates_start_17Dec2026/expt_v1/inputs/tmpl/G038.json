@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G038",
+ "group": 38,
+ "original_id": "1970_A4",
+ "original": {
+  "problem": "Given a sequence $\\{x_n\\}$, $n=1, 2, \\dots$, such that $\\lim_{n \\to \\infty} \\{x_n - x_{n-2}\\} = 0$, find the value of \\lim_{n \\to \\infty} \\frac{x_n - x_{n-1}}{n}.",
+  "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|x_n - x_{n-2}| < \\varepsilon$ for all $n \\geq N$. Note that for any $n > N$, \\[ x_n - x_{n-1} = (x_n - x_{n-2}) - (x_{n-1} - x_{n-3}) + (x_{n-2} - x_{n-4}) - \\dots \\pm (x_{N+1} - x_{N-1}) \\pm (x_N - x_{N-1}). \\] Thus \\[ |x_n - x_{n-1}| \\leq (n-N)\\varepsilon + |x_N - x_{N-1}|, \\] and $\\lim_{n \\to \\infty} \\frac{x_n - x_{n-1}}{n} = \\boxed{0}.$",
+  "key": "0",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 190,
+   "type": "variable",
+   "problem": "Given a sequence $\\{q_x\\}$, $x=1, 2, \\dots$, such that $\\lim_{x \\to \\infty} \\{q_x - q_{x-2}\\} = 0$, find the value of \\lim_{x \\to \\infty} \\frac{q_x - q_{x-1}}{x}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|q_x - q_{x-2}| < \\varepsilon$ for all $x \\geq N$. Note that for any $x > N$, \\[ q_x - q_{x-1} = (q_x - q_{x-2}) - (q_{x-1} - q_{x-3}) + (q_{x-2} - q_{x-4}) - \\dots \\pm (q_{N+1} - q_{N-1}) \\pm (q_N - q_{N-1}). \\] Thus \\[ |q_{x} - q_{x-1}| \\leq (x-N)\\varepsilon + |q_N - q_{N-1}|, \\] and $\\lim_{x \\to \\infty} \\frac{q_x - q_{x-1}}{x} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "row": 191,
+   "type": "variable",
+   "problem": "Given a sequence $\\{j_c\\}$, $c=1, 2, \\dots$, such that $\\lim_{c \\to \\infty} \\{j_c - j_{c-2}\\} = 0$, find the value of \\lim_{c \\to \\infty} \\frac{j_c - j_{c-1}}{c}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|j_c - j_{c-2}| < \\varepsilon$ for all $c \\geq N$. Note that for any $c > N$, \\[ j_c - j_{c-1} = (j_c - j_{c-2}) - (j_{c-1} - j_{c-3}) + (j_{c-2} - j_{c-4}) - \\dots \\pm (j_{N+1} - j_{N-1}) \\pm (j_N - j_{N-1}). \\] Thus \\[ |j_{c} - j_{c-1}| \\leq (c-N)\\varepsilon + |j_N - j_{N-1}|, \\] and $\\lim_{c \\to \\infty} \\frac{j_c - j_{c-1}}{c} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "row": 192,
+   "type": "variable",
+   "problem": "Given a sequence $\\{y_f\\}$, $f=1, 2, \\dots$, such that $\\lim_{f \\to \\infty} \\{y_f - y_{f-2}\\} = 0$, find the value of \\lim_{f \\to \\infty} \\frac{y_f - y_{f-1}}{f}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|y_f - y_{f-2}| < \\varepsilon$ for all $f \\geq N$. Note that for any $f > N$, \\[ y_f - y_{f-1} = (y_f - y_{f-2}) - (y_{f-1} - y_{f-3}) + (y_{f-2} - y_{f-4}) - \\dots \\pm (y_{N+1} - y_{N-1}) \\pm (y_N - y_{N-1}). \\] Thus \\[ |y_{f} - y_{f-1}| \\leq (f-N)\\varepsilon + |y_N - y_{N-1}|, \\] and $\\lim_{f \\to \\infty} \\frac{y_f - y_{f-1}}{f} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "row": 193,
+   "type": "variable",
+   "problem": "Given a sequence $\\{r_w\\}$, $w=1, 2, \\dots$, such that $\\lim_{w \\to \\infty} \\{r_w - r_{w-2}\\} = 0$, find the value of \\lim_{w \\to \\infty} \\frac{r_w - r_{w-1}}{w}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|r_w - r_{w-2}| < \\varepsilon$ for all $w \\geq N$. Note that for any $w > N$, \\[ r_w - r_{w-1} = (r_w - r_{w-2}) - (r_{w-1} - r_{w-3}) + (r_{w-2} - r_{w-4}) - \\dots \\pm (r_{N+1} - r_{N-1}) \\pm (r_N - r_{N-1}). \\] Thus \\[ |r_{w} - r_{w-1}| \\leq (w-N)\\varepsilon + |r_N - r_{N-1}|, \\] and $\\lim_{w \\to \\infty} \\frac{r_w - r_{w-1}}{w} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "row": 194,
+   "type": "variable",
+   "problem": "Given a sequence $\\{r_l\\}$, $l=1, 2, \\dots$, such that $\\lim_{l \\to \\infty} \\{r_l - r_{l-2}\\} = 0$, find the value of \\lim_{l \\to \\infty} \\frac{r_l - r_{l-1}}{l}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|r_l - r_{l-2}| < \\varepsilon$ for all $l \\geq N$. Note that for any $l > N$, \\[ r_l - r_{l-1} = (r_l - r_{l-2}) - (r_{l-1} - r_{l-3}) + (r_{l-2} - r_{l-4}) - \\dots \\pm (r_{N+1} - r_{N-1}) \\pm (r_N - r_{N-1}). \\] Thus \\[ |r_{l} - r_{l-1}| \\leq (l-N)\\varepsilon + |r_N - r_{N-1}|, \\] and $\\lim_{l \\to \\infty} \\frac{r_l - r_{l-1}}{l} = \\boxed{0}.$",
+   "key": "0"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1970', id='A4', \n    generators = {\n        'x' : generators.RandomVariable('lower'),\n        'n' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'x' : 'x',\n        'n' : 'n'\n})\ndef putnam_1970a4(\n        x : str = 'x',\n        n : str = 'n'\n    ) -> dict:\n\n    functional_q : str = f'Given a sequence $\\\\{{{x}_{n}\\\\}}$, ${n}=1, 2, \\\\dots$, such that $\\\\lim_{{{n} \\\\to \\\\infty}} \\\\{{{x}_{n} - {x}_{{{n}-2}}\\\\}} = 0$, find the value of \\\\lim_{{{n} \\\\to \\\\infty}} \\\\frac{{{x}_{n} - {x}_{{{n}-1}}}}{{{n}}}.'\n    functional_ans : str = f'For $\\\\varepsilon > 0$, let $N$ be sufficiently large so that $|{x}_{n} - {x}_{{{n}-2}}| < \\\\varepsilon$ for all ${n} \\\\geq N$. Note that for any ${n} > N$, \\\\[ {x}_{n} - {x}_{{{n}-1}} = ({x}_{n} - {x}_{{{n}-2}}) - ({x}_{{{n}-1}} - {x}_{{{n}-3}}) + ({x}_{{{n}-2}} - {x}_{{{n}-4}}) - \\\\dots \\\\pm ({x}_{{N+1}} - {x}_{{N-1}}) \\\\pm ({x}_N - {x}_{{N-1}}). \\\\] Thus \\\\[ |{x}_{{{n}}} - {x}_{{{n}-1}}| \\\\leq ({n}-N)\\\\varepsilon + |{x}_N - {x}_{{N-1}}|, \\\\] and $\\\\lim_{{{n} \\\\to \\\\infty}} \\\\frac{{{x}_{n} - {x}_{{{n}-1}}}}{{{n}}} = \\\\boxed{{0}}.$'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "x": "x",
+   "n": "n"
+  },
+  "domains": {
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "n": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "o",
+    "n": "q"
+   },
+   "type": "variable",
+   "problem": "Given a sequence $\\{o_q\\}$, $q=1, 2, \\dots$, such that $\\lim_{q \\to \\infty} \\{o_q - o_{q-2}\\} = 0$, find the value of \\lim_{q \\to \\infty} \\frac{o_q - o_{q-1}}{q}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|o_q - o_{q-2}| < \\varepsilon$ for all $q \\geq N$. Note that for any $q > N$, \\[ o_q - o_{q-1} = (o_q - o_{q-2}) - (o_{q-1} - o_{q-3}) + (o_{q-2} - o_{q-4}) - \\dots \\pm (o_{N+1} - o_{N-1}) \\pm (o_N - o_{N-1}). \\] Thus \\[ |o_{q} - o_{q-1}| \\leq (q-N)\\varepsilon + |o_N - o_{N-1}|, \\] and $\\lim_{q \\to \\infty} \\frac{o_q - o_{q-1}}{q} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "m",
+    "n": "w"
+   },
+   "type": "variable",
+   "problem": "Given a sequence $\\{m_w\\}$, $w=1, 2, \\dots$, such that $\\lim_{w \\to \\infty} \\{m_w - m_{w-2}\\} = 0$, find the value of \\lim_{w \\to \\infty} \\frac{m_w - m_{w-1}}{w}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|m_w - m_{w-2}| < \\varepsilon$ for all $w \\geq N$. Note that for any $w > N$, \\[ m_w - m_{w-1} = (m_w - m_{w-2}) - (m_{w-1} - m_{w-3}) + (m_{w-2} - m_{w-4}) - \\dots \\pm (m_{N+1} - m_{N-1}) \\pm (m_N - m_{N-1}). \\] Thus \\[ |m_{w} - m_{w-1}| \\leq (w-N)\\varepsilon + |m_N - m_{N-1}|, \\] and $\\lim_{w \\to \\infty} \\frac{m_w - m_{w-1}}{w} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "p",
+    "n": "v"
+   },
+   "type": "variable",
+   "problem": "Given a sequence $\\{p_v\\}$, $v=1, 2, \\dots$, such that $\\lim_{v \\to \\infty} \\{p_v - p_{v-2}\\} = 0$, find the value of \\lim_{v \\to \\infty} \\frac{p_v - p_{v-1}}{v}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|p_v - p_{v-2}| < \\varepsilon$ for all $v \\geq N$. Note that for any $v > N$, \\[ p_v - p_{v-1} = (p_v - p_{v-2}) - (p_{v-1} - p_{v-3}) + (p_{v-2} - p_{v-4}) - \\dots \\pm (p_{N+1} - p_{N-1}) \\pm (p_N - p_{N-1}). \\] Thus \\[ |p_{v} - p_{v-1}| \\leq (v-N)\\varepsilon + |p_N - p_{N-1}|, \\] and $\\lim_{v \\to \\infty} \\frac{p_v - p_{v-1}}{v} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "u",
+    "n": "w"
+   },
+   "type": "variable",
+   "problem": "Given a sequence $\\{u_w\\}$, $w=1, 2, \\dots$, such that $\\lim_{w \\to \\infty} \\{u_w - u_{w-2}\\} = 0$, find the value of \\lim_{w \\to \\infty} \\frac{u_w - u_{w-1}}{w}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|u_w - u_{w-2}| < \\varepsilon$ for all $w \\geq N$. Note that for any $w > N$, \\[ u_w - u_{w-1} = (u_w - u_{w-2}) - (u_{w-1} - u_{w-3}) + (u_{w-2} - u_{w-4}) - \\dots \\pm (u_{N+1} - u_{N-1}) \\pm (u_N - u_{N-1}). \\] Thus \\[ |u_{w} - u_{w-1}| \\leq (w-N)\\varepsilon + |u_N - u_{N-1}|, \\] and $\\lim_{w \\to \\infty} \\frac{u_w - u_{w-1}}{w} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "g",
+    "n": "f"
+   },
+   "type": "variable",
+   "problem": "Given a sequence $\\{g_f\\}$, $f=1, 2, \\dots$, such that $\\lim_{f \\to \\infty} \\{g_f - g_{f-2}\\} = 0$, find the value of \\lim_{f \\to \\infty} \\frac{g_f - g_{f-1}}{f}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|g_f - g_{f-2}| < \\varepsilon$ for all $f \\geq N$. Note that for any $f > N$, \\[ g_f - g_{f-1} = (g_f - g_{f-2}) - (g_{f-1} - g_{f-3}) + (g_{f-2} - g_{f-4}) - \\dots \\pm (g_{N+1} - g_{N-1}) \\pm (g_N - g_{N-1}). \\] Thus \\[ |g_{f} - g_{f-1}| \\leq (f-N)\\varepsilon + |g_N - g_{N-1}|, \\] and $\\lim_{f \\to \\infty} \\frac{g_f - g_{f-1}}{f} = \\boxed{0}.$",
+   "key": "0"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "x": "y",
+    "n": "k"
+   },
+   "type": "variable",
+   "problem": "Given a sequence $\\{y_k\\}$, $k=1, 2, \\dots$, such that $\\lim_{k \\to \\infty} \\{y_k - y_{k-2}\\} = 0$, find the value of \\lim_{k \\to \\infty} \\frac{y_k - y_{k-1}}{k}.",
+   "solution": "For $\\varepsilon > 0$, let $N$ be sufficiently large so that $|y_k - y_{k-2}| < \\varepsilon$ for all $k \\geq N$. Note that for any $k > N$, \\[ y_k - y_{k-1} = (y_k - y_{k-2}) - (y_{k-1} - y_{k-3}) + (y_{k-2} - y_{k-4}) - \\dots \\pm (y_{N+1} - y_{N-1}) \\pm (y_N - y_{N-1}). \\] Thus \\[ |y_{k} - y_{k-1}| \\leq (k-N)\\varepsilon + |y_N - y_{N-1}|, \\] and $\\lim_{k \\to \\infty} \\frac{y_k - y_{k-1}}{k} = \\boxed{0}.$",
+   "key": "0"
+  }
+ ]
+}

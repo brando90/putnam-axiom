@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "2010_A1",
+ "index": 420,
+ "problem": "Given a positive integer $n$, what is the largest $k$ such that the numbers $1,2,\\dots,n$ can be put into $k$ boxes so that the sum of the numbers in each box is the same? [When $n=8$, the example $\\{1,2,3,6\\}, \\{4,8\\}, \\{5,7\\}$ shows that the largest $k$ is \\emph{at least} 3.]",
+ "solution": "For $n$ even, this value is achieved by the partition \\[ \\{1, n\\}, \\{2, n-1\\}, \\dots; \\] for $n$ odd, it is achieved by the partition \\[ \\{n\\}, \\{1, n-1\\}, \\{2, n-2\\}, \\dots. \\] One way to see that this is optimal is to note that the common sum can never be less than $n$, since $n$ itself belongs to one of the boxes. This implies that $k \\leq (1 + \\cdots + n)/n = (n+1)/2$. Another argument is that if $k > (n+1)/2$, then there would have to be two boxes with one number each (by the pigeonhole principle), but such boxes could not have the same sum. The largest such $k$ is $\\boxed{\\lceil \\frac{n}{2} \\rceil}$.",
+ "answer_type": "algebraic",
+ "key": "\\lceil \\frac{n}{2} \\rceil",
+ "problem_type": "Combinatorics Number Theory",
+ "source_sha": "b632e412be9e1948"
+}

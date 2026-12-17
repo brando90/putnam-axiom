@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1993_B3",
+ "index": 341,
+ "problem": "Two real numbers $x$ and $y$ are chosen at random in the interval (0,1) with respect to the uniform distribution. What is the probability that the closest integer to $x/y$ is even? Express the answer in the form $r+s\\pi$, where $r$ and $s$ are rational numbers.",
+ "solution": "The limit is $(5 - \\pi)/4$ (that is, when $r = 5/4$, $s = -1/4$).\n\nNote that the probability that $x/y$ is exactly half an odd integer is 0, so we may safely ignore this possibility.\n\nFor any choice of $x$, the closest integer to $x/y$ is even if either $x/y < .5$ or $2n - .5 < x/y < 2n + .5$ for some positive integer $n$.\n\nThe event $x/y < .5$, or $2x < y$, can occur only if $x < .5$. Thus its probability is\n\n\\[ \\int_0^{.5} \\left(1 - 2x\\right) dx = \\frac{1}{4}. \\]\n\nFor a positive integer $n$, the probability that $2n - .5 < x/y < 2n + .5$, i.e., that $2x/(4n + 1) < y < 2x/(4n - 1)$, is\n\n\\[ \\int_0^1 \\left( \\frac{2x}{4n - 1} - \\frac{2x}{4n + 1} \\right) dx = \\frac{1}{4n - 1} - \\frac{1}{4n + 1}. \\]\n\nSumming from $n = 1$ to $\\infty$, we get\n\n\\[ \\sum_{k=1}^{\\infty} \\left(-1\\right)^{k+1} \\frac{1}{2k + 1} = 1 - \\arctan 1 = 1 - \\frac{\\pi}{4}. \\]\n\nThe total probability then is $1/4 + 1 - \\pi/4 = \\boxed{(5 - \\pi)/4}$.",
+ "answer_type": "numerical",
+ "key": "(5 - \\pi)/4",
+ "problem_type": "Probability Calculus Analysis",
+ "source_sha": "f6fb98f04a9367a2"
+}

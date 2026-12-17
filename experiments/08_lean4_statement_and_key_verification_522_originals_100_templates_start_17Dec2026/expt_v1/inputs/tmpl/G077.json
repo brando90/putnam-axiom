@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G077",
+ "group": 77,
+ "original_id": "2018_A1",
+ "original": {
+  "problem": "Consider all ordered pairs $(a,b)$ of positive integers for which \\[ \\frac{1}{a} + \\frac{1}{b} = \\frac{3}{2018} \\] and determine the ratio of the sum of all a's to the sum of all b's. ",
+  "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3a-2018)(3b-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$. There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$. However, all of these lead to pairs where $a \\leq 0$ or $b \\leq 0$. These lead to the $6$ possible pairs: $(a,b) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+  "key": "1",
+  "answer_type": "numerical"
+ },
+ "released": [
+  {
+   "row": 385,
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(o,x)$ that satisfy the equation \\[ \\frac{1}{o} + \\frac{1}{x} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all o values by the sum of all x values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3o-2018)(3x-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $o \\leq 0$ or $x \\leq 0$. These lead to the $6$ possible pairs: $(o,x) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+   "key": "1"
+  },
+  {
+   "row": 386,
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(a,m)$ that satisfy the equation \\[ \\frac{1}{a} + \\frac{1}{m} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all a values by the sum of all m values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3a-2018)(3m-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $a \\leq 0$ or $m \\leq 0$. These lead to the $6$ possible pairs: $(a,m) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+   "key": "1"
+  },
+  {
+   "row": 387,
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(o,v)$ that satisfy the equation \\[ \\frac{1}{o} + \\frac{1}{v} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all o values by the sum of all v values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3o-2018)(3v-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $o \\leq 0$ or $v \\leq 0$. These lead to the $6$ possible pairs: $(o,v) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+   "key": "1"
+  },
+  {
+   "row": 388,
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(d,m)$ that satisfy the equation \\[ \\frac{1}{d} + \\frac{1}{m} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all d values by the sum of all m values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3d-2018)(3m-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $d \\leq 0$ or $m \\leq 0$. These lead to the $6$ possible pairs: $(d,m) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+   "key": "1"
+  },
+  {
+   "row": 389,
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(r,t)$ that satisfy the equation \\[ \\frac{1}{r} + \\frac{1}{t} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all r values by the sum of all t values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3r-2018)(3t-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $r \\leq 0$ or $t \\leq 0$. These lead to the $6$ possible pairs: $(r,t) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$, $(1358114,673)$ with the final answer being $\\boxed{1}$.",
+   "key": "1"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='2018', id='A1',\n    generators={  # generators can either be a dictionary of generators or a custom sampling function\n        'a': generators.RandomVariable('lower'),\n        'b': generators.RandomVariable('lower'),\n    },\n    original_params={\n        'a': 'a', 'b': 'b'\n    }\n)\n\ndef putnam_2018a1(\n        a: str = 'a', b: str = 'b') -> dict:\n    functional_q: str = replace_map(\n        (\n            \"Identify all pairs of positive integers $({a},{b})$ that satisfy the equation \\\\[ \\\\frac{1}{{a}} + \\\\frac{1}{{b}} = \\\\frac{3}{2018}. \\\\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all {a} values by the sum of all {b} values.\"\n        ),\n        {'{a}': a, '{b}': b}\n    )\n\n    functional_ans: str = replace_map(\n        (\n            \"By clearing denominators and regrouping, we see that the given equation is equivalent to  \\\\[ (3{a}-2018)(3{b}-2018) = 2018^2. \\\\] Each of the factors is congruent to $1 \\\\pmod 3$. \"\n            \" There are $6$ positive factors of $2018^2 = 2^2 \\\\cdot 1009^2$ that are congruent to $1 \\\\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\\\cdot 1009$, $1009^2$, $2^2 \\\\cdot 1009^2$. \"\n            \"As for negative factors, the ones that are congruent to $1 \\\\pmod 3$ are $-2, -2 \\\\cdot 1009, -2 \\\\cdot 1009^2$. \"\n            \" However, all of these lead to pairs where ${a} \\\\leq 0$ or ${b} \\\\leq 0$. These lead to the $6$ possible pairs: $({a},{b}) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\\\boxed{344407/1705848}$.\"\n        ),\n        {'{a}': a, '{b}': b}\n    )\n\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "a": "a",
+   "b": "b"
+  },
+  "domains": {
+   "a": [
+    "RandomVariable",
+    {}
+   ],
+   "b": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "y",
+    "b": "n"
+   },
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(y,n)$ that satisfy the equation \\[ \\frac{1}{y} + \\frac{1}{n} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all y values by the sum of all n values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3y-2018)(3n-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $y \\leq 0$ or $n \\leq 0$. These lead to the $6$ possible pairs: $(y,n) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\boxed{344407/1705848}$.",
+   "key": "344407/1705848"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "l",
+    "b": "x"
+   },
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(l,x)$ that satisfy the equation \\[ \\frac{1}{l} + \\frac{1}{x} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all l values by the sum of all x values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3l-2018)(3x-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $l \\leq 0$ or $x \\leq 0$. These lead to the $6$ possible pairs: $(l,x) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\boxed{344407/1705848}$.",
+   "key": "344407/1705848"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "o",
+    "b": "i"
+   },
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(o,i)$ that satisfy the equation \\[ \\frac{1}{o} + \\frac{1}{i} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all o values by the sum of all i values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3o-2018)(3i-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $o \\leq 0$ or $i \\leq 0$. These lead to the $6$ possible pairs: $(o,i) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\boxed{344407/1705848}$.",
+   "key": "344407/1705848"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "r",
+    "b": "i"
+   },
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(r,i)$ that satisfy the equation \\[ \\frac{1}{r} + \\frac{1}{i} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all r values by the sum of all i values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3r-2018)(3i-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $r \\leq 0$ or $i \\leq 0$. These lead to the $6$ possible pairs: $(r,i) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\boxed{344407/1705848}$.",
+   "key": "344407/1705848"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "f",
+    "b": "d"
+   },
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(f,d)$ that satisfy the equation \\[ \\frac{1}{f} + \\frac{1}{d} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all f values by the sum of all d values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3f-2018)(3d-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $f \\leq 0$ or $d \\leq 0$. These lead to the $6$ possible pairs: $(f,d) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\boxed{344407/1705848}$.",
+   "key": "344407/1705848"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "a": "e",
+    "b": "u"
+   },
+   "type": "variable",
+   "problem": "Identify all pairs of positive integers $(e,u)$ that satisfy the equation \\[ \\frac{1}{e} + \\frac{1}{u} = \\frac{3}{2018}. \\] Once you have found all such pairs, calculate the ratio obtained by dividing the sum of all e values by the sum of all u values.",
+   "solution": "By clearing denominators and regrouping, we see that the given equation is equivalent to  \\[ (3e-2018)(3u-2018) = 2018^2. \\] Each of the factors is congruent to $1 \\pmod 3$.  There are $6$ positive factors of $2018^2 = 2^2 \\cdot 1009^2$ that are congruent to $1 \\pmod 3$: $1$, $2^2$, $1009$, $2^2 \\cdot 1009$, $1009^2$, $2^2 \\cdot 1009^2$. As for negative factors, the ones that are congruent to $1 \\pmod 3$ are $-2, -2 \\cdot 1009, -2 \\cdot 1009^2$.  However, all of these lead to pairs where $e \\leq 0$ or $u \\leq 0$. These lead to the $6$ possible pairs: $(e,u) = (673,1358114)$, $(674,340033)$, $(1009,2018)$, $(2018,1009)$, $(340033,674)$ with the final answer being $\\boxed{344407/1705848}$.",
+   "key": "344407/1705848"
+  }
+ ]
+}

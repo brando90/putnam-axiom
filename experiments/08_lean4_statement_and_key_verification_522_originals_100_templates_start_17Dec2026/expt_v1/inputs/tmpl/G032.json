@@ -1,0 +1,157 @@
+{
+ "kind": "tmpl",
+ "item": "G032",
+ "group": 32,
+ "original_id": "1968_A4",
+ "original": {
+  "problem": "Given $n$ points on the sphere \\( \\{(x, y, z): x^2 + y^2 + z^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $n$.",
+  "solution": "The \\(n\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, n\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(n = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq n} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq n} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (n-1) \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= n \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= n^2 - \\left( \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq n} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{n^2}.",
+  "key": "n^2",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 160,
+   "type": "variable",
+   "problem": "Given $z$ points on the sphere \\( \\{(k, s, e): k^2 + s^2 + e^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $z$.",
+   "solution": "The \\(z\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, z\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(z = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq z} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq z} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (z-1) \\sum_{1 \\leq i \\leq z} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq z} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= z \\sum_{1 \\leq i \\leq z} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq z} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq z} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= z^2 - \\left( \\sum_{1 \\leq i \\leq z} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq z} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq z} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{z^2}.",
+   "key": "z^2"
+  },
+  {
+   "row": 161,
+   "type": "variable",
+   "problem": "Given $b$ points on the sphere \\( \\{(c, a, y): c^2 + a^2 + y^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $b$.",
+   "solution": "The \\(b\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, b\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(b = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq b} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq b} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (b-1) \\sum_{1 \\leq i \\leq b} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq b} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= b \\sum_{1 \\leq i \\leq b} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq b} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq b} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= b^2 - \\left( \\sum_{1 \\leq i \\leq b} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq b} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq b} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{b^2}.",
+   "key": "b^2"
+  },
+  {
+   "row": 162,
+   "type": "variable",
+   "problem": "Given $n$ points on the sphere \\( \\{(m, c, r): m^2 + c^2 + r^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $n$.",
+   "solution": "The \\(n\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, n\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(n = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq n} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq n} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (n-1) \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= n \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq n} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= n^2 - \\left( \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq n} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq n} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{n^2}.",
+   "key": "n^2"
+  },
+  {
+   "row": 163,
+   "type": "variable",
+   "problem": "Given $s$ points on the sphere \\( \\{(z, o, h): z^2 + o^2 + h^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $s$.",
+   "solution": "The \\(s\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, s\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(s = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq s} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq s} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (s-1) \\sum_{1 \\leq i \\leq s} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq s} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= s \\sum_{1 \\leq i \\leq s} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq s} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq s} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= s^2 - \\left( \\sum_{1 \\leq i \\leq s} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq s} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq s} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{s^2}.",
+   "key": "s^2"
+  },
+  {
+   "row": 164,
+   "type": "variable",
+   "problem": "Given $p$ points on the sphere \\( \\{(d, j, v): d^2 + j^2 + v^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $p$.",
+   "solution": "The \\(p\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, p\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(p = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq p} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq p} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (p-1) \\sum_{1 \\leq i \\leq p} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq p} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= p \\sum_{1 \\leq i \\leq p} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq p} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq p} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= p^2 - \\left( \\sum_{1 \\leq i \\leq p} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq p} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq p} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{p^2}.",
+   "key": "p^2"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1968', id='A4', \n    generators = {\n        'n' : generators.RandomVariable('lower'),\n        'x' : generators.RandomVariable('lower'),\n        'y' : generators.RandomVariable('lower'),\n        'z' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'n' : 'n',\n        'x' : 'x',\n        'y' : 'y',\n        'z' : 'z'\n})\ndef putnam_1968a4(\n        n : str = 'n',\n        x : str = 'x',\n        y : str = 'y',\n        z : str = 'z'\n    ) -> dict:\n\n    functional_q : str = f'Given ${n}$ points on the sphere \\\\( \\\\{{({x}, {y}, {z}): {x}^2 + {y}^2 + {z}^2 = 1\\\\}} \\\\), find the upper bound of the sum of the squares of the distances between them in terms of ${n}$.'\n    functional_ans : str = f'The \\\\({n}\\\\) points can be represented by vectors \\\\(\\\\mathbf{{v}}_i\\\\); \\\\(i = 1, \\\\dots, {n}\\\\) with \\\\(\\\\|\\\\mathbf{{v}}_i\\\\| = 1\\\\). Expanding \\\"the sum of the squares of the distances between them\\\" in the case \\\\({n} = 3\\\\) suggests the following general identities:\\n\\n\\\\[\\n\\\\sum_{{1 \\\\leq i < j \\\\leq {n}}} \\\\|\\\\mathbf{{v}}_i - \\\\mathbf{{v}}_j\\\\|^2 = \\\\sum_{{1 \\\\leq i < j \\\\leq {n}}} (\\\\mathbf{{v}}_i - \\\\mathbf{{v}}_j) \\\\cdot (\\\\mathbf{{v}}_i - \\\\mathbf{{v}}_j)\\n\\\\]\\n\\\\[\\n= ({n}-1) \\\\sum_{{1 \\\\leq i \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\cdot \\\\mathbf{{v}}_i - 2 \\\\sum_{{1 \\\\leq i < j \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\cdot \\\\mathbf{{v}}_j\\n\\\\]\\n\\\\[\\n= {n} \\\\sum_{{1 \\\\leq i \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\cdot \\\\mathbf{{v}}_i - \\\\left[ \\\\sum_{{1 \\\\leq i \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\cdot \\\\mathbf{{v}}_i + 2 \\\\sum_{{1 \\\\leq i < j \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\cdot \\\\mathbf{{v}}_j \\\\right]\\n\\\\]\\n\\\\[\\n= {n}^2 - \\\\left( \\\\sum_{{1 \\\\leq i \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\right) \\\\cdot \\\\left( \\\\sum_{{1 \\\\leq i \\\\leq {n}}} \\\\mathbf{{v}}_i \\\\right).\\n\\\\]\\nThus the result follows and, in addition, equality exists if and only if \\\\(\\\\sum_{{1 \\\\leq i \\\\leq {n}}} \\\\mathbf{{v}}_i = 0\\\\). Thus the uper bound is \\\\boxed{{{n}^2}}.'\n    \n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "n": "n",
+   "x": "x",
+   "y": "y",
+   "z": "z"
+  },
+  "domains": {
+   "n": [
+    "RandomVariable",
+    {}
+   ],
+   "x": [
+    "RandomVariable",
+    {}
+   ],
+   "y": [
+    "RandomVariable",
+    {}
+   ],
+   "z": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "w",
+    "x": "p",
+    "y": "o",
+    "z": "c"
+   },
+   "type": "variable",
+   "problem": "Given $w$ points on the sphere \\( \\{(p, o, c): p^2 + o^2 + c^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $w$.",
+   "solution": "The \\(w\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, w\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(w = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq w} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq w} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (w-1) \\sum_{1 \\leq i \\leq w} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq w} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= w \\sum_{1 \\leq i \\leq w} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq w} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq w} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= w^2 - \\left( \\sum_{1 \\leq i \\leq w} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq w} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq w} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{w^2}.",
+   "key": "w^2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "t",
+    "x": "u",
+    "y": "c",
+    "z": "o"
+   },
+   "type": "variable",
+   "problem": "Given $t$ points on the sphere \\( \\{(u, c, o): u^2 + c^2 + o^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $t$.",
+   "solution": "The \\(t\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, t\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(t = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq t} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq t} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (t-1) \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= t \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= t^2 - \\left( \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq t} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{t^2}.",
+   "key": "t^2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "c",
+    "x": "w",
+    "y": "u",
+    "z": "p"
+   },
+   "type": "variable",
+   "problem": "Given $c$ points on the sphere \\( \\{(w, u, p): w^2 + u^2 + p^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $c$.",
+   "solution": "The \\(c\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, c\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(c = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq c} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq c} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (c-1) \\sum_{1 \\leq i \\leq c} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq c} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= c \\sum_{1 \\leq i \\leq c} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq c} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq c} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= c^2 - \\left( \\sum_{1 \\leq i \\leq c} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq c} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq c} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{c^2}.",
+   "key": "c^2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "l",
+    "x": "s",
+    "y": "w",
+    "z": "t"
+   },
+   "type": "variable",
+   "problem": "Given $l$ points on the sphere \\( \\{(s, w, t): s^2 + w^2 + t^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $l$.",
+   "solution": "The \\(l\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, l\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(l = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq l} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq l} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (l-1) \\sum_{1 \\leq i \\leq l} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq l} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= l \\sum_{1 \\leq i \\leq l} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq l} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq l} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= l^2 - \\left( \\sum_{1 \\leq i \\leq l} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq l} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq l} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{l^2}.",
+   "key": "l^2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "r",
+    "x": "t",
+    "y": "e",
+    "z": "h"
+   },
+   "type": "variable",
+   "problem": "Given $r$ points on the sphere \\( \\{(t, e, h): t^2 + e^2 + h^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $r$.",
+   "solution": "The \\(r\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, r\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(r = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq r} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq r} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (r-1) \\sum_{1 \\leq i \\leq r} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq r} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= r \\sum_{1 \\leq i \\leq r} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq r} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq r} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= r^2 - \\left( \\sum_{1 \\leq i \\leq r} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq r} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq r} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{r^2}.",
+   "key": "r^2"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "n": "t",
+    "x": "h",
+    "y": "u",
+    "z": "s"
+   },
+   "type": "variable",
+   "problem": "Given $t$ points on the sphere \\( \\{(h, u, s): h^2 + u^2 + s^2 = 1\\} \\), find the upper bound of the sum of the squares of the distances between them in terms of $t$.",
+   "solution": "The \\(t\\) points can be represented by vectors \\(\\mathbf{v}_i\\); \\(i = 1, \\dots, t\\) with \\(\\|\\mathbf{v}_i\\| = 1\\). Expanding \"the sum of the squares of the distances between them\" in the case \\(t = 3\\) suggests the following general identities:\n\n\\[\n\\sum_{1 \\leq i < j \\leq t} \\|\\mathbf{v}_i - \\mathbf{v}_j\\|^2 = \\sum_{1 \\leq i < j \\leq t} (\\mathbf{v}_i - \\mathbf{v}_j) \\cdot (\\mathbf{v}_i - \\mathbf{v}_j)\n\\]\n\\[\n= (t-1) \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_i - 2 \\sum_{1 \\leq i < j \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_j\n\\]\n\\[\n= t \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_i - \\left[ \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_i + 2 \\sum_{1 \\leq i < j \\leq t} \\mathbf{v}_i \\cdot \\mathbf{v}_j \\right]\n\\]\n\\[\n= t^2 - \\left( \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\right) \\cdot \\left( \\sum_{1 \\leq i \\leq t} \\mathbf{v}_i \\right).\n\\]\nThus the result follows and, in addition, equality exists if and only if \\(\\sum_{1 \\leq i \\leq t} \\mathbf{v}_i = 0\\). Thus the uper bound is \\boxed{t^2}.",
+   "key": "t^2"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1967_A1",
+ "index": 179,
+ "problem": "Let $f(x)=a_1\\sin x + a_2\\sin 2x + \\cdots + a_n\\sin nx$, where $a_1, a_2, \\cdots, a_n$ are real numbers and $n$ is a positive integer. Given that $|f(x)| \\leq |\\sin x|$ for all real $x$, what is the maximum possible value of \\[ |a_1 + 2a_2 + \\cdots + na_n|. \\]",
+ "solution": "We have \\[ |a_1 + 2a_2 + \\cdots + na_n| = |f'(0)| = \\lim_{x \\to 0} \\left| \\frac{f(x) - f(0)}{x} \\right| = \\lim_{x \\to 0} \\left| \\frac{f(x)}{\\sin x} \\cdot \\frac{\\sin x}{x} \\right| = \\lim_{x \\to 0} \\left| \\frac{f(x)}{\\sin x} \\right| \\cdot \\lim_{x \\to 0} \\left| \\frac{\\sin x}{x} \\right| \\leq 1 making the maximum value \\boxed{1}.\\]",
+ "answer_type": "numerical",
+ "key": "1",
+ "problem_type": "Trigonometry Analysis",
+ "source_sha": "4789347db31f04af"
+}

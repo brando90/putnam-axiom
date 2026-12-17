@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1948_1",
+ "index": 60,
+ "problem": "What is the maximum of $|z^3 - z + 2|$, where $z$ is a complex number with $|z| = 1$?",
+ "solution": "Let $f(z) = z^3 - z + 2$. We may as well maximize $|f(z)|^2$. If $|z| = 1$, then $z = x + iy$, where $y^2 = 1 - x^2$ and $-1 \\leq x \\leq 1$, so\n\\[\n|f(z)|^2 = |(x + iy)^3 - (x + iy) + 2|^2 \\\\\n= |x^3 - 3x(1 - x^2) - x + 2 + iy(3x^2 - (1 - x^2) - 1)|^2 \\\\\n= (4x^3 - 4x + 2)^2 + (1 - x^2)(4x^2 - 2)^2 \\\\\n= 16x^3 - 4x^2 - 16x + 8 = L(x).\n\\]\nHence we seek $\\max_{-1 \\leq x \\leq 1} L(x)$. This maximum must be attained either at a critical point or at an endpoint. The critical points, obtained by solving $L'(x) = 48x^2 - 8x - 16 = 0$, are $x = -\\frac{1}{2}, \\frac{2}{3}$. Since\n\\[\nL(-1) = 4, \\quad L\\left(-\\frac{1}{2}\\right) = 13, \\quad L\\left(\\frac{2}{3}\\right) = \\frac{8}{27}, \\quad L(1) = 4,\n\\]\nthe maximum value of $L$ is 13, attained for $x = -\\frac{1}{2}$. Hence the maximum value of $|f(z)|$ on the unit circle is $\\boxed{\\sqrt{13}}$, attained when $\\text{Re } z = -\\frac{1}{2}$, i.e., when $z = \\frac{-1 \\pm i\\sqrt{3}}{2}$.",
+ "answer_type": "numerical",
+ "key": "\\sqrt{13}",
+ "problem_type": "Complex Numbers Analysis",
+ "source_sha": "74075c9259887cf9"
+}

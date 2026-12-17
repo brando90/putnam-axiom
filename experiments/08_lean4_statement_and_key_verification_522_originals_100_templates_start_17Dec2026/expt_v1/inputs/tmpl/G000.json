@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G000",
+ "group": 0,
+ "original_id": "1938_1",
+ "original": {
+  "problem": "A solid is bounded by two bases in the horizontal planes $z = h/2$ and $z = -h/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 z^3 + a_1 z^2 + a_2 z + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also find the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+  "solution": "The volume in question is given by \\[ V = \\int_{-h/2}^{h/2} (a_0 z^3 + a_1 z^2 + a_2 z + a_3) dz \\] \\[ = \\frac{a_1 h^3}{12} + a_3 h. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 h^3}{8} + \\frac{a_1 h^2}{4} + \\frac{a_2 h}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 h^3}{8} + \\frac{a_1 h^2}{4} - \\frac{a_2 h}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} h[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 h^2}{2} + 6a_3 \\right) = \\frac{a_1 h^3}{12} + a_3 h = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}h(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+  "key": "\\frac{1}{6}h(B_1 + B_2 + 4M)",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 0,
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $y = r/2$ and $y = -r/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 y^3 + a_1 y^2 + a_2 y + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also find the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-r/2}^{r/2} (a_0 y^3 + a_1 y^2 + a_2 y + a_3) dy \\] \\[ = \\frac{a_1 r^3}{12} + a_3 r. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 r^3}{8} + \\frac{a_1 r^2}{4} + \\frac{a_2 r}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 r^3}{8} + \\frac{a_1 r^2}{4} - \\frac{a_2 r}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} r[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} r \\left( \\frac{a_1 r^2}{2} + 6a_3 \\right) = \\frac{a_1 r^3}{12} + a_3 r = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}r(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}r(B_1 + B_2 + 4M)"
+  },
+  {
+   "row": 1,
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $u = q/2$ and $u = -q/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 u^3 + a_1 u^2 + a_2 u + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also find the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-q/2}^{q/2} (a_0 u^3 + a_1 u^2 + a_2 u + a_3) du \\] \\[ = \\frac{a_1 q^3}{12} + a_3 q. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 q^3}{8} + \\frac{a_1 q^2}{4} + \\frac{a_2 q}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 q^3}{8} + \\frac{a_1 q^2}{4} - \\frac{a_2 q}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} q[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} q \\left( \\frac{a_1 q^2}{2} + 6a_3 \\right) = \\frac{a_1 q^3}{12} + a_3 q = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}q(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}q(B_1 + B_2 + 4M)"
+  },
+  {
+   "row": 2,
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $q = x/2$ and $q = -x/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 q^3 + a_1 q^2 + a_2 q + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also find the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-x/2}^{x/2} (a_0 q^3 + a_1 q^2 + a_2 q + a_3) dq \\] \\[ = \\frac{a_1 x^3}{12} + a_3 x. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 x^3}{8} + \\frac{a_1 x^2}{4} + \\frac{a_2 x}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 x^3}{8} + \\frac{a_1 x^2}{4} - \\frac{a_2 x}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} x[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} x \\left( \\frac{a_1 x^2}{2} + 6a_3 \\right) = \\frac{a_1 x^3}{12} + a_3 x = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}x(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}x(B_1 + B_2 + 4M)"
+  },
+  {
+   "row": 3,
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $c = w/2$ and $c = -w/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 c^3 + a_1 c^2 + a_2 c + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also find the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-w/2}^{w/2} (a_0 c^3 + a_1 c^2 + a_2 c + a_3) dc \\] \\[ = \\frac{a_1 w^3}{12} + a_3 w. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 w^3}{8} + \\frac{a_1 w^2}{4} + \\frac{a_2 w}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 w^3}{8} + \\frac{a_1 w^2}{4} - \\frac{a_2 w}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} w[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} w \\left( \\frac{a_1 w^2}{2} + 6a_3 \\right) = \\frac{a_1 w^3}{12} + a_3 w = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}w(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}w(B_1 + B_2 + 4M)"
+  },
+  {
+   "row": 4,
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $p = r/2$ and $p = -r/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 p^3 + a_1 p^2 + a_2 p + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also find the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-r/2}^{r/2} (a_0 p^3 + a_1 p^2 + a_2 p + a_3) dp \\] \\[ = \\frac{a_1 r^3}{12} + a_3 r. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 r^3}{8} + \\frac{a_1 r^2}{4} + \\frac{a_2 r}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 r^3}{8} + \\frac{a_1 r^2}{4} - \\frac{a_2 r}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} r[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} r \\left( \\frac{a_1 r^2}{2} + 6a_3 \\right) = \\frac{a_1 r^3}{12} + a_3 r = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}r(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}r(B_1 + B_2 + 4M)"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(\n    year='1938', id='1', \n    generators = {\n        'z' : generators.RandomVariable('lower'),\n        'h' : generators.RandomVariable('lower')\n    },\n    original_params={\n        'z' : 'z',\n        'h' : 'h',\n})\ndef putnam_1938a1(\n        z : str = 'z',\n        h : str = 'h'\n    ) -> dict:\n\n    functional_q : str = f'A solid is bounded by two bases in the horizontal planes ${z} = {h}/2$ and ${z} = -{h}/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\\\[ \\\\text{{Area}} = a_0 {z}^3 + a_1 {z}^2 + a_2 {z} + a_3 \\\\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.'\n    functional_ans : str = f'The volume in question is given by \\\\[ V = \\\\int_{{-{h}/2}}^{{{h}/2}} (a_0 {z}^3 + a_1 {z}^2 + a_2 {z} + a_3) d{z} \\\\] \\\\[ = \\\\frac{{a_1 {h}^3}}{{12}} + a_3 {h}. \\\\] On the other hand, the base areas and $M$ are given by \\\\[ B_1 = \\\\frac{{a_0 {h}^3}}{{8}} + \\\\frac{{a_1 {h}^2}}{{4}} + \\\\frac{{a_2 {h}}}{{2}} + a_3, \\\\] \\\\[ B_2 = -\\\\frac{{a_0 {h}^3}}{{8}} + \\\\frac{{a_1 {h}^2}}{{4}} - \\\\frac{{a_2 {h}}}{{2}} + a_3, \\\\] \\\\[ M = a_3, \\\\] so that the suggested expression \\\\( \\\\frac{{1}}{{6}} {h}[B_1 + B_2 + 4M] \\\\) works out to be \\\\[ \\\\frac{{1}}{{6}} h \\\\left( \\\\frac{{a_1 {h}^2}}{{2}} + 6a_3 \\\\right) = \\\\frac{{a_1 {h}^3}}{{12}} + a_3 {h} = V \\\\] as required.\\\\n\\\\nThe formula \\\\( V = \\\\boxed{{\\\\frac{{1}}{{6}}{h}(B_1 + B_2 + 4M)}} \\\\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson\\'s rule in numerical integration.'\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "z": "z",
+   "h": "h"
+  },
+  "domains": {
+   "z": [
+    "RandomVariable",
+    {}
+   ],
+   "h": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "o",
+    "h": "n"
+   },
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $o = n/2$ and $o = -n/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 o^3 + a_1 o^2 + a_2 o + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-n/2}^{n/2} (a_0 o^3 + a_1 o^2 + a_2 o + a_3) do \\] \\[ = \\frac{a_1 n^3}{12} + a_3 n. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 n^3}{8} + \\frac{a_1 n^2}{4} + \\frac{a_2 n}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 n^3}{8} + \\frac{a_1 n^2}{4} - \\frac{a_2 n}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} n[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 n^2}{2} + 6a_3 \\right) = \\frac{a_1 n^3}{12} + a_3 n = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}n(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}n(B_1 + B_2 + 4M)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "k",
+    "h": "g"
+   },
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $k = g/2$ and $k = -g/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 k^3 + a_1 k^2 + a_2 k + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-g/2}^{g/2} (a_0 k^3 + a_1 k^2 + a_2 k + a_3) dk \\] \\[ = \\frac{a_1 g^3}{12} + a_3 g. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 g^3}{8} + \\frac{a_1 g^2}{4} + \\frac{a_2 g}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 g^3}{8} + \\frac{a_1 g^2}{4} - \\frac{a_2 g}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} g[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 g^2}{2} + 6a_3 \\right) = \\frac{a_1 g^3}{12} + a_3 g = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}g(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}g(B_1 + B_2 + 4M)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "g",
+    "h": "j"
+   },
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $g = j/2$ and $g = -j/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 g^3 + a_1 g^2 + a_2 g + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-j/2}^{j/2} (a_0 g^3 + a_1 g^2 + a_2 g + a_3) dg \\] \\[ = \\frac{a_1 j^3}{12} + a_3 j. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 j^3}{8} + \\frac{a_1 j^2}{4} + \\frac{a_2 j}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 j^3}{8} + \\frac{a_1 j^2}{4} - \\frac{a_2 j}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} j[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 j^2}{2} + 6a_3 \\right) = \\frac{a_1 j^3}{12} + a_3 j = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}j(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}j(B_1 + B_2 + 4M)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "u",
+    "h": "e"
+   },
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $u = e/2$ and $u = -e/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 u^3 + a_1 u^2 + a_2 u + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-e/2}^{e/2} (a_0 u^3 + a_1 u^2 + a_2 u + a_3) du \\] \\[ = \\frac{a_1 e^3}{12} + a_3 e. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 e^3}{8} + \\frac{a_1 e^2}{4} + \\frac{a_2 e}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 e^3}{8} + \\frac{a_1 e^2}{4} - \\frac{a_2 e}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} e[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 e^2}{2} + 6a_3 \\right) = \\frac{a_1 e^3}{12} + a_3 e = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}e(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}e(B_1 + B_2 + 4M)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "x",
+    "h": "n"
+   },
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $x = n/2$ and $x = -n/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 x^3 + a_1 x^2 + a_2 x + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-n/2}^{n/2} (a_0 x^3 + a_1 x^2 + a_2 x + a_3) dx \\] \\[ = \\frac{a_1 n^3}{12} + a_3 n. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 n^3}{8} + \\frac{a_1 n^2}{4} + \\frac{a_2 n}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 n^3}{8} + \\frac{a_1 n^2}{4} - \\frac{a_2 n}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} n[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 n^2}{2} + 6a_3 \\right) = \\frac{a_1 n^3}{12} + a_3 n = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}n(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}n(B_1 + B_2 + 4M)"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "z": "k",
+    "h": "g"
+   },
+   "type": "variable",
+   "problem": "A solid is bounded by two bases in the horizontal planes $k = g/2$ and $k = -g/2$, and by such a surface that the area of every section in a horizontal plane is given by a formula of the sort \\[ \\text{Area} = a_0 k^3 + a_1 k^2 + a_2 k + a_3 \\] (where as special cases some of the coefficients may be $0$). Find the volume formula where $B_1$ and $B_2$ are the areas of the bases, and $M$ is the area of the middle horizontal section. Also fine the value of $a_0$ for which the formulas for the volume of a cone and of a sphere can be included in this formula and add it to the expression of the volume you find for the final answer.",
+   "solution": "The volume in question is given by \\[ V = \\int_{-g/2}^{g/2} (a_0 k^3 + a_1 k^2 + a_2 k + a_3) dk \\] \\[ = \\frac{a_1 g^3}{12} + a_3 g. \\] On the other hand, the base areas and $M$ are given by \\[ B_1 = \\frac{a_0 g^3}{8} + \\frac{a_1 g^2}{4} + \\frac{a_2 g}{2} + a_3, \\] \\[ B_2 = -\\frac{a_0 g^3}{8} + \\frac{a_1 g^2}{4} - \\frac{a_2 g}{2} + a_3, \\] \\[ M = a_3, \\] so that the suggested expression \\( \\frac{1}{6} g[B_1 + B_2 + 4M] \\) works out to be \\[ \\frac{1}{6} h \\left( \\frac{a_1 g^2}{2} + 6a_3 \\right) = \\frac{a_1 g^3}{12} + a_3 g = V \\] as required.\\n\\nThe formula \\( V = \\boxed{\\frac{1}{6}g(B_1 + B_2 + 4M)} \\) is known in solid geometry as the prismoidal formula. It is closely related to Simpson's rule in numerical integration.",
+   "key": "\\frac{1}{6}g(B_1 + B_2 + 4M)"
+  }
+ ]
+}

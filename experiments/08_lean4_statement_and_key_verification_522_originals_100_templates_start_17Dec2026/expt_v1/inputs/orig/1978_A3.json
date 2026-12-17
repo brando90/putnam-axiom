@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1978_A3",
+ "index": 237,
+ "problem": "Let $p(x) = 2 + 4x + 3x^2 + 5x^3 + 3x^4 + 4x^5 + 2x^6$. For $k$ with $0 < k < 5$, define \\[ I_k = \\int_0^\\infty \\frac{x^k}{p(x)} dx. \\] For which $k$ is $I_k$ smallest?",
+ "solution": "Since the integral converges for $-1 < k < 5$, one can consider $I_k$ to be defined on this open interval. Letting $x = 1/t$, one finds that \\[ I_k = \\int_0^\\infty \\frac{t^{-k}}{t^{-6}p(t)} \\left( -\\frac{dt}{t^2} \\right) = \\int_0^\\infty \\frac{t^{4-k} dt}{p(t)} = I_{4-k}. \\] Then \\[ I_k = (I_k + I_{4-k})/2 = \\int_0^\\infty \\frac{[(x^k + x^{4-k})/2]}{p(x)} dx > \\int_0^\\infty \\frac{x^2 dx}{p(x)} = I_2, \\] since $(x^k + x^{4-k})/2 \\geq \\sqrt{x^k \\cdot x^{4-k}} = x^2$ by the Arithmetic Mean\u2013Geometric Mean Inequality. Thus $I_k$ is smallest for $k = \\boxed{2}$.",
+ "answer_type": "numerical",
+ "key": "2",
+ "problem_type": "Calculus Analysis",
+ "source_sha": "115db5b5b11ada48"
+}

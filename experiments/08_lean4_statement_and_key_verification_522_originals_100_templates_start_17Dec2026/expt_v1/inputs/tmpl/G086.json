@@ -1,0 +1,135 @@
+{
+ "kind": "tmpl",
+ "item": "G086",
+ "group": 86,
+ "original_id": "2020_A2",
+ "original": {
+  "problem": "Let $k$ be a nonnegative integer. Evaluate \\[ \\sum_{j=0}^k 2^{k-j} \\binom{k+j}{j}. \\]",
+  "solution": "Let $S_k$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $k\\geq 1$, \\begin{align*} S_k &= \\sum_{j=0}^k 2^{k-j} \\left[ {{k-1+j}\\choose {j}} + {{k-1+j}\\choose {j-1}} \\right] \\\\ &= 2\\sum_{j=0}^{k-1} 2^{k-1-j} {{k-1+j}\\choose j}+{{2k-1}\\choose k} + \\sum_{j=1}^k 2^{k-j}{{k-1+j}\\choose{j-1}} \\\\ &= 2S_{k-1} + {{2k-1}\\choose{k}} + \\sum_{j=0}^{k-1} 2^{k-j-1}{{k+j}\\choose j} \\\\ &= 2S_{k-1}+S_k/2 \\end{align*} and so $S_k = 4S_{k-1}$. Since $S_0 = 1$, it follows that $S_k = 4^k$ for all $k$. The answer is $\\boxed{4^k}$.",
+  "key": "4^k",
+  "answer_type": "algebraic"
+ },
+ "released": [
+  {
+   "row": 430,
+   "type": "variable",
+   "problem": "Consider a non-negative integer $r$. Compute the value of the following summation: \\[ \\sum_{q=0}^r 2^{r-q} \\binom{r+q}{q}. \\]",
+   "solution": "Let $S_r$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $r\\geq 1$, \\begin{align*} S_r &= \\sum_{q=0}^r 2^{r-q} \\left[ {{r-1+q}\\choose {q}} + {{r-1+q}\\choose {q-1}} \\right] \\\\ &= 2\\sum_{q=0}^{r-1} 2^{r-1-q} {{r-1+q}\\choose q}+{{2r-1}\\choose r} + \\sum_{q=1}^r 2^{r-q}{{r-1+q}\\choose{q-1}} \\\\ &= 2S_{r-1} + {{2r-1}\\choose{r}} + \\sum_{q=0}^{r-1} 2^{r-q-1}{{r+q}\\choose q} \\\\ &= 2S_{r-1}+S_r/2 \\end{align*} and so $S_r = 4S_{r-1}$. Since $S_0 = 1$, it follows that $S_r = 4^r$ for all $r$. The answer is $\\boxed{4^r}$.",
+   "key": "4^r"
+  },
+  {
+   "row": 431,
+   "type": "variable",
+   "problem": "Consider a non-negative integer $p$. Compute the value of the following summation: \\[ \\sum_{r=0}^p 2^{p-r} \\binom{p+r}{r}. \\]",
+   "solution": "Let $S_p$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $p\\geq 1$, \\begin{align*} S_p &= \\sum_{r=0}^p 2^{p-r} \\left[ {{p-1+r}\\choose {r}} + {{p-1+r}\\choose {r-1}} \\right] \\\\ &= 2\\sum_{r=0}^{p-1} 2^{p-1-r} {{p-1+r}\\choose r}+{{2p-1}\\choose p} + \\sum_{r=1}^p 2^{p-r}{{p-1+r}\\choose{r-1}} \\\\ &= 2S_{p-1} + {{2p-1}\\choose{p}} + \\sum_{r=0}^{p-1} 2^{p-r-1}{{p+r}\\choose r} \\\\ &= 2S_{p-1}+S_p/2 \\end{align*} and so $S_p = 4S_{p-1}$. Since $S_0 = 1$, it follows that $S_p = 4^p$ for all $p$. The answer is $\\boxed{4^p}$.",
+   "key": "4^p"
+  },
+  {
+   "row": 432,
+   "type": "variable",
+   "problem": "Consider a non-negative integer $p$. Compute the value of the following summation: \\[ \\sum_{z=0}^p 2^{p-z} \\binom{p+z}{z}. \\]",
+   "solution": "Let $S_p$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $p\\geq 1$, \\begin{align*} S_p &= \\sum_{z=0}^p 2^{p-z} \\left[ {{p-1+z}\\choose {z}} + {{p-1+z}\\choose {z-1}} \\right] \\\\ &= 2\\sum_{z=0}^{p-1} 2^{p-1-z} {{p-1+z}\\choose z}+{{2p-1}\\choose p} + \\sum_{z=1}^p 2^{p-z}{{p-1+z}\\choose{z-1}} \\\\ &= 2S_{p-1} + {{2p-1}\\choose{p}} + \\sum_{z=0}^{p-1} 2^{p-z-1}{{p+z}\\choose z} \\\\ &= 2S_{p-1}+S_p/2 \\end{align*} and so $S_p = 4S_{p-1}$. Since $S_0 = 1$, it follows that $S_p = 4^p$ for all $p$. The answer is $\\boxed{4^p}$.",
+   "key": "4^p"
+  },
+  {
+   "row": 433,
+   "type": "variable",
+   "problem": "Consider a non-negative integer $f$. Compute the value of the following summation: \\[ \\sum_{t=0}^f 2^{f-t} \\binom{f+t}{t}. \\]",
+   "solution": "Let $S_f$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $f\\geq 1$, \\begin{align*} S_f &= \\sum_{t=0}^f 2^{f-t} \\left[ {{f-1+t}\\choose {t}} + {{f-1+t}\\choose {t-1}} \\right] \\\\ &= 2\\sum_{t=0}^{f-1} 2^{f-1-t} {{f-1+t}\\choose t}+{{2f-1}\\choose f} + \\sum_{t=1}^f 2^{f-t}{{f-1+t}\\choose{t-1}} \\\\ &= 2S_{f-1} + {{2f-1}\\choose{f}} + \\sum_{t=0}^{f-1} 2^{f-t-1}{{f+t}\\choose t} \\\\ &= 2S_{f-1}+S_f/2 \\end{align*} and so $S_f = 4S_{f-1}$. Since $S_0 = 1$, it follows that $S_f = 4^f$ for all $f$. The answer is $\\boxed{4^f}$.",
+   "key": "4^f"
+  },
+  {
+   "row": 434,
+   "type": "variable",
+   "problem": "Consider a non-negative integer $v$. Compute the value of the following summation: \\[ \\sum_{h=0}^v 2^{v-h} \\binom{v+h}{h}. \\]",
+   "solution": "Let $S_v$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $v\\geq 1$, \\begin{align*} S_v &= \\sum_{h=0}^v 2^{v-h} \\left[ {{v-1+h}\\choose {h}} + {{v-1+h}\\choose {h-1}} \\right] \\\\ &= 2\\sum_{h=0}^{v-1} 2^{v-1-h} {{v-1+h}\\choose h}+{{2v-1}\\choose v} + \\sum_{h=1}^v 2^{v-h}{{v-1+h}\\choose{h-1}} \\\\ &= 2S_{v-1} + {{2v-1}\\choose{v}} + \\sum_{h=0}^{v-1} 2^{v-h-1}{{v+h}\\choose h} \\\\ &= 2S_{v-1}+S_v/2 \\end{align*} and so $S_v = 4S_{v-1}$. Since $S_0 = 1$, it follows that $S_v = 4^v$ for all $v$. The answer is $\\boxed{4^v}$.",
+   "key": "4^v"
+  }
+ ],
+ "generator": {
+  "note": null,
+  "source": "@variation(year='2020', id='A2', \n    generators = {\n        'k' : generators.RandomVariable('lower'),\n        'j' : generators.RandomVariable('lower')\n    },\n    original_params={\n    'k' : 'k', 'j' : 'j'\n})\ndef putnam_2020a2(\n    k: str = 'k', j: str = 'j') -> dict:\n    functional_q : str = replace_map (\n        (\"Consider a non-negative integer ${k}$. Compute the value of the following summation: \\\\[ \\\\sum_{{j}=0}^{k} 2^{{k}-{j}} \\\\binom{{k}+{j}}{{j}}. \\\\]\"),\n        {'{k}' : k, '{j}' : j}\n    )\n    functional_ans : str = replace_map (\n        (\"Let $S_{k}$ denote the given sum. Then, with the convention that ${n\\\\choose{-1}} = 0$ for any $n\\\\geq 0$, we have for ${k}\\\\geq 1$,\" \n        \" \\\\begin{align*} S_{k} &= \\\\sum_{{j}=0}^{k} 2^{{k}-{j}} \\\\left[ {{{k}-1+{j}}\\\\choose {{j}}} + {{{k}-1+{j}}\\\\choose {{j}-1}} \\\\right] \\\\\\\\ &= 2\\\\sum_{{j}=0}^{{k}-1} 2^{{k}-1-{j}} {{{k}-1+{j}}\\\\choose {j}}+{{2{k}-1}\\\\choose {k}} + \\\\sum_{{j}=1}^{k} 2^{{k}-{j}}{{{k}-1+{j}}\\\\choose{{j}-1}} \\\\\\\\ &= 2S_{{k}-1} + {{2{k}-1}\\\\choose{{k}}} + \\\\sum_{{j}=0}^{{k}-1} 2^{{k}-{j}-1}{{{k}+{j}}\\\\choose {j}} \\\\\\\\ &= 2S_{{k}-1}+S_{k}/2 \\\\end{align*}\" \n        \" and so $S_{k} = 4S_{{k}-1}$. Since $S_0 = 1$, it follows that $S_{k} = 4^{k}$ for all ${k}$. The answer is $\\\\boxed{4^{k}}$.\"),\n        {'{k}' : k, '{j}' : j}   \n    )\n    return {\n        'problem' : functional_q,\n        'solution' : functional_ans,\n        'type' : \"variable\"\n    }\n",
+  "original_params": {
+   "k": "k",
+   "j": "j"
+  },
+  "domains": {
+   "k": [
+    "RandomVariable",
+    {}
+   ],
+   "j": [
+    "RandomVariable",
+    {}
+   ]
+  }
+ },
+ "draws": [
+  {
+   "kind": "sampled",
+   "params": {
+    "k": "s",
+    "j": "b"
+   },
+   "type": "variable",
+   "problem": "Consider a non-negative integer $s$. Compute the value of the following summation: \\[ \\sum_{b=0}^s 2^{s-b} \\binom{s+b}{b}. \\]",
+   "solution": "Let $S_s$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $s\\geq 1$, \\begin{align*} S_s &= \\sum_{b=0}^s 2^{s-b} \\left[ {{s-1+b}\\choose {b}} + {{s-1+b}\\choose {b-1}} \\right] \\\\ &= 2\\sum_{b=0}^{s-1} 2^{s-1-b} {{s-1+b}\\choose b}+{{2s-1}\\choose s} + \\sum_{b=1}^s 2^{s-b}{{s-1+b}\\choose{b-1}} \\\\ &= 2S_{s-1} + {{2s-1}\\choose{s}} + \\sum_{b=0}^{s-1} 2^{s-b-1}{{s+b}\\choose b} \\\\ &= 2S_{s-1}+S_s/2 \\end{align*} and so $S_s = 4S_{s-1}$. Since $S_0 = 1$, it follows that $S_s = 4^s$ for all $s$. The answer is $\\boxed{4^s}$.",
+   "key": "4^s"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "k": "f",
+    "j": "o"
+   },
+   "type": "variable",
+   "problem": "Consider a non-negative integer $f$. Compute the value of the following summation: \\[ \\sum_{o=0}^f 2^{f-o} \\binom{f+o}{o}. \\]",
+   "solution": "Let $S_f$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $f\\geq 1$, \\begin{align*} S_f &= \\sum_{o=0}^f 2^{f-o} \\left[ {{f-1+o}\\choose {o}} + {{f-1+o}\\choose {o-1}} \\right] \\\\ &= 2\\sum_{o=0}^{f-1} 2^{f-1-o} {{f-1+o}\\choose o}+{{2f-1}\\choose f} + \\sum_{o=1}^f 2^{f-o}{{f-1+o}\\choose{o-1}} \\\\ &= 2S_{f-1} + {{2f-1}\\choose{f}} + \\sum_{o=0}^{f-1} 2^{f-o-1}{{f+o}\\choose o} \\\\ &= 2S_{f-1}+S_f/2 \\end{align*} and so $S_f = 4S_{f-1}$. Since $S_0 = 1$, it follows that $S_f = 4^f$ for all $f$. The answer is $\\boxed{4^f}$.",
+   "key": "4^f"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "k": "m",
+    "j": "w"
+   },
+   "type": "variable",
+   "problem": "Consider a non-negative integer $m$. Compute the value of the following summation: \\[ \\sum_{w=0}^m 2^{m-w} \\binom{m+w}{w}. \\]",
+   "solution": "Let $S_m$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $m\\geq 1$, \\begin{align*} S_m &= \\sum_{w=0}^m 2^{m-w} \\left[ {{m-1+w}\\choose {w}} + {{m-1+w}\\choose {w-1}} \\right] \\\\ &= 2\\sum_{w=0}^{m-1} 2^{m-1-w} {{m-1+w}\\choose w}+{{2m-1}\\choose m} + \\sum_{w=1}^m 2^{m-w}{{m-1+w}\\choose{w-1}} \\\\ &= 2S_{m-1} + {{2m-1}\\choose{m}} + \\sum_{w=0}^{m-1} 2^{m-w-1}{{m+w}\\choose w} \\\\ &= 2S_{m-1}+S_m/2 \\end{align*} and so $S_m = 4S_{m-1}$. Since $S_0 = 1$, it follows that $S_m = 4^m$ for all $m$. The answer is $\\boxed{4^m}$.",
+   "key": "4^m"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "k": "d",
+    "j": "h"
+   },
+   "type": "variable",
+   "problem": "Consider a non-negative integer $d$. Compute the value of the following summation: \\[ \\sum_{h=0}^d 2^{d-h} \\binom{d+h}{h}. \\]",
+   "solution": "Let $S_d$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $d\\geq 1$, \\begin{align*} S_d &= \\sum_{h=0}^d 2^{d-h} \\left[ {{d-1+h}\\choose {h}} + {{d-1+h}\\choose {h-1}} \\right] \\\\ &= 2\\sum_{h=0}^{d-1} 2^{d-1-h} {{d-1+h}\\choose h}+{{2d-1}\\choose d} + \\sum_{h=1}^d 2^{d-h}{{d-1+h}\\choose{h-1}} \\\\ &= 2S_{d-1} + {{2d-1}\\choose{d}} + \\sum_{h=0}^{d-1} 2^{d-h-1}{{d+h}\\choose h} \\\\ &= 2S_{d-1}+S_d/2 \\end{align*} and so $S_d = 4S_{d-1}$. Since $S_0 = 1$, it follows that $S_d = 4^d$ for all $d$. The answer is $\\boxed{4^d}$.",
+   "key": "4^d"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "k": "x",
+    "j": "y"
+   },
+   "type": "variable",
+   "problem": "Consider a non-negative integer $x$. Compute the value of the following summation: \\[ \\sum_{y=0}^x 2^{x-y} \\binom{x+y}{y}. \\]",
+   "solution": "Let $S_x$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $x\\geq 1$, \\begin{align*} S_x &= \\sum_{y=0}^x 2^{x-y} \\left[ {{x-1+y}\\choose {y}} + {{x-1+y}\\choose {y-1}} \\right] \\\\ &= 2\\sum_{y=0}^{x-1} 2^{x-1-y} {{x-1+y}\\choose y}+{{2x-1}\\choose x} + \\sum_{y=1}^x 2^{x-y}{{x-1+y}\\choose{y-1}} \\\\ &= 2S_{x-1} + {{2x-1}\\choose{x}} + \\sum_{y=0}^{x-1} 2^{x-y-1}{{x+y}\\choose y} \\\\ &= 2S_{x-1}+S_x/2 \\end{align*} and so $S_x = 4S_{x-1}$. Since $S_0 = 1$, it follows that $S_x = 4^x$ for all $x$. The answer is $\\boxed{4^x}$.",
+   "key": "4^x"
+  },
+  {
+   "kind": "sampled",
+   "params": {
+    "k": "p",
+    "j": "x"
+   },
+   "type": "variable",
+   "problem": "Consider a non-negative integer $p$. Compute the value of the following summation: \\[ \\sum_{x=0}^p 2^{p-x} \\binom{p+x}{x}. \\]",
+   "solution": "Let $S_p$ denote the given sum. Then, with the convention that ${n\\choose{-1}} = 0$ for any $n\\geq 0$, we have for $p\\geq 1$, \\begin{align*} S_p &= \\sum_{x=0}^p 2^{p-x} \\left[ {{p-1+x}\\choose {x}} + {{p-1+x}\\choose {x-1}} \\right] \\\\ &= 2\\sum_{x=0}^{p-1} 2^{p-1-x} {{p-1+x}\\choose x}+{{2p-1}\\choose p} + \\sum_{x=1}^p 2^{p-x}{{p-1+x}\\choose{x-1}} \\\\ &= 2S_{p-1} + {{2p-1}\\choose{p}} + \\sum_{x=0}^{p-1} 2^{p-x-1}{{p+x}\\choose x} \\\\ &= 2S_{p-1}+S_p/2 \\end{align*} and so $S_p = 4S_{p-1}$. Since $S_0 = 1$, it follows that $S_p = 4^p$ for all $p$. The answer is $\\boxed{4^p}$.",
+   "key": "4^p"
+  }
+ ]
+}

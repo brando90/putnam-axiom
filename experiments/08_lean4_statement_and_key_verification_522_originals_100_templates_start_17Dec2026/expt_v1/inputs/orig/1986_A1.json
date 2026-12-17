@@ -1,0 +1,11 @@
+{
+ "kind": "orig",
+ "item": "1986_A1",
+ "index": 296,
+ "problem": "Find, with explanation, the maximum value of $f(x)=x^3-3x$ on the set of all real numbers $x$ satisfying $x^4+36\\leq 13x^2$.",
+ "solution": "The condition that $x^4 + 36 \\leq 13x^2$ is equivalent to \\[ (x - 3)(x - 2)(x + 2)(x + 3) \\leq 0. \\] The latter is satisfied if and only if $x$ is in the closed interval $[-3, -2]$ or the closed interval $[2, 3]$. The function $f$ is increasing on these intervals because for such $x$, $f'(x) = 3(x^2 - 1) > 0$. It follows that the maximum value of $f$ over this domain is $\\max \\{f(-2), f(3)\\} = \\boxed{18}.$",
+ "answer_type": "numerical",
+ "key": "18",
+ "problem_type": "Calculus Algebra",
+ "source_sha": "ca157520cce1b3b7"
+}
