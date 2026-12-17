@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:29:04.636-06:00",
+ "end": "2026-12-17T13:29:04.879-06:00",
+ "elapsed_s": 0.243,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "python3 ../../../tests/test_variation_not_near_copy.py",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "ok   test_synthetic_identical_row_is_caught\nok   test_synthetic_renamed_long_problem_is_caught_by_similarity\nok   test_synthetic_genuine_variation_passes\nok   test_v4_is_known_bad\nskip test_v5_passes_if_present v5 not released yet\nok   test_identical_row_is_never_exempt\nok   test_rename_only_needs_tag_and_allowlist\nok   test_small_constant_change_exempt_only_if_answer_differs\n",
+ "stderr": ""
+}

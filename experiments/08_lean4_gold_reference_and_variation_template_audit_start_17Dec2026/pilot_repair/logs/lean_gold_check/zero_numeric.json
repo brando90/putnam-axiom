@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:29:23.424-06:00",
+ "end": "2026-12-17T13:29:23.898-06:00",
+ "elapsed_s": 0.474,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "uv run --offline --python 3.12 --with sympy==1.14.0 python ../expt_v1/scripts/check_zero_function.py",
+ "timeout_s": 180,
+ "exit": 0,
+ "stdout": "{\n  \"case\": \"1947_2 zero function at x=0\",\n  \"sympy_version\": \"1.14.0\",\n  \"functional_equation_residual\": \"0\",\n  \"actual_value\": \"0\",\n  \"gold_value_with_totalized_power\": \"1\",\n  \"outcome\": \"counterexample\",\n  \"cases_executed\": 1,\n  \"invalid\": 0,\n  \"skipped\": 0,\n  \"caveat\": \"Lean and SymPy totalize 0^0 as 1; under the source solution convention it is undefined. Either way the unqualified boxed answer omits the zero branch. Continuity of the constant function is proved in Lean.\"\n}\n",
+ "stderr": ""
+}
