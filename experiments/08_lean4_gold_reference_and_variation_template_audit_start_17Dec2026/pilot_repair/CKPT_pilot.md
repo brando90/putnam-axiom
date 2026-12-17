@@ -91,3 +91,14 @@ The next local check requires only the tracked audit receipts and Python.
 ```sh
 python3 report.py
 ```
+
+## Published replay · 12-17-2026 14:01 Central
+
+The [public replay receipt](logs/lean_gold_check/public_replay.json) records
+a clean, detached checkout of fb79576 from origin/main. The Lean sources and
+build inputs were byte-identical to the clean 5e26407 build. Isolated Python
+recomputed the ledger, report and correction hashes from the tracked evidence.
+All 559 generated probes were rechecked without the historical worker log or
+any linked Lean package directory. Thinking effort for this replay is n/a.
+The primary compiler, fresh statements and timing receipts are separate in
+the [report](REPORT.md). Check 4 remains open. No changes to benchmark files.
