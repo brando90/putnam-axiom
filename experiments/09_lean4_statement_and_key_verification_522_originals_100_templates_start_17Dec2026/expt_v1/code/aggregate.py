@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Aggregate Experiment 09 driver output into the repo experiment folder.
+"""Aggregate Experiment 08 driver output into the repo experiment folder.
 Usage: python3 aggregate.py OUT_DIR EXPERIMENT_DIR   (OUT_DIR holds <item>/final.json and <item>/lean_final.lean)
 Writes EXPERIMENT_DIR/expt_v1/results/{items.csv,items.jsonl,lean/<id>.lean,summary.md,flagged.csv}. Pure CPU."""
 import sys, os, json, csv, glob, collections
 
 out, exp = sys.argv[1], sys.argv[2]
 res = os.path.join(exp, 'expt_v1', 'results'); os.makedirs(res + '/lean', exist_ok=True)
+OWNED08 = {'G010', '1947_2'}  # 1947_2 template and original are owned by Experiment 08 (Mac assistant); run here once, not counted in 09 verdicts
 rows = []
 for f in sorted(glob.glob(out + '/*/final.json')):
     r = json.load(open(f)); d = os.path.dirname(f)
@@ -15,7 +16,7 @@ for f in sorted(glob.glob(out + '/*/final.json')):
 rows.sort(key=lambda r: (r['kind'] != 'tmpl', r['item']))
 with open(res + '/items.jsonl', 'w') as fh:
     for r in rows: fh.write(json.dumps(r, sort_keys=True) + '\n')
-cols = ['item', 'kind', 'final_verdict', 'writer_verdict', 'reader_verdict', 'adjudicator_verdict', 'revised', 'defect_location', 'core_compiles', 'regions_not_ok', 'stored_key', 'own_answer_writer', 'own_answer_reader', 'own_answer_adjudicator', 'n_instances_flagged', 'source_sha', 'key_sha', 'lean_sha', 'lanes']
+cols = ['item', 'kind', 'final_verdict', 'writer_verdict', 'reader_verdict', 'adjudicator_verdict', 'revised', 'defect_location', 'core_compiles', 'regions_not_ok', 'stored_key', 'own_answer_writer', 'own_answer_reader', 'own_answer_adjudicator', 'n_instances_flagged', 'source_sha', 'key_sha', 'lean_sha', 'lanes', 'counted_in_09']
 with open(res + '/items.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(cols)
     for r in rows:
@@ -24,14 +25,15 @@ with open(res + '/items.csv', 'w', newline='') as fh:
                     (r.get('compile') or {}).get('core_ok'), ';'.join('%s=%s' % (k, v) for k, v in reg.items() if v != 'ok'), r['stored_key'],
                     (r['own_answers'] or {}).get('writer'), (r['own_answers'] or {}).get('reader'), (r['own_answers'] or {}).get('adjudicator'),
                     len(r.get('instances_flagged') or []), r['hashes'].get('source'), r['hashes'].get('key'), r['hashes'].get('lean'),
-                    ' > '.join('%s:%s' % (s['stage'], s['lane']) for s in r['stages'])])
+                    ' > '.join('%s:%s' % (s['stage'], s['lane']) for s in r['stages']), r['item'] not in OWNED08])
 with open(res + '/flagged.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['item', 'instance', 'problem', 'flagged_by_verdict'])
     for r in rows:
         for x in r.get('instances_flagged') or []:
             w.writerow([r['item'], x.get('id'), (x.get('problem') or '')[:400], r['final_verdict']])
 cnt = collections.defaultdict(collections.Counter)
-for r in rows: cnt[r['kind']][r['final_verdict']] += 1
+for r in rows:
+    if r['item'] not in OWNED08: cnt[r['kind']][r['final_verdict']] += 1
 verds = ['correct', 'wrong_key', 'vacuous', 'over_constrained', 'problem_defect', 'unresolved']
 tot = {'orig': 522, 'tmpl': 100}
 lanes = collections.Counter(s['model'] for r in rows for s in r['stages'])
@@ -42,8 +44,9 @@ for k, lab in (('orig', 'Originals'), ('tmpl', 'Templates')):
     s.append('| %s | %d | %d | %s | %d/%d |' % (lab, tot[k], n, ' | '.join(str(cnt[k][v]) for v in verds), compile_ok[(k, True)], n))
 s += ['', 'Unfinished items stay in the denominator (pending: no lane or still running).', '', '## Calls by model', '']
 s += ['- %s: %d' % (m, c) for m, c in lanes.most_common()]
-wk = [r for r in rows if r['final_verdict'] == 'wrong_key']
+wk = [r for r in rows if r['final_verdict'] == 'wrong_key' and r['item'] not in OWNED08]
 s += ['', '## wrong_key (%d)' % len(wk), '']
 s += ['- %s: stored `%s`; writer answer `%s`; reader `%s`; adjudicator `%s`' % (r['item'], r['stored_key'], (r['own_answers'] or {}).get('writer'), (r['own_answers'] or {}).get('reader'), (r['own_answers'] or {}).get('adjudicator')) for r in wk]
+s += ['', '## Owned by Experiment 08 (not counted here)', ''] + ['- %s: this run said %s (see Experiment 08 for the owner verdict)' % (r['item'], r['final_verdict']) for r in rows if r['item'] in OWNED08]
 open(res + '/summary.md', 'w').write('\n'.join(s) + '\n')
 print('\n'.join(s[:8]))

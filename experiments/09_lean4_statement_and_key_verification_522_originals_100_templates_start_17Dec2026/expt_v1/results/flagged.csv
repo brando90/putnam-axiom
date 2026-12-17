@@ -1,0 +1,38 @@
+item,instance,problem,flagged_by_verdict
+G003,D6,"Sampled length parameter a='e' uses the symbol 'e' (Euler's constant) as a variable name alongside \log in the key \sqrt{\frac{e}{g}} \log (1 + \sqrt{2}), risking CAS/LaTeX grader misparsing; the generator also lacks exclusions for a='g' and A=B.",correct
+G005,R4,"The parameter is named t, which clashes with the parameter t used in the generated solution text (Q = (4tt², 4tt), 'Suppose t > 0'). The key itself is still correct.",correct
+G005,D6,"The parameter is named i, which can be read as the imaginary unit. There is no clarification, unlike R5 for e.",correct
+G005,D5,"The parameter is named o, which looks like the digit 0; for example, the key's '2oy^2' reads like '20y^2'.",correct
+G008,D1,The derivative domain says '|x| ≤ 1' but the variable is z (generator hardcodes x). The same issue appears in D2–D8. It is harmless for the answer.,correct
+G010,D1,"Question asks for f(x) in terms of f(25), but generated key f(25)^{(h/25)^2} uses free variable h instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses h and w.",wrong_key
+G010,D2,"Question asks for f(x) in terms of f(13), but generated key f(13)^{(w/13)^2} uses free variable w instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses w and b.",wrong_key
+G010,D3,"Question asks for f(x) in terms of f(40), but generated key f(40)^{(v/40)^2} uses free variable v instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses v and g.",wrong_key
+G010,D4,"Question asks for f(x) in terms of f(24), but generated key f(24)^{(t/24)^2} uses free variable t instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses t and c.",wrong_key
+G010,D5,"Question asks for f(x) in terms of f(45), but generated key f(45)^{(d/45)^2} uses free variable d instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses d and l.",wrong_key
+G010,D6,"Question asks for f(x) in terms of f(30), but generated key f(30)^{(s/30)^2} uses free variable s instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses s and u.",wrong_key
+G010,D7,Generated key f(1)^{z} drops the ^2 exponent when i = 1 (mathematically false; should be f(1)^{x^2}) and uses free variable z instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses z and t.,wrong_key
+G010,D8,"Question asks for f(x) in terms of f(100), but generated key f(100)^{(i/100)^2} uses free variable i instead of x (also colliding with imaginary-unit notation); quantifier hardcodes 'for all real $x$ and $y$' while equation uses i and h.",wrong_key
+G027,D1,Last differential is `dp_n` but the limit/dimension variable is `u` (generator substitution bug).,correct
+G027,D2,Last differential is `dl_n` but the dimension variable is `v`.,correct
+G027,D3,Last differential is `dq_n` but the dimension variable is `a`.,correct
+G027,D4,Last differential is `dm_n` but the dimension variable is `w`.,correct
+G027,D5,Last differential is `dd_n` but the dimension variable is `c`; also `dd_1` reads awkwardly.,correct
+G027,D6,Last differential is `dt_n` but the dimension variable is `f`.,correct
+G034,D1,"Generator f-string bug (\pmod{{p}}): prime is renamed to y and entries come from {0, ..., y-1}, but congruences still say (mod p) with p unbound.",correct
+G034,D2,"Generator f-string bug (\pmod{{p}}): prime is renamed to m and entries come from {0, ..., m-1}, but congruences still say (mod p) with p unbound.",correct
+G034,D3,"Generator f-string bug (\pmod{{p}}): prime is renamed to x and entries come from {0, ..., x-1}, but congruences still say (mod p) with p unbound.",correct
+G034,D4,"Generator f-string bug (\pmod{{p}}): prime is renamed to t and entries come from {0, ..., t-1}, but congruences still say (mod p) with p unbound.",correct
+G034,D5,"Generator f-string bug (\pmod{{p}}): prime is renamed to l and entries come from {0, ..., l-1}, but congruences still say (mod p) with p unbound.",correct
+G034,D6,"Generator f-string bug (\pmod{{p}}): prime is renamed to y and entries come from {0, ..., y-1}, but congruences still say (mod p) with p unbound.",correct
+G042,D1,"Generator functional_q omits 'distinct, non-antipodal' on foci H, Y and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G042,D2,"Generator functional_q omits 'distinct, non-antipodal' on foci W, U and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G042,D3,"Generator functional_q omits 'distinct, non-antipodal' on foci X, D and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G042,D4,"Generator functional_q omits 'distinct, non-antipodal' on foci Y, S and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G042,D5,"Generator functional_q omits 'distinct, non-antipodal' on foci W, X and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G042,D6,"Generator functional_q omits 'distinct, non-antipodal' on foci U, W and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G046,D1,"The key uses k, which is defined only in the solution (2k = r-1) and is not a problem input. It is mathematically right under that reading.",correct
+G046,D2,Same unbound-k key issue (2k = b-1).,correct
+G046,D3,Same unbound-k key issue (2k = v-1).,correct
+G046,D4,Same unbound-k key issue (2k = r-1).,correct
+G046,D5,Same unbound-k key issue (2k = g-1).,correct
+G046,D6,Same unbound-k key issue (2k = l-1).,correct

@@ -27,15 +27,13 @@ def log(*a):
 # ---------------- lanes ----------------
 CODEX = ['exec', '-m', 'gpt-6-astra', '-c', 'model_reasoning_effort=high', '--dangerously-bypass-approvals-and-sandbox', '--skip-git-repo-check']
 LANES = {
-  'codex_stanford': dict(fam='openai', model='gpt-6-astra high (Stanford Codex)', par=4, kind='codex', home=HOME + '/.codex-stanford', cmd='codex'),
-  'codex_vals':     dict(fam='openai', model='gpt-6-astra high (Vals Codex)', par=3, kind='codexvals', cmd='codex-vals'),
-  'codex_personal': dict(fam='openai', model='gpt-6-astra high (personal Codex)', par=2, kind='codex', home=HOME + '/.codex', cmd='codex'),
+  'codex_stanford': dict(fam='openai', model='gpt-6-astra high (Stanford Codex)', par=5, kind='codexvals', cmd='codex-stanford'),
   'claude_stanford': dict(fam='anthropic', model='claude-opus-5-5 (Stanford Claude)', par=3, kind='claude', cmd='claude-stanford'),
   'claude_su':      dict(fam='anthropic', model='claude-opus-5-5 (claude-su)', par=2, kind='claude', cmd=HOME + '/at4007/claude-su-new'),
   'agy_carbon':     dict(fam='google', model='gemini-4-carbon-high (Antigravity, Google plan)', par=3, kind='agy', agy_model='gemini-4-carbon-high', cmd='agy'),
   'agy_neon':       dict(fam='google', model='gemini-4-neon-xhigh (Antigravity, Google plan)', par=2, kind='agy', agy_model='gemini-4-neon-xhigh', cmd='agy'),
 }
-FAMLANES = {'openai': ['codex_stanford', 'codex_vals', 'codex_personal'], 'anthropic': ['claude_stanford', 'claude_su'], 'google': ['agy_carbon', 'agy_neon']}
+FAMLANES = {'openai': ['codex_stanford'], 'anthropic': ['claude_stanford', 'claude_su'], 'google': ['agy_carbon', 'agy_neon']}
 FAMS = ['openai', 'anthropic', 'google']
 for n, l in LANES.items():
     l['sem'] = threading.Semaphore(l['par']); l['dead_until'] = 0; l['fails'] = 0; l['n_ok'] = 0; l['n_call'] = 0
