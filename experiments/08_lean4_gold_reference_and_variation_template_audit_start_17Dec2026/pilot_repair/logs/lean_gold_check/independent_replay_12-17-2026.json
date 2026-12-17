@@ -1,0 +1,117 @@
+{
+  "date": "12-17-2026",
+  "source": "43d92ef6e36be9313af6159b2f5db193001245de",
+  "thinking_effort": "n/a (deterministic replay)",
+  "original_receipt": "logs/lean_gold_check/rebuild_20261217_134908/build.json",
+  "matching_source_hashes_and_declarations": 35,
+  "lean_exit_codes": {
+    "DualO": 0,
+    "DualV": 0,
+    "P01": 0,
+    "P02": 0,
+    "P03": 0,
+    "P04": 0,
+    "P05": 0,
+    "P06": 0,
+    "P07": 0,
+    "P08": 0,
+    "P09": 0,
+    "P10": 0,
+    "P11": 0,
+    "P12": 0,
+    "P13": 0,
+    "P14": 0,
+    "P15": 0,
+    "P16": 0,
+    "P17": 0,
+    "P18": 0,
+    "P19": 0,
+    "P20": 0,
+    "P21": 0,
+    "P22": 0,
+    "P23": 0,
+    "P24": 0,
+    "P25": 0,
+    "P26": 0,
+    "P27": 0,
+    "P28": 0,
+    "P29": 0,
+    "P30": 0,
+    "P31": 0,
+    "P32": 0,
+    "Zero": 0
+  },
+  "ledger": {
+    "UNFORMALIZABLE": 3,
+    "PROVED": 10,
+    "FORMALIZED_UNPROVED": 1,
+    "DISAGREES": 18
+  },
+  "report_sha256": "3ddf5af95938ef3d755f9ad45ab7c997a072a955659226c05dcbc62dae545844",
+  "results_sha256": "d86e6cbcf77b841de5034681cdba7c1e080b59ce411f6f76766bd166df6a52e0",
+  "independent_agreements_among_proved": 10,
+  "wrong_answers_rejected_among_proved": 10,
+  "fresh_statement_positions": [
+    6,
+    19,
+    11,
+    13,
+    2,
+    10,
+    29,
+    32,
+    24,
+    28,
+    30
+  ],
+  "templates": 22,
+  "template_comparisons": {
+    "sample": {
+      "match": 162,
+      "ambiguous": 2,
+      "mismatch": 256,
+      "infeasible": 20
+    },
+    "edge": {
+      "match": 42,
+      "ambiguous": 5,
+      "mismatch": 47,
+      "infeasible": 3
+    },
+    "frozen": {
+      "match": 38,
+      "ambiguous": 5,
+      "mismatch": 63,
+      "infeasible": 4
+    }
+  },
+  "templates_with_mismatch_in_each_group": 14,
+  "complete_template_verification": false,
+  "review_only_corrections": 18,
+  "data_and_generator_diff_from": "47398a5",
+  "historical_lean_diff_from": "acc2bbc",
+  "changed_data_generator_or_historical_lean_files": [],
+  "report_exit": 0,
+  "projection_exit": 0,
+  "DualV_replay_attempts": [
+    {
+      "start": "2026-12-17T15:40:47.140-06:00",
+      "exit": 1,
+      "elapsed_s": 180.121,
+      "outcome": "inconclusive",
+      "problems": [
+        "could not run Lean: TimeoutExpired"
+      ],
+      "timeout_s": 180
+    },
+    {
+      "start": "2026-12-17T15:44:12.907-06:00",
+      "exit": 0,
+      "elapsed_s": 129.21,
+      "outcome": "passed",
+      "problems": [],
+      "timeout_s": 360
+    }
+  ],
+  "method": "Fresh checkout of the source commit with pinned dependency cache. First sparse checkout lacked tests. Added tests and ran build.py. Retained the completed checks and reran only the unchanged DualV module after a wall-clock timeout. Used report.py --replay and projections.py to verify the combined receipts. No generation or proof repair."
+}

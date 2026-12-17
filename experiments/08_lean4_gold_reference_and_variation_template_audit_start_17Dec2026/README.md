@@ -4,6 +4,8 @@
 
 **TLDR:** Formalizes and verifies Putnam-AXIOM Original gold reference answers (`522` problems in `data/Putnam_AXIOM_Original_v3.json`) and parameterized functional variation generator templates (`105` registered templates in `src/variations/putnam*.py`, `100` active in `data/Putnam-AXIOM_Variations_v4/test.json`) in Lean 4 (`leanprover/lean4:v4.22.0` + Mathlib `v4.22.0`) with negative controls, non-vacuity witnesses, dual-formalization faithfulness checks, and independent `SymPy` / numerical checks. Released files in `data/` remain untouched; every `DISAGREES` finding is recorded in `expt_v1/corrections.json`.
 
+**Pilot stopped, 12-17-2026.** The [corrected report](pilot_repair/REPORT.md) and [32-row ledger](pilot_repair/results.csv) supersede the old full-pass claim. Ten records have proofs under the documented readings, 18 disagree, one remains unproved and three could not be formalized as written. Check 4 failed. Experiment 08 stopped without expanding the pilot or editing the dataset.
+
 ## Goal, hypothesis, and decision criterion
 
 Following Yuval Gerber's December 2026 external benchmark audit and the draft patches on `origin/audit/dataset-key-text-fixes-2026-12-10` and `origin/v5-release-05dec`, we test whether Putnam-AXIOM's Original gold keys and parameterized functional variation generators produce mathematically valid answers for their stated problems. Because a Lean proof of an unfaithful or overly weak formalization certifies nothing, every `PROVED` status requires:
@@ -61,11 +63,13 @@ experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026
 - Shared generator modules: [`../../src/variations/`](../../src/variations/) and [`../../src/generate_variations.py`](../../src/generate_variations.py) (read-only).
 - Axiom and numeric verifiers: `/Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py` and `numeric_check.py`.
 
-## Status table (as of 12-17-2026)
+## Pilot status, 12-17-2026
+
+The earlier build and draft are historical. Use the [current report](pilot_repair/REPORT.md) for the evidence by record.
 
 | Step | Thinking effort | Status | Notes |
 |---|---|---|---|
 | Step 0 setup, inventory & 105-template multi-seed audit | `high` (`Gemini 4 Carbon High`) | Done | `522` Originals, `105` templates (`2,000` draws), `74` unpatched PR #9 keys & `24` unpatched Python generators logged |
-| Step 1 + Step 2 32-item Lean 4 pilot & 11 dual formalizations | `high` (`Gemini 4 Carbon High`) | Done | `32/32` `PROVED` + `11/11` dual checks (`44/44` modules pass `lean_check.py` & `lake build PutnamAxiom`; `24/32` `main` keys refuted) |
-| Autonomous full-corpus background worker (`Waves 1–4`) | `high` (`codex-vals` `gpt-6.2-astra` Tier-0 subscription) | Active (`tmux` `putnam-axiom-lean4-gold-audit`) | Registered in `agents-config` `e803f62`; Companion Doc <https://docs.google.com/document/d/17GCMGbj1tHNf34gOgPM-VgZf6vw6lKOTCYIA3T2Cbs4/edit> |
+| 32 pilot records and 11 fresh statements | high (Claude Opus 5.5 for the second statements), n/a (deterministic replay) | Stopped | [Six of seven checks passed](pilot_repair/REPORT.md#decision-at-the-pilot-boundary). Complete template verification is blocked. |
+| Full-corpus worker | n/a (inactive) | Stopped | No expansion beyond the pilot. The [checkpoint](pilot_repair/CKPT_pilot.md) preserves the restart instructions. |
 | Writing draft (`writing.tex`) & Mega Tech Report (`08_*.tex`) | `high` (`Gemini 4 Carbon High`) | Done | `% Status: DRAFT` in `writing.tex`; `mega_tech_report.pdf` rebuilt |

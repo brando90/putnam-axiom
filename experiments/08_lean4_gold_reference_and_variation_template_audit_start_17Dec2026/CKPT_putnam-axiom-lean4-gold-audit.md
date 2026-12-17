@@ -1,8 +1,14 @@
 # Checkpoint — Putnam-AXIOM Lean 4 Gold Reference and Variation Template Audit (`putnam-axiom-lean4-gold-audit`)
 
+**Pilot stopped, 12-17-2026.** The [corrected report](pilot_repair/REPORT.md) and [32-row ledger](pilot_repair/results.csv) supersede the old full-pass claim. Ten records have proofs under the documented readings, 18 disagree, one remains unproved and three could not be formalized as written. Check 4 failed. Experiment 08 stopped without expanding the pilot or editing the dataset.
+
+Use the [pilot checkpoint](pilot_repair/CKPT_pilot.md) and [independent replay](pilot_repair/logs/lean_gold_check/independent_replay_12-17-2026.json). Thinking effort was n/a for the deterministic rebuild. The rest of this file records the original job only.
+
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/CKPT_putnam-axiom-lean4-gold-audit.md>
 
-**TLDR:** Partial/error exit: existing Lean modules compile, but the pilot faithfulness gate failed on an omitted zero-function case. One new counterexample is checked; full-corpus Waves 1–4 are incomplete. Historical launch details below are superseded by the resume validation section.
+## Original job history
+
+**Earlier status.** Partial/error exit: existing Lean modules compile, but the pilot faithfulness gate failed on an omitted zero-function case. One new counterexample is checked; full-corpus Waves 1–4 are incomplete. Historical launch details below are superseded by the resume validation section.
 
 - **Created:** `12-17-2026 11:58:17 CST` (`2026-12-17T17:58:17Z`)
 - **Last updated:** `12-17-2026 12:50:47 CST`

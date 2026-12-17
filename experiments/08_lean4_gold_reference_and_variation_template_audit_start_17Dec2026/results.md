@@ -1,5 +1,17 @@
 # Experiment 08 Live Results — Lean 4 + Mathlib Gold Reference & Variation Template Audit
 
+**Pilot stopped, 12-17-2026.** The [corrected report](pilot_repair/REPORT.md) and [32-row ledger](pilot_repair/results.csv) supersede the old full-pass claim. Ten records have proofs under the documented readings, 18 disagree, one remains unproved and three could not be formalized as written. Check 4 failed. Experiment 08 stopped without expanding the pilot or editing the dataset.
+
+The [independent replay](pilot_repair/logs/lean_gold_check/independent_replay_12-17-2026.json) from GitHub commit `43d92ef` returned exit 0 for all 32 primary Lean files, both groups of fresh statements and the linked zero-function check.
+The combined second-statement file for variations timed out on its first check at 180 seconds. We replayed that file unchanged with a 360-second limit and retained both outcomes.
+All ten positive records rejected their wrong answers and agreed with the independent check.
+P02 and P08 depend on how ambiguous names are read. P07 covers the specified region without proving it is the unique bounded component.
+The 11 second statements were drafted with Claude Opus 5.5 at high thinking effort. The replay was deterministic, with thinking effort n/a.
+
+Fourteen of the 22 explicit templates disagreed with the comparator in each of the sample, edge and frozen groups.
+The generator inputs include ambiguous names, impossible constraints and an unbounded request. Enclosed area and general polygon proofs remain incomplete.
+The [18 proposed corrections](pilot_repair/corrections.json) are for review only. The sections below preserve the earlier run history.
+
 ## Resume validation — As of 12-17-2026 12:49:24 CST
 
 **Status: BLOCKED — pilot faithfulness gate failed; full-corpus run incomplete.**
