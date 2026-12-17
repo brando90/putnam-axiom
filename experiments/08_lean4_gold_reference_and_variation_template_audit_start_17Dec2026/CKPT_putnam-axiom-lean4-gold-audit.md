@@ -5,7 +5,7 @@
 **TLDR:** Partial/error exit: existing Lean modules compile, but the pilot faithfulness gate failed on an omitted zero-function case. One new counterexample is checked; full-corpus Waves 1–4 are incomplete. Historical launch details below are superseded by the resume validation section.
 
 - **Created:** `12-17-2026 11:58:17 CST` (`2026-12-17T17:58:17Z`)
-- **Last updated:** `12-17-2026 12:50:15 CST`
+- **Last updated:** `12-17-2026 12:50:47 CST`
 - **Coordinator / builder:** `Antigravity` (`Gemini 4 Carbon High`, `Thinking effort: high`)
 - **Autonomous background worker:** `tmux` session `putnam-axiom-lean4-gold-audit` on MacBook Air (`~/putnam-axiom`), profile `codex-vals` (`brando@vals.ai` included Pro subscription, `gpt-6.2-astra`, `Thinking effort: high`, `$0.00` API spend)
 - **Round-robin picker reading:** `vals-codex` picked (`36.0%` weekly left / `64.0%` used < `80%` ceiling, `20%` reserve, `credits.hasCredits: false`; fallback `personal-codex` at `78.0%` weekly left; `personal-google-agy` skipped at `17.0%` weekly left < `20%` reserve; `stanford-codex` 5h window `0%` left until `2026-12-17T19:13:24Z`)
@@ -40,6 +40,8 @@ Next: repair/reassess pilot specifications, preserve raw receipts, then read `ex
 **Brando to-do:** none required for local recovery; companion Doc sync remains pending access.
 
 ## Log
+
+12-17-2026 12:50:47 CST -- Evidence pushed at 6cb07f8; full build and 4/4 tests passed; SMTP accepted [RUN DONE] partial at 12:50:24 CST (email_receipt_run_done_partial.json). Companion Doc remains unsynced (403).
 
 12-17-2026 12:49:24 CST -- Existing library compiled; zero-function counterexample verified; pilot faithfulness gate failed; checkpoint preserved for repair.
 

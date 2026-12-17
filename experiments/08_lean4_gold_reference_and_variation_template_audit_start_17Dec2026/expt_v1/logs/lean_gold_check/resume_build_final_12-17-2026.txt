@@ -1,0 +1,24 @@
+⚠ [3053/3096] Replayed PutnamAxiom.P03_Var_1939_6_i
+warning: PutnamAxiom/P03_Var_1939_6_i.lean:35:29: unused variable `hr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3061/3096] Replayed PutnamAxiom.P11_Var_1966_A2
+warning: PutnamAxiom/P11_Var_1966_A2.lean:22:19: This simp argument is unused:
+  div_pow
+
+Hint: Omit it from the simp argument list.
+  simp [x, y, z,̵ ̵d̵i̵v̵_̵p̵o̵w̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3065/3096] Replayed PutnamAxiom.P15_Var_1989_A1
+warning: PutnamAxiom/P15_Var_1989_A1.lean:25:4: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3078/3096] Replayed PutnamAxiom.P28_Orig_2012_A5
+warning: PutnamAxiom/P28_Orig_2012_A5.lean:8:19: unused variable `hp`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3094/3096] Built PutnamAxiom.Resume_1947_2_Zero
+✔ [3095/3096] Built PutnamAxiom
+Build completed successfully.
+All PutnamAxiom Lean 4 modules built cleanly.
