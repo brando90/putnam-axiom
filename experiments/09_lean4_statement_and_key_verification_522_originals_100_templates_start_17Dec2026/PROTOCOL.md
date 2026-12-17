@@ -17,3 +17,8 @@
 **Denominator.** All 622 items. Items with no available lane stay `pending`; they are reported, not dropped. Nothing is retried past a usage limit: the lane cools down and the next lane takes over.
 
 **Per-item record.** ID, final and per-stage verdicts, compile status per region, own answers of each stage, stored key, SHA-256 prefix of the source, key and final Lean file, every stage's lane and model, the final Lean file (`expt_v1/results/lean/<id>.lean`).
+
+## Builds on Experiment 08 (Mac assistant's gold-key and template audit)
+- Experiment `08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026` on main (commits 7ae8dfe, 6cb07f8, acc2bbc) ended partial: its pilot faithfulness gate failed on 1947_2 (the formalization excluded the continuous zero function and did not establish uniqueness), 33 ledger rows finished (`expt_v1/inputs/mac_ledger_33_rows_commit_acc2bbc.csv`).
+- This experiment imports those rows instead of repeating them: the 33 rows map to 34 of my items (`expt_v1/inputs/skip_mac33.txt`, the 1947_2 template and original are NOT skipped, they are rerun with the fixed prompts). Skipped items stay out of this experiment's verdict counts and cite Experiment 08's ledger. Experiment 08's own report says its rows' faithfulness was not reassessed after the gate failure, so they carry that caveat.
+- Fix for the 1947_2 defect: the writer, fixer and reviser prompts now require full characterization statements (degenerate solutions kept, no unstated anchor hypotheses, no unproved definition swaps).

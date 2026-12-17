@@ -1,8 +1,10 @@
-# Experiment 08: Lean 4 statement and reference-key verification of all 522 originals and all 100 variation templates
+# Experiment 09: Lean 4 statement and reference-key verification of all 522 originals and all 100 variation templates
 
-**Doc link:** <https://github.com/brando90/putnam-axiom/blob/audit/dataset-key-text-fixes-2026-12-10/experiments/08_lean4_statement_and_key_verification_522_originals_100_templates_start_17Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/putnam-axiom/blob/audit/dataset-key-text-fixes-2026-12-10/experiments/09_lean4_statement_and_key_verification_522_originals_100_templates_start_17Dec2026/README.md>
 
 **TLDR:** For every Putnam-AXIOM item (522 originals, 100 functional-variation templates covering the 500 released variations plus sampled and edge parameter draws) a model writes a faithful Lean 4 statement, Lean 4.22 with Mathlib checks that it compiles, a reader from another model family judges the statement and the stored reference key, and a verdict is recorded: `correct`, `wrong_key`, `vacuous`, `over_constrained`, `problem_defect` or `unresolved`. No pilot stop-gate: the run covers all 622 items. Lives on the audit branch only; `main` is not touched (Brando, Dec 10: "Don't push to main" for Putnam-AXIOM fixes).
+
+**Builds on:** Experiment 08 (Mac assistant, on main): its 33 finished rows are imported and skipped, the 1947_2 defect is fixed in the prompts; see PROTOCOL.md.
 
 ## Hypothesis and decision criterion
 - Question: after the Dec 10 audit and fixes (branch tip `61cba2f`), how many stored keys are wrong, and how many items cannot be stated faithfully (vacuous, over-constrained or ill-posed)?

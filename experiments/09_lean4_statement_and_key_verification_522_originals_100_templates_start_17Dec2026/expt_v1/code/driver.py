@@ -9,7 +9,7 @@ import prompts as P
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--pack', default=''); ap.add_argument('--out', default=''); ap.add_argument('--lean-project', required=True); ap.add_argument('--compile', default='', help='compile one file with region report and exit')
-ap.add_argument('--only', default=''); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--workers', type=int, default=14)
+ap.add_argument('--skip-file', default=''); ap.add_argument('--only', default=''); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--workers', type=int, default=14)
 ap.add_argument('--hours', type=float, default=11.0); ap.add_argument('--compile-par', type=int, default=4)
 ap.add_argument('--dry', action='store_true', help='mock lanes (tests the plumbing)')
 A = ap.parse_args()
@@ -290,6 +290,8 @@ def main():
     items += sorted(ors, key=lambda x: x['index'])
     if A.only:
         keep = set(A.only.split(',')); items = [i for i in items if i['item'] in keep]
+    if A.skip_file:
+        sk = set(open(A.skip_file).read().split()); items = [i for i in items if i['item'] not in sk]
     if A.limit: items = items[:A.limit]
     log('items', len(items), 'workers', A.workers, 'lanes present', [n for n, l in LANES.items() if l['present']])
     def prog():
