@@ -1,0 +1,11 @@
+% Status: DRAFT — do not include in paper_latex_and_notes/ yet
+% Source experiment: experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/
+% Protocol: experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/PROTOCOL.md
+% Results ledger: experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/results/results.csv
+
+\subsection{Machine-Checked Audit of Reference Answers and Functional Variation Templates}
+\label{sec:lean4-gold-audit}
+
+To audit reference-answer validity across both static problems and functional variation generators in Putnam-AXIOM, we formalize problem statements and parameterized variation templates in Lean~4 (\texttt{v4.22.0}) with Mathlib.
+Because a formal proof certifies only the written specification rather than its informal faithfulness, every certified item is required to pass four checks: (i)~a non-vacuity witness theorem establishing satisfiability of hypotheses, (ii)~a zero-\texttt{sorry} proof using only core Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), (iii)~a machine-checked negative control refuting perturbed or pre-audit buggy answer keys so under-constrained specifications cannot pass vacuously, and (iv)~an independent symbolic or numerical check, supplemented on a stratified one-third pilot sample by a second independent formalization.
+For functional variations, rather than verifying fixed snapshots in isolation, we prove the closed-form answer once as a parameterized function of the template inputs and test the Python generator (\texttt{src/variations/}) across multi-seed draws and boundary parameters, isolating unpatched generator defects (such as variable collisions and unpropagated parameter substitutions) separately from static JSON patches.

@@ -1,0 +1,1419 @@
+{
+  "generated_at": "12-17-2026 12:42:27 CST",
+  "policy": "Staged in corrections.json for Brando's review and Trigger Rule 43 two-family acceptance; 0 bytes modified in ~/putnam-axiom/data/.",
+  "summary_counts": {
+    "pilot_items_evaluated": 32,
+    "pilot_lean4_proved_count": 32,
+    "pilot_dual_formalizations_passed": 11,
+    "pilot_disagrees_with_canonical_main": 24,
+    "pilot_agrees_with_canonical_main": 8,
+    "unpatched_generator_templates_with_key_bugs_in_src_variations": 24,
+    "unpatched_audit_key_bug_rows_still_present_in_v5_pr9": 74,
+    "orphan_generator_templates_missing_from_original_v3": [
+      "2001_A6",
+      "2001_B6",
+      "2004_A1",
+      "2019_A4",
+      "2021_A6"
+    ],
+    "excluded_broken_generator_modules": {
+      "2022": "putnam2022.py has unresolved merge-conflict markers; unverified solution; no published row uses it"
+    }
+  },
+  "novel_lean4_findings_beyond_prior_audits": [
+    {
+      "id": "1947_10",
+      "target": "src/variations/putnam1947.py::putnam_1947b4 AND data/Putnam-AXIOM_Variations_v4/test.json rows 55-57,59 AND origin/v5-release-05dec",
+      "defect": "Generator poses P(z) = r*z^2 + a*z + b with |P(z)| = r on |z| = r for r >= 2. Proved in PutnamAxiom/P05_Var_1947_10.lean (`vacuous_generator_r_ge_2`) that NO pair (a,b) in C^2 satisfies this for any r >= 2 (by Parseval/4-point identity 4*r^6 + 4*r^2*|a|^2 + 4*|b|^2 = 4*r^2, impossible for r >= 2).",
+      "proposed_fix": "Restrict domain in putnam_1947b4 to |z| = 1 (so |r*z^2 + a*z + b| = r on |z| = 1 uniquely forces a = b = 0), OR scale leading term to z^2 / r on |z| = r; also rename boxed `a + b` to the drawn coefficient variables."
+    },
+    {
+      "id": "1966_A2",
+      "target": "data/Putnam_AXIOM_Original_v3.json::1966_A2, src/variations/putnam1966.py::putnam_1966a2, AND origin/v5-release-05dec rows 140-144",
+      "defect": "Problem asks for the 'upper bound' of 1/(p-a)^2 + 1/(p-b)^2 + 1/(p-c)^2 while boxing 1/r^2. Proved in PutnamAxiom/P11_Var_1966_A2.lean (`lower_bound_solves` and `no_finite_upper_bound`) that 1/r^2 is the greatest LOWER bound and the expression is unbounded above (+infinity) for fixed r > 0.",
+      "proposed_fix": "Change 'Find the upper bound' to 'Find the greatest lower bound (minimum possible value)' in Original_v3, putnam1966.py, and v5."
+    },
+    {
+      "id": "2021_A1",
+      "target": "src/variations/putnam2021.py::putnam_2021a1 AND origin/v5-release-05dec rows 436-437",
+      "defect": "Generator assumes symmetric pairing a*(3,4)+a*(4,3)+b*(0,5)+b*(5,0) with strict inequality `7*(a+1) < n`, failing in BOTH directions: overcounts by +2 hops on all n === 0, 6 (mod 7) >= 7 (e.g. N=34663 -> 9904 not 9906 via 4954*(3,4)+4949*(4,3)+(5,0); N=70329 -> 20094 not 20096) AND undercounts by -2 hops on N in {2,3,4,11,18}, while emitting literally false inequalities like `40 > 7 * 7` in solution text.",
+      "proposed_fix": "Replace generator formula in putnam_2021a1 with exact lattice minimum: 0 for n=0; 2 for n in {1,5,7}; 4 for n in {2,3,4,6}; 6 for n in {11,13}; 8 for n=18; and 2 * ceil(n / 7) for all other n >= 1."
+    },
+    {
+      "id": "2018_A1",
+      "target": "data/Putnam_AXIOM_Original_v3.json::2018_A1, src/variations/putnam2018.py::putnam_2018a1, AND origin/v5-release-05dec rows 405-409",
+      "defect": "Canonical main key `344407/1705848` has TWO separate arithmetic bugs: (1) omits the 6th symmetric solution pair (1358114, 673) from the numerator sum of a's (344407), AND (2) mis-adds the 6-pair denominator sum as 1705848 whereas Lean `decide` (`P30_Orig_2018_A1.lean`) proves the exact 6-pair sum is 1,702,521! Ratio of sums is identically 1 by swap symmetry.",
+      "proposed_fix": "Fix key to `1` and correct solution sum 1705848 -> 1702521 in Original_v3, putnam2018.py, and v5."
+    },
+    {
+      "id": "1947_2",
+      "target": "src/variations/putnam1947.py::putnam_1947a2",
+      "defect": "Generator has three bugs: (1) mixes literal `x` and random variable `{x}` in question/answer (`f(15)^{(r/15)^2}` when question asks for `f(x)`), (2) when `i == 1`, ternary `str(x) if i == 1 else ...` outputs `f(1)^x` MISSING the `^2` exponent (refuted in `P04_Var_1947_2.neg_control`), and (3) uses PEP 701 nested f-string syntax crashing Python < 3.12.",
+      "proposed_fix": "Always emit `f({i})^{{({x}/{i})^2}}` (or `f(1)^{{{x}^2}}` when `i == 1`) using consistent argument variable `{x}`."
+    },
+    {
+      "id": "v5_cross_branch_regression",
+      "target": "origin/v5-release-05dec (open PR #9)",
+      "defect": "74 variation rows in `data/Putnam-AXIOM_Variations_v5/test.json` retain byte-identical v4 problem statements AND unpatched buggy v4 answer keys that were fixed on `origin/audit/dataset-key-text-fixes-2026-12-10`.",
+      "proposed_fix": "Do NOT merge PR #9 (`v5-release-05dec`) without porting all verified key & generator fixes first."
+    }
+  ],
+  "lean_verified_pilot_disagreements_and_generator_fixes": [
+    {
+      "id": "1938_11",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P01_Var_1938_11.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "3\\sqrt{3} |m|",
+      "audit_draft_key": "3\\sqrt{3} |k|",
+      "v5_draft_key": "15 \\sqrt{3}",
+      "lean_verified_closed_form": "3 * sqrt(3) * |k| (squared length 27 * k^2 for y^2 = 2*k*x)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1938.py leaves |m| unrenamed in 2/5 v4 rows, allows parameter y colliding with y^2, and emits float exponent 1.3333333333333333)",
+      "independent_check": "AGREES (SymPy min L^2=27*k**2; numeric_check=passed (500/500))",
+      "dual_formalization": "PASSED (Alt_P01_1938_11.lean, 7.92s)"
+    },
+    {
+      "id": "1939_2",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P02_Var_1939_2.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "PROVED",
+      "canonical_main_key": "4",
+      "audit_draft_key": "4",
+      "v5_draft_key": "4^r (16 for r=2)",
+      "lean_verified_closed_form": "4^r after r >= 1 tangent steps (4 for r = 1)",
+      "python_generator_status": "COLLISION_DEFECT (key 4 is numerically right for 1 step, but src/variations/putnam1939.py draws ratio letter 'y' colliding with curve y = x^3)",
+      "independent_check": "AGREES (SymPy second intersection=-2*x0, slope ratio=4)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1939_6_i",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P03_Var_1939_6_i.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "2\\pi i^2",
+      "audit_draft_key": "2\\pi r^2",
+      "v5_draft_key": "2\\pi i^2",
+      "lean_verified_closed_form": "2 * pi * r^2",
+      "python_generator_status": "DISAGREES (src/variations/putnam1939.py allows radius symbol 'i', evaluated as i^2 = -1 -> -2*pi by symbolic graders)",
+      "independent_check": "AGREES (SymPy Green integral=2*pi*r**2)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1947_2",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P04_Var_1947_2.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "f(15)^{(r/15)^2}",
+      "audit_draft_key": "f(15)^{(x/15)^2}",
+      "v5_draft_key": "f(15)^{(r/15)^2}",
+      "lean_verified_closed_form": "f(c)^((x / c)^2)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1947.py emits unbound variable in answer and omits ^2 when i == 1)",
+      "independent_check": "AGREES (SymPy residual f(sqrt(x^2+y^2))-f(x)f(y)=0)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1947_10",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P05_Var_1947_10.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "0 (on vacuous |z| = r domain for r >= 2)",
+      "audit_draft_key": "0 (audit patched problem domain to |z| = 1)",
+      "v5_draft_key": "0 (retains vacuous |z| = r domain for r >= 2!)",
+      "lean_verified_closed_form": "0 on |z| = 1; VACUOUS (no (a,b) in C^2 exists) on |z| = r when P(z) = r*z^2 + a*z + b and r >= 2",
+      "python_generator_status": "DISAGREES (src/variations/putnam1947.py poses |r*z^2 + a*z + b| = r on |z| = r, proved empty for all r >= 2)",
+      "independent_check": "AGREES (Exact Parseval on |z|=r: E|rz^2+az+b|^2 = r^6 + r^2|a|^2 + |b|^2 > r^2 for all r>=2 (vacuous on main/v5; unique a=b=0 on |z|=1))",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1947_11",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P06_Var_1947_11.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "a + b + c + d",
+      "audit_draft_key": "j + n + p + s",
+      "v5_draft_key": "a + b + c + d",
+      "lean_verified_closed_form": "u1 + u2 + u3 + u4",
+      "python_generator_status": "DISAGREES (src/variations/putnam1947.py hardcodes a + b + c + d in all generated variations)",
+      "independent_check": "AGREES (Exhaustive 4-tuples=[(-2, -1, 1, 2)], sum=0 => 4r=u1+u2+u3+u4)",
+      "dual_formalization": "PASSED (Alt_P02_1947_11.lean, 26.87s)"
+    },
+    {
+      "id": "1948_2",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P07_Var_1948_2.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "\\frac{4\\pi}{3} \\cdot \\frac{A^2 i^2}{A + i}",
+      "audit_draft_key": "\\frac{4\\pi}{3} \\cdot \\frac{A^2 q^2}{A + q}",
+      "v5_draft_key": "\\frac{4\\pi}{3} \\cdot \\frac{A^2 i^2}{A + i}",
+      "lean_verified_closed_form": "(4 * pi / 3) * (R^2 * r^2) / (R + r)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1948.py draws radius variable 'i', colliding with imaginary unit)",
+      "independent_check": "AGREES (SymPy frustum - 2 caps = 4*pi*R**2*r**2/(3*(R + r)))",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1952_1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P08_Var_1952_1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "PROVED",
+      "canonical_main_key": "0",
+      "audit_draft_key": "0",
+      "v5_draft_key": "0",
+      "lean_verified_closed_form": "0",
+      "python_generator_status": "COLLISION_DEFECT (key 0 holds, but src/variations/putnam1952.py renames polynomial f -> n colliding with degree n)",
+      "independent_check": "AGREES (Parity check + brute-force coprime search found 0 rational roots)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1965_A5",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P10_Var_1965_A5.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "2^{x-1}",
+      "audit_draft_key": "2^{b-1}",
+      "v5_draft_key": "2^{x-1}",
+      "lean_verified_closed_form": "2^(b - 1) for b >= 1",
+      "python_generator_status": "DISAGREES (src/variations/putnam1965.py mismatches upper-bound variable in 1/5 v4 rows)",
+      "independent_check": "AGREES (Exact permutation enumeration b=1..6 matches 2^(b-1))",
+      "dual_formalization": "PASSED (Alt_P03_1965_A5.lean, 21.43s)"
+    },
+    {
+      "id": "1966_A2",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P11_Var_1966_A2.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "\\frac{1}{r^2} (problem asks for UPPER bound, which is +infinity!)",
+      "audit_draft_key": "\\frac{1}{r^2} (audit fixed lowerbound/upperbound wording or variable collision)",
+      "v5_draft_key": "\\frac{1}{r^2} (retains 'Find the upper bound' wording defect!)",
+      "lean_verified_closed_form": "1 / r^2 is the GREATEST LOWER BOUND; upper bound does NOT exist (+infinity)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1966.py asks 'Find the upper bound' while computing lower bound 1/r^2)",
+      "independent_check": "AGREES (numeric_check 1/r^2 <= sum 1/(p-a)^2: passed (2000/2000); unbounded above as u->0+)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1966_B1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P12_Var_1966_B1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "184 (for side L = 46; buggy 4*L)",
+      "audit_draft_key": "8464 (4 * 46^2)",
+      "v5_draft_key": "184 (unpatched buggy 4*L retained in all 5/5 v5 rows!)",
+      "lean_verified_closed_form": "4 * L^2 (8464 for L = 46)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1966.py computes ans = 4 * x instead of 4 * x^2)",
+      "independent_check": "AGREES (Exact square polygon L=46 attains 4*46^2 = 8464 (refutes main/v5 184))",
+      "dual_formalization": "PASSED (Alt_P04_1966_B1.lean, 58.67s)"
+    },
+    {
+      "id": "1970_A5",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P13_Var_1970_A5.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "b (smallest semi-axis when variable order renamed n > a > b!)",
+      "audit_draft_key": "a (middle semi-axis)",
+      "v5_draft_key": "3 (for semi-axes 5 > 3 > 2)",
+      "lean_verified_closed_form": "s2 (middle semi-axis where s1 > s2 > s3 > 0)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1970.py swaps axis letters in all 5/5 v4 rows)",
+      "independent_check": "AGREES (Middle semi-axis circle radius verified on ellipsoid; yz-plane caps radius at s2)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1970_A6",
+      "scope": "original_and_variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P14_Var_1970_A6.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4",
+      "audit_draft_key": "\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}",
+      "v5_draft_key": "\\frac{3}{8} (for L=(1,2,3))",
+      "lean_verified_closed_form": "L1/2 - L1^2*(L2 + L3)/(6*L2*L3) + L1^3/(12*L2*L3)",
+      "python_generator_status": "DISAGREES (both Original_v3 and src/variations/putnam1970.py omit dividing by box volume L1*L2*L3; gives > L1 when L2*L3 is large!)",
+      "independent_check": "AGREES (SymPy survival integral=L1*(L1**2 - 2*L1*L2 - 2*L1*L3 + 6*L2*L3)/(12*L2*L3); at (1,2,3)=3/8)",
+      "dual_formalization": "PASSED (Alt_P05_1970_A6.lean, 8.25s)"
+    },
+    {
+      "id": "1989_A1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P15_Var_1989_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "1 (hardcoded even for odd/composite bases!)",
+      "audit_draft_key": "0 (for composite bases in v4)",
+      "v5_draft_key": "1 (unpatched hardcoded 1 retained in v5!)",
+      "lean_verified_closed_form": "if Nat.Prime (B^2 + 1) then 1 else 0 (for B >= 2)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1989.py hardcodes \\boxed{1} for all B in [2,100], failing whenever B^2+1 is composite)",
+      "independent_check": "AGREES (SymPy primality for bases B=2..29, k=1..12 matches (1 if isprime(B^2+1) else 0))",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1993_A1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P16_Var_1993_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "27.61676392789957 (IEEE-754 float approximation!)",
+      "audit_draft_key": "\\frac{21\\sqrt{6}}{2}",
+      "v5_draft_key": "27.61676392789957 (unpatched float retained in v5!)",
+      "lean_verified_closed_form": "(alpha / 3) * sqrt(2 * alpha / (3 * beta)) (= 4/9 for (2,3); 21*sqrt(6)/2 for (63,28))",
+      "python_generator_status": "DISAGREES (src/variations/putnam1993.py computes float approximations instead of exact closed form)",
+      "independent_check": "AGREES (SymPy exact v(al,be)=sqrt(6)*al**(3/2)/(9*sqrt(be)); v(63,28)=21*sqrt(6)/2)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1998_A1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P17_Var_1998_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "(784\\sqrt{2} - 15904)/-160528 (for R=284, H=28; off by factor of 288!)",
+      "audit_draft_key": "\\frac{282296-13916\\sqrt{2}}{10033}",
+      "v5_draft_key": "(784\\sqrt{2} - 15904)/-160528 (unpatched buggy formula in v5!)",
+      "lean_verified_closed_form": "2 * R * H / (2 * R + sqrt(2) * H)",
+      "python_generator_status": "DISAGREES (src/variations/putnam1998.py hardcodes R=1 in part of the rationalized formula)",
+      "independent_check": "AGREES (SymPy s(284,28)=(282296 - 13916*sqrt(2))/10033)",
+      "dual_formalization": "PASSED (Alt_P06_1998_A1.lean, 64.97s)"
+    },
+    {
+      "id": "2001_A4",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P18_Var_2001_A4.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "\\frac{7 - 3*15 \\sqrt{5}}{4} (NEGATIVE area -23.406! Forgot to multiply 7 by 15)",
+      "audit_draft_key": "\\frac{105-45\\sqrt{5}}{4}",
+      "v5_draft_key": "\\frac{7 - 3*15 \\sqrt{5}}{4} (unpatched negative area retained in v5!)",
+      "lean_verified_closed_form": "A * (7 - 3 * sqrt(5)) / 4",
+      "python_generator_status": "DISAGREES (src/variations/putnam2001.py forgets to scale the 7 term by triangle area A, yielding a negative area for A >= 2)",
+      "independent_check": "AGREES (SymPy area(15)=105/4 - 45*sqrt(5)/4)",
+      "dual_formalization": "PASSED (Alt_P07_2001_A4.lean, 64.64s)"
+    },
+    {
+      "id": "2020_A1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P19_Var_2020_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "1245239249132812515 (hardcoded r=2 remainder & float floor corruption!)",
+      "audit_draft_key": "1245239249921875012",
+      "v5_draft_key": "1245239249132812515 (unpatched buggy count retained in v5!)",
+      "lean_verified_closed_form": "d * (2 * d - 1 + r) where k = 2^x * 5^y * 101, m = max(x, y), d = (k - m) // 4, r = (k - m) % 4",
+      "python_generator_status": "DISAGREES (src/variations/putnam2020.py uses float (k-m)/4 and hardcodes r=2 subtraction -d instead of general remainder r)",
+      "independent_check": "AGREES (Exact integer divmod gives 508536 for (2,1) and 1245239249921875012 for (4,9))",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "2021_A1",
+      "scope": "variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P20_Var_2021_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "9906 (for N=34663) & 20096 (for N=70329) \u2014 off by +2 hops!",
+      "audit_draft_key": "9904 & 20094",
+      "v5_draft_key": "9906 & 20096 (unpatched buggy hop counts retained in v5!)",
+      "lean_verified_closed_form": "2 * ceil(N / 7) for all N >= 19 (with small-N exceptions N in {2,3,4,6} -> 4, {11,13} -> 6, 18 -> 8)",
+      "python_generator_status": "DISAGREES (src/variations/putnam2021.py fails on 2/7 of all integers N === 0, 6 mod 7 AND undercounts N in {2,3,4,11,18})",
+      "independent_check": "AGREES (Exact lattice decomposition & BFS confirm 9904 hops for N=34663 and 20094 for N=70329)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1938_3",
+      "scope": "original",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P21_Orig_1938_3.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "12 (global max asked, which is +infinity; 12 is -(v^2)''(0)!)",
+      "audit_draft_key": "\\sqrt{2} (reworded to local maximum speed at t = 0)",
+      "v5_draft_key": "n/a",
+      "lean_verified_closed_form": "sqrt(2) for local max speed at t = 0 (UNBOUNDED / no global max on R for main wording)",
+      "python_generator_status": "n/a (Original only)",
+      "independent_check": "AGREES (SymPy v(0)=sqrt(2), (v^2)'(0)=0, (v^2)''(0)=-12 (main boxed 12 by mistake!), lim_{t->oo} v^2 = +oo)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1947_8",
+      "scope": "original",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P22_Orig_1947_8.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "\\frac{M}{n} (loose triangle bound, off by factor of 2)",
+      "audit_draft_key": "\\frac{M}{2n}",
+      "v5_draft_key": "n/a",
+      "lean_verified_closed_form": "M / (2 * n)",
+      "python_generator_status": "n/a (Original only)",
+      "independent_check": "AGREES (Exact rational Riemann error for f(x)=Mx equals M/(2n) for n=1..24)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1950_9",
+      "scope": "original_and_variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P23_Orig_1950_9.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "N/400 (uncomputed placeholder symbol N!)",
+      "audit_draft_key": "\\frac{57}{400}",
+      "v5_draft_key": "\\frac{29}{200} (for different weekday in v5)",
+      "lean_verified_closed_form": "57 / 400",
+      "python_generator_status": "DISAGREES (both Original_v3 and src/variations/putnam1950.py emit uncomputed symbol N/400 instead of exact fraction)",
+      "independent_check": "AGREES (Python datetime 400-year Gregorian cycle count=57/400)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "1996_A2",
+      "scope": "original",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P27_Orig_1996_A2.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "2 (arithmetic slip |2 - 1| = 2 in original boxed answer!)",
+      "audit_draft_key": "1",
+      "v5_draft_key": "n/a",
+      "lean_verified_closed_form": "1 (outer radius (3+1)/2 = 2, inner radius (3-1)/2 = 1, difference = 1)",
+      "python_generator_status": "n/a (Original only)",
+      "independent_check": "AGREES (Minkowski annulus outer=(3+1)/2=2, inner=(3-1)/2=1, diff=1 (refutes main 2))",
+      "dual_formalization": "PASSED (Alt_P09_1996_A2.lean, 4.23s)"
+    },
+    {
+      "id": "2012_A5",
+      "scope": "original",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P28_Orig_2012_A5.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "13",
+      "audit_draft_key": "17",
+      "v5_draft_key": "n/a",
+      "lean_verified_closed_form": "17 ((2+1) + (3+1) + (2+2) + (5+1) = 3 + 4 + 4 + 6 = 17)",
+      "python_generator_status": "n/a (Original only)",
+      "independent_check": "AGREES (First 4 valid (p,n)=[(2, 1), (3, 1), (2, 2), (5, 1)], coordinate sum=17)",
+      "dual_formalization": "not_sampled"
+    },
+    {
+      "id": "2018_A1",
+      "scope": "original_and_variation_template",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P30_Orig_2018_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "344407/1705848 (dropped 6th symmetric pair (1358114, 673)!)",
+      "audit_draft_key": "1",
+      "v5_draft_key": "344407/1705848 (unpatched buggy fraction retained in all 5/5 v5 rows!)",
+      "lean_verified_closed_form": "1 (exact solution set has 6 symmetric pairs; sum a = sum b = 1702521, NOT main's mis-added 1705848)",
+      "python_generator_status": "DISAGREES (both Original_v3 and src/variations/putnam2018.py omit the 6th pair in numerator while keeping all 6 in denominator)",
+      "independent_check": "AGREES (6 exact positive integer pairs, sum_a=sum_b=1702521 (main mis-added as 1705848!), ratio=1)",
+      "dual_formalization": "PASSED (Alt_P10_2018_A1.lean, 2.87s)"
+    },
+    {
+      "id": "2022_A1",
+      "scope": "original",
+      "lean_proof_file": "experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean/PutnamAxiom/P32_Orig_2022_A1.lean",
+      "lean_status": "PROVED",
+      "canonical_main_status": "DISAGREES",
+      "canonical_main_key": "2 \\ln\\left(2 - \\frac{2}{a}\\right) - 2 (takes ln of negative number for 0 < a < 1 and gives wrong value!)",
+      "audit_draft_key": "\\ln\\left(\\frac{4}{a^2}\\right) - 2",
+      "v5_draft_key": "n/a",
+      "lean_verified_closed_form": "ln(4 / a^2) - 2",
+      "python_generator_status": "n/a (Original; note putnam2022.py is excluded due to merge conflicts)",
+      "independent_check": "AGREES (numeric_check b_+ + b_- == ln(4/a^2)-2 across (-1,1)\\{0}: passed (1000/1000))",
+      "dual_formalization": "PASSED (Alt_P11_2022_A1.lean, 4.69s)"
+    }
+  ],
+  "v5_unpatched_audit_key_bug_rows_74": [
+    {
+      "row": 9,
+      "template_id": "1938_11",
+      "variation_num": "5",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "3\\sqrt{3} |y|",
+      "audit_fixed_key": "3\\sqrt{3} |c|"
+    },
+    {
+      "row": 20,
+      "template_id": "1939_6_i",
+      "variation_num": "1",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "2\\pi i^2",
+      "audit_fixed_key": "2\\pi r^2"
+    },
+    {
+      "row": 50,
+      "template_id": "1947_2",
+      "variation_num": "1",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "f(15)^{(r/15)^2}",
+      "audit_fixed_key": "f(15)^{(x/15)^2}"
+    },
+    {
+      "row": 52,
+      "template_id": "1947_2",
+      "variation_num": "3",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "f(55)^{(f/55)^2}",
+      "audit_fixed_key": "f(55)^{(x/55)^2}"
+    },
+    {
+      "row": 53,
+      "template_id": "1947_2",
+      "variation_num": "4",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "f(50)^{(k/50)^2}",
+      "audit_fixed_key": "f(50)^{(x/50)^2}"
+    },
+    {
+      "row": 54,
+      "template_id": "1947_2",
+      "variation_num": "5",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "f(60)^{(z/60)^2}",
+      "audit_fixed_key": "f(60)^{(x/60)^2}"
+    },
+    {
+      "row": 60,
+      "template_id": "1947_11",
+      "variation_num": "1",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "a + b + c + d",
+      "audit_fixed_key": "j + n + p + s"
+    },
+    {
+      "row": 61,
+      "template_id": "1947_11",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "a + b + c + d",
+      "audit_fixed_key": "r + u + m + t"
+    },
+    {
+      "row": 62,
+      "template_id": "1947_11",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "a + b + c + d",
+      "audit_fixed_key": "d + n + y + x"
+    },
+    {
+      "row": 63,
+      "template_id": "1947_11",
+      "variation_num": "4",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "a + b + c + d",
+      "audit_fixed_key": "q + b + g + p"
+    },
+    {
+      "row": 64,
+      "template_id": "1947_11",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "a + b + c + d",
+      "audit_fixed_key": "c + o + h + k"
+    },
+    {
+      "row": 66,
+      "template_id": "1948_2",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{4\\pi}{3} \\cdot \\frac{A^2i^2}{A + i}",
+      "audit_fixed_key": "\\frac{4\\pi}{3} \\cdot \\frac{A^2q^2}{A + q}"
+    },
+    {
+      "row": 134,
+      "template_id": "1965_A5",
+      "variation_num": "5",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "2^{x-1}",
+      "audit_fixed_key": "2^{b-1}"
+    },
+    {
+      "row": 145,
+      "template_id": "1966_B1",
+      "variation_num": "1",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "184",
+      "audit_fixed_key": "8464"
+    },
+    {
+      "row": 146,
+      "template_id": "1966_B1",
+      "variation_num": "2",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "124",
+      "audit_fixed_key": "3844"
+    },
+    {
+      "row": 147,
+      "template_id": "1966_B1",
+      "variation_num": "3",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "20",
+      "audit_fixed_key": "100"
+    },
+    {
+      "row": 148,
+      "template_id": "1966_B1",
+      "variation_num": "4",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "104",
+      "audit_fixed_key": "2704"
+    },
+    {
+      "row": 149,
+      "template_id": "1966_B1",
+      "variation_num": "5",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "176",
+      "audit_fixed_key": "7744"
+    },
+    {
+      "row": 201,
+      "template_id": "1970_A6",
+      "variation_num": "2",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{2} A_1^2 A_2 A_3 - \\frac{1}{6} A_1^3 (A_2 + A_3) + \\frac{1}{12} A_1^4",
+      "audit_fixed_key": "\\frac{A_1}{2} - \\frac{A_1^2 (A_2 + A_3)}{6 A_2 A_3} + \\frac{A_1^3}{12 A_2 A_3}"
+    },
+    {
+      "row": 202,
+      "template_id": "1970_A6",
+      "variation_num": "3",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{2} Z_1^2 Z_2 Z_3 - \\frac{1}{6} Z_1^3 (Z_2 + Z_3) + \\frac{1}{12} Z_1^4",
+      "audit_fixed_key": "\\frac{Z_1}{2} - \\frac{Z_1^2 (Z_2 + Z_3)}{6 Z_2 Z_3} + \\frac{Z_1^3}{12 Z_2 Z_3}"
+    },
+    {
+      "row": 203,
+      "template_id": "1970_A6",
+      "variation_num": "4",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{2} S_1^2 S_2 S_3 - \\frac{1}{6} S_1^3 (S_2 + S_3) + \\frac{1}{12} S_1^4",
+      "audit_fixed_key": "\\frac{S_1}{2} - \\frac{S_1^2 (S_2 + S_3)}{6 S_2 S_3} + \\frac{S_1^3}{12 S_2 S_3}"
+    },
+    {
+      "row": 204,
+      "template_id": "1970_A6",
+      "variation_num": "5",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{2} M_1^2 M_2 M_3 - \\frac{1}{6} M_1^3 (M_2 + M_3) + \\frac{1}{12} M_1^4",
+      "audit_fixed_key": "\\frac{M_1}{2} - \\frac{M_1^2 (M_2 + M_3)}{6 M_2 M_3} + \\frac{M_1^3}{12 M_2 M_3}"
+    },
+    {
+      "row": 218,
+      "template_id": "1972_B2",
+      "variation_num": "4",
+      "v5_split": "renamed",
+      "buggy_key_in_v4_and_v5": "\\frac{2a_0}{t_0}",
+      "audit_fixed_key": "\\frac{2a_0}{u_0}"
+    },
+    {
+      "row": 260,
+      "template_id": "1989_A1",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "1",
+      "audit_fixed_key": "0"
+    },
+    {
+      "row": 261,
+      "template_id": "1989_A1",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "1",
+      "audit_fixed_key": "0"
+    },
+    {
+      "row": 262,
+      "template_id": "1989_A1",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "1",
+      "audit_fixed_key": "0"
+    },
+    {
+      "row": 263,
+      "template_id": "1989_A1",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "1",
+      "audit_fixed_key": "0"
+    },
+    {
+      "row": 264,
+      "template_id": "1989_A1",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "1",
+      "audit_fixed_key": "0"
+    },
+    {
+      "row": 275,
+      "template_id": "1993_A1",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "27.61676392789957",
+      "audit_fixed_key": "\\frac{21\\sqrt{6}}{2}"
+    },
+    {
+      "row": 276,
+      "template_id": "1993_A1",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "6.566116765569426",
+      "audit_fixed_key": "\\frac{34\\sqrt{561}}{99}"
+    },
+    {
+      "row": 277,
+      "template_id": "1993_A1",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "16.375343006274562",
+      "audit_fixed_key": "\\frac{77\\sqrt{1155}}{135}"
+    },
+    {
+      "row": 278,
+      "template_id": "1993_A1",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "147.7551564031984",
+      "audit_fixed_key": "48\\sqrt{6}"
+    },
+    {
+      "row": 279,
+      "template_id": "1993_A1",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "11.030005400183935",
+      "audit_fixed_key": "\\frac{125\\sqrt{66}}{99}"
+    },
+    {
+      "row": 300,
+      "template_id": "1998_A1",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(784\\sqrt{2} - 15904)/-160528",
+      "audit_fixed_key": "\\frac{282296-13916\\sqrt{2}}{10033}"
+    },
+    {
+      "row": 301,
+      "template_id": "1998_A1",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(22500\\sqrt{2} - 107400)/-233828",
+      "audit_fixed_key": "\\frac{9612300-2013750\\sqrt{2}}{58457}"
+    },
+    {
+      "row": 302,
+      "template_id": "1998_A1",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(234256\\sqrt{2} - 62920)/225806",
+      "audit_fixed_key": "\\frac{7613320\\sqrt{2}-2044900}{112903}"
+    },
+    {
+      "row": 303,
+      "template_id": "1998_A1",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(106929\\sqrt{2} - 291030)/-289121",
+      "audit_fixed_key": "\\frac{129508350-47583405\\sqrt{2}}{289121}"
+    },
+    {
+      "row": 304,
+      "template_id": "1998_A1",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(148996\\sqrt{2} - 194544)/21988",
+      "audit_fixed_key": "\\frac{9386748\\sqrt{2}-12256272}{5497}"
+    },
+    {
+      "row": 310,
+      "template_id": "2001_A4",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{7 - 3*15 \\sqrt{5}}{4}",
+      "audit_fixed_key": "\\frac{105-45\\sqrt{5}}{4}"
+    },
+    {
+      "row": 311,
+      "template_id": "2001_A4",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{7 - 3*9 \\sqrt{5}}{4}",
+      "audit_fixed_key": "\\frac{63-27\\sqrt{5}}{4}"
+    },
+    {
+      "row": 312,
+      "template_id": "2001_A4",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{7 - 3*52 \\sqrt{5}}{4}",
+      "audit_fixed_key": "91-39\\sqrt{5}"
+    },
+    {
+      "row": 313,
+      "template_id": "2001_A4",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{7 - 3*63 \\sqrt{5}}{4}",
+      "audit_fixed_key": "\\frac{441-189\\sqrt{5}}{4}"
+    },
+    {
+      "row": 314,
+      "template_id": "2001_A4",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{7 - 3*10 \\sqrt{5}}{4}",
+      "audit_fixed_key": "\\frac{35-15\\sqrt{5}}{2}"
+    },
+    {
+      "row": 335,
+      "template_id": "2013_B6",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(n+1)/2",
+      "audit_fixed_key": "(U+1)/2"
+    },
+    {
+      "row": 336,
+      "template_id": "2013_B6",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(n+1)/2",
+      "audit_fixed_key": "(I+1)/2"
+    },
+    {
+      "row": 337,
+      "template_id": "2013_B6",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(n+1)/2",
+      "audit_fixed_key": "(D+1)/2"
+    },
+    {
+      "row": 339,
+      "template_id": "2013_B6",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "(n+1)/2",
+      "audit_fixed_key": "(T+1)/2"
+    },
+    {
+      "row": 350,
+      "template_id": "2014_B2",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\log \\frac{35760400}{11960}",
+      "audit_fixed_key": "\\log \\frac{143065521}{47840}"
+    },
+    {
+      "row": 351,
+      "template_id": "2014_B2",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\log \\frac{716204644}{53524}",
+      "audit_fixed_key": "\\log \\frac{2864925625}{214096}"
+    },
+    {
+      "row": 352,
+      "template_id": "2014_B2",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\log \\frac{1928790724}{87836}",
+      "audit_fixed_key": "\\log \\frac{7715338569}{351344}"
+    },
+    {
+      "row": 385,
+      "template_id": "2018_A1",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "344407/1705848",
+      "audit_fixed_key": "1"
+    },
+    {
+      "row": 386,
+      "template_id": "2018_A1",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "344407/1705848",
+      "audit_fixed_key": "1"
+    },
+    {
+      "row": 387,
+      "template_id": "2018_A1",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "344407/1705848",
+      "audit_fixed_key": "1"
+    },
+    {
+      "row": 388,
+      "template_id": "2018_A1",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "344407/1705848",
+      "audit_fixed_key": "1"
+    },
+    {
+      "row": 389,
+      "template_id": "2018_A1",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "344407/1705848",
+      "audit_fixed_key": "1"
+    },
+    {
+      "row": 425,
+      "template_id": "2020_A1",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "1245239249132812515",
+      "audit_fixed_key": "1245239249921875012"
+    },
+    {
+      "row": 427,
+      "template_id": "2020_A1",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "3187803662506",
+      "audit_fixed_key": "3187804925004"
+    },
+    {
+      "row": 429,
+      "template_id": "2020_A1",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "12452392025781256",
+      "audit_fixed_key": "12452391867968760"
+    },
+    {
+      "row": 436,
+      "template_id": "2021_A1",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "9906",
+      "audit_fixed_key": "9904"
+    },
+    {
+      "row": 437,
+      "template_id": "2021_A1",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "20096",
+      "audit_fixed_key": "20094"
+    },
+    {
+      "row": 455,
+      "template_id": "2021_B6",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{4} \\left( \\frac{2}{3} \\right)^{52184}",
+      "audit_fixed_key": "\\frac{1}{4}"
+    },
+    {
+      "row": 456,
+      "template_id": "2021_B6",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{4} \\left( \\frac{2}{3} \\right)^{16011}",
+      "audit_fixed_key": "\\frac{1}{4}"
+    },
+    {
+      "row": 457,
+      "template_id": "2021_B6",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{4} \\left( \\frac{2}{3} \\right)^{86870}",
+      "audit_fixed_key": "\\frac{1}{4}"
+    },
+    {
+      "row": 458,
+      "template_id": "2021_B6",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{4} \\left( \\frac{2}{3} \\right)^{83819}",
+      "audit_fixed_key": "\\frac{1}{4}"
+    },
+    {
+      "row": 459,
+      "template_id": "2021_B6",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{1}{4} \\left( \\frac{2}{3} \\right)^{6629}",
+      "audit_fixed_key": "\\frac{1}{4}"
+    },
+    {
+      "row": 480,
+      "template_id": "2023_A6",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "d(d+1)/2",
+      "audit_fixed_key": "\\frac{d^2+d}{2}"
+    },
+    {
+      "row": 481,
+      "template_id": "2023_A6",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "i(i+1)/2",
+      "audit_fixed_key": "\\frac{m^2+m}{2}"
+    },
+    {
+      "row": 482,
+      "template_id": "2023_A6",
+      "variation_num": "3",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "x(x+1)/2",
+      "audit_fixed_key": "\\frac{x^2+x}{2}"
+    },
+    {
+      "row": 483,
+      "template_id": "2023_A6",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "o(o+1)/2",
+      "audit_fixed_key": "\\frac{o^2+o}{2}"
+    },
+    {
+      "row": 484,
+      "template_id": "2023_A6",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "h(h+1)/2",
+      "audit_fixed_key": "\\frac{h^2+h}{2}"
+    },
+    {
+      "row": 495,
+      "template_id": "2023_B3",
+      "variation_num": "1",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{2n+2}{3}",
+      "audit_fixed_key": "\\frac{2p+2}{3}"
+    },
+    {
+      "row": 496,
+      "template_id": "2023_B3",
+      "variation_num": "2",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{2n+2}{3}",
+      "audit_fixed_key": "\\frac{2t+2}{3}"
+    },
+    {
+      "row": 498,
+      "template_id": "2023_B3",
+      "variation_num": "4",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{2n+2}{3}",
+      "audit_fixed_key": "\\frac{2d+2}{3}"
+    },
+    {
+      "row": 499,
+      "template_id": "2023_B3",
+      "variation_num": "5",
+      "v5_split": "rest",
+      "buggy_key_in_v4_and_v5": "\\frac{2n+2}{3}",
+      "audit_fixed_key": "\\frac{2d+2}{3}"
+    }
+  ],
+  "all_24_unpatched_src_variations_key_bug_templates": [
+    "1938_11",
+    "1939_6_i",
+    "1947_11",
+    "1947_2",
+    "1948_2",
+    "1950_9",
+    "1965_A5",
+    "1966_B1",
+    "1970_A5",
+    "1970_A6",
+    "1972_B2",
+    "1975_A4",
+    "1989_A1",
+    "1993_A1",
+    "1998_A1",
+    "2001_A4",
+    "2013_B6",
+    "2014_B2",
+    "2018_A1",
+    "2020_A1",
+    "2021_A1",
+    "2021_B6",
+    "2023_A6",
+    "2023_B3"
+  ],
+  "all_37_audit_original_key_diffs_vs_main": [
+    {
+      "id": "1938_3",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Calculus Analysis",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "12",
+      "key_audit": "\\sqrt{2}"
+    },
+    {
+      "id": "1938_9",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Differential Equations",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "[(-\\infty, y^2/y' + 1), (y^2/y' + 1, \\infty)]",
+      "key_audit": "[(-\\infty, \\infty), (-\\infty, 1 + 1/C), (1 + 1/C, \\infty)]"
+    },
+    {
+      "id": "1938_13",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Geometry Analysis",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "hm",
+      "key_audit": "\\left(h(1-m),\\ m<1\\right)"
+    },
+    {
+      "id": "1939_11",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Algebra Geometry",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "2x - y = \\frac{6}{5}",
+      "key_audit": "\\left(4x^2 - 4xy + y^2 - 8x - 4y + 4 = 0,\\ 2x - y = \\frac{6}{5}\\right)"
+    },
+    {
+      "id": "1941_9",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Calculus Analysis",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "(\\log(1 + \\sqrt{2}, 1, \\infty)",
+      "key_audit": "(\\log(1 + \\sqrt{2}), 1, \\infty)"
+    },
+    {
+      "id": "1942_4",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Algebra Calculus Geometry",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "\\arctan(\\frac{1}{2})",
+      "key_audit": "y + 3x = kx^2, \\arctan(\\frac{1}{2})"
+    },
+    {
+      "id": "1947_8",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Calculus Analysis",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "\\frac{M}{n}",
+      "key_audit": "\\frac{M}{2n}"
+    },
+    {
+      "id": "1948_10",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Calculus Analysis Differential Equations",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "\\frac{4}{(2k + 1)^2\\pi^2}",
+      "key_audit": "\\left(\\frac{4}{(2k+1)^2\\pi^2},\\ B\\sin\\left(\\frac{(2k+1)\\pi x}{2}\\right)\\right)"
+    },
+    {
+      "id": "1950_9",
+      "in_matched_100": true,
+      "answer_type": "algebraic",
+      "topic": "Probability Number Theory",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "N/400",
+      "key_audit": "\\frac{57}{400}"
+    },
+    {
+      "id": "1953_10",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Differential Equations Algebra",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "sinh x + cosh x",
+      "key_audit": "(1 - nx)^{-1/n}"
+    },
+    {
+      "id": "1954_14",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Analysis",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "e^a + e^{a+1}",
+      "key_audit": "\\frac{e^{a+1}}{e-1}"
+    },
+    {
+      "id": "1956_4",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Analysis Differential Equations",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "0",
+      "key_audit": "1"
+    },
+    {
+      "id": "1960_8",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Algebra Number Theory",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "(0, 0",
+      "key_audit": "(0, 0)"
+    },
+    {
+      "id": "1962_11",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Algebra Analysis",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "frac{7n + 5}{2n + 2}",
+      "key_audit": "\\frac{7n + 5}{2n + 2}"
+    },
+    {
+      "id": "1969_A3",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Geometry",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "2\\pi m + (n-2)\\pi",
+      "key_audit": "n+2m-2"
+    },
+    {
+      "id": "1970_A3",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Number Theory",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "1444",
+      "key_audit": "(3, 1444)"
+    },
+    {
+      "id": "1970_A6",
+      "in_matched_100": true,
+      "answer_type": "algebraic",
+      "topic": "Probability Calculus",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "\\frac{1}{2} L_1^2 L_2 L_3 - \\frac{1}{6} L_1^3 (L_2 + L_3) + \\frac{1}{12} L_1^4",
+      "key_audit": "\\frac{L_1}{2} - \\frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \\frac{L_1^3}{12 L_2 L_3}"
+    },
+    {
+      "id": "1970_B1",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Calculus Analysis",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "2 \\log 5 - 4 + 2 \\arctan 2",
+      "key_audit": "25e^{2\\arctan 2 - 4}"
+    },
+    {
+      "id": "1971_A3",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Geometry Number Theory",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "2R",
+      "key_audit": "2"
+    },
+    {
+      "id": "1971_B5",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Differential Equations Geometry",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "10R",
+      "key_audit": "2\\sqrt{x(0)^2+y(0)^2}"
+    },
+    {
+      "id": "1974_A3",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Number Theory",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "p \\equiv 5 \\pmod{8}",
+      "key_audit": "p \\equiv 1 \\pmod{8},\\ p \\equiv 5 \\pmod{8}"
+    },
+    {
+      "id": "1974_A6",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Algebra Number Theory",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "25",
+      "key_audit": "k(n)=\\min\\{r\\in\\mathbb{Z}_{\\ge 0} : n \\mid r!\\},\\ k(10^6)=25"
+    },
+    {
+      "id": "1974_B6",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Combinatorics",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "2^n",
+      "key_audit": "\\frac{2^n+2\\cos\\left(\\frac{\\pi(n-2i)}{3}\\right)}{3}"
+    },
+    {
+      "id": "1975_A4",
+      "in_matched_100": true,
+      "answer_type": "algebraic",
+      "topic": "Algebra Complex Numbers",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "1 + \\theta^2 + \\theta^4 + \\cdots + \\theta^{2k}",
+      "key_audit": "\\sum_{j=0}^{(m-1)/2} \\theta^{2j}"
+    },
+    {
+      "id": "1989_B3",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Calculus Analysis",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "\\frac{n!}{3^n} \\cdot \\prod_{m=1}^n \\left( 1 - \\frac{1}{2^m} \\right) \\mu_0",
+      "key_audit": "\\frac{n!\\,\\mu_0}{3^n\\prod_{m=1}^{n}\\left(1-\\frac{1}{2^m}\\right)}"
+    },
+    {
+      "id": "1992_A4",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Calculus Analysis",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "(-1)^{k/2}k!",
+      "key_audit": "0"
+    },
+    {
+      "id": "1995_B3",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Combinatorics Linear Algebra Number Theory",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "20250",
+      "key_audit": "\\begin{cases}45 & n=1\\\\20250 & n=2\\\\0 & n\\geq 3\\end{cases}"
+    },
+    {
+      "id": "1996_A1",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Calculus Geometry Trigonometry",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "\\pi/8",
+      "key_audit": "\\frac{1+\\sqrt{2}}{2}"
+    },
+    {
+      "id": "1996_A2",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Geometry",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "2",
+      "key_audit": "1"
+    },
+    {
+      "id": "2007_B3",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Algebra Number Theory",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "\\frac{2^{2006}}{\\sqrt{5}} \\left(\\left(\\frac{1+\\sqrt{5}}{2}\\right)^{3997} - \\left(\\frac{1+\\sqrt{5}}{2}\\right)^{-3997}\\right)",
+      "key_audit": "\\frac{2^{2006}}{\\sqrt{5}} \\left(\\left(\\frac{1+\\sqrt{5}}{2}\\right)^{4017} + \\left(\\frac{1+\\sqrt{5}}{2}\\right)^{-4017}\\right)"
+    },
+    {
+      "id": "2012_A5",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Linear Algebra Number Theory",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "13",
+      "key_audit": "17"
+    },
+    {
+      "id": "2015_B2",
+      "in_matched_100": false,
+      "answer_type": "numerical",
+      "topic": "Combinatorics Number Theory",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "42015",
+      "key_audit": "12015"
+    },
+    {
+      "id": "2018_A1",
+      "in_matched_100": true,
+      "answer_type": "numerical",
+      "topic": "Algebra Number Theory",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "344407/1705848",
+      "key_audit": "1"
+    },
+    {
+      "id": "2018_B6",
+      "in_matched_100": true,
+      "answer_type": "numerical",
+      "topic": "Analysis Combinatorics",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "2^{3860} \\cdot \\left(\\frac{2018}{2048}\\right)^{2018}",
+      "key_audit": "\\frac{1009}{1024}"
+    },
+    {
+      "id": "2021_B6",
+      "in_matched_100": true,
+      "answer_type": "numerical",
+      "topic": "Analysis Combinatorics Probability",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "\\frac{1}{4} \\left( \\frac{2}{3} \\right)^{2021}",
+      "key_audit": "\\frac{1}{4}"
+    },
+    {
+      "id": "2022_A1",
+      "in_matched_100": false,
+      "answer_type": "algebraic",
+      "topic": "Analysis Calculus",
+      "prob_changed": false,
+      "key_changed": true,
+      "key_main": "2 \\ln\\left(2 - \\frac{2}{a}\\right) - 2",
+      "key_audit": "\\ln\\left(\\frac{4}{a^2}\\right) - 2"
+    },
+    {
+      "id": "2023_A6",
+      "in_matched_100": true,
+      "answer_type": "algebraic",
+      "topic": "Combinatorics",
+      "prob_changed": true,
+      "key_changed": true,
+      "key_main": "n(n+1)/2",
+      "key_audit": "\\frac{n^2+n}{2}"
+    }
+  ]
+}

@@ -1,0 +1,1688 @@
+{
+  "P01_Var_1938_11": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P01_Var_1938_11.lean",
+    "declarations": [
+      "PutnamAxiom.P01_Var_1938_11.witness",
+      "PutnamAxiom.P01_Var_1938_11.gold_solves",
+      "PutnamAxiom.P01_Var_1938_11.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P01_Var_1938_11.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P01_Var_1938_11.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P01_Var_1938_11.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P01_Var_1938_11.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P01_Var_1938_11.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P01_Var_1938_11.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P01_Var_1938_11.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P01_Var_1938_11",
+    "elapsed_sec": 120.87,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P01_Var_1938_11.lean --timeout 180 --decl PutnamAxiom.P01_Var_1938_11.witness --decl PutnamAxiom.P01_Var_1938_11.gold_solves --decl PutnamAxiom.P01_Var_1938_11.neg_control",
+    "source_sha256": "a1dfca53754ea75341ac1b7f259adb146945fb8f4d245e3410614ca4c158571f"
+  },
+  "P02_Var_1939_2": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P02_Var_1939_2.lean",
+    "declarations": [
+      "PutnamAxiom.P02_Var_1939_2.witness",
+      "PutnamAxiom.P02_Var_1939_2.gold_solves",
+      "PutnamAxiom.P02_Var_1939_2.iterated_solves",
+      "PutnamAxiom.P02_Var_1939_2.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P02_Var_1939_2.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P02_Var_1939_2.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P02_Var_1939_2.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P02_Var_1939_2.iterated_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P02_Var_1939_2.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P02_Var_1939_2.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P02_Var_1939_2.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P02_Var_1939_2.iterated_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P02_Var_1939_2.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P02_Var_1939_2",
+    "elapsed_sec": 121.26,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P02_Var_1939_2.lean --timeout 180 --decl PutnamAxiom.P02_Var_1939_2.witness --decl PutnamAxiom.P02_Var_1939_2.gold_solves --decl PutnamAxiom.P02_Var_1939_2.iterated_solves --decl PutnamAxiom.P02_Var_1939_2.neg_control",
+    "source_sha256": "3fdf81e771de85238b366897d4c0b460870f0902cf2dea84dfe5c764e5a9469f"
+  },
+  "P03_Var_1939_6_i": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P03_Var_1939_6_i.lean",
+    "declarations": [
+      "PutnamAxiom.P03_Var_1939_6_i.witness",
+      "PutnamAxiom.P03_Var_1939_6_i.gold_solves",
+      "PutnamAxiom.P03_Var_1939_6_i.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P03_Var_1939_6_i.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "PutnamAxiom/.proofcheck_97569_P03_Var_1939_6_i.lean:35:29: warning: unused variable `hr`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P03_Var_1939_6_i.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P03_Var_1939_6_i.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P03_Var_1939_6_i.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P03_Var_1939_6_i.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P03_Var_1939_6_i.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P03_Var_1939_6_i.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P03_Var_1939_6_i",
+    "elapsed_sec": 137.77,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P03_Var_1939_6_i.lean --timeout 180 --decl PutnamAxiom.P03_Var_1939_6_i.witness --decl PutnamAxiom.P03_Var_1939_6_i.gold_solves --decl PutnamAxiom.P03_Var_1939_6_i.neg_control",
+    "source_sha256": "c30908f093d6b1da35a63258bc2b8a0f00aa331c2d966e5f490480cc36607f4d"
+  },
+  "P04_Var_1947_2": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P04_Var_1947_2.lean",
+    "declarations": [
+      "PutnamAxiom.P04_Var_1947_2.witness",
+      "PutnamAxiom.P04_Var_1947_2.gold_solves",
+      "PutnamAxiom.P04_Var_1947_2.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P04_Var_1947_2.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P04_Var_1947_2.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P04_Var_1947_2.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P04_Var_1947_2.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P04_Var_1947_2.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P04_Var_1947_2.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P04_Var_1947_2.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P04_Var_1947_2",
+    "elapsed_sec": 129.48,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P04_Var_1947_2.lean --timeout 180 --decl PutnamAxiom.P04_Var_1947_2.witness --decl PutnamAxiom.P04_Var_1947_2.gold_solves --decl PutnamAxiom.P04_Var_1947_2.neg_control",
+    "source_sha256": "1f504c4a597290f41d609659cfcc71da5c1684b346d1c1aa8e554ddcd244295e"
+  },
+  "P05_Var_1947_10": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P05_Var_1947_10.lean",
+    "declarations": [
+      "PutnamAxiom.P05_Var_1947_10.witness",
+      "PutnamAxiom.P05_Var_1947_10.gold_solves",
+      "PutnamAxiom.P05_Var_1947_10.vacuous_generator_r_ge_2",
+      "PutnamAxiom.P05_Var_1947_10.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P05_Var_1947_10.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P05_Var_1947_10.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P05_Var_1947_10.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P05_Var_1947_10.vacuous_generator_r_ge_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P05_Var_1947_10.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P05_Var_1947_10.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P05_Var_1947_10.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P05_Var_1947_10.vacuous_generator_r_ge_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P05_Var_1947_10.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P05_Var_1947_10",
+    "elapsed_sec": 44.61,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P05_Var_1947_10.lean --timeout 180 --decl PutnamAxiom.P05_Var_1947_10.witness --decl PutnamAxiom.P05_Var_1947_10.gold_solves --decl PutnamAxiom.P05_Var_1947_10.vacuous_generator_r_ge_2 --decl PutnamAxiom.P05_Var_1947_10.neg_control",
+    "source_sha256": "74a4c3b375bfbce18595129574f09d299f8786ca3c8e8f4eab22545df6ac95e4"
+  },
+  "P06_Var_1947_11": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P06_Var_1947_11.lean",
+    "declarations": [
+      "PutnamAxiom.P06_Var_1947_11.witness",
+      "PutnamAxiom.P06_Var_1947_11.gold_solves",
+      "PutnamAxiom.P06_Var_1947_11.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P06_Var_1947_11.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P06_Var_1947_11.witness' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.P06_Var_1947_11.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P06_Var_1947_11.neg_control' depends on axioms: [propext, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P06_Var_1947_11.witness": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P06_Var_1947_11.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P06_Var_1947_11.neg_control": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P06_Var_1947_11",
+    "elapsed_sec": 7.91,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P06_Var_1947_11.lean --timeout 180 --decl PutnamAxiom.P06_Var_1947_11.witness --decl PutnamAxiom.P06_Var_1947_11.gold_solves --decl PutnamAxiom.P06_Var_1947_11.neg_control",
+    "source_sha256": "86d5205e672d298834907d6516e2cd091f4971435dc3b4a210f8d85a1f5d3e60"
+  },
+  "P07_Var_1948_2": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P07_Var_1948_2.lean",
+    "declarations": [
+      "PutnamAxiom.P07_Var_1948_2.witness",
+      "PutnamAxiom.P07_Var_1948_2.gold_solves",
+      "PutnamAxiom.P07_Var_1948_2.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P07_Var_1948_2.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P07_Var_1948_2.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P07_Var_1948_2.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P07_Var_1948_2.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P07_Var_1948_2.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P07_Var_1948_2.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P07_Var_1948_2.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P07_Var_1948_2",
+    "elapsed_sec": 4.85,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P07_Var_1948_2.lean --timeout 180 --decl PutnamAxiom.P07_Var_1948_2.witness --decl PutnamAxiom.P07_Var_1948_2.gold_solves --decl PutnamAxiom.P07_Var_1948_2.neg_control",
+    "source_sha256": "003b141ec71a25b3754c3026d8b1e9bd8c5b7ed922594c76112f3dc7ac4a4151"
+  },
+  "P08_Var_1952_1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P08_Var_1952_1.lean",
+    "declarations": [
+      "PutnamAxiom.P08_Var_1952_1.witness",
+      "PutnamAxiom.P08_Var_1952_1.gold_solves",
+      "PutnamAxiom.P08_Var_1952_1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P08_Var_1952_1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P08_Var_1952_1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P08_Var_1952_1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P08_Var_1952_1.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P08_Var_1952_1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P08_Var_1952_1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P08_Var_1952_1.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P08_Var_1952_1",
+    "elapsed_sec": 3.96,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P08_Var_1952_1.lean --timeout 180 --decl PutnamAxiom.P08_Var_1952_1.witness --decl PutnamAxiom.P08_Var_1952_1.gold_solves --decl PutnamAxiom.P08_Var_1952_1.neg_control",
+    "source_sha256": "17506456a5aef46e1012dc8c992b247d3ccee0df2fe3191ae8e9bae476afc2cb"
+  },
+  "P09_Var_1955_1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P09_Var_1955_1.lean",
+    "declarations": [
+      "PutnamAxiom.P09_Var_1955_1.witness",
+      "PutnamAxiom.P09_Var_1955_1.gold_solves",
+      "PutnamAxiom.P09_Var_1955_1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P09_Var_1955_1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P09_Var_1955_1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P09_Var_1955_1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P09_Var_1955_1.neg_control' does not depend on any axioms",
+    "axioms": {
+      "PutnamAxiom.P09_Var_1955_1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P09_Var_1955_1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P09_Var_1955_1.neg_control": []
+    },
+    "mod": "P09_Var_1955_1",
+    "elapsed_sec": 13.25,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P09_Var_1955_1.lean --timeout 180 --decl PutnamAxiom.P09_Var_1955_1.witness --decl PutnamAxiom.P09_Var_1955_1.gold_solves --decl PutnamAxiom.P09_Var_1955_1.neg_control",
+    "source_sha256": "3aa9008e2b3e57672ae7b80eb704952076b3aa69ebc09825b121f92a8a693059"
+  },
+  "P10_Var_1965_A5": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P10_Var_1965_A5.lean",
+    "declarations": [
+      "PutnamAxiom.P10_Var_1965_A5.witness",
+      "PutnamAxiom.P10_Var_1965_A5.gold_solves",
+      "PutnamAxiom.P10_Var_1965_A5.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P10_Var_1965_A5.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P10_Var_1965_A5.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P10_Var_1965_A5.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P10_Var_1965_A5.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P10_Var_1965_A5.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P10_Var_1965_A5.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P10_Var_1965_A5.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P10_Var_1965_A5",
+    "elapsed_sec": 22.26,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P10_Var_1965_A5.lean --timeout 180 --decl PutnamAxiom.P10_Var_1965_A5.witness --decl PutnamAxiom.P10_Var_1965_A5.gold_solves --decl PutnamAxiom.P10_Var_1965_A5.neg_control",
+    "source_sha256": "00512db0106005579d2ca4e7b888621bd334cbe20e0b59767c2a4f7e78b4ff61"
+  },
+  "P11_Var_1966_A2": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P11_Var_1966_A2.lean",
+    "declarations": [
+      "PutnamAxiom.P11_Var_1966_A2.witness",
+      "PutnamAxiom.P11_Var_1966_A2.lower_bound_solves",
+      "PutnamAxiom.P11_Var_1966_A2.no_finite_upper_bound",
+      "PutnamAxiom.P11_Var_1966_A2.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P11_Var_1966_A2.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "PutnamAxiom/.proofcheck_98705_P11_Var_1966_A2.lean:22:19: warning: This simp argument is unused:\n  div_pow\n\nHint: Omit it from the simp argument list.\n  simp [x, y, z,\u0335 \u0335d\u0335i\u0335v\u0335_\u0335p\u0335o\u0335w\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P11_Var_1966_A2.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P11_Var_1966_A2.lower_bound_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P11_Var_1966_A2.no_finite_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P11_Var_1966_A2.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P11_Var_1966_A2.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P11_Var_1966_A2.lower_bound_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P11_Var_1966_A2.no_finite_upper_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P11_Var_1966_A2.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P11_Var_1966_A2",
+    "elapsed_sec": 4.45,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P11_Var_1966_A2.lean --timeout 180 --decl PutnamAxiom.P11_Var_1966_A2.witness --decl PutnamAxiom.P11_Var_1966_A2.lower_bound_solves --decl PutnamAxiom.P11_Var_1966_A2.no_finite_upper_bound --decl PutnamAxiom.P11_Var_1966_A2.neg_control",
+    "source_sha256": "2b94ed18a728e291582613fceb51de0f14c17cea74a64443cfc49466b8a26650"
+  },
+  "P12_Var_1966_B1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P12_Var_1966_B1.lean",
+    "declarations": [
+      "PutnamAxiom.P12_Var_1966_B1.witness",
+      "PutnamAxiom.P12_Var_1966_B1.gold_solves_square_attains",
+      "PutnamAxiom.P12_Var_1966_B1.projection_bound",
+      "PutnamAxiom.P12_Var_1966_B1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P12_Var_1966_B1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P12_Var_1966_B1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P12_Var_1966_B1.gold_solves_square_attains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P12_Var_1966_B1.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P12_Var_1966_B1.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P12_Var_1966_B1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P12_Var_1966_B1.gold_solves_square_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P12_Var_1966_B1.projection_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P12_Var_1966_B1.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P12_Var_1966_B1",
+    "elapsed_sec": 3.91,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P12_Var_1966_B1.lean --timeout 180 --decl PutnamAxiom.P12_Var_1966_B1.witness --decl PutnamAxiom.P12_Var_1966_B1.gold_solves_square_attains --decl PutnamAxiom.P12_Var_1966_B1.projection_bound --decl PutnamAxiom.P12_Var_1966_B1.neg_control",
+    "source_sha256": "17adebea64a3e21de45648333f052c2b5e8ca20969ecb58b70adcf80156df1f6"
+  },
+  "P14_Var_1970_A6": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P14_Var_1970_A6.lean",
+    "declarations": [
+      "PutnamAxiom.P14_Var_1970_A6.witness",
+      "PutnamAxiom.P14_Var_1970_A6.gold_solves",
+      "PutnamAxiom.P14_Var_1970_A6.v5_instance_1_2_3",
+      "PutnamAxiom.P14_Var_1970_A6.neg_control_main_exceeds_max"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P14_Var_1970_A6.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P14_Var_1970_A6.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P14_Var_1970_A6.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P14_Var_1970_A6.v5_instance_1_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P14_Var_1970_A6.neg_control_main_exceeds_max' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P14_Var_1970_A6.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P14_Var_1970_A6.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P14_Var_1970_A6.v5_instance_1_2_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P14_Var_1970_A6.neg_control_main_exceeds_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P14_Var_1970_A6",
+    "elapsed_sec": 5.29,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P14_Var_1970_A6.lean --timeout 180 --decl PutnamAxiom.P14_Var_1970_A6.witness --decl PutnamAxiom.P14_Var_1970_A6.gold_solves --decl PutnamAxiom.P14_Var_1970_A6.v5_instance_1_2_3 --decl PutnamAxiom.P14_Var_1970_A6.neg_control_main_exceeds_max",
+    "source_sha256": "e49edbe44035ee51b3bee657cc0ac115619465eebf8c3e1da3bd7cac8e9f0773"
+  },
+  "P15_Var_1989_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P15_Var_1989_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P15_Var_1989_A1.witness",
+      "PutnamAxiom.P15_Var_1989_A1.base10_solves",
+      "PutnamAxiom.P15_Var_1989_A1.k2_always_composite",
+      "PutnamAxiom.P15_Var_1989_A1.odd_base_zero_primes",
+      "PutnamAxiom.P15_Var_1989_A1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P15_Var_1989_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "PutnamAxiom/.proofcheck_5779_P15_Var_1989_A1.lean:25:4: warning: 'push_cast' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P15_Var_1989_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P15_Var_1989_A1.base10_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P15_Var_1989_A1.k2_always_composite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P15_Var_1989_A1.odd_base_zero_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P15_Var_1989_A1.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P15_Var_1989_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P15_Var_1989_A1.base10_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P15_Var_1989_A1.k2_always_composite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P15_Var_1989_A1.odd_base_zero_primes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P15_Var_1989_A1.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P15_Var_1989_A1",
+    "elapsed_sec": 9.09,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P15_Var_1989_A1.lean --timeout 180 --decl PutnamAxiom.P15_Var_1989_A1.witness --decl PutnamAxiom.P15_Var_1989_A1.base10_solves --decl PutnamAxiom.P15_Var_1989_A1.k2_always_composite --decl PutnamAxiom.P15_Var_1989_A1.odd_base_zero_primes --decl PutnamAxiom.P15_Var_1989_A1.neg_control",
+    "source_sha256": "520ec01f81551ebb19d50213bb6db7ec71a02e6da24ced4462de80edd43d6d7b"
+  },
+  "P16_Var_1993_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P16_Var_1993_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P16_Var_1993_A1.witness",
+      "PutnamAxiom.P16_Var_1993_A1.gold_solves",
+      "PutnamAxiom.P16_Var_1993_A1.orig_2_3",
+      "PutnamAxiom.P16_Var_1993_A1.var1_63_28",
+      "PutnamAxiom.P16_Var_1993_A1.neg_control_float_inexact"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P16_Var_1993_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P16_Var_1993_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P16_Var_1993_A1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P16_Var_1993_A1.orig_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P16_Var_1993_A1.var1_63_28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P16_Var_1993_A1.neg_control_float_inexact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P16_Var_1993_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P16_Var_1993_A1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P16_Var_1993_A1.orig_2_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P16_Var_1993_A1.var1_63_28": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P16_Var_1993_A1.neg_control_float_inexact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P16_Var_1993_A1",
+    "elapsed_sec": 9.06,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P16_Var_1993_A1.lean --timeout 180 --decl PutnamAxiom.P16_Var_1993_A1.witness --decl PutnamAxiom.P16_Var_1993_A1.gold_solves --decl PutnamAxiom.P16_Var_1993_A1.orig_2_3 --decl PutnamAxiom.P16_Var_1993_A1.var1_63_28 --decl PutnamAxiom.P16_Var_1993_A1.neg_control_float_inexact",
+    "source_sha256": "eb134e951a457761538b09f0afd4b6b41b9fbe1d4a89b385dcf13f6b92537d86"
+  },
+  "P17_Var_1998_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P17_Var_1998_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P17_Var_1998_A1.witness",
+      "PutnamAxiom.P17_Var_1998_A1.gold_solves",
+      "PutnamAxiom.P17_Var_1998_A1.var1_rationalized_eq",
+      "PutnamAxiom.P17_Var_1998_A1.neg_control_main_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P17_Var_1998_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P17_Var_1998_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P17_Var_1998_A1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P17_Var_1998_A1.var1_rationalized_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P17_Var_1998_A1.neg_control_main_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P17_Var_1998_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P17_Var_1998_A1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P17_Var_1998_A1.var1_rationalized_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P17_Var_1998_A1.neg_control_main_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P17_Var_1998_A1",
+    "elapsed_sec": 4.29,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P17_Var_1998_A1.lean --timeout 180 --decl PutnamAxiom.P17_Var_1998_A1.witness --decl PutnamAxiom.P17_Var_1998_A1.gold_solves --decl PutnamAxiom.P17_Var_1998_A1.var1_rationalized_eq --decl PutnamAxiom.P17_Var_1998_A1.neg_control_main_wrong",
+    "source_sha256": "916db05fe3674683f34bcd520fd9855843572c5e78394e0398e311f574a88fc8"
+  },
+  "P18_Var_2001_A4": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P18_Var_2001_A4.lean",
+    "declarations": [
+      "PutnamAxiom.P18_Var_2001_A4.witness",
+      "PutnamAxiom.P18_Var_2001_A4.gold_solves",
+      "PutnamAxiom.P18_Var_2001_A4.neg_control_negative_area"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P18_Var_2001_A4.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P18_Var_2001_A4.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P18_Var_2001_A4.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P18_Var_2001_A4.neg_control_negative_area' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P18_Var_2001_A4.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P18_Var_2001_A4.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P18_Var_2001_A4.neg_control_negative_area": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P18_Var_2001_A4",
+    "elapsed_sec": 4.65,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P18_Var_2001_A4.lean --timeout 180 --decl PutnamAxiom.P18_Var_2001_A4.witness --decl PutnamAxiom.P18_Var_2001_A4.gold_solves --decl PutnamAxiom.P18_Var_2001_A4.neg_control_negative_area",
+    "source_sha256": "352377a0ee92835d938d4aebc7e2a2f42a1a7cb7430159954b383a34a0014d7d"
+  },
+  "P19_Var_2020_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P19_Var_2020_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P19_Var_2020_A1.witness",
+      "PutnamAxiom.P19_Var_2020_A1.sum_div_four_closed_form",
+      "PutnamAxiom.P19_Var_2020_A1.orig_2020_check",
+      "PutnamAxiom.P19_Var_2020_A1.var1_3156250000_check",
+      "PutnamAxiom.P19_Var_2020_A1.neg_control_main_bug"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P19_Var_2020_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P19_Var_2020_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P19_Var_2020_A1.sum_div_four_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P19_Var_2020_A1.orig_2020_check' does not depend on any axioms\n'PutnamAxiom.P19_Var_2020_A1.var1_3156250000_check' does not depend on any axioms\n'PutnamAxiom.P19_Var_2020_A1.neg_control_main_bug' does not depend on any axioms",
+    "axioms": {
+      "PutnamAxiom.P19_Var_2020_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P19_Var_2020_A1.sum_div_four_closed_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P19_Var_2020_A1.orig_2020_check": [],
+      "PutnamAxiom.P19_Var_2020_A1.var1_3156250000_check": [],
+      "PutnamAxiom.P19_Var_2020_A1.neg_control_main_bug": []
+    },
+    "mod": "P19_Var_2020_A1",
+    "elapsed_sec": 12.01,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P19_Var_2020_A1.lean --timeout 180 --decl PutnamAxiom.P19_Var_2020_A1.witness --decl PutnamAxiom.P19_Var_2020_A1.sum_div_four_closed_form --decl PutnamAxiom.P19_Var_2020_A1.orig_2020_check --decl PutnamAxiom.P19_Var_2020_A1.var1_3156250000_check --decl PutnamAxiom.P19_Var_2020_A1.neg_control_main_bug",
+    "source_sha256": "f5fc7493c9806f5ffda0b456344a48374dbe2b541131714dcfba23dcb774b0de"
+  },
+  "P20_Var_2021_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P20_Var_2021_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P20_Var_2021_A1.witness",
+      "PutnamAxiom.P20_Var_2021_A1.hop_lower_bound_and_even_parity",
+      "PutnamAxiom.P20_Var_2021_A1.var2_34663_achieved_in_9904",
+      "PutnamAxiom.P20_Var_2021_A1.var3_70329_achieved_in_20094",
+      "PutnamAxiom.P20_Var_2021_A1.neg_control_main_9906"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P20_Var_2021_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P20_Var_2021_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P20_Var_2021_A1.hop_lower_bound_and_even_parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P20_Var_2021_A1.var2_34663_achieved_in_9904' depends on axioms: [propext]\n'PutnamAxiom.P20_Var_2021_A1.var3_70329_achieved_in_20094' depends on axioms: [propext]\n'PutnamAxiom.P20_Var_2021_A1.neg_control_main_9906' depends on axioms: [propext, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P20_Var_2021_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P20_Var_2021_A1.hop_lower_bound_and_even_parity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P20_Var_2021_A1.var2_34663_achieved_in_9904": [
+        "propext"
+      ],
+      "PutnamAxiom.P20_Var_2021_A1.var3_70329_achieved_in_20094": [
+        "propext"
+      ],
+      "PutnamAxiom.P20_Var_2021_A1.neg_control_main_9906": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P20_Var_2021_A1",
+    "elapsed_sec": 13.79,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P20_Var_2021_A1.lean --timeout 180 --decl PutnamAxiom.P20_Var_2021_A1.witness --decl PutnamAxiom.P20_Var_2021_A1.hop_lower_bound_and_even_parity --decl PutnamAxiom.P20_Var_2021_A1.var2_34663_achieved_in_9904 --decl PutnamAxiom.P20_Var_2021_A1.var3_70329_achieved_in_20094 --decl PutnamAxiom.P20_Var_2021_A1.neg_control_main_9906",
+    "source_sha256": "0e17173c4249db38ae346962d5a16e8319a726930710ceb2b05a35077ce97275"
+  },
+  "P21_Orig_1938_3": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P21_Orig_1938_3.lean",
+    "declarations": [
+      "PutnamAxiom.P21_Orig_1938_3.witness",
+      "PutnamAxiom.P21_Orig_1938_3.local_max_at_zero",
+      "PutnamAxiom.P21_Orig_1938_3.no_global_max",
+      "PutnamAxiom.P21_Orig_1938_3.neg_control_main_12"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P21_Orig_1938_3.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P21_Orig_1938_3.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P21_Orig_1938_3.local_max_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P21_Orig_1938_3.no_global_max' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P21_Orig_1938_3.neg_control_main_12' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P21_Orig_1938_3.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P21_Orig_1938_3.local_max_at_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P21_Orig_1938_3.no_global_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P21_Orig_1938_3.neg_control_main_12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P21_Orig_1938_3",
+    "elapsed_sec": 8.69,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P21_Orig_1938_3.lean --timeout 180 --decl PutnamAxiom.P21_Orig_1938_3.witness --decl PutnamAxiom.P21_Orig_1938_3.local_max_at_zero --decl PutnamAxiom.P21_Orig_1938_3.no_global_max --decl PutnamAxiom.P21_Orig_1938_3.neg_control_main_12",
+    "source_sha256": "fb8be50b75541ec1d1feb83e57cd13c19a64e92161b72f665312566d7df48ee2"
+  },
+  "P22_Orig_1947_8": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P22_Orig_1947_8.lean",
+    "declarations": [
+      "PutnamAxiom.P22_Orig_1947_8.witness",
+      "PutnamAxiom.P22_Orig_1947_8.linear_attains_lub",
+      "PutnamAxiom.P22_Orig_1947_8.subinterval_sum_eq",
+      "PutnamAxiom.P22_Orig_1947_8.neg_control_main_loose"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P22_Orig_1947_8.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P22_Orig_1947_8.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P22_Orig_1947_8.linear_attains_lub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P22_Orig_1947_8.subinterval_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P22_Orig_1947_8.neg_control_main_loose' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P22_Orig_1947_8.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P22_Orig_1947_8.linear_attains_lub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P22_Orig_1947_8.subinterval_sum_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P22_Orig_1947_8.neg_control_main_loose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P22_Orig_1947_8",
+    "elapsed_sec": 4.13,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P22_Orig_1947_8.lean --timeout 180 --decl PutnamAxiom.P22_Orig_1947_8.witness --decl PutnamAxiom.P22_Orig_1947_8.linear_attains_lub --decl PutnamAxiom.P22_Orig_1947_8.subinterval_sum_eq --decl PutnamAxiom.P22_Orig_1947_8.neg_control_main_loose",
+    "source_sha256": "8288b855c2c1d131dca99e33f1f803822558248122c71c686b2a71f648651cdf"
+  },
+  "P24_Orig_1974_A6": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P24_Orig_1974_A6.lean",
+    "declarations": [
+      "PutnamAxiom.P24_Orig_1974_A6.witness",
+      "PutnamAxiom.P24_Orig_1974_A6.factorial_25_divisible",
+      "PutnamAxiom.P24_Orig_1974_A6.minimal_below_25",
+      "PutnamAxiom.P24_Orig_1974_A6.binomial_product_div_factorial",
+      "PutnamAxiom.P24_Orig_1974_A6.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P24_Orig_1974_A6.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P24_Orig_1974_A6.witness' depends on axioms: [propext]\n'PutnamAxiom.P24_Orig_1974_A6.factorial_25_divisible' depends on axioms: [propext]\n'PutnamAxiom.P24_Orig_1974_A6.minimal_below_25' depends on axioms: [propext]\n'PutnamAxiom.P24_Orig_1974_A6.binomial_product_div_factorial' depends on axioms: [propext]\n'PutnamAxiom.P24_Orig_1974_A6.neg_control' depends on axioms: [propext, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P24_Orig_1974_A6.witness": [
+        "propext"
+      ],
+      "PutnamAxiom.P24_Orig_1974_A6.factorial_25_divisible": [
+        "propext"
+      ],
+      "PutnamAxiom.P24_Orig_1974_A6.minimal_below_25": [
+        "propext"
+      ],
+      "PutnamAxiom.P24_Orig_1974_A6.binomial_product_div_factorial": [
+        "propext"
+      ],
+      "PutnamAxiom.P24_Orig_1974_A6.neg_control": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P24_Orig_1974_A6",
+    "elapsed_sec": 2.9,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P24_Orig_1974_A6.lean --timeout 180 --decl PutnamAxiom.P24_Orig_1974_A6.witness --decl PutnamAxiom.P24_Orig_1974_A6.factorial_25_divisible --decl PutnamAxiom.P24_Orig_1974_A6.minimal_below_25 --decl PutnamAxiom.P24_Orig_1974_A6.binomial_product_div_factorial --decl PutnamAxiom.P24_Orig_1974_A6.neg_control",
+    "source_sha256": "149b2bd18fa6bc3766d5626c2fe05996ade071c98c77b150ccc31677473e2711"
+  },
+  "P25_Orig_1988_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P25_Orig_1988_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P25_Orig_1988_A1.witness",
+      "PutnamAxiom.P25_Orig_1988_A1.slice_characterization",
+      "PutnamAxiom.P25_Orig_1988_A1.gold_solves",
+      "PutnamAxiom.P25_Orig_1988_A1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P25_Orig_1988_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P25_Orig_1988_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P25_Orig_1988_A1.slice_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P25_Orig_1988_A1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P25_Orig_1988_A1.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P25_Orig_1988_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P25_Orig_1988_A1.slice_characterization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P25_Orig_1988_A1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P25_Orig_1988_A1.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P25_Orig_1988_A1",
+    "elapsed_sec": 3.69,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P25_Orig_1988_A1.lean --timeout 180 --decl PutnamAxiom.P25_Orig_1988_A1.witness --decl PutnamAxiom.P25_Orig_1988_A1.slice_characterization --decl PutnamAxiom.P25_Orig_1988_A1.gold_solves --decl PutnamAxiom.P25_Orig_1988_A1.neg_control",
+    "source_sha256": "69a586894521bd874732e3b6ec598a4f0c8207b716bba7c36bead122624c600f"
+  },
+  "P26_Orig_1990_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P26_Orig_1990_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P26_Orig_1990_A1.witness",
+      "PutnamAxiom.P26_Orig_1990_A1.gold_solves",
+      "PutnamAxiom.P26_Orig_1990_A1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P26_Orig_1990_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P26_Orig_1990_A1.witness' does not depend on any axioms\n'PutnamAxiom.P26_Orig_1990_A1.gold_solves' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.P26_Orig_1990_A1.neg_control' depends on axioms: [propext]",
+    "axioms": {
+      "PutnamAxiom.P26_Orig_1990_A1.witness": [],
+      "PutnamAxiom.P26_Orig_1990_A1.gold_solves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P26_Orig_1990_A1.neg_control": [
+        "propext"
+      ]
+    },
+    "mod": "P26_Orig_1990_A1",
+    "elapsed_sec": 3.04,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P26_Orig_1990_A1.lean --timeout 180 --decl PutnamAxiom.P26_Orig_1990_A1.witness --decl PutnamAxiom.P26_Orig_1990_A1.gold_solves --decl PutnamAxiom.P26_Orig_1990_A1.neg_control",
+    "source_sha256": "555ac322f5a0412dc3ce361eccf5d02e225ba6ac732c67be1ebe502434df827a"
+  },
+  "P27_Orig_1996_A2": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P27_Orig_1996_A2.lean",
+    "declarations": [
+      "PutnamAxiom.P27_Orig_1996_A2.witness",
+      "PutnamAxiom.P27_Orig_1996_A2.annulus_bounds",
+      "PutnamAxiom.P27_Orig_1996_A2.bounds_attained",
+      "PutnamAxiom.P27_Orig_1996_A2.gold_solves",
+      "PutnamAxiom.P27_Orig_1996_A2.neg_control_main_2"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P27_Orig_1996_A2.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P27_Orig_1996_A2.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P27_Orig_1996_A2.annulus_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P27_Orig_1996_A2.bounds_attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P27_Orig_1996_A2.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P27_Orig_1996_A2.neg_control_main_2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P27_Orig_1996_A2.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P27_Orig_1996_A2.annulus_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P27_Orig_1996_A2.bounds_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P27_Orig_1996_A2.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P27_Orig_1996_A2.neg_control_main_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P27_Orig_1996_A2",
+    "elapsed_sec": 9.26,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P27_Orig_1996_A2.lean --timeout 180 --decl PutnamAxiom.P27_Orig_1996_A2.witness --decl PutnamAxiom.P27_Orig_1996_A2.annulus_bounds --decl PutnamAxiom.P27_Orig_1996_A2.bounds_attained --decl PutnamAxiom.P27_Orig_1996_A2.gold_solves --decl PutnamAxiom.P27_Orig_1996_A2.neg_control_main_2",
+    "source_sha256": "4d07bc9f0ae463e5a3cbb8d9c180f35207ed9e37fe86c8f54827be2d31797f4b"
+  },
+  "P28_Orig_2012_A5": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P28_Orig_2012_A5.lean",
+    "declarations": [
+      "PutnamAxiom.P28_Orig_2012_A5.witness",
+      "PutnamAxiom.P28_Orig_2012_A5.f2_dim2_transitive_exists",
+      "PutnamAxiom.P28_Orig_2012_A5.f3_dim2_impossible",
+      "PutnamAxiom.P28_Orig_2012_A5.gold_solves",
+      "PutnamAxiom.P28_Orig_2012_A5.neg_control_main_13"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P28_Orig_2012_A5.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "PutnamAxiom/.proofcheck_99581_P28_Orig_2012_A5.lean:8:19: warning: unused variable `hp`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P28_Orig_2012_A5.witness' depends on axioms: [propext]\n'PutnamAxiom.P28_Orig_2012_A5.f2_dim2_transitive_exists' depends on axioms: [propext]\n'PutnamAxiom.P28_Orig_2012_A5.f3_dim2_impossible' depends on axioms: [propext]\n'PutnamAxiom.P28_Orig_2012_A5.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P28_Orig_2012_A5.neg_control_main_13' depends on axioms: [propext]",
+    "axioms": {
+      "PutnamAxiom.P28_Orig_2012_A5.witness": [
+        "propext"
+      ],
+      "PutnamAxiom.P28_Orig_2012_A5.f2_dim2_transitive_exists": [
+        "propext"
+      ],
+      "PutnamAxiom.P28_Orig_2012_A5.f3_dim2_impossible": [
+        "propext"
+      ],
+      "PutnamAxiom.P28_Orig_2012_A5.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P28_Orig_2012_A5.neg_control_main_13": [
+        "propext"
+      ]
+    },
+    "mod": "P28_Orig_2012_A5",
+    "elapsed_sec": 118.36,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P28_Orig_2012_A5.lean --timeout 180 --decl PutnamAxiom.P28_Orig_2012_A5.witness --decl PutnamAxiom.P28_Orig_2012_A5.f2_dim2_transitive_exists --decl PutnamAxiom.P28_Orig_2012_A5.f3_dim2_impossible --decl PutnamAxiom.P28_Orig_2012_A5.gold_solves --decl PutnamAxiom.P28_Orig_2012_A5.neg_control_main_13",
+    "source_sha256": "ec9aec95568dfdf9d10ad849f39be0ec4500ccae02d3d27c9525c14210f68179"
+  },
+  "P29_Orig_2016_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P29_Orig_2016_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P29_Orig_2016_A1.witness",
+      "PutnamAxiom.P29_Orig_2016_A1.gold_solves",
+      "PutnamAxiom.P29_Orig_2016_A1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P29_Orig_2016_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P29_Orig_2016_A1.witness' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.P29_Orig_2016_A1.gold_solves' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.P29_Orig_2016_A1.neg_control' depends on axioms: [propext, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P29_Orig_2016_A1.witness": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P29_Orig_2016_A1.gold_solves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P29_Orig_2016_A1.neg_control": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P29_Orig_2016_A1",
+    "elapsed_sec": 3.09,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P29_Orig_2016_A1.lean --timeout 180 --decl PutnamAxiom.P29_Orig_2016_A1.witness --decl PutnamAxiom.P29_Orig_2016_A1.gold_solves --decl PutnamAxiom.P29_Orig_2016_A1.neg_control",
+    "source_sha256": "b91eba2fdf0a2157573b72f81116df758f76a863f069aedecdfdbb090036dd79"
+  },
+  "P30_Orig_2018_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P30_Orig_2018_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P30_Orig_2018_A1.witness",
+      "PutnamAxiom.P30_Orig_2018_A1.six_pairs_valid",
+      "PutnamAxiom.P30_Orig_2018_A1.symmetry_implies_equal_sums",
+      "PutnamAxiom.P30_Orig_2018_A1.gold_solves",
+      "PutnamAxiom.P30_Orig_2018_A1.neg_control_main_fraction"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P30_Orig_2018_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P30_Orig_2018_A1.witness' does not depend on any axioms\n'PutnamAxiom.P30_Orig_2018_A1.six_pairs_valid' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.P30_Orig_2018_A1.symmetry_implies_equal_sums' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P30_Orig_2018_A1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P30_Orig_2018_A1.neg_control_main_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P30_Orig_2018_A1.witness": [],
+      "PutnamAxiom.P30_Orig_2018_A1.six_pairs_valid": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P30_Orig_2018_A1.symmetry_implies_equal_sums": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P30_Orig_2018_A1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P30_Orig_2018_A1.neg_control_main_fraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P30_Orig_2018_A1",
+    "elapsed_sec": 6.8,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P30_Orig_2018_A1.lean --timeout 180 --decl PutnamAxiom.P30_Orig_2018_A1.witness --decl PutnamAxiom.P30_Orig_2018_A1.six_pairs_valid --decl PutnamAxiom.P30_Orig_2018_A1.symmetry_implies_equal_sums --decl PutnamAxiom.P30_Orig_2018_A1.gold_solves --decl PutnamAxiom.P30_Orig_2018_A1.neg_control_main_fraction",
+    "source_sha256": "f50c7cee01382c5a8347162823e1c42824972732fce098a872a755b2b0bb60e7"
+  },
+  "P31_Orig_2019_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P31_Orig_2019_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P31_Orig_2019_A1.witness",
+      "PutnamAxiom.P31_Orig_2019_A1.cubic_nonneg",
+      "PutnamAxiom.P31_Orig_2019_A1.mod_nine_obstruction",
+      "PutnamAxiom.P31_Orig_2019_A1.all_valid_below_50_attained",
+      "PutnamAxiom.P31_Orig_2019_A1.gold_solves",
+      "PutnamAxiom.P31_Orig_2019_A1.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P31_Orig_2019_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P31_Orig_2019_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P31_Orig_2019_A1.cubic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P31_Orig_2019_A1.mod_nine_obstruction' depends on axioms: [propext]\n'PutnamAxiom.P31_Orig_2019_A1.all_valid_below_50_attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P31_Orig_2019_A1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P31_Orig_2019_A1.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P31_Orig_2019_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P31_Orig_2019_A1.cubic_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P31_Orig_2019_A1.mod_nine_obstruction": [
+        "propext"
+      ],
+      "PutnamAxiom.P31_Orig_2019_A1.all_valid_below_50_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P31_Orig_2019_A1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P31_Orig_2019_A1.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P31_Orig_2019_A1",
+    "elapsed_sec": 3.85,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P31_Orig_2019_A1.lean --timeout 180 --decl PutnamAxiom.P31_Orig_2019_A1.witness --decl PutnamAxiom.P31_Orig_2019_A1.cubic_nonneg --decl PutnamAxiom.P31_Orig_2019_A1.mod_nine_obstruction --decl PutnamAxiom.P31_Orig_2019_A1.all_valid_below_50_attained --decl PutnamAxiom.P31_Orig_2019_A1.gold_solves --decl PutnamAxiom.P31_Orig_2019_A1.neg_control",
+    "source_sha256": "5e1eeb90360182ca1e2a8c9ae4bd46c8db32f4041b25fed2bb097102c3645be6"
+  },
+  "P32_Orig_2022_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P32_Orig_2022_A1.lean",
+    "declarations": [
+      "PutnamAxiom.P32_Orig_2022_A1.witness",
+      "PutnamAxiom.P32_Orig_2022_A1.gold_solves",
+      "PutnamAxiom.P32_Orig_2022_A1.neg_control_main_wrong_at_half"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P32_Orig_2022_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P32_Orig_2022_A1.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P32_Orig_2022_A1.gold_solves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P32_Orig_2022_A1.neg_control_main_wrong_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P32_Orig_2022_A1.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P32_Orig_2022_A1.gold_solves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P32_Orig_2022_A1.neg_control_main_wrong_at_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P32_Orig_2022_A1",
+    "elapsed_sec": 4.66,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P32_Orig_2022_A1.lean --timeout 180 --decl PutnamAxiom.P32_Orig_2022_A1.witness --decl PutnamAxiom.P32_Orig_2022_A1.gold_solves --decl PutnamAxiom.P32_Orig_2022_A1.neg_control_main_wrong_at_half",
+    "source_sha256": "a1823f6bf4c09c00d571f04e0d562775c2378ba174e772ebe44fa904ab96f133"
+  },
+  "Alt_P01_1938_11": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P01_1938_11.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P01_1938_11.alt_witness",
+      "PutnamAxiom.Alt_P01_1938_11.alt_accepts_gold",
+      "PutnamAxiom.Alt_P01_1938_11.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P01_1938_11.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P01_1938_11.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P01_1938_11.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P01_1938_11.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P01_1938_11.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P01_1938_11.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P01_1938_11.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P01_1938_11",
+    "elapsed_sec": 7.92,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P01_1938_11.lean --timeout 180 --decl PutnamAxiom.Alt_P01_1938_11.alt_witness --decl PutnamAxiom.Alt_P01_1938_11.alt_accepts_gold --decl PutnamAxiom.Alt_P01_1938_11.alt_rejects_wrong",
+    "source_sha256": "4bfe29693a2d4a3a15821507c0943852b0e3b66fc3fdd8b623af8dd1b5a7df62"
+  },
+  "Alt_P02_1947_11": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P02_1947_11.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P02_1947_11.alt_witness",
+      "PutnamAxiom.Alt_P02_1947_11.alt_accepts_gold",
+      "PutnamAxiom.Alt_P02_1947_11.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P02_1947_11.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P02_1947_11.alt_witness' does not depend on any axioms\n'PutnamAxiom.Alt_P02_1947_11.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P02_1947_11.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P02_1947_11.alt_witness": [],
+      "PutnamAxiom.Alt_P02_1947_11.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P02_1947_11.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P02_1947_11",
+    "elapsed_sec": 26.87,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P02_1947_11.lean --timeout 180 --decl PutnamAxiom.Alt_P02_1947_11.alt_witness --decl PutnamAxiom.Alt_P02_1947_11.alt_accepts_gold --decl PutnamAxiom.Alt_P02_1947_11.alt_rejects_wrong",
+    "source_sha256": "9db30ca31d5f254eec8145c19431945cfad1d42492af57b36c4557084153ec5b"
+  },
+  "Alt_P03_1965_A5": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P03_1965_A5.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P03_1965_A5.alt_witness",
+      "PutnamAxiom.Alt_P03_1965_A5.alt_accepts_gold",
+      "PutnamAxiom.Alt_P03_1965_A5.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P03_1965_A5.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P03_1965_A5.alt_witness' does not depend on any axioms\n'PutnamAxiom.Alt_P03_1965_A5.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P03_1965_A5.alt_rejects_wrong' depends on axioms: [propext]",
+    "axioms": {
+      "PutnamAxiom.Alt_P03_1965_A5.alt_witness": [],
+      "PutnamAxiom.Alt_P03_1965_A5.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P03_1965_A5.alt_rejects_wrong": [
+        "propext"
+      ]
+    },
+    "mod": "Alt_P03_1965_A5",
+    "elapsed_sec": 21.43,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P03_1965_A5.lean --timeout 180 --decl PutnamAxiom.Alt_P03_1965_A5.alt_witness --decl PutnamAxiom.Alt_P03_1965_A5.alt_accepts_gold --decl PutnamAxiom.Alt_P03_1965_A5.alt_rejects_wrong",
+    "source_sha256": "f56b6278f3ed1f9af60c56f533d85812375f0e6d2cca04a14cd342f882854e7d"
+  },
+  "Alt_P04_1966_B1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P04_1966_B1.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P04_1966_B1.alt_witness",
+      "PutnamAxiom.Alt_P04_1966_B1.alt_accepts_gold",
+      "PutnamAxiom.Alt_P04_1966_B1.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P04_1966_B1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P04_1966_B1.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P04_1966_B1.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P04_1966_B1.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P04_1966_B1.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P04_1966_B1.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P04_1966_B1.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P04_1966_B1",
+    "elapsed_sec": 58.67,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P04_1966_B1.lean --timeout 180 --decl PutnamAxiom.Alt_P04_1966_B1.alt_witness --decl PutnamAxiom.Alt_P04_1966_B1.alt_accepts_gold --decl PutnamAxiom.Alt_P04_1966_B1.alt_rejects_wrong",
+    "source_sha256": "1ecb5e509aa525a26d9c3a051456d0a6145cbc5e204195f6c530cc7b3b0d4cce"
+  },
+  "Alt_P05_1970_A6": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P05_1970_A6.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P05_1970_A6.alt_witness",
+      "PutnamAxiom.Alt_P05_1970_A6.alt_accepts_gold",
+      "PutnamAxiom.Alt_P05_1970_A6.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P05_1970_A6.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P05_1970_A6.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P05_1970_A6.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P05_1970_A6.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P05_1970_A6.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P05_1970_A6.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P05_1970_A6.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P05_1970_A6",
+    "elapsed_sec": 8.25,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P05_1970_A6.lean --timeout 180 --decl PutnamAxiom.Alt_P05_1970_A6.alt_witness --decl PutnamAxiom.Alt_P05_1970_A6.alt_accepts_gold --decl PutnamAxiom.Alt_P05_1970_A6.alt_rejects_wrong",
+    "source_sha256": "4a16852cfa1b4383f0866857d1edd709dd0a7e93042526f49c1a544c451073af"
+  },
+  "Alt_P06_1998_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P06_1998_A1.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P06_1998_A1.alt_witness",
+      "PutnamAxiom.Alt_P06_1998_A1.alt_accepts_gold",
+      "PutnamAxiom.Alt_P06_1998_A1.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P06_1998_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P06_1998_A1.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P06_1998_A1.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P06_1998_A1.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P06_1998_A1.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P06_1998_A1.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P06_1998_A1.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P06_1998_A1",
+    "elapsed_sec": 64.97,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P06_1998_A1.lean --timeout 180 --decl PutnamAxiom.Alt_P06_1998_A1.alt_witness --decl PutnamAxiom.Alt_P06_1998_A1.alt_accepts_gold --decl PutnamAxiom.Alt_P06_1998_A1.alt_rejects_wrong",
+    "source_sha256": "5da2563bac8ac2f60cc781fb325185b82270c1058d590cda8ea7cf69ba3e072d"
+  },
+  "Alt_P07_2001_A4": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P07_2001_A4.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P07_2001_A4.alt_witness",
+      "PutnamAxiom.Alt_P07_2001_A4.alt_accepts_gold",
+      "PutnamAxiom.Alt_P07_2001_A4.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P07_2001_A4.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P07_2001_A4.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P07_2001_A4.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P07_2001_A4.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P07_2001_A4.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P07_2001_A4.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P07_2001_A4.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P07_2001_A4",
+    "elapsed_sec": 64.64,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P07_2001_A4.lean --timeout 180 --decl PutnamAxiom.Alt_P07_2001_A4.alt_witness --decl PutnamAxiom.Alt_P07_2001_A4.alt_accepts_gold --decl PutnamAxiom.Alt_P07_2001_A4.alt_rejects_wrong",
+    "source_sha256": "cdfbb756eca765a5aee83ecfd73b7021ecae72864a6d8c7e73ee7d0e4dc83ddc"
+  },
+  "Alt_P08_1990_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P08_1990_A1.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P08_1990_A1.alt_witness",
+      "PutnamAxiom.Alt_P08_1990_A1.alt_accepts_gold",
+      "PutnamAxiom.Alt_P08_1990_A1.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P08_1990_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P08_1990_A1.alt_witness' depends on axioms: [propext]\n'PutnamAxiom.Alt_P08_1990_A1.alt_accepts_gold' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.Alt_P08_1990_A1.alt_rejects_wrong' depends on axioms: [propext]",
+    "axioms": {
+      "PutnamAxiom.Alt_P08_1990_A1.alt_witness": [
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P08_1990_A1.alt_accepts_gold": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P08_1990_A1.alt_rejects_wrong": [
+        "propext"
+      ]
+    },
+    "mod": "Alt_P08_1990_A1",
+    "elapsed_sec": 2.99,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P08_1990_A1.lean --timeout 180 --decl PutnamAxiom.Alt_P08_1990_A1.alt_witness --decl PutnamAxiom.Alt_P08_1990_A1.alt_accepts_gold --decl PutnamAxiom.Alt_P08_1990_A1.alt_rejects_wrong",
+    "source_sha256": "865f4a305d6b0d1680cf49716cdef738fe687e8f893d0c8de90f364dac0ba637"
+  },
+  "Alt_P09_1996_A2": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P09_1996_A2.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P09_1996_A2.alt_witness",
+      "PutnamAxiom.Alt_P09_1996_A2.alt_accepts_gold",
+      "PutnamAxiom.Alt_P09_1996_A2.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P09_1996_A2.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P09_1996_A2.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P09_1996_A2.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P09_1996_A2.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P09_1996_A2.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P09_1996_A2.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P09_1996_A2.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P09_1996_A2",
+    "elapsed_sec": 4.23,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P09_1996_A2.lean --timeout 180 --decl PutnamAxiom.Alt_P09_1996_A2.alt_witness --decl PutnamAxiom.Alt_P09_1996_A2.alt_accepts_gold --decl PutnamAxiom.Alt_P09_1996_A2.alt_rejects_wrong",
+    "source_sha256": "e5cb8c682568d0acd47fb4e134bcf2af9da97eba353eebf74d8c15cf312f09f9"
+  },
+  "Alt_P10_2018_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P10_2018_A1.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P10_2018_A1.alt_witness",
+      "PutnamAxiom.Alt_P10_2018_A1.alt_accepts_gold",
+      "PutnamAxiom.Alt_P10_2018_A1.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P10_2018_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P10_2018_A1.alt_witness' depends on axioms: [propext, Quot.sound]\n'PutnamAxiom.Alt_P10_2018_A1.alt_accepts_gold' depends on axioms: [propext]\n'PutnamAxiom.Alt_P10_2018_A1.alt_rejects_wrong' depends on axioms: [propext]",
+    "axioms": {
+      "PutnamAxiom.Alt_P10_2018_A1.alt_witness": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P10_2018_A1.alt_accepts_gold": [
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P10_2018_A1.alt_rejects_wrong": [
+        "propext"
+      ]
+    },
+    "mod": "Alt_P10_2018_A1",
+    "elapsed_sec": 2.87,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P10_2018_A1.lean --timeout 180 --decl PutnamAxiom.Alt_P10_2018_A1.alt_witness --decl PutnamAxiom.Alt_P10_2018_A1.alt_accepts_gold --decl PutnamAxiom.Alt_P10_2018_A1.alt_rejects_wrong",
+    "source_sha256": "7eac084517db5ab17b490c8258d1f18a57ed7cab8010a76bbb069db5964539ee"
+  },
+  "Alt_P11_2022_A1": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/Alt_P11_2022_A1.lean",
+    "declarations": [
+      "PutnamAxiom.Alt_P11_2022_A1.alt_witness",
+      "PutnamAxiom.Alt_P11_2022_A1.alt_accepts_gold",
+      "PutnamAxiom.Alt_P11_2022_A1.alt_rejects_wrong"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/Alt_P11_2022_A1.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Alt_P11_2022_A1.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P11_2022_A1.alt_accepts_gold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Alt_P11_2022_A1.alt_rejects_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.Alt_P11_2022_A1.alt_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P11_2022_A1.alt_accepts_gold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.Alt_P11_2022_A1.alt_rejects_wrong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "Alt_P11_2022_A1",
+    "elapsed_sec": 4.69,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/Alt_P11_2022_A1.lean --timeout 180 --decl PutnamAxiom.Alt_P11_2022_A1.alt_witness --decl PutnamAxiom.Alt_P11_2022_A1.alt_accepts_gold --decl PutnamAxiom.Alt_P11_2022_A1.alt_rejects_wrong",
+    "source_sha256": "b605a96f2bb7fe3940efb010c156bec9e8ca4ca60bdba56b898406cba9f2258b"
+  },
+  "P23_Orig_1950_9": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P23_Orig_1950_9.lean",
+    "declarations": [
+      "PutnamAxiom.P23_Orig_1950_9.witness",
+      "PutnamAxiom.P23_Orig_1950_9.cycle_days_div_seven",
+      "PutnamAxiom.P23_Orig_1950_9.christmas_wednesday_count_eq_57",
+      "PutnamAxiom.P23_Orig_1950_9.neg_control_not_one_seventh"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P23_Orig_1950_9.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P23_Orig_1950_9.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P23_Orig_1950_9.cycle_days_div_seven' does not depend on any axioms\n'PutnamAxiom.P23_Orig_1950_9.christmas_wednesday_count_eq_57' does not depend on any axioms\n'PutnamAxiom.P23_Orig_1950_9.neg_control_not_one_seventh' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P23_Orig_1950_9.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P23_Orig_1950_9.cycle_days_div_seven": [],
+      "PutnamAxiom.P23_Orig_1950_9.christmas_wednesday_count_eq_57": [],
+      "PutnamAxiom.P23_Orig_1950_9.neg_control_not_one_seventh": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P23_Orig_1950_9",
+    "elapsed_sec": 14.89,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P23_Orig_1950_9.lean --timeout 180 --decl PutnamAxiom.P23_Orig_1950_9.witness --decl PutnamAxiom.P23_Orig_1950_9.cycle_days_div_seven --decl PutnamAxiom.P23_Orig_1950_9.christmas_wednesday_count_eq_57 --decl PutnamAxiom.P23_Orig_1950_9.neg_control_not_one_seventh",
+    "source_sha256": "5531d81ada06ca37d3b7823bac2a5b9be30e08b50813f99dd7a313b48e683fa2"
+  },
+  "P13_Var_1970_A5": {
+    "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+    "file": "PutnamAxiom/P13_Var_1970_A5.lean",
+    "declarations": [
+      "PutnamAxiom.P13_Var_1970_A5.witness",
+      "PutnamAxiom.P13_Var_1970_A5.circle_of_radius_s2_exists",
+      "PutnamAxiom.P13_Var_1970_A5.yz_plane_obstruction",
+      "PutnamAxiom.P13_Var_1970_A5.neg_control"
+    ],
+    "toolchain_pin": "leanprover/lean4:v4.22.0",
+    "outcome": "passed",
+    "problems": [],
+    "command": "lake env lean PutnamAxiom/P13_Var_1970_A5.lean  (copy with #print axioms appended)",
+    "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+    "exit_code": 0,
+    "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.P13_Var_1970_A5.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P13_Var_1970_A5.circle_of_radius_s2_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P13_Var_1970_A5.yz_plane_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.P13_Var_1970_A5.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "axioms": {
+      "PutnamAxiom.P13_Var_1970_A5.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P13_Var_1970_A5.circle_of_radius_s2_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P13_Var_1970_A5.yz_plane_obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PutnamAxiom.P13_Var_1970_A5.neg_control": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "mod": "P13_Var_1970_A5",
+    "elapsed_sec": 27.86,
+    "exact_cmd": "python3 /Users/brandomiranda/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project /Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean --file PutnamAxiom/P13_Var_1970_A5.lean --timeout 180 --decl PutnamAxiom.P13_Var_1970_A5.witness --decl PutnamAxiom.P13_Var_1970_A5.circle_of_radius_s2_exists --decl PutnamAxiom.P13_Var_1970_A5.yz_plane_obstruction --decl PutnamAxiom.P13_Var_1970_A5.neg_control",
+    "source_sha256": "8d329da6028a933d6cb6236bc0b2e5c9bc049fc6508f7c062a80047b43bc6784"
+  }
+}

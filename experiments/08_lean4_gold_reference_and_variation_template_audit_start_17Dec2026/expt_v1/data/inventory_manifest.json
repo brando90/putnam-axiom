@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-17T12:02:35-06:00",
+  "repo_head_main": "47398a5f5a7e908970161bfb7768a27b64974634",
+  "audit_branch_head": "61cba2f18335a2732f7b0a488b178fc517e5e077",
+  "v5_branch_head": "fa39be44398ac76993ddc7bdee58d6c47f957ed2",
+  "datasets": {
+    "main_original_v3": {
+      "path": "data/Putnam_AXIOM_Original_v3.json",
+      "sha256": "b763cba941864a53557d603634dd519f2f9edb9eda342fe9cf4826b67da3d00b",
+      "count": 522,
+      "answer_types": {
+        "algebraic": 204,
+        "numerical": 318
+      },
+      "boxed_present_count": 522
+    },
+    "main_variations_v4_original": {
+      "path": "data/Putnam-AXIOM_Variations_v4/original.json",
+      "sha256": "71f5cb5e29d1d8c92e8400ac1a31b64c52a2db486cc7bb2fe92dcb4c77805ef1",
+      "count": 100
+    },
+    "main_variations_v4_test": {
+      "path": "data/Putnam-AXIOM_Variations_v4/test.json",
+      "sha256": "76c46b3626a8e8c4f09ad3431dc3add7a1e4a4a467064226ebfc0fe957dae96f",
+      "count": 500,
+      "variation_types": {
+        "variable": 315,
+        "constant": 180,
+        "significant": 5
+      },
+      "answer_types": {
+        "algebraic": 190,
+        "numerical": 310
+      },
+      "boxed_present_count": 500
+    },
+    "audit_branch_original_v3_draft": {
+      "ref": "origin/audit/dataset-key-text-fixes-2026-12-10:data/Putnam_AXIOM_Original_v3.json",
+      "sha256": "5f2b0c6c1d4bfd47314209511e012340d79354d91535a7d4d56e9a7ff4704b69",
+      "count": 522,
+      "rows_changed_vs_main": 98,
+      "boxed_key_changed_vs_main": 37
+    },
+    "audit_branch_variations_v4_1_draft": {
+      "ref": "origin/audit/dataset-key-text-fixes-2026-12-10:data/Putnam-AXIOM_Variations_v4/test.json",
+      "sha256": "ba172f7a4321035ac6f58969d4ae2e568bb72ddaef93955edf6ec5db2594bd3f",
+      "count": 500,
+      "rows_problem_or_key_changed_vs_main": 215,
+      "boxed_key_changed_vs_main": 93,
+      "templates_with_key_change": [
+        "1938_11",
+        "1939_6_i",
+        "1947_11",
+        "1947_2",
+        "1948_2",
+        "1950_9",
+        "1965_A5",
+        "1966_B1",
+        "1970_A5",
+        "1970_A6",
+        "1972_B2",
+        "1975_A4",
+        "1989_A1",
+        "1993_A1",
+        "1998_A1",
+        "2001_A4",
+        "2013_B6",
+        "2014_B2",
+        "2018_A1",
+        "2020_A1",
+        "2021_A1",
+        "2021_B6",
+        "2023_A6",
+        "2023_B3"
+      ]
+    },
+    "v5_branch_variations_draft": {
+      "ref": "origin/v5-release-05dec:data/Putnam-AXIOM_Variations_v5/test.json",
+      "sha256": "9fcb38b3acbab55f5946a8bf75c1b28d020424afbc04309679c153a5d6b344a6",
+      "count": 500,
+      "splits": {
+        "renamed": 112,
+        "rewritten": 88,
+        "rest": 300
+      },
+      "unpatched_audit_key_bugs_retained_in_v5": 74
+    }
+  },
+  "generators": {
+    "python_files_total": 50,
+    "excluded_years": {
+      "2022": "putnam2022.py has unresolved merge-conflict markers; unverified solution; no published row uses it"
+    },
+    "registered_templates_total": 105,
+    "active_templates_in_v4": 100,
+    "orphan_templates_missing_from_original_v3": [
+      "2001_A6",
+      "2001_B6",
+      "2004_A1",
+      "2019_A4",
+      "2021_A6"
+    ],
+    "src_variations_patched_by_audit_branch": false,
+    "src_variations_patched_by_v5_branch": false,
+    "multi_seed_instances_tested": 2000,
+    "runtime_errors_count": 0,
+    "unboxed_instances_count": 0,
+    "float_or_collision_warning_templates": [
+      {
+        "template_id": "1938_11",
+        "warnings": [
+          "sample 1: floating-point string artifact in LaTeX",
+          "sample 2: floating-point string artifact in LaTeX",
+          "sample 3: floating-point string artifact in LaTeX",
+          "sample 4: floating-point string artifact in LaTeX",
+          "sample 5: floating-point string artifact in LaTeX",
+          "sample 6: floating-point string artifact in LaTeX",
+          "sample 7: floating-point string artifact in LaTeX",
+          "sample 8: floating-point string artifact in LaTeX",
+          "sample 9: floating-point string artifact in LaTeX",
+          "sample 10: floating-point string artifact in LaTeX",
+          "sample 11: floating-point string artifact in LaTeX",
+          "sample 12: floating-point string artifact in LaTeX",
+          "sample 13: floating-point string artifact in LaTeX",
+          "sample 14: floating-point string artifact in LaTeX",
+          "sample 15: floating-point string artifact in LaTeX",
+          "sample 16: floating-point string artifact in LaTeX",
+          "sample 17: floating-point string artifact in LaTeX",
+          "sample 18: floating-point string artifact in LaTeX",
+          "sample 19: floating-point string artifact in LaTeX",
+          "sample 20: floating-point string artifact in LaTeX"
+        ]
+      },
+      {
+        "template_id": "1993_A1",
+        "warnings": [
+          "sample 1: floating-point string artifact in LaTeX",
+          "sample 2: floating-point string artifact in LaTeX",
+          "sample 3: floating-point string artifact in LaTeX",
+          "sample 4: floating-point string artifact in LaTeX",
+          "sample 5: floating-point string artifact in LaTeX",
+          "sample 6: floating-point string artifact in LaTeX",
+          "sample 7: floating-point string artifact in LaTeX",
+          "sample 8: floating-point string artifact in LaTeX",
+          "sample 9: floating-point string artifact in LaTeX",
+          "sample 10: floating-point string artifact in LaTeX",
+          "sample 11: floating-point string artifact in LaTeX",
+          "sample 12: floating-point string artifact in LaTeX",
+          "sample 13: floating-point string artifact in LaTeX",
+          "sample 14: floating-point string artifact in LaTeX",
+          "sample 15: floating-point string artifact in LaTeX",
+          "sample 16: floating-point string artifact in LaTeX",
+          "sample 17: floating-point string artifact in LaTeX",
+          "sample 18: floating-point string artifact in LaTeX",
+          "sample 19: floating-point string artifact in LaTeX",
+          "sample 20: floating-point string artifact in LaTeX"
+        ]
+      }
+    ]
+  },
+  "external_lean4_sources": {
+    "putnambench_total_lean4_files": 672,
+    "putnam_axiom_originals_matching_putnambench": 295,
+    "putnam_axiom_pre_1962_originals_outside_putnambench": 153,
+    "putnambench_matches_with_sorry": 295,
+    "putnambench_matches_proved_without_sorry": 0
+  }
+}
