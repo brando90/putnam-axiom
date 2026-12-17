@@ -1,0 +1,11 @@
+{
+ "start": "2026-12-17T13:32:37.565-06:00",
+ "end": "2026-12-17T13:32:39.857-06:00",
+ "elapsed_s": 2.292,
+ "cwd": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair",
+ "command": "/Users/brandomiranda/.local/bin/uv run --python /Users/brandomiranda/.local/bin/python3.12 --with sympy==1.14.0 python numeric_v.py",
+ "timeout_s": 180,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "2026-12-17T13:32:38 OVERRIDE [variation_guard] /Users/brandomiranda/putnam-axiom/data/Putnam-AXIOM_Variations_v4/test.json: 198 near-copy rows (e.g. 1938_1 set 1, 1938_1 set 2, 1938_1 set 3, 1938_1 set 4, 1938_1 set 5)\nTraceback (most recent call last):\n  File \"/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/numeric_v.py\", line 453, in <module>\n    main()\n  File \"/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/numeric_v.py\", line 443, in main\n    test = globals()[f'p{n:02d}'](item['problem'], key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/pilot_repair/numeric_v.py\", line 302, in p16\n    assert abs(s.Rational(key)-expected) > 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

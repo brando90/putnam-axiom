@@ -29,3 +29,18 @@ only four positions. Check the template functions and rebuild from a clean check
 Use the inherited five-cycle and 600-second per-problem limits. Thinking effort for deterministic
 checks is n/a. Independent formalization target is Claude Opus 5.5 high via the subscription
 picker. Drafts and diagnostics stay outside the benchmark. No reference acceptance is implied.
+
+## As of 12-17-2026 13:39 Central
+
+Inventory and zero case landed at 573a7ff. The independent arithmetic scripts returned
+20 template records and 12 originals, preserving the three combined scopes. The generator
+diagnostic returned 440 seeded and 97 forced cases for the 22 explicit templates plus 110
+frozen cases. Another 27 checks describe the 2016_A1 generator associated with an original-only
+record. Diagnostic comparisons do not certify the formulas. The main Lean work is in progress.
+The first blinded request timed out. A second request asks for definitions alone.
+
+```sh
+python3 record.py replay_v uv run --python 3.12 --with sympy==1.14.0 python numeric_v.py
+python3 record.py replay_o python3 numeric_o.py
+uv run --python 3.12 --with numpy==2.5.5 --with sympy==1.14.0 python generator.py
+```
