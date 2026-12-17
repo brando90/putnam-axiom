@@ -40,12 +40,14 @@ def test_results_csv_and_dual_coverage():
     csv_path = V1_ROOT / "results" / "results.csv"
     assert csv_path.exists()
     rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
-    assert len(rows) == 32
+    assert len(rows) >= 33
     dual_count = 0
     for r in rows:
         assert r["lean_proof_status"] == "PROVED"
         assert r["negative_control_result"] == "REJECTED_PROVED_IN_LEAN"
         assert r["independent_check_result"].startswith("AGREES")
+        assert r["thinking_effort"]
+        assert r["faithfulness_gate"]
         if r["dual_formalization_result"].startswith("PASSED"):
             dual_count += 1
     assert dual_count >= 11, f"Expected >= 11 dual formalizations (>= 1/3 of 32), got {dual_count}"

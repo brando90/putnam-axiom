@@ -1,0 +1,39 @@
+{
+  "project": "/Users/brandomiranda/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/expt_v1/lean",
+  "file": "PutnamAxiom/Resume_1947_2_Zero.lean",
+  "declarations": [
+    "PutnamAxiom.Resume_1947_2_Zero.witness",
+    "PutnamAxiom.Resume_1947_2_Zero.zero_value",
+    "PutnamAxiom.Resume_1947_2_Zero.neg_control",
+    "PutnamAxiom.Resume_1947_2_Zero.refutes_unqualified_gold"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.22.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean PutnamAxiom/Resume_1947_2_Zero.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'PutnamAxiom.Resume_1947_2_Zero.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Resume_1947_2_Zero.zero_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Resume_1947_2_Zero.neg_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PutnamAxiom.Resume_1947_2_Zero.refutes_unqualified_gold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "PutnamAxiom.Resume_1947_2_Zero.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PutnamAxiom.Resume_1947_2_Zero.zero_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PutnamAxiom.Resume_1947_2_Zero.neg_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PutnamAxiom.Resume_1947_2_Zero.refutes_unqualified_gold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

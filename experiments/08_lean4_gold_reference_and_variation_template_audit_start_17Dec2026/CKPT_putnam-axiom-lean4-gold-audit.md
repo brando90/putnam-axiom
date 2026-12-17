@@ -2,16 +2,48 @@
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/CKPT_putnam-axiom-lean4-gold-audit.md>
 
-**TLDR:** Resumable checkpoint for Experiment 08 (`putnam-axiom-lean4-gold-audit`). Foreground Step 0 inventory, `105`-template `2,000`-draw programmatic audit, `32`-item Lean 4.22.0 + Mathlib pilot, and `11` independent dual formalizations (`44` Lean modules total) are complete; autonomous background worker `putnam-axiom-lean4-gold-audit` runs Waves 1–4 across remaining templates and Originals under `expt_v1/cc.md`.
+**TLDR:** Partial/error exit: existing Lean modules compile, but the pilot faithfulness gate failed on an omitted zero-function case. One new counterexample is checked; full-corpus Waves 1–4 are incomplete. Historical launch details below are superseded by the resume validation section.
 
 - **Created:** `12-17-2026 11:58:17 CST` (`2026-12-17T17:58:17Z`)
-- **Last updated:** `12-17-2026 12:26:15 CST` (`2026-12-17T18:26:15Z`)
+- **Last updated:** `12-17-2026 12:50:15 CST`
 - **Coordinator / builder:** `Antigravity` (`Gemini 4 Carbon High`, `Thinking effort: high`)
 - **Autonomous background worker:** `tmux` session `putnam-axiom-lean4-gold-audit` on MacBook Air (`~/putnam-axiom`), profile `codex-vals` (`brando@vals.ai` included Pro subscription, `gpt-6.2-astra`, `Thinking effort: high`, `$0.00` API spend)
 - **Round-robin picker reading:** `vals-codex` picked (`36.0%` weekly left / `64.0%` used < `80%` ceiling, `20%` reserve, `credits.hasCredits: false`; fallback `personal-codex` at `78.0%` weekly left; `personal-google-agy` skipped at `17.0%` weekly left < `20%` reserve; `stanford-codex` 5h window `0%` left until `2026-12-17T19:13:24Z`)
 - **Automation manifest registration:** `brando90/agents-config` `origin/main` commit `e803f62` (`automation/manifest.md` row `putnam-axiom-lean4-gold-audit`)
 - **Companion dated Google Doc (Rule 92):** <https://docs.google.com/document/d/17GCMGbj1tHNf34gOgPM-VgZf6vw6lKOTCYIA3T2Cbs4/edit> (in `Agent Sync (human-readable)`)
 - **Notifier (Rule 14 & Rule 70):** `expt_v1/scripts/send_run_notice.py` (`To` and `BCC`: `brando.science@gmail.com` via `brandojazz@gmail.com`)
+
+## Resume validation — As of 12-17-2026 12:49:24 CST
+
+**Status: BLOCKED — pilot faithfulness gate failed; full-corpus run incomplete.**
+Deployment `deploy_34e33ccc148b4738b2035ece4e174a5d`; actual Codex model `gpt-6-astra`, **Thinking effort: high**, read from this session's turn context. The older `gpt-6.2-astra` worker description was a planned configuration, not evidence of the actual model.
+
+The existing library builds, but this does not establish faithful benchmark verification. `P04_Var_1947_2` assumes a positive anchor and proves a proposed function satisfies an equation; it omits continuity in its specification and does not prove uniqueness. The original problem permits the continuous zero function. A new Lean 4.22.0 module, `Resume_1947_2_Zero.lean`, proves that function satisfies the exact functional equation and refutes the unqualified gold formula at zero. All four declarations pass `lean_check.py` with only core axioms. SymPy 1.14.0 independently checks one exact counterexample (zero invalid/skipped). Both systems totalize 0^0 as 1; the source solution instead calls it undefined. This exception was already acknowledged in the source solution and is not claimed as a novel mathematical discovery.
+
+The previous 32/32 faithful-PROVED headline is withdrawn pending statement repair and reassessment. Historical compilation receipts and row statuses are preserved; `faithfulness_gate` prevents interpreting those compilation statuses as full acceptance. Other inspected reductions, including `P10_Var_1965_A5`'s binomial-sum definition instead of an explicit count of valid permutations, need a proved bridge before certification. No claim is made that all other pilot items fail.
+
+The ledger has 33 rows: 32 inherited plus one original counterexample. No batch of ten new wave items completed. The frozen denominator remains 105 template + 522 original cells; unattempted cells remain pending, not fabricated as FORMALIZED_UNPROVED or UNFORMALIZABLE. This is an error/partial exit under runbook exit handling, not corpus completion or quota exhaustion. Weekly usage at preflight was 64%, below the 80% ceiling. No released data or generator was edited, and no paid model API calls were made.
+
+**Evidence:** `expt_v1/logs/lean_gold_check/resume_1947_2_zero_receipt.json`, `resume_1947_2_zero_numeric.json`; command `uv run --python ~/.local/bin/python3.12 --with sympy==1.14.0 python expt_v1/scripts/check_zero_function.py`. Reproduce Lean via the checkpoint command. Deterministic full build succeeded; compilation is distinct from statement faithfulness. No statistical extrapolation is made from this single exact counterexample.
+
+**Recovery:** fix the pilot's omitted cases and missing mathematical bridges before using its rows as a skip list; keep draft reference changes staged until the required two-family acceptance. Then resume the original wave order with per-item 600-second/five-cycle limits and fresh stop/meter checks. The companion Doc connector returned HTTP 403 permission denied; this dated section is the pending sync payload.
+
+## Exact recovery commands
+
+```bash
+cd ~/putnam-axiom/experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026
+python3 ~/.agents/skills/proof-lean-numeric/scripts/lean_check.py --project expt_v1/lean --file PutnamAxiom/Resume_1947_2_Zero.lean --decl PutnamAxiom.Resume_1947_2_Zero.witness --decl PutnamAxiom.Resume_1947_2_Zero.neg_control --decl PutnamAxiom.Resume_1947_2_Zero.refutes_unqualified_gold --timeout 120
+```
+
+Next: repair/reassess pilot specifications, preserve raw receipts, then read `expt_v1/cc.md` and resume waves. Do not blindly use the old launch command below: it names a different model and restarts without resolving the failed gate. No replacement worker launched by this deployment.
+
+**Brando to-do:** none required for local recovery; companion Doc sync remains pending access.
+
+## Log
+
+12-17-2026 12:49:24 CST -- Existing library compiled; zero-function counterexample verified; pilot faithfulness gate failed; checkpoint preserved for repair.
+
+## Historical checkpoint (superseded active-worker and acceptance claims)
 
 ## Completed Steps
 

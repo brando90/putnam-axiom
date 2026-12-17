@@ -86,7 +86,7 @@ def main() -> int:
             f"Logs & receipts: {LOG_DIR}\n"
             f"Cost: $0.00 API spend (included subscription usage only).\n\n"
             f"TLDR-end: [putnam-axiom: lean4-gold-audit] Autonomous Lean 4 verification finished with status `{args.status}`; review `expt_v1/REPORT.md` and `expt_v1/corrections.json` before applying Rule 43 two-family reference edits to `data/`.\n"
-            f"Assistant: Antigravity (Gemini 4 Carbon High) / Codex worker\n"
+            f"Assistant: Codex (gpt-6-astra; Thinking effort: high); sender: brandojazz@gmail.com\n"
         )
         rec = send_mail(subj, body, f"run_done_{args.status}")
     print(json.dumps(rec))

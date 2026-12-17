@@ -42,3 +42,4 @@ import PutnamAxiom.Alt_P08_1990_A1
 import PutnamAxiom.Alt_P09_1996_A2
 import PutnamAxiom.Alt_P10_2018_A1
 import PutnamAxiom.Alt_P11_2022_A1
+import PutnamAxiom.Resume_1947_2_Zero

@@ -1,0 +1,12 @@
+{
+  "case": "1947_2 zero function at x=0",
+  "sympy_version": "1.14.0",
+  "functional_equation_residual": "0",
+  "actual_value": "0",
+  "gold_value_with_totalized_power": "1",
+  "outcome": "counterexample",
+  "cases_executed": 1,
+  "invalid": 0,
+  "skipped": 0,
+  "caveat": "Lean and SymPy totalize 0^0 as 1; under the source solution convention it is undefined. Either way the unqualified boxed answer omits the zero branch. Continuity of the constant function is proved in Lean."
+}

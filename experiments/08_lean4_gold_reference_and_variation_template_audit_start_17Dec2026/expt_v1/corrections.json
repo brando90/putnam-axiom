@@ -1415,5 +1415,21 @@
       "key_main": "n(n+1)/2",
       "key_audit": "\\frac{n^2+n}{2}"
     }
-  ]
+  ],
+  "resume_validation": {
+    "as_of": "12-17-2026 12:49:24 CST",
+    "deployment": "deploy_34e33ccc148b4738b2035ece4e174a5d",
+    "status": "BLOCKED_PILOT_FAITHFULNESS",
+    "thinking_effort": "high",
+    "model": "gpt-6-astra",
+    "historical_summary_counts_acceptance": "WITHDRAWN_PENDING_REASSESSMENT",
+    "finding": {
+      "id": "1947_2",
+      "scope": "original and variation_template",
+      "defect": "Zero function allowed by source; positive anchor in pilot excludes it; no uniqueness proof.",
+      "proposed_fix": "Handle zero branch explicitly or state a nonzero assumption; establish uniqueness under continuity.",
+      "lean_evidence": "PutnamAxiom/Resume_1947_2_Zero.lean",
+      "reference_acceptance": "PENDING; no released changes"
+    }
+  }
 }
