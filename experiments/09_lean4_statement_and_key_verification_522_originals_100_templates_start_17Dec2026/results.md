@@ -11,3 +11,9 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 - Originals 78: 72 correct, 3 wrong_key, 1 over_constrained, 2 problem_defect. Templates 78: 71 correct, 4 wrong_key, 3 problem_defect.
 - Examples: 1940_3 and 1947_12 are wrong_key (stored key differs from the reader's derived answer); 1938_13 over_constrained; G081, G092, G072, G070 wrong_key. These are model verdicts after reader and adjudicator, not human checks; see `expt_v1/results/items.csv` for the stage trail.
 - Calls: gemini-4-carbon-high 185, claude-opus-5-5 (claude-su) 178. Only these two lanes worked in the second job: codex_stanford failed (relative working-directory path bug in my driver), claude_stanford failed (model not in that install's catalog), agy_neon failed (flag conflict). Fixed codex_stanford and agy_neon in the third job (16:46); claude_stanford stays failing and is skipped by the lane cooldown.
+
+## Batch 3 (18:52 pull): 168 counted items finished (90 originals, 78 templates); lanes exhausted
+- Originals 90: 82 correct, 3 wrong_key, 2 over_constrained, 2 problem_defect, 1 unresolved. Templates 78 unchanged: 71 correct, 4 wrong_key, 3 problem_defect. Only 12 items finished in the 2 hours since batch 2.
+- Cause: real usage limits, not bugs. Stanford Codex (gpt-6-astra): "workspace is out of credits" (from 17:10, 15 OK calls); Gemini 4 Carbon and Neon (Antigravity): 429 RESOURCE_EXHAUSTED, resets in about 65 hours; claude-su (claude-opus-5-5): short rolling limit, intermittent; claude-stanford: model not in its catalog; Vals Codex: sign-in broken (401). No keys, no overage, no personal lane were used.
+- Calls to date: gemini-4-carbon-high 197, claude-opus-5-5 (claude-su) 195, gpt-6-astra high (Stanford Codex) 15.
+- Items whose writer lane was unavailable stay pending (not final); rerunning the driver picks them up from cached calls.
