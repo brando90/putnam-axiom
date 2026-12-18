@@ -29,3 +29,8 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 - Why 22:07 to 23:00 produced nothing: after 21:27 the only working lane was personal Codex (writer), readers need another model family, and claude-su (5-hour limit, reset 22:50), Gemini 4 (429, resets in about 62 h) and Stanford Codex (out of credits) were all unavailable. The driver now waits for claude-su's stated reset time instead of a fixed multi-hour cooldown; claude-su resumed at about 22:52.
 - Compile-gate rerun: of the 24 originals requeued, 6 failed the rescue stage and stay `unresolved` (statement never compiled after 4 fix rounds plus rescue), 18 are still running.
 - Calls to date: claude-opus-5-5 (claude-su) 296, gemini-4-carbon-high 203, gpt-6-astra high personal Codex 106, Stanford Codex 33.
+
+## Batch 6 (01:16 pull, job-49aaa735): 287 counted items finished (209 originals, 78 templates)
+- Originals 209: 193 correct, 3 wrong_key, 1 over_constrained, 4 problem_defect, 8 unresolved. Templates 78 unchanged: 71 correct, 4 wrong_key, 3 problem_defect. Core compiles: 201/209 originals, 78/78 templates.
+- Rate: 64 items in the last hour (claude-su and personal Codex working). Personal Codex shows transient 429 Too Many Requests (about 40 failed calls, retried by the driver); Stanford Codex and Gemini 4 are still out.
+- Calls to date: personal Codex 176, Stanford Codex 77 (plus claude-opus-5-5 and gemini-4-carbon-high, see summary.md).
