@@ -29,3 +29,33 @@ Unfinished items stay in the denominator (pending: no lane or still running).
 
 - G010: this run said wrong_key (see Experiment 08 for the owner verdict)
 - 1947_2: this run said correct (see Experiment 08 for the owner verdict)
+
+## Follow-up review (12-18-2026)
+
+Stored keys, `final_verdict` and every other column above are the audit branch's (tip `61cba2f`), not main's. Main's keys were compared separately, see "Keys on main" below.
+
+### Counts for the 13 flagged items the follow-up was asked to check (8 `wrong_key` + 5 `problem_defect` originals; G010 is Experiment 08's and not counted)
+- Proposed fix, checked by both model families: 4
+- Rejected, model mistake (data right as released): 4
+- Unclear, listed for a human: 5
+The other six flagged items were reviewed too (G045, G047, G091 template problem_defects; 1938_13, 2005_A2, 2006_B6 over_constrained). All 19 together: 5 proposed fixes, 8 rejected, 6 unclear.
+
+Nothing in `data/` was edited. The fixes are proposals (`proposals/PROPOSAL_LIST.md`, `proposals/patches.json`, `proposals/changelog_proposed.csv`, dry run `proposals/apply_proposals_dryrun.py`). Each fix text was checked by Claude Opus 5.5 (Claude Code) and GPT-6 Astra high (Codex), independent rounds then a verbatim sign-off of the exact text. No human has checked any verdict. Gemini lanes were exhausted during the run and are not used.
+
+### The wrong_key label, split
+- Plain wrong key: 1940_3, 2022_B1. Both confirmed real.
+- Edge case or parameter dependent: 1940_12 (tangency convention, unclear), 1947_12 (key too coarse, confirmed real), G072 and G081 (generator draws only; released rows right, rejected).
+- Also checked: G070 (main's older keys wrong on rows 350 to 352, the audit branch already holds the fix), G092 (generator off by one on 66 square pyramidal values, none released).
+- 1941_2: the key is the sum of the official answer's two case branches, as the dataset's "return their sum" line asks. The true nth derivative is e^(nx)(1+n+...+n^(n-1)); at n=2, x=0 that is 3 and the key gives 4. The two families disagree whether the convention makes this an error: unclear, human.
+- 2005_A2: key 2^(n-2) is right for n>=2; at n=1 the count is 1/2. The families disagree whether n=1 is in scope: unclear, human.
+
+Per-item reasons are in `items.csv` (`followup_*` columns) and `proposals/changelog_proposed.csv`.
+
+### Keys on main
+Main's answer keys (last boxed answer in `solution`, origin/main at `3348511`) were compared with the audit branch for all 622 items (`key_comparison_main_3348511_vs_audit_61cba2f.csv`, code `code/keycompare.py`): 61 items differ (37 originals, 24 templates). Of the 19 follow-up items only 1938_13, 1962_11, G070, G091 differ: main's G070 rows 350 to 352 and G091 are wrong (the audit branch fixes them); main's 1938_13 and 1962_11 keys are mangled (control characters) and the audit branch already has the repaired text. The proposed patches are meant for the audit branch's text, so they apply to main only after the audit branch is merged.
+
+### Experiment 08 pilot rows used here
+Main's corrected `pilot_repair/results.csv` at `7d8c0a3` replaces the withdrawn acc2bbc ledger (32 rows): 10 PROVED, 18 DISAGREES, 1 FORMALIZED_UNPROVED, 3 UNFORMALIZABLE. These rows map to 35 items of this experiment: the 34 items in `inputs/skip_mac33.txt` (skipped, not re-run) and G010 (Experiment 08's, not counted). None of the 34 items was re-run or re-checked here, and the skip list was built from the withdrawn ledger.
+
+### Re-scoring
+`rescore_proposed_originals.csv`: the five originals with a proposed key change, scored with the Experiment 02 raw outputs of 7 models (CPU only, the dataset's v2 grader). Strict matches: 0 of 7 for all five under the proposed keys; under the current keys only 1947_12 has a match (1 of 7). The automatic grader cannot compare a set description with a free-text answer, so this says nothing about model skill. Template rows and the unchanged items were not re-scored because no released key changes.

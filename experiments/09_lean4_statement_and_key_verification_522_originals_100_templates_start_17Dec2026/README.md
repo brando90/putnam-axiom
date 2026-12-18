@@ -6,6 +6,8 @@
 
 **Builds on:** Experiment 08 (Mac assistant, on main): its pilot rows (main's corrected `pilot_repair/results.csv` at 7d8c0a3: 10 PROVED, 18 DISAGREES, 1 FORMALIZED_UNPROVED, 3 UNFORMALIZABLE; the earlier 33-row acc2bbc ledger was withdrawn) cover 34 of this experiment's items, which were skipped and not re-run here, the 1947_2 defect is fixed in the prompts; see PROTOCOL.md.
 
+**Follow-up (12-18-2026):** a second-reader review of the 19 flagged items, proposed fixes (no `data/` edit), the key comparison against main and the corrected Experiment 08 rows are in `expt_v1/results/summary.md` (section "Follow-up review") and `expt_v1/proposals/PROPOSAL_LIST.md`.
+
 ## Hypothesis and decision criterion
 - Question: after the Dec 10 audit and fixes (branch tip `61cba2f`), how many stored keys are wrong, and how many items cannot be stated faithfully (vacuous, over-constrained or ill-posed)?
 - What it proves: a `correct` verdict means a Lean-compiling statement that a second model family judged faithful AND whose independently derived answer equals the stored key. It is NOT a Lean proof of the statement (the statement is `sorry`ed; proving every key is a different experiment). A `wrong_key` verdict needs two of three model families to agree.
