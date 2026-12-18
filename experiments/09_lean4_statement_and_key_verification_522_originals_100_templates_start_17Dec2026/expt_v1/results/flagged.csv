@@ -144,3 +144,6 @@ G099,D6,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead 
 1962_11,1962_11,"The 'find the bounds and return their sum' rewrite of a prove-type inequality is ill-posed. The lower bound is not determined by the stored text, so the key (7n+5)/(2n+2) is not the unique answer.",problem_defect
 1969_B4,R2,"The source text turns the 'show that area 1/4 suffices' problem into 'find the maximum area', which has no answer. The Lean statement IsGreatest sufficientAreas (1/4) is false, as no_maximum proves.",problem_defect
 1970_B2,R2,"The compiled nonvac example does not certify satisfiability of validTimes; this is a verification gap, not a defect in the statement or key.",correct
+1975_A2,R2,"The nonvacuity region is an unrelated True placeholder, although mathematical nonvacuity holds.",correct
+1975_B3,R2,Source-only side issues: an omitted term in the s_3 example and an unqualified nonattainment claim that fails at k=1.,correct
+1978_A6,R2,"This is a proof problem converted into an answer question ('find the upper bound'). The answer is not unique, because any valid upper bound would do. The Lean statement is faithful to the original Putnam claim.",correct
