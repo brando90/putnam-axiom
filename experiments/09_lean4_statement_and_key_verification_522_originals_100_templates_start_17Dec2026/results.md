@@ -48,3 +48,8 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 
 ## Batch 10 (06:30 pull, job-49aaa735): 527 counted items finished
 - 74 items in the last hour. Counts per set are in `expt_v1/results/summary.md`.
+
+## Batch 11 (07:34 pull; driver job-49aaa735 ended 07:07): 571 counted items finished
+- Originals 493 finished: 472 correct, 4 wrong_key, 3 over_constrained, 4 problem_defect, 10 unresolved; core compiles 485/493. Templates 78 finished (unchanged): 71 correct, 4 wrong_key, 3 problem_defect. Per-item rows in `expt_v1/results/items.csv`.
+- 15 originals (1980_B1, 1980_B2, 1981_A1, 1981_A2, 1981_A4, 1981_A5, 1981_B1, 1981_B2, 1981_B6, 1982_A1, 1982_A3, 1982_A5, 1982_B1, 1982_B2, 1982_B3) are still pending: the driver gave up waiting for a reader lane. Relaunched as job-ba1d117f at 07:35 to finish them from cached calls.
+- Of the 588 queued items, 573 now have a final result; only these 15 originals remain. The 34 items imported from Experiment 08's ledger were not queued here (see the import commit and `skip_mac33.txt`).

@@ -153,3 +153,5 @@ G099,D6,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead 
 2005_A2,R2,"The stored key 2^{n-2} is not valid at n = 1, where the true answer is 0. The formalization avoids this by assuming 2 ≤ n, which the problem never states.",over_constrained
 2005_B3,R2,Auxiliary nonvacuity proof fails compilation despite having a valid mathematical witness.,correct
 2006_B6,R2,The additional recurrence equation at n = 0 excludes sequences permitted by the stated source.,over_constrained
+2019_B5,R2,"There is no compiled proof that the hypotheses can be satisfied (the nonvac region is comments only). Satisfiability holds mathematically, by the leading-coefficient argument.",correct
+2022_B1,R2,"Stored key k(k-1)a_1^{k-2}a_2 is an intermediate coefficient from the parity proof, not b_k. It fails at k=0 (0 vs 1), k=1 (0 vs a_1) and k=2 (2a_2 vs a_1^2/2 + a_2). With P = x + x^2 it gives 2, but b_2 = 3/2.",wrong_key

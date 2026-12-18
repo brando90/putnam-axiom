@@ -2,19 +2,19 @@
 
 | Set | Items | Finished | correct | wrong_key | vacuous | over_constrained | problem_defect | unresolved | Core compiles |
 |---|---|---|---|---|---|---|---|---|---|
-| Originals | 522 | 449 | 431 | 3 | 0 | 3 | 4 | 8 | 441/449 |
+| Originals | 522 | 493 | 472 | 4 | 0 | 3 | 4 | 10 | 485/493 |
 | Templates | 100 | 78 | 71 | 4 | 0 | 0 | 3 | 0 | 78/78 |
 
 Unfinished items stay in the denominator (pending: no lane or still running).
 
 ## Calls by model
 
-- claude-opus-5-5 (claude-su): 760
-- gpt-6-astra high (personal Codex): 422
+- claude-opus-5-5 (claude-su): 807
+- gpt-6-astra high (personal Codex): 466
 - gemini-4-carbon-high (Antigravity, Google plan): 203
 - gpt-6-astra high (Stanford Codex): 77
 
-## wrong_key (7)
+## wrong_key (8)
 
 - G070: stored `\log \frac{4}{3}`; writer answer `log((k+1)^2/(4k)), i.e. 2 log((k+1)/2) - log k. It is attained by f = 1 on [1,(k+1)/2] and f = -1 on ((k+1)/2,k].`; reader `\log \frac{(k+1)^2}{4k} (for original k = 3: \log \frac{4}{3})`; adjudicator `\log \frac{(k+1)^2}{4k} (equivalently 2\log\frac{k+1}{2} - \log k; for original k = 3, \log \frac{4}{3})`
 - G072: stored `181`; writer answer `The smallest odd prime factor of a_{5·num} is 181 exactly when num is odd and not divisible by 3. Otherwise, for 1≤num≤100: 7 if num≡2 mod 4; 13 if num is an odd multiple of 3; 79 if num≡4 mod 8, except num≡8 mod 16 gives 31, num=48 gives 769, num=32 or 96 gives 127, num=64 gives 1279, and num=16 or 80 gives a prime above 10^5. For num=0 the question is undefined, since a_0=1.`; reader `Depends on num (smallest odd prime factor of a_{5*num}): no answer for num = 0 (since a_0 = 1); 181 when gcd(num, 6) = 1 (including original num = 403 and R1-R5); 13 when num ≡ 3 (mod 6) (e.g. D1, D6); 7 when num ≡ 2 (mod 4) (e.g. D5); 79 when num ≡ 4 (mod 8) (e.g. D2, D3, D8); 31 when num ≡ 8 (mod 16); 127 when num ≡ 32 (mod 64); and e.g. 769 for num = 48 (D4).`; adjudicator `For num = 0, no odd prime factor exists because a_0 = 1. For 1 <= num <= 100, the smallest odd prime factor of a_{5*num} depends on num: 181 iff gcd(num, 6) = 1 (33 values in 1..100, as well as original num = 403 and R1-R5); 13 when num = 3 (mod 6) (e.g. D1, D6); 7 when num = 2 (mod 4) (e.g. D5); 79 when num = 4 (mod 8) (e.g. D2, D3, D8); 31 when num = 8 (mod 16); 127 when num in {32, 96}; 769 when num = 48 (D4); 1279 when num = 64; and primes > 181 when num in {16, 80}.`
@@ -23,6 +23,7 @@ Unfinished items stay in the denominator (pending: no lane or still running).
 - 1940_12: stored `x^2 + y^2 + z^2 = \frac{1}{a} + \frac{1}{b} + \frac{1}{c}`; writer answer `Every point of the locus satisfies x^2+y^2+z^2 = 1/a+1/b+1/c (the director sphere). With ordinary Euclidean tangency, the converse fails in some hyperboloid cases. The exact locus is the sphere minus the points where ((1/b+1/c)x, (1/a+1/c)y, (1/a+1/b)z) = (0,0,0). For an ellipsoid this is the whole sphere.`; reader `x^2 + y^2 + z^2 = 1/a + 1/b + 1/c and (b + c)^2 x^2 + (c + a)^2 y^2 + (a + b)^2 z^2 != 0 (in particular, the locus is empty whenever 1/a + 1/b + 1/c <= 0, excluding (0,0,0) when 1/a + 1/b + 1/c = 0, and when 1/a + 1/b + 1/c > 0 it omits any points on the sphere where (b+c)x = (c+a)y = (a+b)z = 0)`; adjudicator `x^2 + y^2 + z^2 = 1/a + 1/b + 1/c and (b + c)^2 x^2 + (c + a)^2 y^2 + (a + b)^2 z^2 != 0 (equivalently, the sphere x^2 + y^2 + z^2 = 1/a + 1/b + 1/c minus all points where ((1/b + 1/c)x, (1/a + 1/c)y, (1/a + 1/b)z) = (0, 0, 0); in particular, the locus is empty whenever 1/a + 1/b + 1/c <= 0)`
 - 1940_3: stored `cAe^{Ax}`; writer answer `Let h = ∫f and A = n^{1/(n-1)}. For n = 1 every continuous f works. For even n ≥ 2 the solutions are f = cAe^{Ax}, which includes f = 0. For odd n ≥ 3 the solutions are f = cAe^{Ax} or f = cAe^{-Ax}, i.e. f = c e^{Ax} or f = c e^{-Ax}, for any real c.`; reader `For integer n >= 2 with A = n^(1/(n-1)): f(x) = c A e^(A x) (equivalently C e^(A x)) when n is even, and f(x) = c A e^(A x) or f(x) = c A e^(-A x) (equivalently C e^(±A x)) when n >= 3 is odd, for any real constant c (or C); for n = 1, any function admitting an antiderivative; for n = 0, no solution.`; adjudicator `For integer n >= 2 with A = n^(1/(n-1)) > 0: f(x) = c A e^(A x) for any c in R when n is even, and f(x) = c A e^(A x) or f(x) = c A e^(-A x) for any c in R when n >= 3 is odd (equivalently, f = 0 or f(x) = C e^(B x) with C in R and real B satisfying B^(n-1) = n). For n = 1, any function admitting an antiderivative; for n = 0, no solution.`
 - 1947_12: stored `x^2 + y^2 + (z - c)^2 = c^2`; writer answer `For c ≠ 0, the locus is the sphere x^2+y^2+(z-c)^2=c^2 with the two great circles x=0 and y=0 removed, but with the origin O kept: {x^2+y^2+(z-c)^2=c^2, xy ≠ 0} ∪ {O}. For c = 0 the locus is empty.`; reader `{(x, y, z) ∈ ℝ^3 | x^2 + y^2 + (z - c)^2 = c^2 ∧ ((x ≠ 0 ∧ y ≠ 0) ∨ (x, y, z) = (0, 0, 0))} for c ≠ 0 (the sphere x^2 + y^2 + (z - c)^2 = c^2 minus the two great circles x = 0 and y = 0, except including the origin (0, 0, 0)); empty set if c = 0`; adjudicator `For c ≠ 0, {(x, y, z) ∈ ℝ^3 | x^2 + y^2 + (z - c)^2 = c^2 ∧ ((x ≠ 0 ∧ y ≠ 0) ∨ (x, y, z) = (0, 0, 0))} (the sphere x^2 + y^2 + (z - c)^2 = c^2 minus the two great circles x = 0 and y = 0, except including the origin (0, 0, 0)); for c = 0, the empty set.`
+- 2022_B1: stored `k(k-1)a_1^{k-2}a_2`; writer answer `b_k = \sum_{\substack{m_1,\ldots,m_n\ge 0\\\sum_{j=1}^n j m_j=k}} \prod_{j=1}^n \frac{a_j^{m_j}}{m_j!}, for every integer k >= 0.`; reader `b_k is the coefficient of x^k in exp(P(x)): b_k = Σ_{m=0}^{k} (1/m!)·[x^k] P(x)^m = Σ over (m_1,…,m_n) ≥ 0 with Σ j·m_j = k of Π_j a_j^{m_j}/m_j!. So b_0 = 1, b_1 = a_1, b_2 = a_1^2/2 + a_2, b_3 = a_1^3/6 + a_1 a_2 + a_3. (The original Putnam 2022 B1 asks to prove b_k ≠ 0, and in fact k!·b_k is odd.)`; adjudicator `b_k = [x^k] e^{P(x)} = Σ_{m=0}^{k} [x^k] P(x)^m / m! = Σ over (m_1,…,m_n) ≥ 0 with Σ j·m_j = k of Π_j a_j^{m_j}/m_j!. So b_0 = 1, b_1 = a_1, b_2 = a_1^2/2 + a_2, b_3 = a_1^3/6 + a_1 a_2 + a_3. There is no simpler closed form. The original Putnam 2022 B1 asks to prove b_k ≠ 0, and indeed k!·b_k is an odd integer.`
 
 ## Owned by Experiment 08 (not counted here)
 
