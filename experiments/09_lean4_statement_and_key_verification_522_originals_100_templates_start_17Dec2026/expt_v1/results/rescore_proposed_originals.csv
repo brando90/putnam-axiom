@@ -1,0 +1,36 @@
+item,model,strict_match_current_key,strict_match_proposed_key,proposed_key
+1938_13,astra6,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,astra6,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,astra6,False,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,astra6,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,astra6,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
+1938_13,astra62,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,astra62,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,astra62,False,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,astra62,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,astra62,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
+1938_13,gpt4o,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,gpt4o,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,gpt4o,False,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,gpt4o,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,gpt4o,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
+1938_13,gpt55,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,gpt55,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,gpt55,False,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,gpt55,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,gpt55,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
+1938_13,opus55,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,opus55,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,opus55,False,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,opus55,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,opus55,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
+1938_13,qwen2math7b,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,qwen2math7b,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,qwen2math7b,False,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,qwen2math7b,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,qwen2math7b,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
+1938_13,sonnet55,False,False,"\left(h\max\{0,1-m\},\ m<1\right)"
+1940_3,sonnet55,False,False,"f(x)=Ce^{Bx},\qquad C,B\in\mathbb R,\quad B^{n-1}=n"
+1947_12,sonnet55,True,False,"\begin{cases}\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\ xy\ne0\}\cup\{(0,0,0)\},&c\ne0,\\ \varnothing,&c=0.\end{cases}"
+1962_11,sonnet55,False,False,\frac{7n + 5}{2n + 2}
+2022_B1,sonnet55,False,False,"\sum_{\substack{m_1,\ldots,m_n\geq 0\\m_1+2m_2+\cdots+nm_n=k}}\prod_{j=1}^{n}\frac{a_j^{m_j}}{m_j!}"
