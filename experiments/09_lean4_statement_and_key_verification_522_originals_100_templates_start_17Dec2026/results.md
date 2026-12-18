@@ -42,3 +42,6 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 
 ## Batch 8 (04:22 pull, job-49aaa735): 379 counted items finished (301 originals, 78 templates)
 - Counts are in `expt_v1/results/summary.md`; Claude resumed after its 03:50 reset. About 26 items per hour since 02:18 because of the 01:43 to 03:50 pause. Gemini 4 and Stanford Codex are still out; personal Codex and Claude carry the run.
+
+## Batch 9 (05:26 pull, job-49aaa735): 453 counted items finished
+- 74 items in the last hour (Claude and personal Codex both working). Counts per set are in `expt_v1/results/summary.md`.
