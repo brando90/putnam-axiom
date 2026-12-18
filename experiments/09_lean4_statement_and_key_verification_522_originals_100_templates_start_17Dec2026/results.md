@@ -39,3 +39,6 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 - Originals 249: 233 correct, 3 wrong_key, 1 over_constrained, 4 problem_defect, 8 unresolved. Templates 78 unchanged. Core compiles: 241/249 originals, 78/78 templates.
 - Claude (Stanford plan, shared by claude-su and claude-stanford) hit its second 5-hour limit at 01:43; it resets 03:50. Gemini 4 resets in about 57 h, Stanford Codex is out of credits. Personal Codex keeps writing statements (cached), but readers must come from another model family, so items wait for Claude and finish in a burst after 03:50.
 - Calls to date: claude-opus-5-5 557, personal Codex 217, gemini-4-carbon-high 203, Stanford Codex 77.
+
+## Batch 8 (04:22 pull, job-49aaa735): 379 counted items finished (301 originals, 78 templates)
+- Counts are in `expt_v1/results/summary.md`; Claude resumed after its 03:50 reset. About 26 items per hour since 02:18 because of the 01:43 to 03:50 pause. Gemini 4 and Stanford Codex are still out; personal Codex and Claude carry the run.
