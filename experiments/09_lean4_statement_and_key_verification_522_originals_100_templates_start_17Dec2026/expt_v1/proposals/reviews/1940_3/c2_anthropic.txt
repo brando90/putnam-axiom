@@ -1,0 +1,31 @@
+**Reasoning**
+
+*Verdict on the flag: REAL error.* The stored key `cAe^{Ax}` with A = n^{1/(n-1)} > 0 misses some answers. When n ≥ 3 is odd, n−1 is even, so h'^{n-1} = n h^{n-1} also lets h' = −A h. That makes f = C e^{−Ax} a valid solution, and the key leaves it out. Check with n = 3, B = −√3: B³ = −3√3 = 3B, so (h³)' = 3c³B e^{3Bx} = c³B³ e^{3Bx} = (h')³. The stored solution also breaks for n = 1 (A is undefined) and never says what n is.
+
+*Check 1: the `before` strings occur in the data.*
+- Problem: "Find $f(x)$ such that" appears at the start of the stored problem.
+- Solution: the multi-line `before` block, equations (5) through (8) including the `\boxed{cAe^{Ax}}`, matches the stored solution in the dossier line for line.
+- Key: the `before` value `cAe^{Ax}` matches the stored key exactly.
+- Limit: no raw data file was in my working directory, so I could only compare against the dossier text. I could not check byte-level whitespace or newlines.
+
+*Check 2: the new key is correct and the solution supports it.*
+- New (5): from (4), h'(h'^{n-1} − n h^{n-1}) = 0, so h' = 0 or h'^{n-1} = n h^{n-1}. Correct.
+- The bound |h'| ≤ A|h|: when h' ≠ 0, |h'|^{n-1} = n|h|^{n-1}, so |h'| = A|h|. By Grönwall, if h is zero at one point, it is zero everywhere on the interval. Correct.
+- Otherwise h ≠ 0 everywhere, and h'/h is continuous because f is continuous, so h is C¹. Its values lie in {0, A} for even n (since n−1 is odd) or {0, ±A} for odd n. A continuous function into a finite set on an interval is constant. Correct.
+- Ratio 0 means h is a nonzero constant and f = 0. That is covered by C = 0, and h ≡ 0 also gives f = 0.
+- Converse: B^n = B·B^{n-1} = nB, so (h^n)' = n c^n B e^{nBx} = c^n B^n e^{nBx} = (h')^n. Correct.
+- Numerical test: for n = 2..7, every admissible B (A for even n, ±A for odd n) and c ∈ {0, 1.3, −2}, I compared a central-difference derivative of h^n with (h')^n. All 27 cases agreed.
+- The n = 1 branch, "any continuous f", agrees with the stored solution's own n = 1 remark. So the new key, Ce^{Bx} with B^{n-1} = n for n ≥ 2, plus the n = 1 case, is complete and correct.
+
+*Check 3: the patch asks no more than needed.*
+- The problem edit only adds the missing setup: n is a positive integer, and f is real-valued and continuous on an open interval. The stored solution already assumes continuity and an interval.
+- It does not change what is being asked.
+- The key's "I" refers to the interval named in the edited problem, so it is defined.
+
+*Minor points (not blocking):*
+- The boxed answer in the solution covers only n ≥ 2. The n = 1 case is handled in the text just before it, so the solution still agrees with the key.
+- The key is case-split, which may make automatic answer matching harder. That is a grading concern, not a correctness one.
+
+===JSON===
+{"item": "1940_3 (orig)", "endorse": true, "checks": "Checked that each before string (problem opening, solution eqs (5)-(8) block, key cAe^{Ax}) matches the dossier text; no raw data file was available to check exact whitespace. Re-derived: h'(h'^{n-1}-n h^{n-1})=0 gives |h'|<=A|h|; Gronwall means h is zero everywhere or nowhere; continuous h'/h takes values in {0,A} for even n or {0,±A} for odd n, so it is constant; the converse holds via B^n=nB. Numerically tested (h^n)'=(h')^n by central difference for n=2..7, all admissible B (A, or ±A for odd n) and c in {0,1.3,-2}: 27/27 agree. Confirmed the old key misses f=Ce^{-Ax} for odd n>=3 (e.g. n=3, B=-sqrt3: B^3=3B).", "required_change": null, "notes_for_human": "The flag is a real wrong_key: the old key cAe^{Ax} misses the e^{-Ax} solutions for odd n>=3, is undefined for n=1, and n was never specified. The patch fixes all three with a correct, self-contained argument. Minor: the solution's boxed answer covers only n>=2, but the n=1 case is stated in the text and in the key; the case-split key may need care in automatic answer matching. Exact byte-level whitespace of the solution's before string should be confirmed when the patch is applied."}
+===END===

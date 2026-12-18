@@ -1,0 +1,39 @@
+For any stated endpoint \(k>1\), set \(m=(k+1)/2\). Since \(\int_1^k f(x)\,dx=0\) and \(|f(x)|\le1\),
+\[
+\int_1^k\frac{f(x)}x\,dx
+=\int_1^k f(x)\left(\frac1x-\frac1m\right)\,dx
+\le \int_1^k\left|\frac1x-\frac1m\right|\,dx
+=\log\frac{(k+1)^2}{4k}.
+\]
+Equality holds for \(f=1\) on \([1,m]\) and \(f=-1\) on \((m,k]\); its integral is zero because the two intervals have equal length.
+
+Exact rational computation confirms **all five corrected released keys shown above**. However, the explicitly supplied **older `main` keys contain a real error in rows 350–352**. For even \(k\), those keys equal \(\log(k/4)\), strictly below the attainable maximum by
+\[
+2\log(1+1/k)>0.
+\]
+The generator’s switch at \(k/2\) gives integral \(-1\), so its proposed maximizer is infeasible.
+
+Thus the historical flag is real for the supplied pre-audit `main` data; the displayed audit fixes already resolve it. The patch below applies only to that older key mapping. No change is warranted to the corrected released rows. Integrability is implicit in the stated integral constraint, so this is not a problem-statement defect.
+
+===JSON===
+{
+  "item": "G070",
+  "own_answer": "\\log\\frac{(k+1)^2}{4k}, attained by f=1 up to (k+1)/2 and f=-1 thereafter.",
+  "stored_key_ok": false,
+  "decision": "real_error",
+  "confidence": "high",
+  "checks": "Python fractions.Fraction verified the midpoint witness has integral exactly zero and the derived logarithm argument matches all 5 corrected released keys. Against the supplied older main mapping, rows 350, 351 and 352 fail; rows 353 and 354 pass. The older keys underestimate the maximum by approximately 0.000167217089684, 0.0000373660660083 and 0.0000227695775677, respectively. For the sampled k=7650, the correct argument is 58537801/30600, whereas the generator gives 3825/2 and its proposed witness has integral -1.",
+  "reasoning": "The exact midpoint maximizes the integral by the pointwise bound f(x)(1/x-1/m) <= |1/x-1/m|. Older main keys truncate this midpoint for even endpoints. The corrected released keys already use the right answer.",
+  "patch": {
+    "scope": "Rows 350–352 in the supplied older main key mapping only; this replaces a contiguous mapping substring. The corrected released rows need no patch.",
+    "key": {
+      "before": "\"350\": \"\\\\log \\\\frac{35760400}{11960}\", \"351\": \"\\\\log \\\\frac{716204644}{53524}\", \"352\": \"\\\\log \\\\frac{1928790724}{87836}\"",
+      "after": "\"350\": \"\\\\log \\\\frac{143065521}{47840}\", \"351\": \"\\\\log \\\\frac{2864925625}{214096}\", \"352\": \"\\\\log \\\\frac{7715338569}{351344}\""
+    },
+    "problem_edits": [],
+    "solution_edits": []
+  },
+  "needs_lean_restatement": false,
+  "notes_for_human": "Version scope matters: stored_key_ok=false and real_error refer to the explicitly supplied older main keys. Evaluating only the corrected released rows would instead give stored_key_ok=true, model_mistake and patch=null. All supplied released solutions already use the correct midpoint. The generator remains wrong for other even draws; that alone would not invalidate corrected released rows. No mathematical problem restatement is needed; any formal answer target copied from an older key must be updated. The shared-state completion log was appended but left uncommitted to preserve concurrent edits."
+}
+===END===

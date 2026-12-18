@@ -1,0 +1,46 @@
+Put \(U=(u,0,0)\), \(V=(0,v,0)\), \(C=(0,0,c)\), and \(P=(x,y,z)\). Writing \(s=x^2+y^2+z^2\), pairwise orthogonality gives
+\[
+s=xu+yv=xu+zc=yv+zc.
+\]
+Consequently,
+\[
+xu=yv=zc,\qquad s=2zc,
+\]
+so the sphere equation is necessary. If \(xy=0\) and \(c\ne0\), these identities force \(z=0\), then \(x=y=0\). Conversely, any sphere point with \(xy\ne0\) is attained by choosing \(u=zc/x\) and \(v=zc/y\). The three vectors are nonzero: \(z\ne0\) ensures \(P\ne U,V\), and \(xy\ne0\) ensures \(P\ne C\). The origin is attained using any nonzero \(u,v\).
+
+Thus, for \(c\ne0\), the locus is the sphere with its intersections with \(x=0\) and \(y=0\) removed, restoring the origin. If \(c=0\), the equations force \(P=C=O\), so \(PC\) does not define a line and the locus is empty.
+
+A decisive counterexample is \(c=1\), \(P=(0,1,1)\). It satisfies the stored sphere equation, but
+\[
+(U-P)\cdot(C-P)=(u,-1,-1)\cdot(0,-1,0)=1
+\]
+for every real \(u\). Python exact rational arithmetic verified this obstruction and 400 valid non-origin witnesses plus four origin witnesses, with no failures. The error therefore exists even in the nondegenerate case. The stored solution explains the exclusions correctly but omits them from its boxed answer and key.
+
+===JSON===
+{
+  "item": "1947_12",
+  "own_answer": "\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}",
+  "stored_key_ok": false,
+  "decision": "real_error",
+  "confidence": "high",
+  "checks": "Exact Fraction arithmetic verified that c=1, P=(0,1,1) satisfies the stored sphere equation while (U-P) dot (C-P)=1 independently of u. Verified 400 non-origin witnesses using c in {-3,-1,1,2}, nonzero integers a,b in [-5,5], and P=(2ca/d,2cb/d,2c/d), d=a^2+b^2+1: every point satisfies the sphere equation and the constructed three nonzero vectors have all pairwise dot products zero. Four origin witnesses also passed. Algebraically, c=0 forces P=C=O, making PC undefined as a line.",
+  "reasoning": "The sphere equation is necessary but insufficient. Orthogonality also forces xu=yv=zc, excluding every sphere point with xy=0 except the origin when c is nonzero. The solution states these exclusions but drops them from its final box and stored key.",
+  "patch": {
+    "scope": "orig 1947_12",
+    "key": {
+      "before": "x^2 + y^2 + (z - c)^2 = c^2",
+      "after": "\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}"
+    },
+    "problem_edits": [],
+    "solution_edits": [
+      {
+        "row": null,
+        "before": "This makes the final answer \\boxed{x^2 + y^2 + (z - c)^2 = c^2}.",
+        "after": "This makes the final answer \\boxed{\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}}."
+      }
+    ]
+  },
+  "needs_lean_restatement": true,
+  "notes_for_human": "Interpret PU, PV, PC as defined geometric lines, consistent with the stored solution. The counterexample uses c=1 and does not depend on the c=0 convention. Any formal answer equating the locus with the entire sphere needs the exclusions added; no Lean source was supplied or checked. Patch proposed only. The shared-state completion log remains uncommitted to preserve concurrent edits and a pre-existing unpushed commit."
+}
+===END===

@@ -1,0 +1,26 @@
+**Verdict: the flag is a model mistake. The key `\frac14` is correct for every released row.**
+
+**My own derivation (done before looking at the key).** Place each point by how far along its side it sits:
+- X is at fraction x of the way from B to C,
+- Y is at fraction y of the way from C to A,
+- Z is at fraction z of the way from A to B.
+
+The conditions BX ≤ XC, CY ≤ YA and AZ ≤ ZB become x, y, z ∈ [0, 1/2]. Writing each point as a weighted average of the vertices gives
+
+[XYZ]/[ABC] = 1 − (x+y+z) + (xy+yz+zx).
+
+As a check, at x = y = z = 1/2 this gives the medial triangle, ratio 1/4. The expression is linear in each variable separately, so its minimum over the cube [0, 1/2]³ is at one of the cube's corners. By symmetry there are four corner types:
+- (0,0,0) gives 1
+- (1/2,0,0) gives 1/2
+- (1/2,1/2,0) gives 1 − 1 + 1/4 = 1/4
+- (1/2,1/2,1/2) gives 1 − 3/2 + 3/4 = 1/4
+
+So the minimum ratio is 1/4, and the largest n that always works is 1/4. I worked these values by hand and did not run code. They are short exact rational sums.
+
+**Released rows.** Rows 225–229 keep the original wording ("find the largest value of n for which this holds for every such triangle and choice of points"). The only change is that the letters are renamed consistently. The condition pattern is the same in each row: on every side, the point is at least as close to the vertex the original problem puts first in that pair. So 1/4 is the answer for each row, and every stored key is 1/4.
+
+**Why the flag came up.** Experiment 09's `problem_defect` call is about the generator's `functional_q`, not the shipped rows. That text asks for "the lowest non-zero value of n", which is ill-posed read literally: the set of valid n is (−∞, 1/4], so "lowest non-zero" has no answer. But none of the released rows use that wording. The sampled draws in the DRAWS list do use it, so this is a latent template defect: a regenerated row would be ill-posed. It is not an error in the dataset as shipped.
+
+===JSON===
+{"item": "G045", "own_answer": "\\frac{1}{4}", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Hand-worked exact arithmetic, no code run. Parametrized X, Y, Z by fractions x, y, z in [0,1/2] along their sides; area ratio = 1-(x+y+z)+(xy+yz+zx), which is linear in each variable, so the minimum is at a cube corner: (0,0,0)->1, (1/2,0,0)->1/2, (1/2,1/2,0)->1/4, (1/2,1/2,1/2)->1/4. Minimum 1/4, so the largest valid n is 1/4. Checked that rows 225-229 rename the letters consistently and keep the original 'largest value of n' wording; all keys are \\frac14.", "reasoning": "Released rows are correctly posed and keyed 1/4. The flagged defect is only in the generator's functional_q ('find the lowest non-zero value of n'), which no released row uses.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "Not a dataset error. Latent generator issue: functional_q in the putnam_1973a1 template says 'find the lowest non-zero value of n', which is ill-posed (valid n form (-inf, 1/4]); new draws (see DRAWS) would ship that wording. If the template is regenerated, change functional_q to the original 'find the largest value of $n$ for which this holds for every such triangle and choice of points.' Small style note: the solutions keep a leading '(a)' left over from the two-part 1973 A1 solution."}
+===END===

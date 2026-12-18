@@ -1,0 +1,26 @@
+The stored key is correct, including under the literal condition \(n>0\).
+
+For any real sequence satisfying the recurrence, \(a_1>0\) when \(k\) is even, while either sign is possible when \(k\) is odd. Zero is inadmissible because the reciprocal root would be undefined. The sign persists. Thus \(b_n=|a_n|\), for \(n\ge1\), always satisfies
+\[
+b_{n+1}=b_n+b_n^{-1/k},\qquad b_n>0.
+\]
+This sequence increases to infinity: a finite upper bound \(M\) would force every increment to be at least \(M^{-1/k}>0\).
+
+Set \(p=(k+1)/k\). Independently of the initial value,
+\[
+b_{n+1}^{p}-b_n^{p}
+=b_n^p\left[(1+b_n^{-p})^p-1\right]\longrightarrow p.
+\]
+Telescoping and taking averages gives \(b_n^p/n\to p\). For positive tails, \(a_n^{k+1}=b_n^{k+1}\); for negative tails, \(k\) is odd, so this equality still holds. Consequently,
+\[
+\boxed{\lim_{n\to\infty}\frac{a_n^{k+1}}{n^k}
+=\left(\frac{k+1}{k}\right)^k}.
+\]
+
+Python checks of eight admissible tails through \(n=10^6\) supported this result. For example, \(k=3,a_1=-7\) gave \(2.370444924700\), approaching \(64/27=2.370370370370\).
+
+The reported formalization discrepancy is real: \(k=2,a_0=1,a_1=3\), extended by the stated recurrence, is admissible but violates recurrence at \(n=0\). It does **not** contradict the key. The stored solution also has a Taylor-substitution typo: its \(x\) should be \(a_n^{-(k+1)/k}\). Neither issue warrants changing the answer or problem for this audit.
+
+===JSON===
+{"item":"2006_B6 (orig)","own_answer":"\\left(\\frac{k+1}{k}\\right)^k","stored_key_ok":true,"decision":"model_mistake","confidence":"high","checks":"Standard-library Python iterated eight cases to n=1000000: (k,a1)=(2,0.25),(2,3),(3,1),(3,-1),(3,-7),(4,2),(5,-0.25),(10,10). In every case the absolute discrepancy from the derived limit decreased between n=10000 and n=1000000. For k=3,a1=-7, the values were 2.377423445930 and 2.370444924700, versus limit 2.370370370370. The exact witness k=2,a0=1,a1=3 satisfies the source recurrence after extension for n>=1 but violates the added n=0 equation, which requires a1=2.","reasoning":"Every admissible real tail has absolute values satisfying the positive recurrence. Its transformed increments tend to (k+1)/k, giving the stored limit by telescoping averages. Negative tails are possible only for odd k, when k+1 is even, and yield the same answer. The unrestricted a1 therefore does not make the requested limit ambiguous.","patch":null,"needs_lean_restatement":true,"notes_for_human":"The reported Lean formulation imposes recurrence at n=0, an extra hypothesis absent from the source; preserve n>0 and the domain of real roots when restating it. No Lean file was compiled here. The stored solution's Taylor substitution has a harmless typo, but the displayed increment estimate and final key are correct for positive tails. No dataset repair is required for the flagged key/problem issue."}
+===END===

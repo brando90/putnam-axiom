@@ -1,0 +1,33 @@
+The released item is correctly keyed.
+
+Normalize the outer triangle by an affine transformation to \(A=(0,0)\), \(B=(1,0)\), \(C=(0,1)\), which preserves side fractions and area ratios. Write
+\[
+X=(1-x,x),\qquad Y=(0,1-y),\qquad Z=(z,0),
+\]
+where the distance constraints give \(0\le x,y,z\le \tfrac12\).
+
+The coordinate determinant gives the area ratio
+\[
+\frac{[XYZ]}{[ABC]}
+=1-x-y-z+xy+yz+zx
+=\frac14+
+\left(\frac12-x\right)\left(\frac12-y\right)+
+\left(\frac12-y\right)\left(\frac12-z\right)+
+\left(\frac12-z\right)\left(\frac12-x\right).
+\]
+Every product is nonnegative, so the ratio is at least \(1/4\). Midpoints attain equality, proving that the largest universal \(n\) is exactly \(1/4\).
+
+I independently checked coordinate determinants using Python `Fraction` arithmetic on all \(13^3=2197\) triples with coordinates in \(\{0,1/24,\ldots,1/2\}\). All matched the identity; the minimum was exactly \(1/4\).
+
+Both reviewers correctly propose no patch. All five released rows consistently rename the points and ask for the largest universal bound. The generator instead asks for the “lowest non-zero value,” which does not exist: admissible real bounds are \((-\infty,1/4]\), and even restricting to positive bounds leaves no least element. That defect affects regenerated draws, not the supplied released rows.
+
+===JSON===
+{
+  "item": "G045",
+  "final_decision": "model_mistake",
+  "endorse": {},
+  "amended_patch": null,
+  "checks": "Independently derived the area-ratio determinant and its decomposition into 1/4 plus three nonnegative products. Verified 2197 exact Fraction coordinate determinants, with zero discrepancies and minimum 1/4. Checked all eight parameter-cube corners and midpoint equality. Inspected all five released rows 225-229 for consistent renaming and the largest-universal-bound wording.",
+  "notes_for_human": "Both stage-A null-patch conclusions are correct; neither reviewer supplied a non-null patch, so endorse is empty. Keep every released key unchanged. Before regeneration, replace the generator substring 'find the lowest non-zero value of $n$.' with 'find the largest value of $n$ for which this holds for every such triangle and choice of points.' This is generator maintenance, not a repair to released rows. No dataset files were edited. The required shared-state completion log was appended but left uncommitted to preserve concurrent edits and an existing unpushed commit."
+}
+===END===

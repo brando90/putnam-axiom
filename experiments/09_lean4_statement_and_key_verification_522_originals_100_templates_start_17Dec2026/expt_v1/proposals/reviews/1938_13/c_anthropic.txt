@@ -1,0 +1,23 @@
+I'd sign this patch as written.
+
+**1. The `before` strings match the stored data.**
+- Key: the JSON `"\\left(h(1-m),\\ m<1\\right)"` decodes to `\left(h(1-m),\ m<1\right)`, which is exactly the stored key.
+- Solution: `\boxed{\left(h(1-m),\ m<1\right)}` appears verbatim at the end of the stored solution, as its only boxed answer.
+
+**2. The new key is correct (re-derived, not taken from the solution).**
+- The plane's distance from the origin is h = 1/√(A²+B²+C²).
+- The two tangent planes parallel to it have normal (A,B,C) at the point (x₀,y₀,z₀) = k(a²A, b²B, c²C). Putting that point on the ellipsoid gives k²m² = 1, so the tangent planes are k(Ax+By+Cz) = 1 with |k| = 1/m. Their distance from the origin is hm.
+- So the plane misses the ellipsoid exactly when h > hm, i.e. m < 1. Then the gap is h − hm = h(1−m). When m ≥ 1 the plane touches or cuts the ellipsoid and the distance is 0.
+- Altogether the distance is h·max{0, 1−m} and the condition is m < 1. That is the patched key.
+- I also checked numerically (standard library only, about 200k sampled points on the ellipsoid, 6 random cases):
+  - In the one case with m < 1 (m = 0.445), the brute-force distance and h·max{0,1−m} both came out as 0.7562.
+  - In the five cases with m > 1 (m from 1.057 to 1.714), the sampled points fell on both sides of the plane, so the distance is 0, matching the formula.
+
+**3. Consistency and scope.**
+- The stored solution already says the distance is h(1−m) when m < 1 and 0 when m ≥ 1. The new boxed answer just puts both cases in one expression, so the solution and key agree.
+- The problem text is untouched and nothing new is asked.
+- The old key wasn't really wrong (with the m < 1 condition, h(1−m) is fine), but read literally it goes negative when m > 1. The patch removes that misreading.
+
+===JSON===
+{"item": "1938_13 (orig)", "endorse": true, "checks": "Confirmed both before strings occur exactly: the key matches the stored key, and the boxed string matches the stored solution's only boxed answer. Re-derived: the plane is at distance h from the origin; the parallel tangent planes k(Ax+By+Cz)=1 have |k|=1/m and sit at distance hm; so the plane is outside iff m<1 and the distance is h(1-m), else 0. That equals h*max{0,1-m}. Python stdlib Monte Carlo (200k points on the ellipsoid, 6 random cases): m=0.445 gave brute force 0.7562 vs formula 0.7562; the five cases with m>1 showed a sign change (plane cuts the ellipsoid), distance 0, matching the formula.", "required_change": null, "notes_for_human": "Patch is correct and minimal. The old key h(1-m) was right under its m<1 condition but read literally goes negative for m>1. The new key h*max{0,1-m} covers both cases and matches the solution's own case analysis. Minor unpatched cosmetic issue: the problem text's '(For brevity, let ...' has no closing parenthesis. Leaving it does not affect correctness."}
+===END===

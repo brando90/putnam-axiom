@@ -1,0 +1,24 @@
+The stored key is correct, so the Experiment 09 flag is a model mistake. My confidence is medium only because the problem's "add all forms" instruction is loosely worded.
+
+**My derivation, before looking at the key.** Shifting every root by the same amount doesn't change the claim, so put b = 0. Then f(x) = x(x−a)(x−c) with a ≤ 0 ≤ c, and f′(x) = 3x² − 2(a+c)x + ac. The fourth of the six parts of (0, c) is [c/2, 2c/3].
+
+- f′(c/2) = 3c²/4 − (a+c)c + ac = −c²/4 ≤ 0.
+- f′(2c/3) = 4c²/3 − 4(a+c)c/3 + ac = −ac/3 ≥ 0.
+
+By continuity, f′ has a root in the fourth part. Back in the original variables the endpoints are L = (b+c)/2 and R = (b+2c)/3, with f′(L) = −(c−b)²/4 and f′(R) = (b−a)(c−b)/3.
+
+- **Left end:** f′(L) = 0 exactly when b = c, so f = (x−a)(x−b)².
+- **Right end (with b < c):** f′(R) = 0 exactly when a = b, so f = (x−b)²(x−c).
+- **Sum:** (x−a)(x−b)² + (x−b)²(x−c) = (x−b)²(2x−a−c). This equals the stored key.
+
+**Why the flag doesn't hold.**
+- **Naming the double root:** the models noted that writing a double root as a instead of b, or c instead of b, gives a different polynomial sum. That's true, but the middle root b is the double root in both cases, so writing both forms with b is the natural choice. It is the source solution's choice and gives a single clean answer. This is a matter of style, not a mathematical error in the key.
+- **The b = c case:** the left end can only be reached when the interval collapses to a point (b = c). The problem explicitly asks about "either end", so the original problem intends this degenerate case.
+
+**Remaining issues (minor, no patch).**
+- The stored solution has a typo under the right-end case: it reads "or f(x) = (x−a)(x−b)²". That is cosmetic and doesn't affect the boxed answer.
+- A grader could wrongly reject a correct answer that names the double root differently, for example (x−a)(x−c)² + (x−a)²(x−c). If a human wants to remove that risk, the minimal fix is to add "expressing each form in terms of the middle root b" to the problem.
+
+===JSON===
+{"item": "1941_4", "own_answer": "Left end iff b=c: f=(x-a)(x-b)^2; right end (b<c) iff a=b: f=(x-b)^2(x-c); sum (x-b)^2(2x-a-c)", "stored_key_ok": true, "decision": "model_mistake", "confidence": "medium", "checks": "With b=0: f'(c/2)=-c^2/4<=0, f'(2c/3)=-ac/3>=0; general: f'((b+c)/2)=-(c-b)^2/4, f'((b+2c)/3)=(b-a)(c-b)/3. Zero at L iff b=c, at R (b<c) iff a=b. Verified (x-a)(x-b)^2+(x-b)^2(x-c)=(x-b)^2(2x-a-c).", "reasoning": "The key equals the correct sum of the two endpoint forms written with the double root named b, the natural choice because b is the double root in both cases. The non-uniqueness under renaming comes from the loose 'add all forms' wording; it is not an error in the key.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "Optional clarity fix: add 'expressing each form in terms of the middle root b' to the problem so that renamed equivalents such as (x-a)(x-c)^2+(x-a)^2(x-c) are clearly excluded. The stored solution also has a cosmetic typo listing (x-a)(x-b)^2 under the right-endpoint case; it does not affect the boxed answer."}
+===END===

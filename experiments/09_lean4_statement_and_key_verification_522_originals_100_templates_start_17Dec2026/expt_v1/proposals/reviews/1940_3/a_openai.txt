@@ -1,0 +1,62 @@
+The flag is a **real error**: the key omits the negative exponential branch for odd integers \(n\ge3\).
+
+Write \(F=\int f(x)\,dx\), with a suitably chosen constant. Differentiating the required identity gives
+\[
+(F')^n=nF^{n-1}F',
+\qquad
+F'\big((F')^{n-1}-nF^{n-1}\big)=0.
+\]
+For integer \(n\ge2\), let \(A=n^{1/(n-1)}>0\). Then \(|F'|\le A|F|\), so a solution that vanishes anywhere is identically zero. Otherwise, \(F'/F\) takes values in the finite set
+\[
+\{0,A\}\quad(n\text{ even}),\qquad
+\{0,A,-A\}\quad(n\text{ odd}).
+\]
+This ratio is continuous under the stored solution’s assumptions, hence constant on the interval. Even without assuming continuity of \(f\), it is the derivative of \(\log|F|\), so its intermediate-value property gives the same conclusion. Consequently,
+\[
+f(x)=Ce^{Bx},\qquad B^{n-1}=n,\quad B,C\in\mathbb R.
+\]
+The choice \(C=0\) includes the zero solution. Thus even \(n\) permits only \(B=A\), while odd \(n\ge3\) permits both \(B=A\) and \(B=-A\). For \(n=1\), every function admitting an antiderivative works.
+
+A concrete counterexample to completeness of the key is
+\[
+n=3,\qquad F(x)=e^{-\sqrt3x},\qquad
+f(x)=-\sqrt3e^{-\sqrt3x},\qquad G(x)=e^{-3\sqrt3x}.
+\]
+Here \(G=F^3\) and
+\[
+G'=-3\sqrt3e^{-3\sqrt3x}=f^3.
+\]
+No constant \(c\) makes this \(f\) equal to \(c\sqrt3e^{\sqrt3x}\) on an interval.
+
+Python exact arithmetic in \(\mathbb Q(\sqrt3)\) verified the coefficient identity \((-\sqrt3)^3=-3\sqrt3\). All 14 numerical checks of \(G=F^3\) and \(G'=f^3\) at seven points passed; the maximum scaled residual was \(1.38\times10^{-15}\).
+
+The statement does not specify the domain of \(n\). The verdict does not depend on admitting \(n=0\) or noninteger values: \(n=3\) already establishes the omission under the ordinary positive-integer interpretation.
+
+===JSON===
+{
+  "item": "1940_3",
+  "own_answer": "For positive integer n=1, any f admitting an antiderivative. For positive integers n>=2, f(x)=Ce^{Bx}, where C,B are real and B^{n-1}=n. Equivalently, with A=n^{1/(n-1)}>0: f(x)=Ce^{Ax} for even n, and f(x)=Ce^{Ax} or Ce^{-Ax} for odd n>=3. C=0 includes the zero solution.",
+  "stored_key_ok": false,
+  "decision": "real_error",
+  "confidence": "high",
+  "checks": "For n=3, F=e^{-sqrt(3)x}, f=-sqrt(3)e^{-sqrt(3)x}, and G=e^{-3sqrt(3)x} satisfy F'=f, G=F^3, and G'=f^3. Python Fraction arithmetic in Q(sqrt(3)) verified (-sqrt(3))^3=-3sqrt(3) exactly. At x=-2,-1,-0.25,0,0.25,1,2, all 14 floating-point checks passed with maximum scaled residual 1.3741609663513904e-15 and no invalid values. Matching the stored family at x=0 forces c=-1, but at x=1 it gives -9.78995589967875 rather than the witness value -0.30643651827874346.",
+  "reasoning": "Taking an even root in h'^{n-1}=nh^{n-1} loses the negative branch when n is odd. The n=3 witness satisfies the original integral identity with valid constants but cannot be represented by the stored key. The key also omits the n=1 case explicitly acknowledged in the solution.",
+  "patch": {
+    "scope": "orig 1940_3",
+    "key": {
+      "before": "cAe^{Ax}",
+      "after": "\\begin{cases}\\text{any }f\\text{ admitting an antiderivative},&n=1,\\\\ Ce^{Bx},\\quad C,B\\in\\mathbb R,\\ B^{n-1}=n,&n\\in\\mathbb Z,\\ n\\ge2.\\end{cases}"
+    },
+    "problem_edits": [],
+    "solution_edits": [
+      {
+        "row": null,
+        "before": "\\[ h'(x)^{n-1} = nh(x)^{n-1} \\tag{5} \\]\n\\[ h'(x) = Ah(x) \\tag{6} \\]\nwhere $A = n^{1/(n-1)}$. Hence\n\\[ h(x) = ce^{Ax} \\tag{7} \\]\nfor some constant $c$. Finally\n\\[ f(x) = h'(x) = \\boxed{cAe^{Ax}}. \\tag{8} \\]",
+        "after": "\\[ h'(x)=0\\quad\\text{or}\\quad h'(x)^{n-1}=nh(x)^{n-1}. \\tag{5} \\]\nFor positive integers $n\\ge2$, put $A=n^{1/(n-1)}>0$. Equation (5) implies $|h'|\\le A|h|$, so if $h$ vanishes anywhere on the interval, it vanishes identically. Otherwise $h'/h$ is continuous and takes values in $\\{0,A\\}$ for even $n$, or $\\{0,A,-A\\}$ for odd $n$, and is therefore constant. The value zero gives $f=0$. Every other value $B$ satisfies $B^{n-1}=n$, and then\n\\[ h(x)=ce^{Bx},\\qquad f(x)=h'(x)=cBe^{Bx}. \\]\nConversely, these functions satisfy $(h^n)'=(h')^n$. Thus, including the zero solution, the answer for $n\\ge2$ is\n\\[ \\boxed{f(x)=Ce^{Bx},\\qquad C,B\\in\\mathbb R,\\quad B^{n-1}=n}. \\tag{8} \\]\nHere $B=A$ for even $n$, while $B=\\pm A$ for odd $n\\ge3$; $C$ is arbitrary."
+      }
+    ]
+  },
+  "needs_lean_restatement": true,
+  "notes_for_human": "The verdict is established by n=3 and does not rely on disputed edge cases. The patch uses the conventional positive-integer interpretation of n and preserves the problem text. A formal restatement should specify n's domain, the interval, existential choices of antiderivatives, and both exponential branches for odd n. No existing Lean statement was supplied or checked."
+}
+===END===

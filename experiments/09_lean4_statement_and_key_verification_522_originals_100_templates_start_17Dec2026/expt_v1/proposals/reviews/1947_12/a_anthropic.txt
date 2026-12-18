@@ -1,0 +1,23 @@
+**Derivation.** Use coordinates with O at the origin and U=(u,0,0), V=(0,v,0), C=(0,0,c). For P=(x,y,z), let r² = x²+y²+z². The three orthogonality conditions are:
+- (U−P)·(V−P)=0, which gives r² = ux + vy.
+- (U−P)·(C−P)=0, which gives r² = ux + cz.
+- (V−P)·(C−P)=0, which gives r² = vy + cz.
+
+Together these force ux = vy = cz = r²/2. So r² = 2cz, which is the sphere x²+y²+(z−c)² = c². If c = 0, then C = O, so P = O = C and the segment PC is degenerate. In that case the locus is empty, so we need c ≠ 0.
+
+**Which points of the sphere are in the locus:**
+- **Points with xy ≠ 0.** On the sphere these have z ≠ 0. Take u = cz/x and v = cz/y; both are nonzero. P is not equal to U, V or C. So every such point is in the locus.
+- **Points with x = 0 or y = 0.** We need ux = cz (or vy = cz), so cz = 0, which means z = 0. On the sphere, z = 0 forces x = y = 0. So the only such point in the locus is the origin. At the origin, any nonzero u and v work, because the three vectors lie along the three axes.
+
+So for c ≠ 0 the locus is the sphere minus the two great circles x = 0 and y = 0, plus the origin O. That is exactly what the stored solution's last paragraph says. However, its boxed answer, which is also the stored key, gives only the sphere equation.
+
+**Checks** (exact arithmetic with Python fractions, c = 25):
+- The sphere point (72/5, 96/5, 18) with u = cz/x and v = cz/y satisfies all three orthogonality conditions and the nondegeneracy conditions.
+- The origin works with u = 1, v = 2.
+- The sphere point (0, 24, 18) lies on the circle x = 0 with z ≠ 0. I searched integers u, v in [−50, 50] and none worked. This matches the algebra: it would need u·0 = cz ≠ 0, which is impossible.
+
+**Verdict.** The key "x²+y²+(z−c)²=c²", read as a locus, includes points that are not in the locus (for example (0, 24, 18) when c = 25). It also contradicts the solution's own stated conclusion. So the key is incomplete: this is a real error. The fix is to make the key and the boxed answer state the exact set. The problem text can stay as it is, because the solution already handles c = 0.
+
+===JSON===
+{"item": "1947_12", "own_answer": "For c ≠ 0: the sphere x^2+y^2+(z-c)^2=c^2 minus the great circles x=0 and y=0, together with the origin, i.e. {x^2+y^2+(z-c)^2=c^2, xy≠0} ∪ {O}; for c=0 the locus is empty.", "stored_key_ok": false, "decision": "real_error", "confidence": "high", "checks": "Exact-arithmetic check with c=25. (72/5,96/5,18) with u=cz/x, v=cz/y gives pairwise-orthogonal nonzero vectors (True). Origin with u=1, v=2 works (True). (0,24,18) lies on the sphere and on the circle x=0; a brute-force search over integers u,v in [-50,50] found no solution (False), and the algebra shows none exists because u*0=cz≠0. Derived ux=vy=cz=r^2/2, so r^2=2cz.", "reasoning": "Read as a locus, the key is the whole sphere. The true locus leaves out the circles x=0 and y=0 except for the origin. The stored solution itself reaches this conclusion but boxes only the sphere equation.", "patch": {"scope": "1947_12 (orig)", "key": {"before": "x^2 + y^2 + (z - c)^2 = c^2", "after": "\\{(x,y,z) : x^2 + y^2 + (z - c)^2 = c^2,\\ xy \\neq 0\\} \\cup \\{(0,0,0)\\} \\text{ (for } c \\neq 0\\text{; empty if } c = 0)"}, "problem_edits": [], "solution_edits": [{"row": null, "before": "This makes the final answer \\boxed{x^2 + y^2 + (z - c)^2 = c^2}.", "after": "This makes the final answer \\boxed{\\{(x,y,z) : x^2 + y^2 + (z - c)^2 = c^2,\\ xy \\neq 0\\} \\cup \\{(0,0,0)\\}} (for $c \\neq 0$; the locus is empty if $c = 0$)."}]}, "needs_lean_restatement": true, "notes_for_human": "The official solution's own text says 'sphere less two great circles but including the point 0'; only the boxed answer is too coarse. A lenient grader might accept 'the sphere' in the loose classical sense, but as an exact locus that answer is wrong. Any Lean statement should use the set form and assume c ≠ 0."}
+===END===

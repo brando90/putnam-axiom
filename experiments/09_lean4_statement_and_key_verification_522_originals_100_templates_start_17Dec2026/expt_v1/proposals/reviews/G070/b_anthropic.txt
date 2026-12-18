@@ -1,0 +1,26 @@
+I recomputed this myself. The stored keys are correct for all five released rows, so the `wrong_key` flag is a model mistake: the dataset is fine as stored. It was a real error in the older keys on `main`, but the audit branch has already fixed it.
+
+**The answer from the problem text.** The bound $|j|\le 1$ holds on $[1,k]$ and $\int_1^k j = 0$. Let $m=(k+1)/2$. Then
+$\int_1^k \frac{j}{x} = \int_1^k j(x)\left(\frac1x-\frac1m\right)dx \le \int_1^k \left|\frac1x-\frac1m\right|dx$.
+This bound is reached by $j=1$ on $[1,m]$ and $j=-1$ on $(m,k]$. That function is allowed, since $(m-1)-(k-m)=0$. So the maximum is $2\log m-\log k=\log\frac{(k+1)^2}{4k}$, which gives $\log\frac43$ when $k=3$.
+
+**Checks.** I compared each key with $(k+1)^2/(4k)$ using exact fractions:
+- **Current released keys:** rows 350, 351, 352, 353 and 354 all match. The original key gives $4/3$ at $k=3$, which also matches.
+- **Older keys on `main` for rows 350–352 (even $k$):** none of them match. They used the generator's truncated formula, $\lfloor (k+1)/2\rfloor^2/k$, so they were wrong.
+- **Rows 353–354 (odd $k$):** $\lfloor (k+1)/2\rfloor=(k+1)/2$ exactly, so the older keys equal the current ones and are correct.
+
+**The two reviews**
+- **anthropic** (model mistake, no patch): I agree. Its checks match mine.
+- **openai** (real error, patch): its maths is right, but its patch only rewrites the older `main` keys into the values the released rows already carry. It changes nothing in the data as it now stands, so applying it would only repeat the existing fix. I don't endorse it as a dataset patch. It is worth checking that the merge keeps the audit-branch keys.
+
+**What breaks on other draws.** The generator is still wrong for every even $k$:
+- The key it computes is wrong.
+- Its proof switches at $k/2$, and that function does not integrate to zero (the integral is $-1$).
+- It can draw $k=1$, which its own `assert k > 1` rejects.
+- It drops the braces around multi-digit limits, so `\int_1^7650` renders wrongly.
+
+Rows 353 and 354 have that last brace defect in their solution text. It is cosmetic, and the keys are unaffected.
+
+===JSON===
+{"item": "G070", "final_decision": "model_mistake", "endorse": {"openai": false}, "amended_patch": null, "checks": "Derived the maximum as log((k+1)^2/(4k)) by the pointwise bound j(x)(1/x-1/m) <= |1/x-1/m| with m=(k+1)/2; the step function attains it and satisfies the zero-integral constraint. Exact Fraction comparison: the current keys of rows 350-354 all equal (k+1)^2/(4k); k=3 gives 4/3. The older main keys for rows 350-352 (35760400/11960, 716204644/53524, 1928790724/87836) do not match: they are the truncated generator formula for even k. Rows 353-354 have odd k, so the floor formula matches.", "notes_for_human": "The released rows as stored are correct; no data patch is needed. Keep the audit-branch keys for rows 350-352 when merging, because main's older keys are wrong. The openai patch only repeats that existing fix on the main mapping and adds nothing to the data as it now stands. The generator must be fixed before any new draws: use (k+1)^2/(4k) as the key, switch at (k+1)/2, brace the integral limits, and set min k = 2. Even k currently gives a wrong key and an invalid proof. Cosmetic: the solution text of rows 353/354 has unbraced integral limits (e.g. \\int_1^43229, \\int_21615^43229); the keys are unaffected."}
+===END===

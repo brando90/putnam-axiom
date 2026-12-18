@@ -1,0 +1,62 @@
+The stored key is a valid strict lower bound, although it is not the greatest lower bound. I classify the flag as **MODEL MISTAKE**, with medium confidence because “the lowerbound” leaves the intended sharpness ambiguous.
+
+Here is an independent derivation of the exact minimum. Interchanging the two fractions if necessary, assume \(b\le d\). If \(b\ge1983\), then
+\[
+r\ge1-\frac{a+c}{b}\ge\frac1{1983}.
+\]
+Otherwise \(2\le b\le1982\). Put \(k=b-a\ge1\). For fixed \(a,b,c\), positivity requires \(d>bc/k\), and \(r\) increases with \(d\). Thus its minimum over positive admissible integers \(d\) occurs at
+\[
+d_0=\left\lfloor\frac{bc}{k}\right\rfloor+1.
+\]
+Allowing \(d_0<b\) only enlarges the domain used for this lower estimate. Since \(kd_0-bc\) is a positive integer,
+\[
+r\ge\frac1{bd_0}.
+\]
+Using \(c\le1982-a=1982-b+k\), we obtain
+\[
+bd_0\le\frac{b^2c}{k}+b
+\le b^2\left(1+\frac{1982-b}{k}\right)+b
+\le b^2(1983-b)+b.
+\]
+Define \(F(b)=b^2(1983-b)+b\). Its integer maximum is
+\[
+F(1322)=1155220446.
+\]
+For an algebraic check, writing \(b=1322+s\) gives
+\[
+F(b)-F(1322)=s-1983s^2-s^3,
+\]
+which is negative for every nonzero integer \(s\) in the relevant range.
+
+Consequently,
+\[
+r\ge\frac1{1155220446}.
+\]
+Equality holds at
+\[
+(a,b,c,d)=(1321,1322,661,873843),
+\]
+because \(a+c=1982\) and \(d-bc=1\). Python integer arithmetic and `Fraction` verified this equality and the maximum over all 1,981 candidate values of \(b\).
+
+Since
+\[
+1155220446<1983^3=7797729087,
+\]
+every admissible \(r\) satisfies \(r>1/1983^3\). Thus the stored answer satisfies the stated lower-bound request. Requiring the *greatest* lower bound would require the different answer derived above, but that requirement is not explicit.
+
+The supplied solution does contain two incidental errors: the floor belongs around \(bc/(b-a)\), and its intermediate comparison against \(1-1982/1983\) must be non-strict. Neither invalidates the stored bound, as the independent argument establishes.
+
+===JSON===
+{
+  "item": "1982_A5",
+  "own_answer": "\\frac{1}{1983^3} is a valid strict lower bound; the greatest lower bound, attained, is \\frac{1}{1155220446}.",
+  "stored_key_ok": true,
+  "decision": "model_mistake",
+  "confidence": "medium",
+  "checks": "Exact Python integer arithmetic maximized F(b)=b^2(1983-b)+b over all 1981 integers b=2,...,1982, giving the unique maximizer b=1322 and maximum 1155220446. Fraction verified r=1/1155220446 at (1321,1322,661,873843), with a+c=1982. Verified 1983^3=7797729087, hence the sharp minimum strictly exceeds the key. Complete reduced searches for numerator-sum limits 2 through 24 also matched the derived formula.",
+  "reasoning": "The key is mathematically a valid positive strict lower bound. The flag relies on imposing greatest-lower-bound sharpness, which the supplied statement does not explicitly require. The exact minimum is different, but this does not refute the stated bound.",
+  "patch": null,
+  "needs_lean_restatement": false,
+  "notes_for_human": "The wording is ambiguous about sharpness. If the benchmark explicitly interprets 'the lowerbound' as the greatest lower bound, the key should instead be 1/1155220446 and a formal statement would need optimality. Exact-match grading can reject other valid lower bounds; this is a grading ambiguity, not a counterexample to the stored bound. The solution also misplaces a floor and uses one unjustified strict intermediate inequality. No dataset files were changed. The completion log was appended locally; pre-existing shared-state edits and an unpushed commit were preserved."
+}
+===END===

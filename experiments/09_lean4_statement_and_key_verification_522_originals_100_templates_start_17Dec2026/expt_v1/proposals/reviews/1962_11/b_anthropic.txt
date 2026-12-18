@@ -1,0 +1,28 @@
+**Decision: real error, a defect in the problem statement. The stored key (7n+5)/(2n+2) is right for the original Putnam inequality; the problem text just never says which bounds to add.**
+
+**My own derivation.** Let S_n = Σ_{k=1}^n (k/n)^n. The original Putnam 1962 problem is a proof problem: show that (3n+1)/(2n+2) < S_n < 2. Those two bounds add to (7n+5)/(2n+2), which is the stored key.
+
+The rewritten text says "find the upper and lower bound of: S_n < 2 and return the sum of the two." That does not pick out one pair of bounds:
+- **The upper bound 2 is already given.** The "< 2" sits inside the expression being bounded.
+- **The lower bound (3n+1)/(2n+2) never appears in the text and cannot be recovered from it.** Any valid lower bound gives a different sum:
+  - 1 < S_n < 2 gives 3.
+  - The best bounds over all n (the smallest value is S_2 = 5/4, and S_n rises to the limit e/(e−1) ≈ 1.582) give about 2.832.
+  - The sharpest bounds for a fixed n are S_n itself, giving 2·S_n.
+- At n = 2 these sums are 3, about 2.832, 2.5 and 19/6. They all differ, so a grader cannot recover the key from the problem as stated.
+
+**Checks.** With exact fractions in Python, I confirmed (3n+1)/(2n+2) < S_n < 2 for every n from 2 to 150. Exact values are S_2 = 5/4, S_3 = 4/3 and S_4 = 177/128. The key is the right sum for the Putnam bounds: 19/6 at n=2, 13/4 at n=3, 33/10 at n=4. The limit e/(e−1) ≈ 1.58198.
+
+**Patch from reviewer anthropic.** The math is correct: it states the inequality and asks for the sum. But it rewrites the whole sentence and spells out the answer ("as a single rational function of n"). It is less minimal than it needs to be. I endorse its correctness but prefer the smaller patch.
+
+**Patch from reviewer openai.**
+- **Problem edit 1** replaces "find the upper and lower bound of:" with "consider the following lower and upper bounds:". Both `before` strings occur exactly once.
+- **Problem edit 2** inserts the lower bound (3n+1)/(2n+2) in front of the sum.
+- **Result:** "For every integer n greater than 1 consider the following lower and upper bounds: (3n+1)/(2n+2) < … < 2 and return the sum of the two." This now determines the key uniquely.
+- **Solution edits** fix the `\binom{k}{n}` notation to (k/n). This is a genuine error: read literally, `\binom{1}{n}` is 0 for n > 1, so the solution's first inequality would be false. None of the `before` strings is a substring of another (`\binom{n-1}{n}` does not contain `\binom{1}{n}`). Each must be applied to every occurrence.
+- **Lean:** the Lean statement already proves the original inequality, so it needs no change.
+
+I adopt this patch as the final one. Either patch leaves the item almost trivial once the bounds are named. Dropping it from the final-answer set is the alternative.
+
+===JSON===
+{"item": "1962_11", "final_decision": "real_error", "endorse": {"anthropic": true, "openai": true}, "amended_patch": {"scope": "1962_11 (orig)", "key": null, "problem_edits": [{"row": null, "before": "find the upper and lower bound of:", "after": "consider the following lower and upper bounds:"}, {"row": null, "before": "$\\left(\\frac{1}{n}\\right)^n", "after": "$\\frac{3n + 1}{2n + 2} < \\left(\\frac{1}{n}\\right)^n"}], "solution_edits": [{"row": null, "before": "\\binom{0}{n}", "after": "\\left(\\frac{0}{n}\\right)"}, {"row": null, "before": "\\binom{1}{n}", "after": "\\left(\\frac{1}{n}\\right)"}, {"row": null, "before": "\\binom{2}{n}", "after": "\\left(\\frac{2}{n}\\right)"}, {"row": null, "before": "\\binom{n-1}{n}", "after": "\\left(\\frac{n-1}{n}\\right)"}, {"row": null, "before": "\\binom{n}{n}", "after": "\\left(\\frac{n}{n}\\right)"}]}, "checks": "Exact Fraction check: (3n+1)/(2n+2) < S_n < 2 for all n=2..150. S_2=5/4, S_3=4/3, S_4=177/128. Key gives 19/6, 13/4, 33/10 at n=2,3,4. Other valid bound pairs give different sums: 1 and 2 give 3; inf/sup 5/4 and e/(e-1)=1.58198 give about 2.832. So the stated problem does not determine the answer. Both problem-edit before-strings are unique in the problem text. The binom substitutions do not overlap.", "notes_for_human": "The key matches the original Putnam bounds but cannot be recovered from the rewritten 'find the bounds' text, because the lower bound (3n+1)/(2n+2) is never stated. The patch names that bound and keeps the key, which leaves the item nearly trivial. Dropping it from the final-answer set is the alternative. The anthropic reviewer's full-sentence rewrite is also correct but less minimal. The solution edits are notational (apply each to every occurrence) and do not affect the key. The Lean statement already proves the original inequality and needs no change."}
+===END===

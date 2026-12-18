@@ -1,0 +1,27 @@
+The flag is a real error in the dataset, and I endorse the patch as written.
+
+**Why the stored key is wrong.** Let h = ∫f, with the constants of integration chosen so that g = hⁿ. The condition then becomes (hⁿ)′ = (h′)ⁿ, which expands to nhⁿ⁻¹h′ = h′ⁿ. So at every point, either h′ = 0 or h′ⁿ⁻¹ = nhⁿ⁻¹.
+- **Even n:** n−1 is odd, so the equation forces h′ = Ah, with A = n^{1/(n−1)}.
+- **Odd n ≥ 3:** n−1 is even, so h′ = ±Ah.
+
+The stored solution drops the −A branch by taking a single (n−1)-th root at its step (5)→(6). Here is a direct check of the missing branch for odd n. Take f = Ce^{−Ax} and h = −(C/A)e^{−Ax}. Then (hⁿ)′ = −nA·(−C/A)ⁿe^{−nAx} = nA^{1−n}Cⁿe^{−nAx} = Cⁿe^{−nAx} = fⁿ. So the key cAe^{Ax} is incomplete for odd n. A numeric check (Python standard library) confirmed both:
+- B = ±A gives solutions for every odd n from 3 to 7.
+- −A is not a real root of Bⁿ⁻¹ = n for any even n from 2 to 6.
+
+**Patch checks:**
+1. **The `before` strings match.** The key `cAe^{Ax}` matches exactly. The solution's `before` text, from equation (5) through the boxed (8), matches the stored solution as shown in the dossier, line breaks included. Tags (6) and (7) disappear, but nothing later refers to them.
+2. **The new argument is correct.**
+   - From (5), |h′| ≤ A|h|, so if h is zero at one point it is zero everywhere (Gronwall).
+   - Otherwise h′/h is continuous and only takes values in {0, A} or {0, ±A}, so on an interval it is constant.
+   - The value 0 gives f = 0, which is C = 0.
+   - The converse direction (these functions do satisfy the condition) is stated.
+   - The boxed answer Ce^{Bx} with Bⁿ⁻¹ = n is correct and matches the new key. The key's n = 1 case agrees with the stored solution's earlier remark that any f works when n = 1.
+3. **The scope is right.** The problem text is untouched. Only the incomplete step and the key change.
+
+**Minor points, none blocking:**
+- For n = 1 the key says "any f admitting an antiderivative", while the solution says "any continuous f". These agree under the solution's standing assumption that f is continuous.
+- The problem never says what n is. The key covers n = 1 and integers n ≥ 2, which is a reasonable reading.
+
+===JSON===
+{"item": "1940_3 (orig)", "endorse": true, "checks": "Derived (h^n)'=(h')^n, so h'=0 or h'^{n-1}=n h^{n-1}. For even n the only real root is h'=Ah; for odd n it is h'=±Ah. Checked by hand that f=Ce^{-Ax} works for odd n, using A^{n-1}=n. Numeric check (Python stdlib, central difference): (h^n)'=f^n for h=(C/B)e^{Bx}, n=2..7, every real B with B^{n-1}=n, C in {1.3,-0.7}, all within 1e-6 relative error; also confirmed -A is not a root for even n. Confirmed the patch's `before` strings for key and solution appear verbatim in the dossier text. Checked the new proof: |h'|<=A|h| plus Gronwall means h is identically 0 or never 0; h'/h is continuous with values in a finite set, so it is constant; zero value gives f=0 (C=0); converse is stated. The new boxed answer matches the new key.", "required_change": null, "notes_for_human": "Real wrong_key: the original solution takes a single (n-1)-th root and misses f=Ce^{-Ax} for odd n>=3. The patch fixes the key and gives a rigorous solution step. Minor: for n=1 the key says 'any f admitting an antiderivative' and the solution says 'any continuous f'; these agree under the solution's continuity assumption. The problem still never specifies n; the key covers n=1 and integer n>=2."}
+===END===

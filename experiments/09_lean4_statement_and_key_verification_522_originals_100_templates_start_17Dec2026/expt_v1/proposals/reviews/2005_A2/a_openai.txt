@@ -1,0 +1,52 @@
+The answer is
+\[
+T(n)=\begin{cases}
+0,&n=1,\\
+2^{n-2},&n\ge2.
+\end{cases}
+\]
+
+For \(n=1\), the conditions require \(p_1=p_3=(1,1)\), contradicting the requirement that every point occur exactly once. This case is within the stated problem: no restriction \(n\ge2\) appears.
+
+For completeness, an independent column-counting argument establishes the general formula. Record the unfinished path components at a cut between columns using four states:
+
+- \(A,B\): one crossing edge, at row \(1\) or row \(3\), respectively.
+- \(C,D\): three crossing edges; the component containing the start reaches row \(1\) or row \(3\), respectively, and the other two crossings belong to another component.
+
+The first column permits exactly \(B,C\). Enumerating the vertical edges in each subsequent nonfinal column, enforcing vertex degrees and excluding cycles, gives
+\[
+A,C\longrightarrow B\text{ or }C,\qquad
+B,D\longrightarrow A\text{ or }D.
+\]
+Thus the state counts start at \((0,1,1,0)\), become \((1,1,1,1)\) after two columns, and double with every further column. Only states \(B,D\) admit completion in the final column, each uniquely. Consequently \(T(2)=1\) and \(T(n)=2^{n-2}\) for every \(n\ge3\).
+
+A separate exhaustive Python search over adjacent, unvisited vertices returned
+\[
+T(1),\ldots,T(10)=0,1,2,4,8,16,32,64,128,256.
+\]
+At \(n=1\), the stored key instead evaluates to \(1/2\).
+
+This is a real incomplete-key error. The solution already explicitly handles \(n=1\), but that qualification was lost in the standalone key. Only the key needs changing.
+
+===JSON===
+{
+  "item": "2005_A2",
+  "own_answer": "\\begin{cases}0,&n=1,\\\\2^{n-2},&n\\ge 2.\\end{cases}",
+  "stored_key_ok": false,
+  "decision": "real_error",
+  "confidence": "high",
+  "checks": "Exhaustive standard-library Python enumeration of Hamiltonian paths with the specified endpoints gave counts 0,1,2,4,8,16,32,64,128,256 for n=1,...,10. Independently enumerated the four-state column transitions and derived the formula for all n>=2. Exact Fraction evaluation gives stored key 1/2 at n=1, whereas the count is 0.",
+  "reasoning": "The problem includes n=1, where the required first and last vertices coincide, violating unique visitation. The stored expression is correct for n>=2 but omits this valid parameter case. The solution's later restriction does not restrict the problem statement.",
+  "patch": {
+    "scope": "orig 2005_A2",
+    "key": {
+      "before": "2^{n-2}",
+      "after": "\\begin{cases}0,&n=1,\\\\2^{n-2},&n\\ge 2.\\end{cases}"
+    },
+    "problem_edits": [],
+    "solution_edits": []
+  },
+  "needs_lean_restatement": true,
+  "notes_for_human": "Retain the problem unchanged. The stored solution already states the zero count for n=1 and restricts its subsequent formula to n>=2. A formalization covering the full stated problem should include the n=1 branch; its existing n>=2 theorem can remain as a lemma. No n=0 claim is needed."
+}
+===END===

@@ -1,0 +1,42 @@
+The largest constant is \(\boxed{1/4}\) for every released row.
+
+To derive this independently, let \(F_n\) and \(f_n\) denote the cumulative distribution function and density after \(n\) trims. Disjoint groups remain independent, so the median-of-three rule gives
+\[
+F_{n+1}=3F_n^2-2F_n^3,\qquad
+f_{n+1}=6F_n(1-F_n)f_n\leq \frac32 f_n.
+\]
+Since \(f_0=1\), we have \(f_n\leq L_n=(3/2)^n\). Consequently,
+\[
+\Pr(|X_n-\tfrac12|\leq t)\leq 2L_nt,
+\]
+and integration of the tail probability yields
+\[
+\mu_n\geq\int_0^{1/(2L_n)}(1-2L_nt)\,dt
+=\frac1{4L_n}
+=\frac14(2/3)^n.
+\]
+At \(n=0\), direct integration gives \(\mu_0=1/4\), forcing any admissible constant to be at most \(1/4\). Every released range explicitly includes \(n=0\).
+
+Python standard-library rational arithmetic independently integrated the polynomial distributions for \(n=0,\ldots,4\). In particular,
+\[
+\mu_1=\frac3{16}>\frac16,\qquad
+\mu_2=\frac{171}{1280}>\frac19.
+\]
+Thus the generator incorrectly identifies a lower bound as the expectation. Its zero-exponent draw also instructs an impossible trim to \(3^{-1}\) numbers. These defects do not occur in the supplied released statements.
+
+There is a version distinction: the displayed released keys are correct; the separately supplied **older main keys are wrong** for these largest-constant questions. The verdict below concerns the displayed released rows, as requested.
+
+===JSON===
+{
+  "item": "G091",
+  "own_answer": "\\frac{1}{4} for each released row 455–459",
+  "stored_key_ok": true,
+  "decision": "model_mistake",
+  "confidence": "high",
+  "checks": "Exact Python fractions integration of F_0(x)=x and F_{n+1}(x)=3F_n(x)^2-2F_n(x)^3 for n=0..4 verified the bound in all five cases. Computed mu_0=1/4, mu_1=3/16, mu_2=171/1280. A density-bound proof establishes the inequality for every n>=0; equality at n=0 establishes optimality for all five released ranges.",
+  "reasoning": "All supplied released rows ask for the largest constant in a bound holding over a range that includes n=0. That constant is exactly 1/4, matching all five displayed keys. Generator-only defects do not establish an error in these released rows.",
+  "patch": null,
+  "needs_lean_restatement": true,
+  "notes_for_human": "Version scope matters: the older main keys (1/4)(2/3)^M are incorrect for the supplied released questions and would each need replacement by 1/4 if reviewing that older version. No further patch is needed to the displayed rows. The generator's expectation-equality claim fails already at exponent 1, where 3/16 differs from 1/6; exponent 0 also produces invalid trimming instructions. The reported Lean assertion mu c = (1/4)(2/3)^c must be replaced with the released largest-constant assertion; this concerns the formalization described in the prompt, not an independently inspected Lean file."
+}
+===END===

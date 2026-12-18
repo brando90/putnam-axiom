@@ -1,0 +1,24 @@
+**Verdict:** I endorse the patch as written. The flag is a real error in the dataset, not a model mistake: the stored key is wrong.
+
+**Why the stored key is wrong.** The answer `k(k-1)a_1^{k-2}a_2` is the coefficient of x^k in k·P(x)^{k-1}. That is a step inside the proof, not b_k. It already fails at small k. For k = 2 the true value is b_2 = a_1²/2 + a_2, but the key gives 2a_2. The stored problem asks you to "find b_k", while the solution proves the original Putnam 2022 B1 claim that k!·b_k is an odd integer. The key is just the last boxed expression in that proof.
+
+**Check 1: every `before` string occurs exactly in the stored data.**
+- The key: `k(k-1)a_1^{k-2}a_2` matches the stored key.
+- Solution edit 1: "We prove that $b_k k!$ is an odd integer for all $k \geq 0$." is the first sentence of the stored solution.
+- Solution edit 2: "we want to show that $b_k$ is odd." occurs exactly.
+- Solution edit 3: `\boxed{k(k-1)a_1^{k-2}a_2}` occurs exactly.
+
+**Check 2: the new key is correct and the patched text is consistent.**
+- e^{P(x)} = ∏_j e^{a_j x^j} = ∏_j Σ_{m_j} a_j^{m_j} x^{j·m_j} / m_j!. So b_k is the sum, over all m_j ≥ 0 with Σ j·m_j = k, of ∏ a_j^{m_j}/m_j!. That is the new key.
+- I tested this in Python (standard library, exact fractions) on 200 random integer polynomials: degree n from 1 to 4, odd a_1, and k from 0 to 7. Each time I compared the formula with b_k computed directly as Σ_m P^m/m!, truncated. All cases matched. In the same cases, k!·b_k was always an odd integer, so the proof that stays in the solution is also confirmed.
+- After the edits there is exactly one boxed answer, and it equals the new key. The edit "b_k is odd" → "k! b_k is an odd integer" fixes a misstatement. Removing the inner `\boxed{}` leaves "which is again an even integer" reading correctly.
+
+**Check 3: what is asked does not change.** The problem text is not edited. The new key answers the question as stated.
+
+**Notes for a human:**
+1. Rewriting "prove b_k ≠ 0" as "find b_k" produces an item with no closed-form answer. The key is a sum over partitions, and the hypothesis that a_1 is odd plays no role in it. Automatic grading of an algebraic answer in this form may be fragile.
+2. The item would be better redesigned, for example as "show k!·b_k is an odd integer" or a question about its parity. That would be a separate change, beyond this patch.
+
+===JSON===
+{"item": "2022_B1 (orig)", "endorse": true, "checks": "Confirmed that all four before-strings (the key and three solution edits) occur verbatim in the stored key and solution. Derived b_k = sum over m_j>=0 with sum j*m_j=k of prod a_j^{m_j}/m_j! from e^P = prod_j e^{a_j x^j}. Python stdlib check with exact Fractions: 200 random integer polynomials (n=1..4, odd a_1), k=0..7. The direct series sum_m P^m/m! matched the formula every time, and k!*b_k was always an odd integer. The old key fails at k=2 (gives 2a_2; the true value is a_1^2/2+a_2). After the patch there is exactly one boxed answer, it equals the new key, and the remaining proof text stays correct.", "required_change": null, "notes_for_human": "The stored key was an intermediate coefficient from the proof, so this is a real dataset error. The 'find b_k' rewrite of Putnam 2022 B1 (originally 'prove b_k != 0') has no closed form. The new key is a sum over partitions in which the odd-a_1 hypothesis plays no role, and grading an algebraic answer in this form may be fragile. Consider redesigning the item separately, for example 'show k!*b_k is an odd integer'."}
+===END===

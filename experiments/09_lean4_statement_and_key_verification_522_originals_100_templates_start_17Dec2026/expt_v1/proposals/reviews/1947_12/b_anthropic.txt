@@ -1,0 +1,27 @@
+**Reasoning**
+
+I worked it out on my own first. Put O at the origin and the lines on the axes, so U=(u,0,0), V=(0,v,0), C=(0,0,c) and P=(x,y,z), with r² = x²+y²+z². The three pairwise dot products of U−P, V−P and C−P are:
+
+- r² − ux − vy = 0
+- r² − ux − cz = 0
+- r² − vy − cz = 0
+
+Solving these gives ux = vy = cz = r²/2. So P must lie on the sphere r² = 2cz, which is x²+y²+(z−c)² = c². That condition is necessary but not sufficient:
+
+- **Points with x = 0 (or y = 0), taking c ≠ 0.** Then cz = ux = 0, so z = 0, so r² = 0, so P is the origin. Every other point of the circles x=0 and y=0 on the sphere is not in the locus. For example, with c=1 the point P=(0,1,1) is on the sphere, but (U−P)·(C−P) = 1 whatever u is.
+- **The origin.** Any nonzero u and v work: the vectors U, V, C are nonzero and pairwise orthogonal.
+- **Points with xy ≠ 0.** Then z = r²/(2c) ≠ 0. Taking u = cz/x and v = cz/y solves all three equations, and all three vectors are nonzero.
+- **c = 0.** Then P = O = C, so the line PC is undefined and the locus is empty. The problem only says "C is a fixed point on OZ", so this case is arguably in scope. The stored solution handles it this way too.
+
+So the true locus is: the sphere, minus the great circles x=0 and y=0, plus the origin (for c ≠ 0); and empty for c = 0. The stored solution reaches exactly this in its own text ("sphere less two great circles but including the point 0"). But the boxed answer and the key give only the sphere equation. Read as a locus, that is the whole sphere, which is strictly larger than the true answer. So the dataset key is wrong. This is not a matter of style: a model that answers "the whole sphere" is mathematically wrong, and the key would mark it correct.
+
+**Checking the proposals**
+
+- **Reviewer anthropic:** the set {sphere, xy≠0} ∪ {origin} is correct, and it notes the c=0 case. The `\text{ (for } c \neq 0\text{; empty if } c = 0)` construction is valid LaTeX, if a little awkward. The `before` strings match the data exactly. The patch is minimal and correct.
+- **Reviewer openai:** the same set written as a `cases` expression, which also covers c=0. The `before` strings match. The patch is correct and minimal, and its format is slightly cleaner.
+
+I endorse both. I give the openai form as the amended patch because the cases notation is the cleaner of the two.
+
+===JSON===
+{"item": "1947_12", "final_decision": "real_error", "endorse": {"anthropic": true, "openai": true}, "amended_patch": {"scope": "1947_12 (orig)", "key": {"before": "x^2 + y^2 + (z - c)^2 = c^2", "after": "\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}"}, "problem_edits": [], "solution_edits": [{"row": null, "before": "This makes the final answer \\boxed{x^2 + y^2 + (z - c)^2 = c^2}.", "after": "This makes the final answer \\boxed{\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}}."}]}, "checks": "Derived ux=vy=cz=r^2/2, so r^2=2cz; on x=0 or y=0 this forces P=O when c≠0. Exact-Fraction check: 192 points on the sphere with xy≠0 (c in {1,-2,3}, P=(2ca/D,2cb/D,2c/D)) with u=cz/x, v=cz/y give three nonzero, pairwise-orthogonal vectors. The origin with u=1, v=2 works. Counterexample: c=1, P=(0,1,1) is on the sphere but (U-P)·(C-P)=1 for every u.", "notes_for_human": "The official solution's own text gives the correct locus (sphere minus the great circles x=0 and y=0, plus the origin); only the boxed answer and key are too coarse. Including the c=0 case (empty locus) follows the solution's own remark. Either reviewer's patch is acceptable."}
+===END===

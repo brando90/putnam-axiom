@@ -1,0 +1,50 @@
+Let \(S_n=\sum_{k=1}^n(k/n)^n\). Independently of the stored key, \(S_n>1\). The lower Riemann sum gives
+\[
+\frac{S_n-1}{n}<\int_0^1x^n\,dx=\frac1{n+1},
+\]
+so \(S_n<1+n/(n+1)<2\). Thus **lower bound \(1\), upper bound \(2\), sum \(3\)** satisfies the stated request.
+
+Strict convexity also gives the trapezoidal inequality
+\[
+\frac1{n+1}<\frac{S_n-\tfrac12}{n},
+\]
+hence
+\[
+\frac{3n+1}{2n+2}<S_n<2.
+\]
+These bounds sum to the stored key, \((7n+5)/(2n+2)\). However, the statement does not select this lower bound. At \(n=2\),
+\[
+1<\frac76< S_2=\frac54<2,
+\]
+so the valid bound sums \(3\) and \(19/6\) differ. This is a concrete **problem defect**, not an arithmetic error in the key.
+
+The reviewers’ sharp uniform bounds are also correct. Writing \(S_n=\sum_{j=0}^{n-1}(1-j/n)^n\), each fixed positive-\(j\) term increases with \(n\): for \(x>j\),
+\[
+\frac{d}{dx}\left[x\log(1-j/x)\right]
+=\log(1-j/x)+\frac{j}{x-j}>0.
+\]
+Together with the additional positive term, this proves strict increase of \(S_n\). Each term tends to \(e^{-j}\) and is bounded by \(e^{-j}\); the geometric tail therefore gives \(S_n\to e/(e-1)\). The minimum is \(5/4\), and the supremum is \(e/(e-1)\). Replacing the key with their sum would nevertheless impose an unstated optimality requirement.
+
+Python standard-library `Fraction` calculations verified the inequalities and key addition for all 199 integers \(2\le n\le200\), including
+\[
+S_2=\frac54,\qquad S_3=\frac43,\qquad S_4=\frac{177}{128}.
+\]
+
+**Patch assessment:**
+
+- **Anthropic:** The replacement statement correctly specifies the intended bounds and preserves the key. However, the patch is incomplete as a full repair: the solution’s binomial notation is mathematically false, not merely cosmetic. At \(n=2\), its first displayed inequality literally becomes \(1/3<1/4\). Add the five solution substitutions from the OpenAI proposal, applied to every occurrence. The OpenAI proposal also accomplishes the statement repair with smaller edits.
+- **OpenAI:** Endorsed unchanged, with every solution substitution applied globally. Its two problem edits identify the bounds, and its five notation substitutions restore the intended proof. The key remains correct. This is an original item; no template rows are implicated. No Lean source was supplied, so neither reviewer’s Lean-specific assertion is established here.
+
+===JSON===
+{
+  "item": "1962_11",
+  "final_decision": "real_error",
+  "endorse": {
+    "anthropic": false,
+    "openai": true
+  },
+  "amended_patch": null,
+  "checks": "Independently derived 1 < S_n < 1+n/(n+1) < 2 and (3n+1)/(2n+2) < S_n using integral comparisons. Python Fraction verified these inequalities and the stored-key addition for 199 integers n=2,...,200. Exact values: S_2=5/4, S_3=4/3, S_4=177/128. At n=2, valid bound sums 3 and 19/6 establish nonuniqueness. The literal binomial trapezoidal expression equals 1/4, contradicting its asserted inequality 1/3 < 1/4. Independently proved monotonicity and the limit e/(e-1).",
+  "notes_for_human": "Adopt the OpenAI patch without amendment; apply all five solution substitutions to every occurrence. Retain the stored key. The Anthropic statement repair is mathematically valid but must include those same solution substitutions to fully repair the item. Explicitly naming the bounds makes the requested answer elementary, but resolves the actual ambiguity without imposing optimality. No historical-source or Lean claim is needed for this verdict. Dataset files were not edited; the completion log was appended locally and left uncommitted to preserve concurrent shared-state changes."
+}
+===END===

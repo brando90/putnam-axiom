@@ -1,0 +1,22 @@
+The flag is a real error in the dataset. The stored key `k(k-1)a_1^{k-2}a_2` is not $b_k$. In the official solution it is the coefficient of $x^k$ in $kP(x)^{k-1}$ when $k$ is odd. That is an in-between step in a proof that $k!\,b_k$ is odd. The rewrite then boxed that number as if it were the answer.
+
+**My answer, worked out before reading the key.** $e^{P(x)}=\prod_{j=1}^n e^{a_jx^j}$. Multiplying the series together gives
+$$b_k=\sum_{\substack{m_1,\dots,m_n\ge 0\\ \sum_j j\,m_j=k}}\ \prod_{j=1}^n \frac{a_j^{m_j}}{m_j!}.$$
+So $b_0=1$, $b_1=a_1$, $b_2=a_1^2/2+a_2$ and $b_3=a_1^3/6+a_1a_2+a_3$. There is no simpler closed form.
+
+**How I checked it (Python, exact fractions).**
+- I computed the series exactly from $b'=P'b$, which gives $k\,b_k=\sum_j j\,a_j\,b_{k-j}$.
+- I tested three polynomials: $P=x$, $P=3x+2x^2-x^3$ and $P=x+5x^2+7x^3$, for $k=0$ to $7$.
+- The multinomial formula matched the computed $b_k$ every time. $k!\,b_k$ was an odd integer every time, as the original Putnam result says.
+- The stored key fails every test:
+  - For $P=x$, $b_2=1/2$ but the key gives $0$. In general the key is $0$ whenever $a_2=0$.
+  - For $3x+2x^2-x^3$, $b_2=13/2$ but the key gives $4$.
+  - For $x+5x^2+7x^3$, $b_2=11/2$ but the key gives $10$.
+
+**The problem statement is also flawed.** The original Putnam 2022 B1 asks you to prove $b_k\neq 0$ for all $k\ge 0$. The rewrite asks you to "find $b_k$", which only has the multinomial sum as an answer. That makes it a weak fit for grading against a single key.
+
+The smallest fix is to replace the key with the multinomial formula, and to correct the solution where it says "$b_k$ is odd" but means "$k!\,b_k$ is odd". A cleaner alternative would be to restate the item to match the original result ("$k!\,b_k$ is an odd integer, so $b_k\neq0$"), but that changes the problem, so I have left it for a human to decide.
+
+===JSON===
+{"item": "2022_B1", "own_answer": "b_k = \\sum_{m_1,\\ldots,m_n\\ge 0,\\ \\sum_j j m_j = k} \\prod_{j=1}^n a_j^{m_j}/m_j!  (e.g. b_0=1, b_1=a_1, b_2=a_1^2/2+a_2, b_3=a_1^3/6+a_1a_2+a_3); moreover k! b_k is an odd integer", "stored_key_ok": false, "decision": "real_error", "confidence": "high", "checks": "Computed b_k exactly from k b_k = sum_j j a_j b_{k-j} for P = x, 3x+2x^2-x^3 and x+5x^2+7x^3, k = 0..7. The multinomial formula matched in every case, and k! b_k was an odd integer in every case. The stored key k(k-1)a_1^{k-2}a_2 disagrees: P=x gives b_2=1/2 vs key 0; P=3x+2x^2-x^3 gives b_2=13/2 vs key 4; P=x+5x^2+7x^3 gives b_2=11/2 vs key 10.", "reasoning": "The key is an in-between coefficient (the x^k coefficient of k P^{k-1}) from the parity proof, not b_k. b_k is the multinomial sum, which has no simpler closed form.", "patch": {"scope": "2022_B1 (orig)", "key": {"before": "k(k-1)a_1^{k-2}a_2", "after": "\\sum_{\\substack{m_1,\\ldots,m_n\\ge 0\\\\ m_1+2m_2+\\cdots+n m_n=k}} \\prod_{j=1}^{n} \\frac{a_j^{m_j}}{m_j!}"}, "problem_edits": [], "solution_edits": [{"row": null, "before": "we want to show that $b_k$ is odd.", "after": "we want to show that $k!\\,b_k$ is odd."}, {"row": null, "before": "the coefficient of $x^k$ is $\\boxed{k(k-1)a_1^{k-2}a_2}$, which is again an even integer.", "after": "the coefficient of $x^k$ is $k(k-1)a_1^{k-2}a_2$, which is again an even integer. (Explicitly, expanding $e^{P(x)}=\\prod_j e^{a_jx^j}$ gives $b_k=\\boxed{\\sum_{m_1+2m_2+\\cdots+nm_n=k}\\prod_{j=1}^n \\frac{a_j^{m_j}}{m_j!}}$.)"}]}, "needs_lean_restatement": true, "notes_for_human": "The rewrite turned Putnam 2022 B1 ('prove b_k != 0 for all k >= 0') into 'find b_k' and boxed an in-between step from the proof. The patch replaces the key with the multinomial formula, which is correct but awkward for a final-answer grader. A cleaner option is to restate the item to match the original result: 'Show that k! b_k is an odd integer for all k >= 0' (so b_k != 0). That would be a change to the problem, so it needs human sign-off. The Lean statement encodes the old key and must be redone either way."}
+===END===

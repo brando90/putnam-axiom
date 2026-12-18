@@ -1,0 +1,248 @@
+{
+ "1940_3": {
+  "status": "proposed_fix",
+  "proposer": "openai",
+  "patch": {
+   "scope": "orig 1940_3",
+   "key": {
+    "before": "cAe^{Ax}",
+    "after": "\\begin{cases}\\text{any continuous }f:I\\to\\mathbb R,&n=1,\\\\ Ce^{Bx},\\quad C,B\\in\\mathbb R,\\ B^{n-1}=n,&n\\in\\mathbb Z,\\ n\\ge2.\\end{cases}"
+   },
+   "problem_edits": [
+    {
+     "row": null,
+     "before": "Find $f(x)$ such that",
+     "after": "Let $n$ be a fixed positive integer, and consider real-valued continuous functions $f$ on a nonempty open interval $I\\subseteq\\mathbb R$. Find $f(x)$ such that"
+    }
+   ],
+   "solution_edits": [
+    {
+     "row": null,
+     "before": "\\[ h'(x)^{n-1} = nh(x)^{n-1} \\tag{5} \\]\n\\[ h'(x) = Ah(x) \\tag{6} \\]\nwhere $A = n^{1/(n-1)}$. Hence\n\\[ h(x) = ce^{Ax} \\tag{7} \\]\nfor some constant $c$. Finally\n\\[ f(x) = h'(x) = \\boxed{cAe^{Ax}}. \\tag{8} \\]",
+     "after": "\\[ h'(x)=0\\quad\\text{or}\\quad h'(x)^{n-1}=nh(x)^{n-1}. \\tag{5} \\]\nFor positive integers $n\\ge2$, put $A=n^{1/(n-1)}>0$. Equation (5) implies $|h'|\\le A|h|$, so if $h$ vanishes anywhere on the interval, it vanishes identically. Otherwise $h'/h$ is continuous and takes values in $\\{0,A\\}$ for even $n$, or $\\{0,A,-A\\}$ for odd $n$, and is therefore constant. The value zero gives $f=0$. Every other value $B$ satisfies $B^{n-1}=n$, and then\n\\[ h(x)=ce^{Bx},\\qquad f(x)=h'(x)=cBe^{Bx}. \\]\nConversely, these functions satisfy $(h^n)'=(h')^n$. Thus, including the zero solution, the answer for $n\\ge2$ is\n\\[ \\boxed{f(x)=Ce^{Bx},\\qquad C,B\\in\\mathbb R,\\quad B^{n-1}=n}. \\tag{8} \\]\nHere $B=A$ for even $n$, while $B=\\pm A$ for odd $n\\ge3$; $C$ is arbitrary."
+    }
+   ]
+  },
+  "review": {
+   "anthropic": {
+    "stage_b_endorsed_proposal": false,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   },
+   "openai": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   }
+  },
+  "both_families_endorse_final_text": true
+ },
+ "1940_12": {
+  "status": "unclear_human"
+ },
+ "1947_12": {
+  "status": "proposed_fix",
+  "proposer": "openai",
+  "patch": {
+   "scope": "orig 1947_12",
+   "key": {
+    "before": "x^2 + y^2 + (z - c)^2 = c^2",
+    "after": "\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}"
+   },
+   "problem_edits": [],
+   "solution_edits": [
+    {
+     "row": null,
+     "before": "This makes the final answer \\boxed{x^2 + y^2 + (z - c)^2 = c^2}.",
+     "after": "This makes the final answer \\boxed{\\begin{cases}\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+(z-c)^2=c^2,\\ xy\\ne0\\}\\cup\\{(0,0,0)\\},&c\\ne0,\\\\ \\varnothing,&c=0.\\end{cases}}."
+    }
+   ]
+  },
+  "review": {
+   "anthropic": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   },
+   "openai": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   }
+  },
+  "both_families_endorse_final_text": true
+ },
+ "2022_B1": {
+  "status": "proposed_fix",
+  "proposer": "openai",
+  "patch": {
+   "scope": "orig 2022_B1",
+   "key": {
+    "before": "k(k-1)a_1^{k-2}a_2",
+    "after": "\\sum_{\\substack{m_1,\\ldots,m_n\\geq 0\\\\m_1+2m_2+\\cdots+nm_n=k}}\\prod_{j=1}^{n}\\frac{a_j^{m_j}}{m_j!}"
+   },
+   "problem_edits": [],
+   "solution_edits": [
+    {
+     "row": null,
+     "before": "We prove that $b_k k!$ is an odd integer for all $k \\geq 0$.",
+     "after": "Expanding $e^{P(x)}=\\prod_{j=1}^{n}e^{a_jx^j}$ and collecting the coefficient of $x^k$ gives \\[ b_k=\\boxed{\\sum_{\\substack{m_1,\\ldots,m_n\\geq 0\\\\m_1+2m_2+\\cdots+nm_n=k}}\\prod_{j=1}^{n}\\frac{a_j^{m_j}}{m_j!}} \\qquad (k\\geq 0). \\] The indices $m_j$ are integers, and factors with $m_j=0$ equal $1$. We also prove that $b_k k!$ is an odd integer for all $k \\geq 0$."
+    },
+    {
+     "row": null,
+     "before": "we want to show that $b_k$ is odd.",
+     "after": "we want to show that $k!\\,b_k$ is an odd integer."
+    },
+    {
+     "row": null,
+     "before": "\\boxed{k(k-1)a_1^{k-2}a_2}",
+     "after": "k(k-1)a_1^{k-2}a_2"
+    }
+   ]
+  },
+  "review": {
+   "anthropic": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   },
+   "openai": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   }
+  },
+  "both_families_endorse_final_text": true
+ },
+ "G070": {
+  "status": "rejected_model_mistake"
+ },
+ "G072": {
+  "status": "rejected_model_mistake"
+ },
+ "G081": {
+  "status": "rejected_model_mistake"
+ },
+ "G092": {
+  "status": "rejected_model_mistake"
+ },
+ "1941_2": {
+  "status": "unclear_human"
+ },
+ "1941_4": {
+  "status": "unclear_human"
+ },
+ "1962_11": {
+  "status": "proposed_fix",
+  "proposer": "openai",
+  "patch": {
+   "scope": "orig 1962_11",
+   "key": null,
+   "problem_edits": [
+    {
+     "row": null,
+     "before": "find the upper and lower bound of:",
+     "after": "consider the following lower and upper bounds:"
+    },
+    {
+     "row": null,
+     "before": "$\\left(\\frac{1}{n}\\right)^n",
+     "after": "$\\frac{3n + 1}{2n + 2} < \\left(\\frac{1}{n}\\right)^n"
+    }
+   ],
+   "solution_edits": [
+    {
+     "row": null,
+     "before": "\\binom{0}{n}",
+     "after": "\\left(\\frac{0}{n}\\right)"
+    },
+    {
+     "row": null,
+     "before": "\\binom{1}{n}",
+     "after": "\\left(\\frac{1}{n}\\right)"
+    },
+    {
+     "row": null,
+     "before": "\\binom{2}{n}",
+     "after": "\\left(\\frac{2}{n}\\right)"
+    },
+    {
+     "row": null,
+     "before": "\\binom{n-1}{n}",
+     "after": "\\left(\\frac{n-1}{n}\\right)"
+    },
+    {
+     "row": null,
+     "before": "\\binom{n}{n}",
+     "after": "\\left(\\frac{n}{n}\\right)"
+    }
+   ]
+  },
+  "review": {
+   "anthropic": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   },
+   "openai": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   }
+  },
+  "both_families_endorse_final_text": true
+ },
+ "1969_B4": {
+  "status": "unclear_human"
+ },
+ "1982_A5": {
+  "status": "unclear_human"
+ },
+ "G045": {
+  "status": "rejected_model_mistake"
+ },
+ "G047": {
+  "status": "rejected_model_mistake"
+ },
+ "G091": {
+  "status": "rejected_model_mistake"
+ },
+ "1938_13": {
+  "status": "proposed_fix",
+  "proposer": "openai",
+  "patch": {
+   "scope": "orig 1938_13",
+   "key": {
+    "before": "\\left(h(1-m),\\ m<1\\right)",
+    "after": "\\left(h\\max\\{0,1-m\\},\\ m<1\\right)"
+   },
+   "problem_edits": [],
+   "solution_edits": [
+    {
+     "row": null,
+     "before": "\\boxed{\\left(h(1-m),\\ m<1\\right)}",
+     "after": "\\boxed{\\left(h\\max\\{0,1-m\\},\\ m<1\\right)}"
+    }
+   ]
+  },
+  "review": {
+   "anthropic": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   },
+   "openai": {
+    "stage_b_endorsed_proposal": true,
+    "stage_c_endorsed_exact_text": true,
+    "stage_c_required_change": null
+   }
+  },
+  "both_families_endorse_final_text": true
+ },
+ "2005_A2": {
+  "status": "unclear_human"
+ },
+ "2006_B6": {
+  "status": "rejected_model_mistake"
+ }
+}

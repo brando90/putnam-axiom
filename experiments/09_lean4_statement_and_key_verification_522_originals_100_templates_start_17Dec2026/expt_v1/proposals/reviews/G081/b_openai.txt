@@ -1,0 +1,34 @@
+Let \(a(k,m)\) count the specified sequences and put
+\[
+q=\sum_{s\in\{1,2,3,4,5,6,10\}}2^{-s}
+=\frac{63}{64}+\frac1{1024}
+=\frac{1009}{1024}.
+\]
+Expanding the product gives
+\[
+\sum_m a(k,m)2^{-m}=q^k.
+\]
+Every summand is nonnegative, so \(a(k,m)\le 2^m q^k\); thus \(q\) is admissible.
+
+Conversely, any admissible real \(c\) satisfies \(c\ge \tfrac12>0\), by taking \(k=m=1\). There are at most \(9k+1\) possible sums, since \(k\le m\le10k\). Consequently,
+\[
+q^k=\sum_{m=k}^{10k}a(k,m)2^{-m}\le(9k+1)c^k,
+\qquad
+c\ge\frac{q}{(9k+1)^{1/k}}.
+\]
+Letting \(k\to\infty\) proves \(c\ge q\). Hence the least constant is exactly \(1009/1024=2018/2048\).
+
+Each released row requests \(2^M c^L\), and all five stored keys equal this expression with the correct parameters. Exact Python arithmetic independently verified the weighted identity and coefficient bounds for \(k=1,\ldots,30\), covering 4,125 nonzero coefficients, and checked all five key expressions.
+
+The generator has separate defects: it asks for exact cardinality while returning a bound, and it leaves the final set name hard-coded as \(S\). For example, length \(100\) and raw total sum \(10000\) produce displayed sum \(10100>1000\), so the actual cardinality is zero while the generated key is positive. These defects do not occur in the supplied released questions. Both reviewers correctly propose no patch.
+
+===JSON===
+{
+  "item": "G081",
+  "final_decision": "model_mistake",
+  "endorse": {},
+  "amended_patch": null,
+  "checks": "Computed sum_{s in {1,2,3,4,5,6,10}} 2^{-s} = 1009/1024 using Python fractions. Exact recurrence for k=1..30 verified 4125 nonzero coefficients, the weighted-sum identity, strict coefficient bounds, and the maximum-term lower bound. All five released keys matched the derived bounds exactly. Verified the generator-only empty-set counterexample L=100, raw total_sum=10000; also verified that L=100, displayed sum=200 yields a generated bound with denominator 2^800, which cannot equal a cardinality.",
+  "notes_for_human": "Both stage-A conclusions are correct; neither supplies a patch, so endorse is empty. Released rows 405-409 require no correction. Future raw generator output would retain the exact-cardinality/bound mismatch and hard-coded set-name bug. Any Lean statement formalizing exact cardinality would need to be aligned with the released upper-bound question; Lean source was not independently inspected. Completion log was appended locally; concurrent shared-state changes and an existing unpushed commit were preserved."
+}
+===END===

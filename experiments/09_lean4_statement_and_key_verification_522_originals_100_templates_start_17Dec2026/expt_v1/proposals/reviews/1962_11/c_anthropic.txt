@@ -1,0 +1,26 @@
+The patch is correct as written, and I endorse it. The main caveat is that the item becomes trivial.
+
+**1. Do the `before` strings match the stored data?** Yes. I checked them by script against the stored problem and solution text.
+- The problem string "find the upper and lower bound of:" appears exactly once.
+- The problem string `$\left(\frac{1}{n}\right)^n` appears exactly once. The `$` makes the match unique, because the `\frac{2}{n}` and `\frac{n}{n}` terms have no `$` in front.
+- The five solution strings `\binom{0}{n}`, `\binom{1}{n}`, `\binom{2}{n}`, `\binom{n-1}{n}` and `\binom{n}{n}` all appear in the solution. Most appear 3–4 times, and `\binom{0}{n}` appears once.
+- `\binom{n}{n}` is not a substring of `\binom{n-1}{n}`, so the replacements don't interfere with each other.
+- If each replacement is applied to every occurrence, no `\binom` is left.
+
+**2. Is the result well posed and correct?** The patched problem reads:
+
+"For every integer $n$ greater than 1 consider the following lower and upper bounds: $\frac{3n+1}{2n+2} < (1/n)^n + \cdots + (n/n)^n < 2$ and return the sum of the two."
+
+This has one answer: (3n+1)/(2n+2) + 2 = (7n+5)/(2n+2). That equals the stored key, which the patch leaves unchanged (`key: null`). I also checked the facts the solution relies on:
+- I checked that (3n+1)/(2n+2) < S_n < 2 for every n from 2 to 299. The check used exact fractions for n < 60 and floating point above that. At n=2, S_2 = 5/4 and the lower bound is 7/6.
+- I checked that L + 2 = (7n+5)/(2n+2) exactly.
+- The stored proof holds up. The trapezoid rule overestimates the integral of a convex function, which gives the lower bound. The inequality 1 − x ≤ e^{−x} gives S_n ≤ e/(e−1) ≈ 1.582 < 2.
+- The `\binom` → `\left(\frac{k}{n}\right)` edits fix a notation error and don't change the mathematics.
+
+So the solution now matches the key.
+
+**3. Does it change what is asked beyond what's needed?** Only as much as needed. The original Putnam 1962 problem asks for a proof of exactly these bounds, and the stored "find" version had no unique answer while already giving away the upper bound 2. Stating both bounds is the smallest edit that makes the item well posed and keeps the key the original source supports. Switching to inf + sup = 5/4 + e/(e−1) would be a different question with a new key.
+
+===JSON===
+{"item": "1962_11 (orig)", "endorse": true, "checks": "Searched the stored problem and solution text for each `before` string and counted matches. Problem strings: 1 match each. Solution strings: \\binom{0}{n} 1, \\binom{1}{n} 4, \\binom{2}{n} 4, \\binom{n-1}{n} 3, \\binom{n}{n} 4. No overlap between the strings; no \\binom left after replace-all. Patched problem text reads correctly. Checked (3n+1)/(2n+2) < sum_{k=1}^n (k/n)^n < 2 for n=2..299 (exact Fractions for n<60, floats after). Checked (3n+1)/(2n+2)+2 = (7n+5)/(2n+2) exactly. Confirmed sup S_n = e/(e-1) ≈ 1.582 < 2 and S_2 = 5/4 > 7/6. Checked the stored proof (trapezoid rule on a convex function; 1-x <= e^{-x}). The boxed answer matches the key.", "required_change": null, "notes_for_human": "(a) Each solution_edit must replace EVERY occurrence. Most of these strings appear 3-4 times, so first-match-only would leave \\binom notation behind. (b) After the patch the item is easy: the answer is the sum of two expressions printed in the problem. That comes from turning a proof problem into a final-answer item, and the stored version already gave away the upper bound 2. The patch makes the item well posed and keeps the key the source supports. Consider marking this item as low-difficulty or excluding it from headline scores. Changing the key to inf+sup = 5/4 + e/(e-1) would be a different question."}
+===END===

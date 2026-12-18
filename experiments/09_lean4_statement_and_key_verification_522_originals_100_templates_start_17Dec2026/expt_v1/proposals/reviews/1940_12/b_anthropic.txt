@@ -1,0 +1,26 @@
+**Decision: model mistake.** The stored key is fine. Stage-A reviewer `anthropic` is right, and I do not endorse the `openai` patch. Separately, the stored solution has one real typo, which I patch below.
+
+**My own answer.** I derived this before reading the key. Write P = (x, y, z) and A = diag(a, b, c). For a unit normal n_i, the plane n_i·X = δ_i is tangent exactly when δ_i² = n_iᵀA⁻¹n_i and δ_i ≠ 0. If the planes are mutually perpendicular, P lies on all three, and the normals form an orthonormal frame. So |P|² = Σδ_i² = tr A⁻¹ = 1/a + 1/b + 1/c.
+
+For the converse, let M = A⁻¹ − PPᵀ. On the sphere, tr M = 0, so there is an orthonormal frame in which every diagonal entry of M is zero. That frame gives three perpendicular planes through P with δ_i² = n_iᵀA⁻¹n_i. Under projective tangency, which allows δ_i = 0, this proves the converse, so the locus is the whole director sphere. For an ellipsoid, A⁻¹ is positive definite, so δ_i ≠ 0 holds automatically.
+
+**Checking the claimed counterexamples by hand.** I did these by hand and ran no code.
+- **a = b = 1, c = −1, P = (1, 0, 0).** P is on the sphere, since the radius² is 1. A plane through P has δ = α, so the tangency condition α² + β² − γ² = α² forces β = ±γ.
+  - With δ ≠ 0, the normals are (1, t, t) or (1, t, −t).
+  - Two normals from different families have dot product 1, so they are never orthogonal.
+  - Normals from one family lie in a 2-dimensional span, so they cannot give three orthogonal vectors.
+  - So under strict Euclidean tangency, P is not attained. If asymptotic planes count, P is attained by the planes with normals (1, 0, 0), (0, 1, 1) and (0, 1, −1).
+- **a = b = 1, c = −1/2.** The radius² is 0, so the sphere is just the origin. Every plane through the origin has δ = 0, so the origin is only attained if asymptotic planes count.
+
+So the models' exceptions are real, but only under strict Euclidean tangency. They arise only for degenerate hyperboloids, where (a+b)(b+c)(c+a) = 0 or 1/a + 1/b + 1/c = 0. The stored solution itself treats asymptotic planes as "tangent at infinity" and sets up the δ = 0 case to use later. That convention is what makes the director sphere exact, and the director sphere is the classical answer to this problem.
+
+**Why this is not a dataset error.**
+- The disagreement is about tangency convention in measure-zero degenerate cases, not about the answer.
+- The `openai` key, the sphere plus the condition (b+c)²x² + (c+a)²y² + (a+b)²z² ≠ 0, is correct under strict tangency. But it would mark the classical answer wrong, and it adds a long converse proof that I could not fully verify (its rank-3 step is only sketched).
+- That patch rewrites the problem's meaning through the key rather than fixing a defect. "Unclear" would also be defensible, but the solution's explicit projective framing tips it to model mistake.
+
+**What I do endorse from the `openai` patch.** Its first solution edit fixes a real typo. The stored solution says "∑α_i²/a = ∑β_i²/b = ∑γ_i²/c = 1". The columns of an orthogonal matrix are unit vectors, so the correct statement is ∑α_i² = ∑β_i² = ∑γ_i² = 1. The solution's own later step uses (1/a)∑α_i² = 1/a, which confirms this. My amended patch is just that one edit, with no key change.
+
+===JSON===
+{"item": "1940_12", "final_decision": "model_mistake", "endorse": {"openai": false}, "amended_patch": {"scope": "orig 1940_12", "key": null, "problem_edits": [], "solution_edits": [{"row": null, "before": "\\sum \\frac{\\alpha_i^2}{a} = \\sum \\frac{\\beta_i^2}{b} = \\sum \\frac{\\gamma_i^2}{c} = 1.", "after": "\\sum \\alpha_i^2 = \\sum \\beta_i^2 = \\sum \\gamma_i^2 = 1."}]}, "checks": "Derived |P|^2 = sum delta_i^2 = tr A^{-1} = 1/a+1/b+1/c (necessity). Converse: M = A^{-1} - PP^T has trace 0, so a zero-diagonal orthonormal frame exists, which proves tangency in the projective sense. For ellipsoids delta_i != 0 automatically. By hand (no code run): for x^2+y^2-z^2=1 at P=(1,0,0), Euclidean-tangent normals are (1,t,+-t). Cross-family dot products are 1 and same-family normals have rank 2, so P is not attained under strict Euclidean tangency but is attained with asymptotic planes (normals (1,0,0),(0,1,1),(0,1,-1)). For (1,1,-1/2) the sphere is the origin and only delta=0 planes pass through it. Confirmed the solution typo: orthogonal-matrix columns are unit vectors, so sum alpha_i^2 = 1, not sum alpha_i^2/a = 1, consistent with the solution's later step (1/a) sum alpha_i^2 = 1/a.", "notes_for_human": "Stored key (director sphere) is the classical answer and is exact under the projective-tangency convention that the stored solution itself introduces (asymptotic planes are 'tangent at infinity'). The strict-Euclidean exceptions occur only for degenerate hyperboloids ((a+b)(b+c)(c+a)=0 or 1/a+1/b+1/c=0). The openai key patch would mark the classical answer wrong, and its long converse proof is only sketched and not verified. Its first solution edit fixes a real typo and is kept. Optional, outside the patch: problem text 'Find that the locus' should read 'Find the locus'. 'Unclear' is a defensible alternative if strict Euclidean tangency is judged to govern."}
+===END===

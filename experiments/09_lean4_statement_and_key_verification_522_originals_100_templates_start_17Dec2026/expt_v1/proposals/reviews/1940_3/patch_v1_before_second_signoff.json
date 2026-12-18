@@ -1,0 +1,18 @@
+{
+ "proposer": "openai",
+ "patch": {
+  "scope": "orig 1940_3",
+  "key": {
+   "before": "cAe^{Ax}",
+   "after": "\\begin{cases}\\text{any }f\\text{ admitting an antiderivative},&n=1,\\\\ Ce^{Bx},\\quad C,B\\in\\mathbb R,\\ B^{n-1}=n,&n\\in\\mathbb Z,\\ n\\ge2.\\end{cases}"
+  },
+  "problem_edits": [],
+  "solution_edits": [
+   {
+    "row": null,
+    "before": "\\[ h'(x)^{n-1} = nh(x)^{n-1} \\tag{5} \\]\n\\[ h'(x) = Ah(x) \\tag{6} \\]\nwhere $A = n^{1/(n-1)}$. Hence\n\\[ h(x) = ce^{Ax} \\tag{7} \\]\nfor some constant $c$. Finally\n\\[ f(x) = h'(x) = \\boxed{cAe^{Ax}}. \\tag{8} \\]",
+    "after": "\\[ h'(x)=0\\quad\\text{or}\\quad h'(x)^{n-1}=nh(x)^{n-1}. \\tag{5} \\]\nFor positive integers $n\\ge2$, put $A=n^{1/(n-1)}>0$. Equation (5) implies $|h'|\\le A|h|$, so if $h$ vanishes anywhere on the interval, it vanishes identically. Otherwise $h'/h$ is continuous and takes values in $\\{0,A\\}$ for even $n$, or $\\{0,A,-A\\}$ for odd $n$, and is therefore constant. The value zero gives $f=0$. Every other value $B$ satisfies $B^{n-1}=n$, and then\n\\[ h(x)=ce^{Bx},\\qquad f(x)=h'(x)=cBe^{Bx}. \\]\nConversely, these functions satisfy $(h^n)'=(h')^n$. Thus, including the zero solution, the answer for $n\\ge2$ is\n\\[ \\boxed{f(x)=Ce^{Bx},\\qquad C,B\\in\\mathbb R,\\quad B^{n-1}=n}. \\tag{8} \\]\nHere $B=A$ for even $n$, while $B=\\pm A$ for odd $n\\ge3$; $C$ is arbitrary."
+   }
+  ]
+ }
+}

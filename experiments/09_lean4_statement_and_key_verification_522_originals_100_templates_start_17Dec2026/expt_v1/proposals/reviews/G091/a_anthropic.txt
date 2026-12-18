@@ -1,0 +1,22 @@
+The stored key \frac{1}{4} is right for all five released rows (455–459) and for the original problem. The flag is a model mistake in what ships. The real defect is in the template generator, which is not what was released.
+
+**My own answer.** I worked from the problem text before looking at the key.
+- With consecutive triplets, the median of three i.i.d. draws with CDF F has CDF 3F² − 2F³. So F_n is the n-th iterate of g(x) = 3x² − 2x³.
+- By symmetry and integration by parts, μ_n = 2∫₀^{1/2} F_n(x) dx.
+- Then μ_0 = 1/4 and μ_1 = 2(1/8 − 1/32) = 3/16.
+- The ratio μ_n/(2/3)^n never decreases, so the inequality is tightest at n = 0. That forces C ≤ 1/4. The official argument proves μ_k ≥ (2/3)μ_{k−1}, which makes C = 1/4 hold for every n. So the largest constant is **1/4**.
+
+**Numeric check.** I integrated μ_n numerically (midpoint rule, 2×10⁵ points) for n = 0..8:
+- μ_n: 0.25, 0.1875, 0.1335937 (= 171/1280 exactly), 0.09212, 0.06241, …
+- μ_n/(2/3)^n: 0.25, 0.28125, 0.30059, 0.31092, 0.31595, 0.31829, 0.31935, 0.31983, 0.32004.
+- The ratio rises steadily, so its minimum is at n = 0, giving C = 1/4.
+
+The upper limit (52184, 16011, 86870, 83819 or 6629) doesn't matter because the minimum is always at n = 0. Row 458 renames the constant to K because the survivor is called C there; that is fine.
+
+**The generator.** The template's `functional_q` asks a different question: "smallest possible value of μ" starting from 3^c numbers. It also drops "consecutive" from the triplets. Its key, (1/4)(2/3)^c, is wrong for every c ≥ 1, because μ_c is strictly larger (for example μ_1 = 3/16 > 1/6). For c = 0 its text asks for "3^{-1} numbers", which makes no sense. Its solution also leaves out the absolute value, and the final \mu sits outside math mode. None of this reaches the released rows: they were rewritten to the original "largest C" question with key 1/4. The older keys on `main` ((1/4)(2/3)^c) would be wrong for these row texts, and the current rows have already fixed that.
+
+No patch is needed for the released rows. The generator should be rewritten if anyone draws from it again.
+
+===JSON===
+{"item": "G091", "own_answer": "C = 1/4 (minimum of mu_n/(2/3)^n is at n=0 where mu_0=1/4; ratio nondecreasing)", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Numerically integrated mu_n = 2*int_0^{1/2} g^[n](x)dx, g=3x^2-2x^3, for n=0..8 (midpoint rule, 2e5 points): mu = 0.25, 0.1875, 0.13359375 (=171/1280), 0.09212, 0.06241, ...; ratio mu_n/(2/3)^n = 0.25, 0.28125, 0.30059, 0.31092, 0.31595, 0.31829, 0.31935, 0.31983, 0.32004, strictly increasing, min 1/4 at n=0. Exact mu_1 = 3/16.", "reasoning": "All released rows 455-459 ask for the largest C with mu_n >= C(2/3)^n for 0<=n<=c. Equality holds at n=0, and the official proof gives mu_k >= (2/3)mu_{k-1}, so C=1/4 for any upper limit. The stored key 1/4 is correct. The defect the models flagged is in the unreleased generator (functional_q asks for the 'smallest possible value of mu' with key (1/4)(2/3)^c, which is wrong for c>=1). That does not apply to the shipped rows.", "patch": null, "needs_lean_restatement": true, "notes_for_human": "Released rows are fine. The template generator is defective if it is ever redrawn: (1) functional_q asks for the 'smallest possible value of mu', and its key (1/4)(2/3)^c is wrong for every c>=1 since mu_c is strictly larger (mu_1=3/16>1/6); (2) it omits 'consecutive'; (3) c=0 gives '3^{-1} numbers'; (4) functional_ans drops the absolute value; (5) the trailing \\mu is outside math mode; (6) var_N/var_X can collide with each other or with C. The generator should be rewritten to match the released-row wording (largest C, key 1/4) with c>=1. The older main keys (1/4)(2/3)^c are wrong for the current row texts; the audit branch already uses 1/4. The Lean statement (per Exp 09 fidelity notes) formalizes the generator claim mu c = (1/4)(2/3)^c rather than the released 'largest C' claim and should be restated."}
+===END===

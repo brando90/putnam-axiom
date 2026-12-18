@@ -1,0 +1,27 @@
+The original statement has a REAL problem defect: unspecified bounds do not determine a unique sum. The patch resolves this by explicitly identifying the intended bounds.
+
+Both problem `before` strings occur once in the supplied dossier. The five solution strings occur respectively 1, 4, 4, 3, and 4 times; replacing every occurrence removes the erroneous binomial notation.
+
+Let \(S_n=\sum_{k=1}^n(k/n)^n\). Strict convexity gives
+\[
+\frac1{n+1}<\frac{S_n-\frac12}{n},
+\qquad
+S_n>\frac{3n+1}{2n+2}.
+\]
+The strict lower Riemann-sum inequality gives
+\[
+\frac{S_n-1}{n}<\frac1{n+1},
+\qquad
+S_n<1+\frac n{n+1}<2.
+\]
+Thus the requested sum is uniquely
+\[
+\frac{3n+1}{2n+2}+2=\frac{7n+5}{2n+2},
+\]
+matching the unchanged key.
+
+The solution’s sharper exponential bound and limit are also correct: extend \((1-i/n)^n\) by zero for \(i\ge n\); its terms converge to \(e^{-i}\) and are bounded by the summable sequence \(e^{-i}\). This sharper bound does not change which two bounds the patched statement asks to add. The edits make only the necessary clarification and notation repairs.
+
+===JSON===
+{"item":"1962_11","endorse":true,"checks":"Verified all seven before strings against the supplied dossier and applied all occurrences in memory. Python standard-library Fraction checks passed for all 299 integers n=2 through 300: both bounds, trapezoidal and lower Riemann inequalities, and the key identity. Independently proved the inequalities for every integer n>1 and verified the solution's exponential bound and limit.","required_change":null,"notes_for_human":"REAL problem_defect in the original wording. Endorse the proposed patch exactly as written; key:null correctly preserves the existing mathematical answer. Dataset unchanged. Completion log remains uncommitted to preserve concurrent shared-state work."}
+===END===

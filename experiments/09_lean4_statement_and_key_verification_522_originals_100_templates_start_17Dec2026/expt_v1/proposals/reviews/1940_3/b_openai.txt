@@ -1,0 +1,43 @@
+Let \(h\) be the chosen antiderivative of \(f\). The integral identity is equivalent to
+\[
+(h')^n=(h^n)'=nh^{n-1}h'.
+\]
+For a fixed integer \(n\ge2\), this gives
+\[
+h'=0\quad\text{or}\quad (h')^{n-1}=nh^{n-1}.
+\]
+Set \(A=n^{1/(n-1)}>0\). Consequently, \(|h'|\le A|h|\), so a solution that vanishes anywhere is identically zero. Otherwise, under the stored solution’s continuity assumption, \(h'/h\) is continuous and takes values in the finite set \(\{0,A\}\) for even \(n\), or \(\{0,A,-A\}\) for odd \(n\). It must therefore be constant.
+
+Thus the complete answer for positive integers is
+\[
+\begin{cases}
+\text{any }f\text{ admitting an antiderivative},&n=1,\\
+f(x)=Ce^{Bx},\quad C,B\in\mathbb R,\quad B^{n-1}=n,&n\ge2.
+\end{cases}
+\]
+The zero function is included by \(C=0\). Conversely, choosing \(h=(C/B)e^{Bx}\) verifies every listed exponential directly. The classification also holds without assuming \(f\) continuous: wherever \(h\ne0\), \(h'/h=(\log|h|)'\) has the intermediate value property and hence cannot switch between those finitely many values.
+
+A decisive counterexample to the stored key occurs at \(n=3\):
+\[
+h=e^{-\sqrt3x},\qquad f=-\sqrt3e^{-\sqrt3x},\qquad
+\int f^3\,dx=e^{-3\sqrt3x}=h^3.
+\]
+Exact arithmetic verifies \((-\sqrt3)^3=-3\sqrt3\). This function cannot equal \(c\sqrt3e^{\sqrt3x}\): matching at \(x=0\) forces \(c=-1\), after which the values at \(x=1\) are approximately \(-0.30644\) and \(-9.78996\).
+
+The **anthropic** patch correctly adds the decreasing branch for odd \(n\ge3\), but is incomplete: its key still fails at \(n=1\), and its solution edit leaves both the unjustified cancellation and the incomplete final boxed answer. Replace its key and solution edits with the corresponding **openai** edits.
+
+The **openai** patch is correct and appropriately confined to the affected key and derivation. Its quoted replacement target matches the supplied solution. It handles zero solutions, excludes branch switching, includes \(n=1\), and preserves the existing positive-exponent solutions. I endorse it unchanged under the conventional positive-integer interpretation of \(n\). The unspecified domain of \(n\) remains a statement ambiguity, but the demonstrated error at \(n=3\) does not depend on disputed edge cases. This is an original item; no template rows require preservation.
+
+===JSON===
+{
+  "item": "1940_3",
+  "final_decision": "real_error",
+  "endorse": {
+    "anthropic": false,
+    "openai": true
+  },
+  "amended_patch": null,
+  "checks": "Independently derived the complete positive-integer solution families. Python fractions arithmetic in Q(sqrt(3)) verified (-sqrt(3))^3=-3sqrt(3) exactly. Seven numerical checks of f^3=(h^3)' at x=-2,-1,-0.25,0,0.25,1,2 had maximum scaled residual 1.3741609663513904e-15. Matching the stored family at x=0 yields incompatible values at x=1: -9.78995589967875 versus -0.30643651827874346. Checked admissible exponent signs for n=2 through 8 and the n=1 example f=x^2.",
+  "notes_for_human": "Apply the supplied openai patch unchanged; amended_patch is null because that proposal needs no amendment. The anthropic proposal must adopt openai's key and solution replacements to cover n=1 and repair the incomplete derivation and final box. The verdict rests on the ordinary n=3 case, not n=0 or unspecified noninteger exponents. The positive-integer interpretation of n should be recorded when formalizing the item."
+}
+===END===

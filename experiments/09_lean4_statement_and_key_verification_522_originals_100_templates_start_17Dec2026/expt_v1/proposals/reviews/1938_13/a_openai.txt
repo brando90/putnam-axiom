@@ -1,0 +1,38 @@
+Put \(u=(x/a,y/b,z/c)\) and \(v=(aA,bB,cC)\). On the ellipsoid, \(\|u\|=1\), so \(Ax+By+Cz=v\cdot u\) takes every value in \([-m,m]\). The distance from a point to the plane is \(h|Ax+By+Cz+1|\). Therefore
+\[
+d=h\min_{t\in[-m,m]}|1+t|=h\max\{0,1-m\}.
+\]
+The plane lies strictly outside the ellipsoid exactly when \(m<1\).
+
+For a concrete counterexample, take \(a=b=c=1\), \(A=5/3\), and \(B=C=0\). The point \((-3/5,4/5,0)\) satisfies both equations, giving distance zero, whereas \(h(1-m)=-2/5\). Python `Fraction` arithmetic verified both equations exactly. Additional exterior and tangent examples gave distances \(2\) and \(0\).
+
+Thus the stored key is incomplete: even interpreted conditionally, it omits the intersecting case explicitly covered by the question. The solution’s explanation is correct; only its boxed conclusion needs correction. No mathematical change to the problem is necessary.
+
+===JSON===
+{
+  "item": "1938_13",
+  "own_answer": "\\left(h\\max\\{0,1-m\\},\\ m<1\\right)",
+  "stored_key_ok": false,
+  "decision": "real_error",
+  "confidence": "high",
+  "checks": "Exact Python Fraction checks with a=b=c=1 and B=C=0: A=1/3 gives actual distance 2 and stored distance 2; A=1 gives both distances 0; A=5/3 gives actual distance 0 but stored distance -2/5. For A=5/3, the point (-3/5,4/5,0) has squared norm 1 and plane residual 0 exactly. The older key hm equals 1 in all three examples and is also incorrect.",
+  "reasoning": "The linear form Ax+By+Cz ranges over [-m,m] on the ellipsoid, so the shortest distance is h times the distance from -1 to that interval. This is h max(0,1-m). The exterior condition m<1 is correct, but the stored distance component omits the m>=1 case.",
+  "patch": {
+    "scope": "orig 1938_13",
+    "key": {
+      "before": "\\left(h(1-m),\\ m<1\\right)",
+      "after": "\\left(h\\max\\{0,1-m\\},\\ m<1\\right)"
+    },
+    "problem_edits": [],
+    "solution_edits": [
+      {
+        "row": null,
+        "before": "\\boxed{\\left(h(1-m),\\ m<1\\right)}",
+        "after": "\\boxed{\\left(h\\max\\{0,1-m\\},\\ m<1\\right)}"
+      }
+    ]
+  },
+  "needs_lean_restatement": true,
+  "notes_for_human": "The described Lean statement should require the answer's distance component to be the minimum unconditionally, rather than guard that requirement by m<1 and independently hardcode zero otherwise. Standard nondegeneracy assumptions are implicit in 'plane' and 'ellipsoid'; they do not establish a problem defect. The unmatched parenthesis is cosmetic and is excluded from the minimal patch."
+}
+===END===

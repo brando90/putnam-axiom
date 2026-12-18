@@ -1,0 +1,32 @@
+The stored key is fine: all five released rows have 181 as the correct answer, so I'm classing the flag as a model mistake. The errors Experiment 09 found are real, but they only show up in generator draws that were never released.
+
+**Recomputation.** I computed each term exactly from the recurrence using Python integers, removed the factors of 2, and tried every odd number from 3 up to 199 as a divisor. The first divisor found is the least odd prime factor.
+
+| Index | Where it comes from | Least odd prime factor | Stored key |
+|---|---|---|---|
+| 2015 | original problem | 181 | 181 |
+| 295 | row 360 | 181 | 181 |
+| 115 | row 361 | 181 | 181 |
+| 395 | row 362 | 181 | 181 |
+| 415 | row 363 | 181 | 181 |
+| 35 | row 364 | 181 | 181 |
+| 345 | unreleased draw | 13 | 181 |
+| 140 | unreleased draw | 79 | 181 |
+| 340 | unreleased draw | 79 | 181 |
+| 500 | unreleased draw | 79 | 181 |
+
+**Why the released rows work.** Each released index is 5·m with m odd and not divisible by 3 (m = 59, 23, 79, 83, 7). Because m is odd, a₅ = 362 = 2·181 divides a₅ₘ, so 181 is a factor. The computation confirms that no smaller odd prime divides any of them.
+
+**What goes wrong on other draws.** The generator multiplies a random `num` from 0 to 100 by 5 but always gives the key 181. That key is wrong whenever `num` shares a factor with 6:
+- 13 when `num` ≡ 3 (mod 6);
+- 7 when `num` ≡ 2 (mod 4);
+- 79 when `num` ≡ 4 (mod 8);
+- other primes for other even values.
+
+Also, `num` = 0 asks for a factor of a₀ = 1, which has none, and the solution text keeps "k=403" hard-coded. None of this reaches the shipped rows.
+
+**Stage-A reviews.** Both reviewers (anthropic and openai) decided "model mistake" with no patch. Their numbers match mine, so there are no patches to endorse or reject.
+
+===JSON===
+{"item": "G072", "final_decision": "model_mistake", "endorse": {}, "amended_patch": null, "checks": "Computed a_n exactly by the recurrence with Python integers. For each index I removed powers of 2 and tried odd divisors in ascending order from 3 to 199; the first divisor found is the least odd prime factor. Results: 2015, 295, 115, 395, 415 and 35 all give 181, matching the key for the original and for released rows 360-364. Unreleased draws: 345 gives 13; 140, 340 and 500 give 79. Each released index is 5m with m odd and gcd(m,3)=1, so a_5 = 362 = 2*181 divides a_{5m}.", "notes_for_human": "Released rows 360-364 and the original are correct, so no data change is needed. The defect is in the generator only. num ~ RandomInt(0,100), times 5, always gets key 181, which is wrong when gcd(num,6) != 1: 13 when num ≡ 3 (mod 6), 7 when num ≡ 2 (mod 4), 79 when num ≡ 4 (mod 8), and others. num = 0 is ill-posed because a_0 = 1. The solution text keeps 'k=403' hard-coded, and the released solutions do not prove minimality. If the template is regenerated, restrict num to values coprime to 6 and at least 1, set k = num in the text, or compute the key directly. Neither stage-A reviewer proposed a patch, so there was nothing to endorse."}
+===END===

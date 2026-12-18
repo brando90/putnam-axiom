@@ -1,0 +1,34 @@
+The flag is a **MODEL MISTAKE under the required released-row scope**. All five released keys are correct.
+
+Starting from the recurrence, its characteristic roots are \(2\pm\sqrt3\), so
+\[
+a_n=\frac{(2+\sqrt3)^n+(2-\sqrt3)^n}{2}.
+\]
+Direct recurrence evaluation gives \(a_5=362=2\cdot181\). For odd \(m\), factoring \(x^m+y^m\) shows that \(a_{5m}/a_5\) is a rational algebraic integer, hence an integer. Thus \(181\) divides every released term, since their multipliers are \(59,23,79,83,7\).
+
+Divisibility alone does not establish minimality. I independently computed the exact integer terms and searched odd divisors in increasing order. I also evaluated the recurrence separately modulo each of the 41 odd primes through 181. For every released index, all 40 smaller odd primes gave nonzero residues, while 181 gave zero.
+
+| Released row | Index | Least odd prime factor |
+|---|---:|---:|
+| 360 | 295 | 181 |
+| 361 | 115 | 181 |
+| 362 | 395 | 181 |
+| 363 | 415 | 181 |
+| 364 | 35 | 181 |
+
+The same checks give 181 for the original index 2015.
+
+The generator does fail on other draws: the least odd prime factors at indices \(345,140,340,500\) are respectively \(13,79,79,79\). In particular, the last three terms have remainder 1 modulo 181, so 181 is not even a factor. At index zero, \(a_0=1\) has no prime factors. The generator also hardcodes \(k=403\), whereas the released solutions supplied here use the correct multipliers.
+
+Both stage-A reviewers correctly distinguish these generator defects from the released data. Neither proposes a patch. The released solutions omit the minimality check, but the computation supplies it; this omission does not make their final answers wrong or their problems defective.
+
+===JSON===
+{
+  "item": "G072",
+  "final_decision": "model_mistake",
+  "endorse": {},
+  "amended_patch": null,
+  "checks": "Using Python standard-library integer arithmetic, computed recurrence terms and searched ascending odd divisors at indices 295, 115, 395, 415, 35, and 2015; all least odd prime factors were 181. Independently recomputed each term modulo all 41 odd primes through 181: all 246 checks agreed with exact-integer residues, and only 181 divided each term. Unreleased indices 345, 140, 340, and 500 had least odd prime factors 13, 79, 79, and 79 respectively; a_0=1 had none.",
+  "notes_for_human": "Both stage-A conclusions are confirmed. Neither proposal contains a patch, so endorse is empty. Keep all five released keys unchanged. The generator's unrestricted parameter range and hardcoded k=403 require attention before regeneration, but do not establish an error in released rows 360-364. Administrative completion log remains uncommitted to preserve concurrent shared-state work."
+}
+===END===

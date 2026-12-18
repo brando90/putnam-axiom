@@ -1,0 +1,13 @@
+I checked the stored key by brute force, and it is correct. The flag is a model mistake, not an error in the dataset.
+
+**My derivation.** A tour that starts at (1,1) and ends at (n,1) goes through the 3×n grid column by column. In each column it either runs straight along a row or crosses all three cells vertically. The stored solution's bijection pairs each tour with a subset of {1,…,n} that contains n and has an even number of elements. There are 2^{n-2} such subsets when n ≥ 2. When n = 1, the start and end point are the same cell, so no tour can visit all 3 cells and end there. The count is 0.
+
+**Check.** I wrote a depth-first search (standard-library Python) that counts every Hamiltonian path from (1,1) to (n,1) in the 3×n grid with unit steps. For n = 1 to 8 it gave 0, 1, 2, 4, 8, 16, 32, 64. That matches 2^{n-2} exactly for n = 2 to 8, and gives 0 for n = 1.
+
+**Why the flag is not a dataset error.** Experiment 09's "over_constrained" verdict was about the Lean formalization adding the hypothesis 2 ≤ n. That was a formalization fidelity concern, not a defect in the key or the problem. The stored key matches both the official answer and the true count for every n ≥ 2.
+
+The only possible gap is n = 1. There the formula gives 1/2, which is plainly not a count, and the stored solution already says the answer is 0 for n = 1. That is the standard reading of the problem and not grounds for a key error. No patch is needed.
+
+===JSON===
+{"item": "2005_A2", "own_answer": "2^{n-2} for n >= 2 (0 for n = 1)", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Brute-force DFS over Hamiltonian paths from (1,1) to (n,1) in the 3xn grid with unit steps, for n=1..8: 0,1,2,4,8,16,32,64. This equals 2^{n-2} for every n from 2 to 8; n=1 gives 0, as the stored solution states.", "reasoning": "The key 2^{n-2} is the correct count for all n>=2, and the stored solution covers n=1 explicitly. The Exp09 'over_constrained' flag was about the Lean hypothesis 2<=n (a formalization concern), not about the dataset key or problem.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "No dataset change is needed. If a Lean statement is used, it should keep the hypothesis 2 <= n (or handle n=1 separately as 0), because in Lean 2^(n-2) evaluates to 1 at n=1. This matches the stored solution's stated assumption."}
+===END===

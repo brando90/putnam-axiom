@@ -1,0 +1,52 @@
+The stored key is a valid strict lower bound. The proposed replacement is the correct **minimum**, but the statement does not explicitly require the greatest lower bound. Under the instruction not to flag a stronger interpretation alone, I classify this as **model_mistake**.
+
+Here is a complete reduction establishing both facts. Interchanging the two fractions if necessary, assume \(b\le d\). If \(b\ge1983\), then
+\[
+r\ge1-\frac{a+c}{1983}\ge\frac1{1983}.
+\]
+Otherwise \(2\le b\le1982\). Put \(k=b-a\ge1\). For fixed \(a,b,c\), the smallest admissible denominator is
+\[
+d_0=\left\lfloor\frac{bc}{k}\right\rfloor+1.
+\]
+Since \(r=k/b-c/d\) increases with \(d\),
+\[
+r\ge\frac{kd_0-bc}{bd_0}\ge\frac1{bd_0}.
+\]
+Also \(c\le1982-b+k\), so
+\[
+d_0\le\frac{bc}{k}+1
+\le b(1983-b)+1.
+\]
+Consequently,
+\[
+r\ge\frac1{b^2(1983-b)+b}.
+\]
+Exact integer enumeration of all \(1981\) possible values of \(b\) gives the unique maximum denominator \(1155220446\) at \(b=1322\). Equality is attained at
+\[
+(a,b,c,d)=(1321,1322,661,873843),
+\]
+because \(a+c=1982\) and \(bd-ad-bc=1\). Thus
+\[
+\min r=\frac1{1155220446}>\frac1{7797729087}
+=\frac1{1983^3}.
+\]
+
+The **anthropic patch** has the correct sharp numerical answer, but it changes the requested quantity to an explicitly optimal one. I do not endorse that as a necessary repair; the proposed patch should be withdrawn under the literal lower-bound interpretation. Its solution amendment also retains two demonstrable errors in the existing text:
+
+- `1 + \frac{bc}{\lfloor b - a \rfloor}` should be `\left\lfloor \frac{bc}{b-a} \right\rfloor + 1`. For \((a,b,c)=(1,3,1981)\), the correct denominator is \(2972\), whereas the stored expression gives \(2972.5\).
+- `> 1 - \frac{1982}{1983}` should be `\geq 1 - \frac{1982}{1983}`. Equality occurs when \(a=c=991\) and \(b=d=1983\).
+
+These are solution-text errors, independently of the disputed key. The **openai null proposal** correctly preserves a mathematically valid lower bound. Exact-answer grading remains ambiguous if other valid lower bounds are rejected, but that does not establish that this particular bound is false.
+
+===JSON===
+{
+  "item": "1982_A5",
+  "final_decision": "model_mistake",
+  "endorse": {
+    "anthropic": false
+  },
+  "amended_patch": null,
+  "checks": "Independently reduced the global minimization to maximizing b^2(1983-b)+b over b=2,...,1982. Exact integer enumeration found unique maximizer b=1322 and maximum 1155220446. Python Fraction verified the attaining tuple (1321,1322,661,873843), numerator 1, and strict comparison with 1/1983^3. Recomputed the proposed k>=2 denominator cap as 578484726 for minimizing d and 3<=b<=1982. Exhaustive reduced searches for numerator-sum limits 2 through 30 matched the general formula. Explicit admissible examples verified the floor-placement and strict-intermediate-inequality errors.",
+  "notes_for_human": "The mathematical facts are settled: the key is a valid nonsharp strict lower bound, and the attained minimum is 1/1155220446. The real-error claim requires interpreting 'the lowerbound' as 'greatest lower bound', which is not explicit. If benchmark policy requires that interpretation, the sharp key is correct, but the proposed solution patch must also correct the two existing algebraic errors and state the scope of its denominator cap. No dataset files were changed. One completion log line was appended locally; concurrent shared-state edits were preserved and the log was left uncommitted."
+}
+===END===

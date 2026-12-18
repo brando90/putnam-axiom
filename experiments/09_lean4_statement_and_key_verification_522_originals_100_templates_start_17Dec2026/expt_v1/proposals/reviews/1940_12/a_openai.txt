@@ -1,0 +1,64 @@
+The flag is a **real error** under ordinary tangency at real points. The stated condition \(abc\ne0\) includes hyperboloids.
+
+Write \(p=(x,y,z)^T\) and \(D=\operatorname{diag}(1/a,1/b,1/c)\). A plane \(u^TX=\delta\), with unit normal \(u\), is tangent precisely when
+\[
+u^TDu=\delta^2,\qquad \delta\ne0.
+\]
+Its contact point is \(Du/\delta\). For three orthonormal normals whose planes meet at \(p\), \(\delta_i=u_i^Tp\). Summing gives the necessary condition
+\[
+|p|^2=\operatorname{tr}D=\frac1a+\frac1b+\frac1c.
+\]
+
+The nonzero-offset requirement matters. Take \(a=b=1,\ c=-1\) and \(p=(1,0,0)\). The stored sphere equation holds. Every ordinary tangent plane through \(p\) can be normalized to
+\[
+X+tY\pm tZ=1.
+\]
+Normals from opposite families have dot product \(1\), so cannot be perpendicular. Three normals from one family lie in a two-dimensional subspace, so cannot be mutually perpendicular either. Thus this point is a concrete false inclusion.
+
+For completeness, the exact additional condition is
+\[
+(b+c)^2x^2+(c+a)^2y^2+(a+b)^2z^2\ne0.
+\]
+Here is a sufficiency argument. On the sphere, put \(M=D-pp^T\); then \(\operatorname{tr}M=0\) and \(\operatorname{rank}M\ge2\). We need an orthonormal basis \(u_i\) with \(u_i^TMu_i=0\) and \(p^Tu_i\ne0\).
+
+* If \(Mp=0\), such a basis is impossible. In that basis \(M\) has zero diagonal. Its three kernel equations, with all three coordinates of \(p\) nonzero, force every off-diagonal entry to vanish. This contradicts \(\operatorname{rank}M\ge2\).
+* If \(M\) has rank two, write \(M=\lambda(ef^T+fe^T)\) for orthonormal \(e,f,k\), where \(k\) spans its kernel. Invertibility of \(D\) implies \(p^Tk\ne0\). When \(Mp\ne0\), one of \(e,f\) has nonzero dot product with \(p\); use it as the first normal. The quadratic form vanishes identically on its perpendicular plane, allowing two orthogonal remaining normals with nonzero dot products with \(p\).
+* If \(M\) has rank three, choose a unit vector \(u\) on its quadratic cone with \(p^Tu\ne0\) and \((p\times u)^TM(p\times u)\ne0\). Such a choice exists: the nondegenerate indefinite cone cannot be contained in a plane or in the zero set of a nonproportional quadratic form. The second quadratic form has rank at most two and is nonzero, so cannot be proportional to \(M\). The restriction of \(M\) to \(u^\perp\) has trace zero, hence two perpendicular null directions. Neither is perpendicular to \(p\), by the chosen cross-product condition.
+
+Consequently, the exact criterion is \(Mp\ne0\). Since \(|p|^2=\operatorname{tr}D\), this is equivalent to the displayed additional condition.
+
+Python checks using `Fraction` confirmed both the positive-radius counterexample above and \(a=b=1,\ c=-1/2,\ p=0\). In the latter case the key includes the origin, although no ordinary tangent plane passes through it. A valid hyperboloid tangent triad was also checked, with maximum numerical residual \(4.45\times10^{-16}\), alongside an exact ellipsoid control.
+
+===JSON===
+{
+  "item": "1940_12",
+  "own_answer": "x^2 + y^2 + z^2 = \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}, \\qquad (b+c)^2x^2 + (c+a)^2y^2 + (a+b)^2z^2 \\neq 0",
+  "stored_key_ok": false,
+  "decision": "real_error",
+  "confidence": "high",
+  "checks": "Exact Fraction arithmetic confirms two false inclusions: a=b=1,c=-1,p=(1,0,0), with sphere radius squared 1; and a=b=1,c=-1/2,p=(0,0,0), with radius squared 0. For the first example, tangent normals normalize to (1,t,t) or (1,t,-t); opposite-family dot products equal 1 identically, also checked for all 1681 integer pairs t,s in [-20,20]. Same-family normals span at most two dimensions. A valid tangent triad meeting at (0,0,1) for x^2+y^2-z^2=1 passed three contact and three orthogonality checks with maximum residual 4.440892098500626e-16. An exact ellipsoid control with a=1,b=c=1/4 and intersection (1,2,2) passed.",
+  "reasoning": "The sphere equation is necessary but omits the requirement that all three tangent planes have finite real contact points and nonzero offsets. The exact extra condition excludes points where (D-tr(D)I)p=0. Both zero-radius and positive-radius counterexamples occur within the stated abc != 0 domain.",
+  "patch": {
+    "scope": "orig 1940_12",
+    "key": {
+      "before": "x^2 + y^2 + z^2 = \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}",
+      "after": "x^2 + y^2 + z^2 = \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}, \\qquad (b+c)^2x^2 + (c+a)^2y^2 + (a+b)^2z^2 \\neq 0"
+    },
+    "problem_edits": [],
+    "solution_edits": [
+      {
+        "row": null,
+        "before": "\\sum \\frac{\\alpha_i^2}{a} = \\sum \\frac{\\beta_i^2}{b} = \\sum \\frac{\\gamma_i^2}{c} = 1.",
+        "after": "\\sum \\alpha_i^2 = \\sum \\beta_i^2 = \\sum \\gamma_i^2 = 1."
+      },
+      {
+        "row": null,
+        "before": "Thus the final answer is \\boxed{x^2 + y^2 + z^2 = \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}}.",
+        "after": "This proves necessity of the sphere equation. Ordinary tangency additionally requires every $\\delta_i\\neq0$. Put $p=(x,y,z)^T$, $D=\\operatorname{diag}(1/a,1/b,1/c)$ and $M=D-pp^T$. On this sphere, $\\operatorname{tr}M=0$ and $\\operatorname{rank}M\\ge2$. The required orthonormal basis satisfies $u_i^TMu_i=0$ and $u_i^Tp\\neq0$. Such a basis exists exactly when $Mp\\neq0$. Indeed, if $Mp=0$, its kernel equations in a zero-diagonal basis with all coordinates of $p$ nonzero force $M=0$, a contradiction. For rank two, write $M=\\lambda(ef^T+fe^T)$ in an orthonormal basis $e,f,k$. Invertibility of $D$ gives $p^Tk\\neq0$, and $Mp\\neq0$ permits choosing $e$ or $f$ as the first normal, then rotating the remaining two normals to make their offsets nonzero. For rank three, choose a unit null vector $u$ with $p^Tu\\neq0$ and $(p\\times u)^TM(p\\times u)\\neq0$; the nondegenerate quadratic cone cannot be contained in either of these forbidden zero sets. The trace-zero restriction to $u^\\perp$ supplies two perpendicular null directions, both with nonzero offsets. Finally, $Mp\\neq0$ is equivalent on the sphere to $(b+c)^2x^2+(c+a)^2y^2+(a+b)^2z^2\\neq0$. Thus the final answer is \\boxed{x^2 + y^2 + z^2 = \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c},\\quad (b+c)^2x^2+(c+a)^2y^2+(a+b)^2z^2\\neq0}."
+      }
+    ]
+  },
+  "needs_lean_restatement": true,
+  "notes_for_human": "The problem does not authorize counting asymptotic planes as ordinary tangent planes. Explicitly allowing projective tangency would change its meaning; fixing the key preserves the stated problem. The locus is empty when 1/a+1/b+1/c <= 0. For positive coefficients the extra condition is automatic. A Lean statement hardcoding only the sphere equality must be restated to express the additional exclusion; no Lean file was inspected or compiled in this review."
+}
+===END===

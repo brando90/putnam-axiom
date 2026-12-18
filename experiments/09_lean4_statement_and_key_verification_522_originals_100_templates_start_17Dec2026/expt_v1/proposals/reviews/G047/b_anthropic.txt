@@ -1,0 +1,25 @@
+**Verdict: model mistake.** All five released rows state the problem correctly and carry the correct key. The typo the pipeline flagged exists only in the generator.
+
+**My derivation.** I worked this out before looking at the key. Start from e^x = Σ_k x^k/k!. The operator x·d/dx multiplies each term x^k by k, so f_n(x) = Σ_k k^n x^k/k! by induction. Every term is nonnegative, so Tonelli's theorem lets us swap the two sums:
+
+Σ_n f_n(p)/n! = Σ_k (p^k/k!) · Σ_n k^n/n! = Σ_k (pe)^k/k! = e^{pe}.
+
+**Numeric check.** I wrote f_n = e^x·T_n(x) with T_{n+1} = x(T_n + T_n′) and summed f_n(p)/n! for n < 150:
+
+| p | Computed sum | exp(pe) |
+|---|---|---|
+| 1 | 15.154262241479262 | 15.154262241479262 |
+| 2 | 229.65166408352417 | 229.65166408352405 |
+| 3 | 3480.20154171383 | 3480.2015417138296 |
+
+The values agree to rounding error.
+
+**Released rows 235–239.** Each one states the correct recurrence f_{n+1}(x) = xf'_n(x). Each key e^{pe} matches its p (852, 432, 259, 855, 84). These are the rows that ship, so the dataset as published is correct.
+
+**The flagged defect.** The generator's `functional_q` prints `f_n(x) = xf\'_n(x)` instead of `f_{{n+1}}(x) = xf\'_n(x)`. Read literally, that statement contradicts itself at n = 0 (e^x ≠ xe^x), so every fresh draw would be ill-posed. The key e^{pe} would still match the intended problem. This affects only future regeneration, not released rows.
+
+**Stage-A reviewers.** Both (anthropic and openai) concluded the flag was a model mistake and proposed no patch. Their reasoning matches my recomputation, so there is no patch to endorse or amend.
+
+===JSON===
+{"item": "G047", "final_decision": "model_mistake", "endorse": {}, "amended_patch": null, "checks": "Derived f_n(x)=sum_k k^n x^k/k! and the total sum = sum_k (pe)^k/k! = e^{pe} (Tonelli; terms nonnegative). Numerically built f_n=e^x T_n with T_{n+1}=x(T_n+T_n') and summed f_n(p)/n! for n<150 at p=1,2,3: 15.154262241479262, 229.65166408352417, 3480.20154171383 vs exp(pe) 15.154262241479262, 229.65166408352405, 3480.2015417138296. Confirmed released rows 235-239 use f_{n+1}(x)=xf'_n(x) and keys e^{852e}, e^{432e}, e^{259e}, e^{855e}, e^{84e} match their p.", "notes_for_human": "No dataset change is needed: released rows and keys are correct. Generator-only fix, for future regeneration: in putnam_1975b5 functional_q, change `f_n(x) = xf\\'_n(x)` to `f_{{n+1}}(x) = xf\\'_n(x)`. Without it, every fresh draw states a contradictory recurrence (fails at n=0), though the e^{pe} key still matches the intended problem. Minor issues: the problem text is missing $ delimiters around \\sum...; the solution's 'all terms are positive' should read 'nonnegative'; RandomInt(1,1000) includes the original p=1, so that draw is rejected. Neither stage-A reviewer proposed a patch, and I agree with both."}
+===END===

@@ -1,0 +1,24 @@
+Set \(u=(x/a,y/b,z/c)\) and \(v=(aA,bB,cC)\). On the ellipsoid, \(\|u\|=1\), so \(Ax+By+Cz=v\cdot u\) takes every value in \([-m,m]\). Therefore the shortest distance is
+\[
+d=h\min_{t\in[-m,m]}|1+t|=h\max\{0,1-m\}.
+\]
+The plane lies strictly outside the ellipsoid exactly when \(m<1\).
+
+For a concrete counterexample, take \(a=b=c=1\), \(A=5/3\), and \(B=C=0\). The point \((-3/5,4/5,0)\) lies on both surfaces: its squared norm is \(1\), and its plane residual is \(0\). Thus the distance is \(0\), whereas the stored distance component is \(-2/5\). Python `Fraction` arithmetic verified these identities exactly.
+
+The anthropic review correctly derives the exterior case but incorrectly accepts its omission of the intersecting case. The problem asks for the distance unconditionally; the second component supplies the requested exterior condition, not an additional hypothesis.
+
+The openai patch is correct, minimal, and complete. It changes only the key and matching boxed answer, preserving the correct solution prose and exterior condition. No problem-text edit is needed.
+
+===JSON===
+{
+  "item": "1938_13",
+  "final_decision": "real_error",
+  "endorse": {
+    "openai": true
+  },
+  "amended_patch": null,
+  "checks": "Independently derived the range [-m,m] of Ax+By+Cz on the ellipsoid. Exact Python Fraction checks with a=b=c=1, B=C=0, and A=1/3, 1, 5/3 give actual distances 2, 0, 0; stored distance components 2, 0, -2/5; and patched distances 2, 0, 0. Verified that (-3/5,4/5,0) has squared norm 1 and zero plane residual for A=5/3. The older key hm equals 1 in all three cases and is also incorrect.",
+  "notes_for_human": "Accept the openai patch unchanged; amended_patch is null because no amendment is needed. The anthropic proposal has no patch and is therefore omitted from endorse, but its model_mistake verdict is rejected. This is an incomplete answer key, not a defective mathematical problem. The unmatched parenthesis is cosmetic. No dataset files were changed; the required completion log remains uncommitted alongside concurrent shared-state edits."
+}
+===END===

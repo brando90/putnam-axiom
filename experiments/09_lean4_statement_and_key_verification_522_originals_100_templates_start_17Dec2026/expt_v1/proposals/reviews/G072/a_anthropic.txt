@@ -1,0 +1,26 @@
+**Verdict: model mistake.** Every released row's key (181) is correct, so the shipped dataset has no error. The real problem is in the template's generator, which would give wrong keys on other draws.
+
+**Derivation.** From the recurrence, $a_n = (\alpha^n+\beta^n)/2$ with $\alpha=2+\sqrt3$ and $\beta=2-\sqrt3$. When $k$ is odd, $a_n$ divides $a_{kn}$. Since $a_5 = 362 = 2\cdot181$, 181 divides $a_{5m}$ for every odd $m$. For 181 to be the *smallest* odd prime factor, no odd prime below 181 can divide $a_{5m}$:
+- 13 divides $a_n$ when $n \equiv 3 \pmod 6$.
+- 7 divides $a_n$ when $n \equiv 2 \pmod 4$.
+- 79 divides $a_n$ when $n \equiv 4 \pmod 8$.
+
+So when $m$ is odd and not divisible by 3, one expects the answer 181. Checking by computation settles it for each index.
+
+**Computation.** I generated the sequence exactly with Python integers and found the least odd prime factor of each term:
+
+| Index | Least odd prime factor |
+|---|---|
+| 2015 (original) | 181 |
+| 295, 115, 395, 415, 35 (rows 360–364) | 181 each |
+| 345 (draw D1) | 13 |
+| 140, 340 (draws) | 79 |
+| 500 (num = 100) | 79 |
+
+The released rows use $m = 59, 23, 79, 83, 7$, all odd and coprime to 3. Their solution texts also state the correct $k$ for each row.
+
+**What goes wrong on other draws.** The generator draws `num` from 0 to 100, multiplies it by 5, and always stores 181 as the key. It also hard-codes $k=403$ in the solution text. The key is wrong whenever $\gcd(\text{num}, 6) \ne 1$, as with draws 345, 140 and 340 and the endpoint num = 100. At num = 0 the problem asks about $a_0 = 1$, which has no prime factors, so it is ill-posed. This should be fixed in the generator: restrict `num` to values coprime to 6, or compute the key from the sequence. No dataset patch is needed.
+
+===JSON===
+{"item": "G072", "own_answer": "181 for every released row (indices 295, 115, 395, 415, 35) and for the original a_2015", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Computed a_n exactly by the recurrence with Python integers and found the least odd prime factor for n = 2015, 295, 115, 395, 415, 35: all 181. Same check on the generator draws n = 345 gives 13, n = 140 and 340 give 79, and n = 500 gives 79, so the generator's fixed key fails on draws with gcd(num, 6) != 1.", "reasoning": "Every released row has index 5m with m odd and coprime to 3, so 181 divides a_{5m} (because a_5 = 362) and the computation shows no smaller odd prime divides it. The flag reflects generator behaviour on unreleased draws, not the shipped rows.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "Generator defect, not in released data: num ~ RandomInt(0,100) times 5, with the key fixed at 181 and 'k=403' hard-coded in the solution text. The key is wrong when gcd(num, 6) != 1 (13 when num ≡ 3 mod 6, 7 when num ≡ 2 mod 4, 79 when num ≡ 4 mod 8, and so on), and num = 0 is ill-posed because a_0 = 1. If the template is ever regenerated, restrict num to values coprime to 6 (and at least 1), compute k = num, or compute the key directly from the sequence."}
+===END===

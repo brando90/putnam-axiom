@@ -1,0 +1,21 @@
+Let \(p\) denote the evaluation point. From the stated recurrence, termwise differentiation gives
+\[
+f_n(p)=\sum_{k=0}^{\infty}\frac{k^n p^k}{k!},
+\]
+where \(k^0=1\), including \(k=0\). For every released \(p>0\), nonnegativity permits interchanging sums:
+\[
+\sum_{n=0}^{\infty}\frac{f_n(p)}{n!}
+=\sum_{k=0}^{\infty}\frac{p^k}{k!}
+  \sum_{n=0}^{\infty}\frac{k^n}{n!}
+=\sum_{k=0}^{\infty}\frac{(pe)^k}{k!}
+=e^{pe}.
+\]
+The finite result also establishes convergence. Thus all five released keys are correct.
+
+Independent computation verified 80 exact polynomial evaluations from \(f_n(x)=e^xT_n(x)\), using \(T_{n+1}=x(T_n+T_n')\) and an independent finite-difference formula. At all five released inputs, 80-digit exponential-series computations agreed with \(e^{pe}\) within \(1.59\times10^{-78}\) relative discrepancy.
+
+The generator’s literal equation \(f_n(x)=xf'_n(x)\) is defective: at \(n=0,x=0\), it demands \(1=0\). This affects fresh generated statements, but none of the released rows. Both reviewers correctly propose no dataset patch. The anthropic reviewer’s optional generator correction, using `f_{{n+1}}` inside the Python f-string, is correct and minimal.
+
+===JSON===
+{"item":"G047","final_decision":"model_mistake","endorse":{},"amended_patch":null,"checks":"Derived the convergent sum e^{pe}; checked all five released statements and keys. Verified 80 exact integer polynomial evaluations for n=0 through 15 at p=852,432,259,855,84. Summed (pe)^k/k! through k=10000 using 80-digit Decimal arithmetic; maximum relative discrepancy from exp(pe) was 1.59e-78, with estimated relative truncation tails below 1.89e-3007. Confirmed the generator contradiction at n=0,x=0: 1 != 0.","notes_for_human":"Both stage-A reviews correctly return patch=null, so there are no patch proposals to list in endorse. Released rows 235-239 require no changes. Separately, the generator needs f_{n+1}(x) on the left side, escaped as f_{{n+1}}(x) in its Python f-string; otherwise fresh draws are inconsistent for every parameter. The completion log remains uncommitted to preserve concurrent shared-state work."}
+===END===

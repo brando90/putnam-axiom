@@ -1,0 +1,24 @@
+The original key has a **REAL error**, but I would not endorse this patch exactly as written.
+
+Both `before` strings match the supplied dossier; the solution replacement occurs once.
+
+For continuous real-valued \(f\), write \(h'=f\). Differentiating the required identity gives
+\[
+h'\bigl((h')^{n-1}-nh^{n-1}\bigr)=0.
+\]
+For integer \(n\ge2\), this implies \(|h'|\le A|h|\), where \(A=n^{1/(n-1)}\). Consequently, a zero of \(h\) forces \(h\equiv0\). Otherwise, the continuous ratio \(h'/h\) takes values in a finite set and is constant. Its nonzero values satisfy \(B^{n-1}=n\), yielding exactly
+\[
+f(x)=Ce^{Bx}.
+\]
+Conversely, choosing \(h=(C/B)e^{Bx}\) verifies \((h^n)'=f^n\). Thus the replacement proof correctly handles zero solutions and both signs for odd \(n\). In particular, \(f=e^{-\sqrt3x}\) works for \(n=3\) but is absent from the original key.
+
+Two defects remain:
+
+1. **The unchanged statement does not specify the domain of \(n\).** The new key covers only positive integers. Other values can have solutions: for \(n=\tfrac12\), take \(h=e^{4x}\), \(f=4e^{4x}\), and \(g=e^{2x}\). Then \(h'=f\), \(g'=f^{1/2}\), and \(g=h^{1/2}\).
+2. **The new \(n=1\) entry conflicts with the retained solution’s function class.** “Any \(f\) admitting an antiderivative” includes discontinuous derivatives, whereas the solution explicitly considers only continuous \(f\). For example, the derivative of \(h(x)=x^2\sin(1/x)\), with \(h(0)=0\), is discontinuous at zero and satisfies the identity for \(n=1\).
+
+These require explicit scope clarification and a matching \(n=1\) key.
+
+===JSON===
+{"item":"1940_3","endorse":false,"checks":"Both before strings match the supplied dossier; the solution block occurs once. Independently proved necessity and sufficiency of Ce^{Bx}, B^{n-1}=n, for continuous real-valued functions and integer n>=2. Python standard-library checks verified 387 derivative identities for n=2..30, including both admissible signs and C=0; checked the original-key counterexample at n=3, the omitted n=1/2 example, and a discontinuous derivative admitted by the new n=1 key.","required_change":"Add this exact sentence before the existing problem: 'Let $n$ be a fixed positive integer, and consider real-valued continuous functions $f$ on a nonempty open interval $I\\subseteq\\mathbb R$.' In the proposed new key, replace '\\text{any }f\\text{ admitting an antiderivative}' with '\\text{any continuous }f:I\\to\\mathbb R'. Retain the proposed solution replacement and the n>=2 key branch.","notes_for_human":"REAL original-key error: odd integers n>=3 also permit the negative exponential rate. The proposed repair is mathematically correct within its intended positive-integer, continuous-real scope, but does not state that scope consistently. Exact-string verification used the supplied dossier. No dataset changes were applied."}
+===END===

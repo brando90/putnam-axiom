@@ -1,0 +1,25 @@
+The stored key is wrong. This is a real error in the dataset, not a model mistake. I endorse both proposed patches and recommend OpenAI's version as the final patch.
+
+**Deriving the answer myself.** Write e^{P(x)} as the product over j of e^{a_j x^j}. Expanding each factor and collecting the x^k terms gives
+
+b_k = Σ over m_1,…,m_n ≥ 0 with Σ j·m_j = k of Π_j a_j^{m_j}/m_j!
+
+So b_0 = 1, b_1 = a_1, b_2 = a_1²/2 + a_2, and b_3 = a_1³/6 + a_1a_2 + a_3. Nothing simpler than this sum works for general P.
+
+**Checks I ran** (Python, exact `Fraction` arithmetic):
+- I built b_k from the recurrence k·b_k = Σ_j j·a_j·b_{k−j}. I compared it with the sum formula on 300 random polynomials: degree 1 to 4, a_1 odd in [−5, 5], other coefficients in [−4, 4], k from 0 to 9. All 3000 values matched.
+- In every one of those cases, k!·b_k was an odd integer. That is the actual Putnam result (so b_k ≠ 0).
+- Counterexamples to the stored key k(k−1)a_1^{k−2}a_2:
+  - P = x + x²: true b_2 = 3/2, key gives 2.
+  - P = x: true b_2 = 1/2, key gives 0.
+
+**Why the key is wrong.** The original Putnam 2022 B1 asks you to prove b_k ≠ 0. The dataset rewrote it as "find b_k" and kept the last boxed expression in the solution. That expression is only the x^k coefficient of k·P(x)^{k−1}, one step in the parity proof, not b_k itself. "Find b_k" does have a correct answer (the sum above), so the problem statement can stay. Only the key and the solution need fixing.
+
+**Checking the two patches:**
+- **Both:** the new key is the same formula in both, and it is correct. Every `before` substring I checked appears verbatim in the stored solution. Both patches also fix the solution's slip of saying "b_k is odd" where it means "k!·b_k is odd". Both remove the old wrong box and add a box around the correct formula.
+- **Anthropic:** correct. One minor point: the boxed sum it adds to the solution leaves the "m_j ≥ 0" condition out of the subscript.
+- **OpenAI:** correct. It boxes the formula with the full index condition at the start of the solution and strips the old box, so the only box left is the right answer. It is slightly cleaner, so I use it as the final patch.
+
+===JSON===
+{"item": "2022_B1 (orig)", "final_decision": "real_error", "endorse": {"anthropic": true, "openai": true}, "amended_patch": {"scope": "orig 2022_B1", "key": {"before": "k(k-1)a_1^{k-2}a_2", "after": "\\sum_{\\substack{m_1,\\ldots,m_n\\geq 0\\\\m_1+2m_2+\\cdots+nm_n=k}}\\prod_{j=1}^{n}\\frac{a_j^{m_j}}{m_j!}"}, "problem_edits": [], "solution_edits": [{"row": null, "before": "We prove that $b_k k!$ is an odd integer for all $k \\geq 0$.", "after": "Expanding $e^{P(x)}=\\prod_{j=1}^{n}e^{a_jx^j}$ and collecting the coefficient of $x^k$ gives \\[ b_k=\\boxed{\\sum_{\\substack{m_1,\\ldots,m_n\\geq 0\\\\m_1+2m_2+\\cdots+nm_n=k}}\\prod_{j=1}^{n}\\frac{a_j^{m_j}}{m_j!}} \\qquad (k\\geq 0). \\] We also prove that $b_k k!$ is an odd integer for all $k \\geq 0$."}, {"row": null, "before": "we want to show that $b_k$ is odd.", "after": "we want to show that $k!\\,b_k$ is an odd integer."}, {"row": null, "before": "\\boxed{k(k-1)a_1^{k-2}a_2}", "after": "k(k-1)a_1^{k-2}a_2"}]}, "checks": "Exact Fraction arithmetic: recurrence k b_k = sum_j j a_j b_{k-j} vs. multinomial sum on 300 random P (deg 1-4, a_1 odd in [-5,5], others in [-4,4]), k=0..9: 0 mismatches out of 3000; k! b_k an odd integer in every case. Counterexamples to stored key: P=x+x^2 gives b_2=3/2 vs key 2; P=x gives b_2=1/2 vs key 0. Confirmed every patch 'before' substring appears verbatim in the stored solution.", "notes_for_human": "The rewrite changed Putnam 2022 B1 ('prove b_k != 0') into 'find b_k' and boxed an intermediate quantity from the proof (the x^k coefficient of k P^{k-1}). The multinomial-sum key is correct but awkward for an automatic grader: equivalent forms, such as the recurrence or the sum over m of [x^k]P^m/m!, need symbolic-equivalence grading. A human may instead prefer to restate the item as 'show k! b_k is odd', but that changes the problem. Any Lean formalization that encodes the old key must be redone."}
+===END===

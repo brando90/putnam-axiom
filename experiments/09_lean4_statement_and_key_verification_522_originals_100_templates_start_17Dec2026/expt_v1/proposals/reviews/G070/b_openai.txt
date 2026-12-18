@@ -1,0 +1,39 @@
+For endpoint \(k>1\), put \(m=(k+1)/2\). Every admissible function satisfies
+\[
+\int_1^k\frac{f(x)}x\,dx
+=\int_1^k f(x)\left(\frac1x-\frac1m\right)dx
+\leq\int_1^k\left|\frac1x-\frac1m\right|dx.
+\]
+Equality holds for \(f=1\) on \([1,m]\) and \(f=-1\) on \((m,k]\). Its integral is \(2m-k-1=0\), so it is admissible. Therefore the maximum is
+\[
+2\log m-\log k=\log\frac{(k+1)^2}{4k}.
+\]
+
+Exact Python `Fraction` calculations give:
+
+| Released row | Correct logarithm argument | Corrected key matches | Older main key matches |
+|---|---:|---|---|
+| 350 | \(143065521/47840\) | Yes | No |
+| 351 | \(2864925625/214096\) | Yes | No |
+| 352 | \(7715338569/351344\) | Yes | No |
+| 353 | \(467208225/43229\) | Yes | Yes |
+| 354 | \(1054430784/64943\) | Yes | Yes |
+
+For even \(k\), the older main key is \(\log(k/4)\), strictly below the attained maximum by \(2\log(1+1/k)>0\). Thus the historical flag identifies a **real error in the supplied older main keys for released rows**, independently of any unreleased generator draws. All five corrected rows displayed above are already mathematically correct.
+
+The OpenAI patch is correct and minimal within its explicitly stated historical scope: its exact replacement changes only the three erroneous keys and preserves the other rows. No amendment is needed. Anthropic correctly evaluates the corrected rows, but that does not invalidate the historical finding against main.
+
+The generator still truncates the midpoint for even endpoints. For example, at \(k=7650\), the true logarithm argument is \(58537801/30600\), whereas the generator produces \(3825/2\); its proposed witness has integral \(-1\). This generator issue alone would not justify flagging the corrected released rows.
+
+===JSON===
+{
+  "item": "G070",
+  "final_decision": "real_error",
+  "endorse": {
+    "openai": true
+  },
+  "amended_patch": null,
+  "checks": "Independently derived the sharp bound log((k+1)^2/(4k)) and its admissible midpoint witness. Python Fraction arithmetic verified zero witness integral and exact agreement with all 5 corrected released keys. Older main keys fail for rows 350-352 and pass for rows 353-354. At k=7650, recomputed true argument 58537801/30600 versus generator argument 3825/2 and generator witness integral -1.",
+  "notes_for_human": "The real_error decision refers specifically to the supplied older main keys, the pre-fix dataset version. The OpenAI patch fully fixes those three keys and requires no amendment. If the evaluation target is exclusively the corrected released rows displayed in this prompt, the decision is model_mistake with patch null: all five keys are correct. No additional change to those corrected rows is warranted by the generator failure. Shared-state completion log appended but left uncommitted to preserve concurrent edits."
+}
+===END===

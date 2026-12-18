@@ -1,0 +1,18 @@
+**What I derived on my own.** For a general k, the goal is to maximize ∫₁ᵏ f(x)/x dx subject to −1 ≤ f ≤ 1 and ∫₁ᵏ f = 0. Because 1/x is decreasing, the best choice puts f = 1 where 1/x is largest and f = −1 elsewhere. So f = 1 on [1, m] and f = −1 on (m, k]. The zero-integral condition gives (m−1) − (k−m) = 0, so m = (k+1)/2. The same exchange argument as the official solution, with the comparison point at m, proves this is optimal. The maximum is 2 log((k+1)/2) − log k = **log((k+1)²/(4k))**. For k = 3 this gives log(4/3), which matches the original.
+
+**Checking the released rows.** I compared each stored key exactly with (k+1)²/(4k) using Python fractions:
+- Rows 350, 351 and 352 (k even: 11960, 53524, 87836): the stored keys 143065521/47840, 2864925625/214096 and 7715338569/351344 all equal (k+1)²/(4k). They do **not** equal the generator's formula ⌊(k+1)/2⌋²/k.
+- Rows 353 and 354 (k odd: 43229, 64943): the stored keys equal (k+1)²/(4k). For odd k this is the same number as the generator's formula, so both agree.
+- Original (k = 3): log(4/3) is correct.
+
+**Verdict.** All five released rows, as stored now, have the correct key. The `wrong_key` flag is real only for:
+- **The older keys on `main`.** For rows 350–352 they are wrong. For example, 35760400/11960 = 5980²/11960, which comes from the truncated formula. This audit branch has already fixed them, and that fix must be kept.
+- **The generator code.** For any even k it produces a wrong key and an invalid proof: the step function switches at k/2, so its integral is −1, not 0. Fresh draws with even k, such as k = 7650 and k = 18304, get wrong keys. That is a generator bug, not a released-data error.
+
+**Smaller issues.**
+- **LaTeX rendering:** the solution text of rows 353 and 354, which comes from the old generator, has unbraced multi-digit limits such as `\int_1^43229`. LaTeX renders that as an upper limit of 4 followed by "3229". The key is unaffected and the math is right, so I did not patch it.
+- **k = 1 draws:** the generator's range RandomInt(1, 100000) can draw k = 1, which fails its own `assert k > 1`.
+
+===JSON===
+{"item": "G070", "own_answer": "\\log \\frac{(k+1)^2}{4k} (k=3: \\log\\frac{4}{3})", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Exact Fraction comparison: for rows 350,351,352,353,354 and k=3 the stored key equals (k+1)^2/(4k): all True. Against the generator formula floor((k+1)/2)^2/k: False for the even rows 350-352, True for the odd rows 353-354 and for k=3. Bathtub/exchange argument with the comparison point at m=(k+1)/2 gives the maximum log((k+1)^2/(4k)), attained by the step function.", "reasoning": "Every released row's current key is mathematically correct. The wrong keys were the older main-branch keys for even k (rows 350-352), already fixed on the audit branch, and the generator code, which is wrong for every even k. Neither is an error in the current released data.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "Keep the audit-branch keys for rows 350-352: main's keys (e.g. 35760400/11960) are wrong. The generator must be fixed before re-drawing: use top=(k+1)^2, denominator 4k, switch point (k+1)/2, and braced limits; even k currently gives a wrong key and an invalid proof, and k=1 violates the assert. Cosmetic: the solutions of rows 353/354 have unbraced integral limits (\\int_1^43229, \\int_21615^43229, etc.) that render wrongly. The keys are unaffected."}
+===END===

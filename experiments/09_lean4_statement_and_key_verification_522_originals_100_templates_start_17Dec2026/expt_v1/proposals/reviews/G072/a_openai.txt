@@ -1,0 +1,29 @@
+The flag is a **MODEL MISTAKE for the released dataset**: all five released keys are correct.
+
+Computing directly from the recurrence gives
+\[
+a_0,\ldots,a_5=1,2,7,26,97,362.
+\]
+I computed each requested term using exact Python integers, removed powers of 2, and tried odd divisors in increasing order. I also independently checked the recurrence modulo every odd prime through 181.
+
+| Released row | Index | Least odd prime factor |
+|---|---:|---:|
+| 360 | 295 | 181 |
+| 361 | 115 | 181 |
+| 362 | 395 | 181 |
+| 363 | 415 | 181 |
+| 364 | 35 | 181 |
+
+For each term, 181 divides it and none of the 40 smaller odd primes does. The original index 2015 passes the same checks.
+
+The closed form
+\[
+a_n=\frac{(2+\sqrt3)^n+(2-\sqrt3)^n}{2}
+\]
+also explains divisibility: \(a_5\mid a_{5k}\) for odd \(k\). Every released index has this form. The supplied solutions omit the minimality check, but the exact computations establish it; this omission does not make the keys wrong.
+
+The generator has genuine failures on other draws. Direct computation gives least odd prime factors 13 at index 345 and 79 at indices 140 and 340. Also, index 0 has no prime factor. Its hardcoded \(k=403\) is incorrect for sampled parameters, whereas the five released solutions use the correct multipliers. These generator issues do not warrant changing the released rows.
+
+===JSON===
+{"item":"G072","own_answer":"181 for every released row: 360, 361, 362, 363, and 364. The original index 2015 also has least odd prime factor 181.","stored_key_ok":true,"decision":"model_mistake","confidence":"high","checks":"Computed exact integer recurrence terms at indices 295, 115, 395, 415, 35, and 2015; removed powers of 2 and searched odd divisors in ascending order. Each least odd prime factor was 181. Independently recomputed the recurrence modulo all 41 odd primes through 181: each term was zero modulo 181 and nonzero modulo all 40 smaller odd primes. Unreleased checks: indices 345, 140, and 340 have least odd prime factors 13, 79, and 79 respectively; a_0=1 has none.","reasoning":"All five released keys are mathematically correct. Experiment 09 identified failures on other generator draws, which do not establish an error in the released rows under the stated evaluation rule.","patch":null,"needs_lean_restatement":false,"notes_for_human":"The released solutions prove divisibility by 181 but omit excluding smaller primes; exact computation supplies that check. The generator is unsafe for unrestricted draws: even multipliers can invalidate divisibility by 181, odd multiples of 3 introduce the smaller factor 13, num=0 has no answer, and generated solution text hardcodes k=403. These issues are outside released rows 360-364."}
+===END===

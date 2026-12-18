@@ -1,0 +1,38 @@
+Let \(a(k,m)\) count the sequences in question and set
+\[
+q=\sum_{a\in\{1,2,3,4,5,6,10\}}2^{-a}
+=\frac{63}{64}+\frac1{1024}
+=\frac{1009}{1024}.
+\]
+Expanding the product gives
+\[
+\sum_m a(k,m)2^{-m}=q^k.
+\]
+Every summand is nonnegative, so \(a(k,m)\le 2^m q^k\). Thus \(c=q\) works.
+
+Conversely, any admissible real \(c\) satisfies \(c\ge 1/2\), by taking \(k=m=1\). Only sums \(k\le m\le10k\) are possible. Summing the proposed inequalities after multiplying by \(2^{-m}\) therefore gives
+\[
+q^k\le(9k+1)c^k,
+\qquad
+c\ge\frac{q}{(9k+1)^{1/k}}.
+\]
+Letting \(k\to\infty\) proves \(c\ge q\). Consequently the least constant is exactly \(1009/1024\).
+
+Substituting each released row’s length and sum gives its stored key, since \(2018/2048=1009/1024\). Python exact rational arithmetic confirmed all five equalities. Independent sequence-count recurrence calculations for \(k=1,\ldots,25\) checked 2,875 nonzero coefficients and verified the weighted-sum identity and bounds.
+
+The generator asks a different, defective question: exact cardinality rather than the specified upper bound. For example, its allowed inputs length \(100\), total_sum \(10000\) produce displayed sum \(10100>1000\), so the set is empty while its answer is positive. It also leaves an undefined \(S\) when renaming the set. These defects do not invalidate released rows 405–409, whose wording explicitly asks for the bound.
+
+===JSON===
+{
+  "item": "G081",
+  "own_answer": "c = \\frac{1009}{1024}. Row 405: 2^{5167}(\\frac{1009}{1024})^{1221}; row 406: 2^{8635}(\\frac{1009}{1024})^{4808}; row 407: 2^{8790}(\\frac{1009}{1024})^{1580}; row 408: 2^{9115}(\\frac{1009}{1024})^{1746}; row 409: 2^{5580}(\\frac{1009}{1024})^{5006}.",
+  "stored_key_ok": true,
+  "decision": "model_mistake",
+  "confidence": "high",
+  "checks": "Python fractions computed sum(2^(-a)) = 1009/1024. Exact sequence-count recurrence for k=1..25 verified 2875 nonzero coefficients, the weighted-sum identity, the strict upper bound, and the maximum-term lower bound. All 5 released keys matched the derived expressions exactly. Generator-only counterexample: length=100, raw total_sum=10000 gives displayed sum=10100, exact cardinality 0, and a positive generated answer.",
+  "reasoning": "The weighted generating-function identity proves that 1009/1024 is admissible; summing over at most 9k+1 possible sums proves it is minimal. Every released row asks for the resulting upper bound and stores precisely that value. The earlier flag incorrectly transfers generator-only defects to the released dataset.",
+  "patch": null,
+  "needs_lean_restatement": true,
+  "notes_for_human": "No released problem or key needs correction. The supplied description of the Lean statement says it formalizes exact cardinality instead of the released upper-bound question; that statement needs restatement to define the least universal constant and the requested bound. Lean source was not independently inspected. The generator's exact-cardinality wording and hard-coded S remain separate defects."
+}
+===END===

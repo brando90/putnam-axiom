@@ -1,0 +1,24 @@
+I find this flag is a **model mistake**: the dataset is correct as stored for all five released rows (405–409).
+
+**My own answer, worked out before looking at the key.** Let a(k,m) be the number of length-k sequences with terms in {1,2,3,4,5,6,10} and sum m. Summing a(k,m)·2^{−m} over all m gives (2^{−1}+2^{−2}+…+2^{−6}+2^{−10})^k = (1009/1024)^k.
+- **Upper bound:** every term in that sum is non-negative. So a(k,m) ≤ 2^m (1009/1024)^k for every k and m, which means c = 1009/1024 works.
+- **Lower bound:** only 9k+1 values of m can occur. So for some m, a(k,m) ≥ 2^m (1009/1024)^k / (9k+1). Taking k-th roots and letting k → ∞ shows that no smaller c works.
+- So c = 1009/1024 = 2018/2048. The released rows ask for 2^M c^L, which is 2^M (2018/2048)^L. Every stored key has exactly this form with its own row's M and L, and the solution text says the same.
+
+**Computer checks (exact fractions):**
+- The sum 1/2 + … + 1/64 + 1/1024 equals 1009/1024 exactly.
+- For k = 10, 100 and 400, I built a(k,·) exactly. In each case the weighted sum equals (1009/1024)^k exactly, and every a(k,m) ≤ 2^m (1009/1024)^k.
+- The k-th root of the largest ratio a(k,m)/2^m is 0.787, 0.952 and 0.975 for those three k. It rises toward 1009/1024 ≈ 0.9854 as the lower bound predicts.
+
+**Why the models flagged it.** Their objections are about the generator's question, not the released rows. The generator asks "Determine the maximum possible cardinality of $S$." That question is badly posed:
+- The set is fixed, so its true size is the exact count a(L,M), not this bound.
+- The set letter is always "S" even when the set was renamed (Z, I, …), so the symbol is unbound.
+- The size is 0 whenever M > 10L.
+
+The released rows were rewritten to ask for "the resulting upper bound 2^m c^k". That question is well posed, and the stored key answers it. The original 2018_B6 key, 1009/1024, is also correct.
+
+**What would go wrong on other draws:** the raw generator text would ship the badly posed question with a key that is generally not an integer. That is not a defect in what currently ships, so no patch is needed.
+
+===JSON===
+{"item": "G081", "own_answer": "c = 1009/1024 = 2018/2048, so the requested bound is 2^M (2018/2048)^L (rows 405-409: 2^{5167}(2018/2048)^{1221}, 2^{8635}(2018/2048)^{4808}, 2^{8790}(2018/2048)^{1580}, 2^{9115}(2018/2048)^{1746}, 2^{5580}(2018/2048)^{5006}); original: 1009/1024", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Exact fractions: sum of 2^{-s} over the set = 1009/1024. For k=10,100,400, built a(k,m) exactly; sum_m a(k,m)/2^m = (1009/1024)^k exactly, and every a(k,m) <= 2^m (1009/1024)^k. The k-th root of max_m a(k,m)/2^m is 0.787, 0.952, 0.975, rising toward 0.9854, which fits c = 1009/1024 being the smallest constant. Every released key matches 2^M (2018/2048)^L with its row's M and L.", "reasoning": "The released rows ask for 2^M c^L where c is the smallest valid constant; c = 1009/1024 (upper bound from the weighted sum, lower bound from counting at most 9k+1 sums). The keys are correct. The flagged defects (unbound $S$, an ill-posed 'maximum possible cardinality', a key that is not an integer count, empty sets) are in the generator's question text, which the released rows do not use.", "patch": null, "needs_lean_restatement": true, "notes_for_human": "Released rows 405-409 are correct. The generator is defective for future draws: it hard-codes '$S$' in the question even after renaming the set, and it asks for the 'maximum possible cardinality' of a fixed set, whose true answer is the exact count a(L, L+total_sum), not the bound. Regenerating from the raw generator would ship bad items; its question should be changed to the released rows' wording. The Lean formalization reportedly follows the generator's question instead of the released wording, so it should be restated to define c and ask for 2^M c^L."}
+===END===

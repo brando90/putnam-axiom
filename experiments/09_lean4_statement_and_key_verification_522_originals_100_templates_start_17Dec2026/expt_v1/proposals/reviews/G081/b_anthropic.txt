@@ -1,0 +1,36 @@
+**My conclusion: this is a model mistake. The released dataset is correct as stored, and no patch is needed.**
+
+**Deriving the answer myself.** Let a(k,m) be the number of length-k sequences over {1,2,3,4,5,6,10} with sum m. The generating function gives Σ_m a(k,m)·2^{-m} = (Σ_{s∈S} 2^{-s})^k. The base sum is 1/2+…+1/64+1/1024 = 1008/1024 + 1/1024 = 1009/1024.
+
+- **Upper bound:** every term of a sum of nonnegative terms is at most the whole sum. So a(k,m) ≤ 2^m (1009/1024)^k for all k and m, which means c = 1009/1024 is admissible.
+- **Lower bound:** for a fixed k, at most 9k+1 sums m are possible. So some m has a(k,m)/2^m ≥ (1009/1024)^k/(9k+1). Taking k-th roots and letting k→∞ shows that no smaller c works.
+- The set of admissible c is closed, so a smallest c exists: c = 1009/1024 = 2018/2048.
+
+**Computation (exact fractions).** The base sum comes out to exactly 1009/1024. For every k from 1 to 200, I built a(k,·) exactly and confirmed two things: the identity Σ_m a(k,m)/2^m = c^k, and the bound a(k,m)/2^m ≤ c^k for every m. The k-th root of max_m a(k,m)/2^m is 0.927 at k=50, 0.952 at k=100 and 0.967 at k=200. It rises toward 1009/1024 ≈ 0.9854 at the slow rate expected from the 1/(9k+1) factor.
+
+**The original problem.** The key 1009/1024 is correct. The set S that the problem defines is never used, which is harmless.
+
+**The released rows.** Rows 405–409 ask for "the resulting upper bound 2^M c^L". Each stored key is 2^M (2018/2048)^L with that row's own M and L:
+
+| Row | M | L |
+|---|---|---|
+| 405 | 5167 | 1221 |
+| 406 | 8635 | 4808 |
+| 407 | 8790 | 1580 |
+| 408 | 9115 | 1746 |
+| 409 | 5580 | 5006 |
+
+All five are correct. Because the question asks for the bound and not the exact count, the cases where the bound exceeds 7^L or the set is empty don't matter.
+
+**Where the flag came from.** Experiment 09's defects are all in the generator's question text, which the released rows don't use:
+- It asks for the "maximum possible cardinality" of a fixed set, whose true answer would be the exact count a(L, L+t). That count usually differs from the key, which is not even an integer.
+- It hard-codes "$S$" even after the set is renamed.
+- It can produce empty sets, for example L=100 with total_sum=10000.
+
+Fresh draws from the raw generator would therefore ship wrong items. This is a generator problem, not a dataset error.
+
+**Stage-A proposals.** Neither reviewer proposed a patch. Both concluded "model mistake" and their reasoning holds up against my own checks, so there is nothing to endorse or amend.
+
+===JSON===
+{"item": "G081", "final_decision": "model_mistake", "endorse": {}, "amended_patch": null, "checks": "Python Fractions: sum_{s in {1,2,3,4,5,6,10}} 2^{-s} = 1009/1024 exactly. Built a(k,m) exactly for k=1..200; verified sum_m a(k,m)/2^m = (1009/1024)^k and a(k,m) <= 2^m (1009/1024)^k for all m. The k-th root of max_m a(k,m)/2^m is 0.927 (k=50), 0.952 (k=100), 0.967 (k=200), rising toward 0.9854 as the (9k+1)-term lower-bound argument predicts. Checked that each released key 2^M(2018/2048)^L uses its own row's M and L (rows 405-409). The original key 1009/1024 is correct.", "notes_for_human": "The released rows 405-409 and the original item are correct; no patch is needed. The real defects are in the generator only: (1) its question asks for the 'maximum possible cardinality' of a fixed set, whose true answer is the exact count a(L, L+total_sum), not the bound key; (2) it hard-codes '$S$' after renaming the set; (3) it can produce empty sets (e.g. length=100, total_sum=10000 gives sum 10100 > 1000), where the cardinality is 0 but the key is positive. Any regeneration should use the released rows' 'resulting upper bound 2^m c^k' wording. The Lean statement reportedly follows the generator's cardinality question and should be restated to define the least constant c and ask for 2^M c^L."}
+===END===

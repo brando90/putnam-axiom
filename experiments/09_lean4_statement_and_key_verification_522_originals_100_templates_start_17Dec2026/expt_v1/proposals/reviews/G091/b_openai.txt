@@ -1,0 +1,34 @@
+Let \(F_n\) and \(f_n\) denote the cumulative distribution function and density of the survivor after \(n\) trims. Independent, disjoint groups give
+\[
+F_{n+1}=3F_n^2-2F_n^3,\qquad
+f_{n+1}=6F_n(1-F_n)f_n.
+\]
+Since \(6u(1-u)\leq 3/2\) and \(f_0=1\), we have \(f_n\leq B_n=(3/2)^n\). Consequently,
+\[
+\Pr\!\left(\left|X_n-\tfrac12\right|\leq t\right)\leq 2B_nt,
+\]
+and integration of the tail probability yields
+\[
+\mu_n\geq\int_0^{1/(2B_n)}(1-2B_nt)\,dt
+=\frac1{4B_n}
+=\frac14\left(\frac23\right)^n.
+\]
+At \(n=0\), direct integration gives \(\mu_0=1/4\), forcing every admissible constant to be at most \(1/4\). Thus the largest constant is exactly \(1/4\) for every supplied released range.
+
+Exact Python `Fraction` integration of the cumulative-distribution polynomials verified the bound for \(n=0,\ldots,4\), including
+\[
+\mu_0=\frac14,\qquad \mu_1=\frac3{16},\qquad \mu_2=\frac{171}{1280}.
+\]
+
+Both stage-A reviewers correctly recommend no patch to the displayed released rows. Neither supplies a non-null patch, so the endorsement map is empty. The historical main keys are incorrect for these questions, but the displayed keys already correct them. The generator remains defective: at exponent \(1\), its claimed expectation \(1/6\) differs from \(3/16\); at exponent \(0\), it instructs trimming one number into \(3^{-1}\) numbers. These generator defects do not invalidate the five supplied released rows.
+
+===JSON===
+{
+  "item": "G091",
+  "final_decision": "model_mistake",
+  "endorse": {},
+  "amended_patch": null,
+  "checks": "Independently proved f_n <= (3/2)^n and integrated the resulting tail bound to establish mu_n >= (1/4)(2/3)^n for every n >= 0. Equality at n=0 proves optimality for all five released rows. Exact standard-library Fraction polynomial integration checked n=0 through 4; mu_0=1/4, mu_1=3/16, mu_2=171/1280.",
+  "notes_for_human": "Both stage-A null patches are correct for the displayed released rows 455-459. The older main keys are wrong for the supplied questions and require replacement by 1/4 if that historical version is being evaluated. Generator-only defects remain, including the false expectation-equality claim and invalid exponent-zero trimming instructions. The reported Lean assertion would need alignment with the largest-constant question; no Lean file was independently inspected. Dataset files were unchanged; the completion log was appended locally but left uncommitted to preserve concurrent shared-state work."
+}
+===END===

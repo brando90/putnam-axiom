@@ -1,0 +1,25 @@
+The stored key is correct. This flag is a model mistake, not a dataset error.
+
+**My own derivation.** Since every a_n > 0, the sequence increases. If it stayed bounded it would converge to some finite L, which would force 1/L^{1/k} = 0, which is impossible. So a_n → ∞.
+
+Set b_n = a_n^{(k+1)/k} and x = a_n^{-(k+1)/k}. Then b_{n+1} = b_n(1+x)^{(k+1)/k}. Taylor's theorem gives b_{n+1} − b_n = (k+1)/k + O(a_n^{-(k+1)/k}), so b_{n+1} − b_n → (k+1)/k. By Cesàro averaging, b_n/n → (k+1)/k. Raising to the k-th power gives a_n^{k+1}/n^k → ((k+1)/k)^k.
+
+**Numeric check.** I iterated the recurrence 2×10^6 times for k ∈ {2, 3, 5} and a_0 ∈ {0.01, 1, 50}:
+- k=2: about 2.25005, against the exact 2.25
+- k=3: about 2.37038, against 2.370370
+- k=5: about 2.48833, against 2.48832
+
+All nine runs match ((k+1)/k)^k, and the remaining gap shrinks as a_0 gets smaller.
+
+**The "n > 0" objection.** The problem text says the recurrence holds "for n > 0". Read literally, a_1 is left free.
+- **a_1 > 0:** the sequence from a_1 on is just a new start, so the limit is the same. This includes the Experiment 09 example (k=2, a_0=1, a_1=3).
+- **a_1 = 0, or a_1 < 0 with k even:** the recurrence is undefined.
+- **a_1 < 0 with k odd:** |a_n| follows the same recurrence and k+1 is even, so the limit is again ((k+1)/k)^k.
+
+So whenever the problem is defined, the answer is the same and the key is right. The "over_constrained" verdict is about the Lean formalization (`hrec` requires the recurrence at n = 0 too), not about the stored answer.
+
+**Minor issue in the stored solution.** It says x = a_{n+1}/a_n where it should say x = a_n^{-(k+1)/k}. This doesn't affect the answer, so I leave it unpatched.
+
+===JSON===
+{"item": "2006_B6", "own_answer": "\\left(\\frac{k+1}{k}\\right)^k", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Derived the answer via b_n=a_n^{(k+1)/k}, b_{n+1}-b_n -> (k+1)/k, then Cesaro. Iterated the recurrence 2e6 times for k in {2,3,5} and a0 in {0.01,1,50}: ratios 2.25005/2.37038/2.48833 against exact 2.25/2.370370/2.48832. Checked the literal 'n>0' reading: any admissible a_1>0 (e.g. k=2, a0=1, a1=3) is a fresh start with the same limit; for odd k, negative tails give the same limit because k+1 is even; other a_1 values make the recurrence undefined.", "reasoning": "The key equals the correct limit for every well-defined reading of the problem. The Exp 09 flag (over_constrained) is about the Lean hrec quantifying over n>=0, a formalization fidelity issue, not a key or problem defect that changes the answer.", "patch": null, "needs_lean_restatement": true, "notes_for_human": "The problem text 'for n > 0' is an indexing quirk that also appears in the original Putnam statement; it does not change the answer. If the Lean statement requires the recurrence for all n including 0, it is slightly stronger than the literal text. Either restate it as holding for n >= 1 with a_1 > 0, or accept the intended n >= 0 reading. Minor solution typo: in the Taylor step, x should be a_n^{-(k+1)/k}, not a_{n+1}/a_n. Not patched because it does not affect the key."}
+===END===

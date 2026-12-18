@@ -1,0 +1,24 @@
+**1982_A5 (orig): real error. The key 1/1983³ is not the answer to the question as written.**
+
+**The answer, derived myself.** Write r = (bd − ad − bc)/(bd) and swap the two fractions if needed so that b ≤ d.
+- If b ≥ 1983, then r ≥ 1 − 1982/1983 = 1/1983.
+- Otherwise b ≤ 1983. Fix a, b, c and let k = b − a ≥ 1. Then r = k/b − c/d grows with d, so the best d is the smallest one that keeps r > 0: d = ⌊bc/k⌋ + 1.
+
+I ran an exact search with Python fractions over k = 1, 2, 3, every b from k+1 to 1983, and every c with a + c ≤ 1982, using that best d. The smallest r is **1/1155220446**, at (a, b, c, d) = (1321, 1322, 661, 873843), where the numerator bd − ad − bc equals 1.
+
+For k ≥ 2, the largest possible bd is 578484726 (computed over every k and b, using c ≤ 1982 − b + k). So r ≥ 1/578484726 there, which is bigger than 1/1155220446, and those cases cannot hold the minimum. The minimum is reached, and it is about 6.75 times 1/1983³ (1983³ = 7797729087).
+
+**Why this is a real error.** "Find the lowerbound of r" with one numerical key only has a single answer if it means the greatest lower bound. Here that is the minimum, 1/1155220446. Read as "give any valid lower bound", 0 or 1/1983³ or many other values would all be correct, and one key could not grade them. The stored key is just the loose bound from the original proof problem, and a correct sharp answer would be marked wrong. The defect comes from turning a "prove r > 1/1983³" problem into a "find" question. The smallest fix is to say "minimum" and change the key.
+
+**Reviewer anthropic: endorsed.**
+- Its problem edit matches the data exactly ("find the lowerbound of r.\]") and also removes the stray `\]`.
+- Its key change to 1/1155220446 matches my search.
+- Its solution additions check out. The bound c ≤ 1982 − b + k is right. For k ≥ 2, bd ≤ 578484726 is right. For k = 1, d = bc + 1 and r = 1/(b(bc+1)) with c ≤ 1983 − b, and b(b(1983−b)+1) is largest at b = 1322, giving 1322 · 873843 = 1155220446.
+- Removing the old `\boxed` leaves a single boxed answer.
+- One wording nit: "which is bigger than 578484726" refers to the value at b = 1322, not to b itself.
+
+**Reviewer openai: not endorsed.** It found the same minimum, but its "model mistake" verdict accepts a reading where the question has no unique answer, so nothing could grade it fairly.
+
+===JSON===
+{"item": "1982_A5", "final_decision": "real_error", "endorse": {"anthropic": true}, "amended_patch": {"scope": "1982_A5 orig", "key": {"before": "\\frac{1}{1983^3}", "after": "\\frac{1}{1155220446}"}, "problem_edits": [{"row": null, "before": "find the lowerbound of r.\\]", "after": "find the minimum possible value of $r$."}], "solution_edits": [{"row": null, "before": "> \\boxed{\\frac{1}{1983^3}}.\\]", "after": "> \\frac{1}{1983^3}.\\]"}, {"row": null, "before": "Hence we have the desired inequality in all cases.", "after": "Hence $r > 1/1983^3$ in all cases. To find the exact minimum, write $k = b - a$; the optimal $d$ is $\\lfloor bc/k \\rfloor + 1$ and $c \\le 1982 - b + k$. For $k \\ge 2$ this gives $bd \\le 578484726$. For $k = 1$, $r = 1/(b(bc+1))$ with $c \\le 1983 - b$, and $b(b(1983-b)+1)$ is largest at $b = 1322$, where its value $1155220446$ exceeds $578484726$. So the minimum is at $(a,b,c,d) = (1321, 1322, 661, 873843)$, where $r = \\frac{1}{1322 \\cdot 873843} = \\boxed{\\frac{1}{1155220446}}$."}]}, "checks": "Exact Python search for k=b-a in {1,2,3}, all b<=1983, all c<=1982-a, with d=floor(bc/k)+1: min r = 1/1155220446 at (1321,1322,661,873843). Largest bd for any k>=2 is 578484726, so k>=2 cannot hold the minimum. Cases with b,d>=1983 give r>=1/1983. 1983^3=7797729087.", "notes_for_human": "The original problem asks for a proof that r > 1/1983^3. As a 'find' question, the only reading with a unique answer is the minimum, 1/1155220446, which is reached. This is anthropic's patch with one wording change ('where its value 1155220446 exceeds'). Any Lean statement must add a clause saying the minimum is attained. The other option is to restore the proof form and drop the item from final-answer grading. Small leftover errors in the stored solution are not patched: '1+bc/floor(b-a)' should read floor(bc/(b-a))+1, and one '>' should be '>='."}
+===END===

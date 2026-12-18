@@ -1,0 +1,27 @@
+**Verdict: model mistake.** The five released rows (235–239) are correct as stored. The typo Experiment 09 flagged is real, but it is only in the generator code. None of the shipped rows contain it.
+
+**Own derivation.** Write e^x as its power series. Applying x·d/dx to x^k gives k·x^k. So by induction, f_n(x) = Σ_k k^n x^k / k!.
+
+Now fix x = p > 0. Every term is nonnegative, so the order of the double sum can be swapped (Tonelli's theorem). That gives:
+
+Σ_n f_n(p)/n! = Σ_k (p^k/k!) · Σ_n k^n/n! = Σ_k (p e)^k / k! = **e^{pe}**.
+
+**Check.** I wrote f_n(x) = e^x·T_n(x), where T_0 = 1 and T_{n+1} = x(T_n + T_n'). I then summed f_n(p)/n! for n up to 119 and compared with exp(p·e):
+- p = 1: 15.1542622415 against 15.1542622415
+- p = 2: 229.651664084 against 229.651664084
+- p = 3: 3480.20154171 against 3480.20154171
+
+The formula holds for every real p, so it also holds for p = 852, 432, 259, 855 and 84.
+
+**Released rows.** All five problems state the recurrence correctly as f_{n+1}(x) = x f'_n(x). Each key e^{pe} matches its p. The keys are the same on main.
+
+**The flagged defect.** The generator's problem-text template prints `f_n(x) = xf'_n(x)` instead of `f_{n+1}(x) = xf'_n(x)`. Taken literally, that statement is contradictory at n = 0 (e^x ≠ x·e^x) and leaves f_n undetermined for n ≥ 1. Every fresh draw would be ill-posed. But none of rows 235–239 show it, so it is not an error in the shipped data.
+
+**Smaller points, not errors:**
+- The `\sum` expression has no `$` delimiters.
+- The solution says "all terms are positive", but some are only nonnegative. Tonelli's theorem still applies.
+- The generator's range (1 to 1000) includes p = 1, the original value. The p = 1 test draw (the low-end case) was rejected for repeating the original text, so in practice the generator only produces p from 2 to 1000.
+
+===JSON===
+{"item": "G047", "own_answer": "e^{pe} (released rows: e^{852e}, e^{432e}, e^{259e}, e^{855e}, e^{84e}; original p=1: e^e)", "stored_key_ok": true, "decision": "model_mistake", "confidence": "high", "checks": "Derived f_n(x)=sum_k k^n x^k/k! and the total sum = sum_k (pe)^k/k! = e^{pe}. Numerically built f_n = e^x T_n(x) with T_{n+1}=x(T_n+T_n') and summed f_n(p)/n! for n<120 at p=1,2,3: got 15.1542622415, 229.651664084, 3480.20154171, matching exp(p e) to about 1e-15 relative error. Confirmed that released rows 235-239 state f_{n+1}(x)=xf'_n(x) and that each key e^{pe} matches its p.", "reasoning": "The answer e^{pe} is correct for every released row, and the released problem texts use the correct recurrence. The f_n=xf'_n typo appears only in the generator's functional_q template and in fresh draws, not in any shipped row, so the flagged problem_defect is not a dataset error.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "Generator-only fix recommended (no change to released rows): in the putnam_1975b5 functional_q, change `f_n(x) = xf\\'_n(x)` to `f_{{n+1}}(x) = xf\\'_n(x)`. Without that fix, every fresh draw states a contradictory recurrence (e^x != x e^x at n=0) and is ill-posed, although the e^{pe} key matches the intended problem. Minor: add $ delimiters around \\sum...; 'positive' should read 'nonnegative'; RandomInt(1,1000) includes the original p=1, so that draw is rejected."}
+===END===

@@ -1,0 +1,17 @@
+For the released recurrence, define \(H(t,x)=\exp(xe^t)\). Since
+\[
+\partial_t H=x\partial_x H,\qquad H(0,x)=e^x,
+\]
+induction gives \(\partial_t^nH(0,x)=f_n(x)\). The function \(H\) is entire in \(t\), so its Taylor series converges at \(t=1\):
+\[
+\sum_{n=0}^{\infty}\frac{f_n(p)}{n!}=H(1,p)=e^{pe}.
+\]
+Thus all five released keys are correct.
+
+For computational verification, I generated the polynomials \(P_n\) in \(f_n(x)=e^xP_n(x)\) using \(P_{n+1}=x(P_n+P_n')\). All 65 exact checks against the Stirling-number expansion passed. Using 80-digit decimal arithmetic, summing \(\sum_{k=0}^{10000}(pe)^k/k!\) agreed with \(e^{pe}\) to relative discrepancy at most \(1.59\times10^{-78}\) across the released inputs.
+
+The generator does contain a genuine typo: it prints \(f_n(x)=xf'_n(x)\). At \(n=0,x=0\), this requires \(1=0\). That makes its sampled problem texts inconsistent, but **none of the five released rows contains this typo**. Under the required released-row scope, the flag is a model mistake and no patch is warranted.
+
+===JSON===
+{"item":"G047","own_answer":"For evaluation point p, the sum is e^{pe}. Rows 235–239 respectively: e^{852e}, e^{432e}, e^{259e}, e^{855e}, e^{84e}.","stored_key_ok":true,"decision":"model_mistake","confidence":"high","checks":"Verified 65 exact integer checks of the derivative-polynomial recurrence against the Stirling-number expansion (n=0 through 12 at all five released inputs). Using Python standard-library Decimal at 80-digit precision, summed (pe)^k/k! for k=0 through 10000; maximum relative discrepancy from exp(pe) was 1.59e-78. Estimated relative truncation tails were below 2e-3007 for all released inputs. The generator's literal equation fails at n=0,x=0: 1 != 0.","reasoning":"The entire generating function exp(x exp(t)) has nth t-derivative at zero equal to f_n(x), so evaluating its Taylor series at t=1 gives e^{pe}. Every released statement uses the correct recurrence and every released key matches. The reported defect belongs only to the generator and unreleased draws.","patch":null,"needs_lean_restatement":false,"notes_for_human":"The generator prints f_n(x) = xf'_n(x) instead of f_{n+1}(x) = xf'_n(x); its literal generated statements are inconsistent for every parameter draw because n=0 is included. This does not affect released rows 235–239. No dataset patch is warranted. Shared-state completion log appended locally; concurrent edits and an existing unpushed commit were preserved."}
+===END===

@@ -1,0 +1,16 @@
+The flag identifies a REAL incomplete-key error, and I endorse the patch exactly as written.
+
+Write \(x=au,\ y=bv,\ z=cw\), where \(u^2+v^2+w^2=1\). The expression \(Ax+By+Cz\) attains every value in \([-m,m]\). Consequently,
+\[
+d=h\min_{t\in[-m,m]}|1+t|
+ =h\max\{0,1-m\}.
+\]
+The plane lies strictly outside the ellipsoid exactly when \(m<1\). At \(m=1\) it is tangent; for \(m>1\) it intersects. Both cases have distance zero.
+
+Both replacement targets match the supplied dossier exactly. The patched box agrees with the existing solution’s case analysis and preserves both questions. The unmatched parenthesis is cosmetic; the words “plane” and “ellipsoid” supply the usual nondegeneracy assumptions.
+
+Python standard-library `Fraction` checks verified six exact geometric examples: a sphere and an unequal-axis ellipsoid, each with \(m=1/2,1,5/3\). Surface membership, orthogonal projection onto the plane, and the predicted squared distances all passed.
+
+===JSON===
+{"item":"1938_13","endorse":true,"checks":"Verified both before strings against the supplied dossier, including exactly one boxed-answer occurrence; simulated replacements and confirmed box/key equality. Independently derived the distance by minimizing over [-m,m]. Passed six exact Fraction geometric checks covering exterior, tangent, and intersecting planes.","required_change":null,"notes_for_human":"REAL incomplete-key error. The patch supplies the missing zero-distance cases without changing the question. Verification concerns the dossier's current stored data; the older main key hm is not a matching patch target. Dataset files were not modified."}
+===END===

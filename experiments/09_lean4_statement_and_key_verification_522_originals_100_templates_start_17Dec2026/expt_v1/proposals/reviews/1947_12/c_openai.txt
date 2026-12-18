@@ -1,0 +1,17 @@
+The flag is a **REAL error**, and I endorse the patch exactly as written. Both `before` strings match the corresponding stored text in the supplied dossier.
+
+Write \(s=x^2+y^2+z^2\). Pairwise orthogonality gives
+\[
+s=xu+yv=xu+zc=yv+zc,
+\]
+hence \(xu=yv=zc\) and \(s=2zc\).
+
+For \(c\ne0\), this places \(P\) on the stated sphere. If \(z=0\), then \(P=O\); otherwise \(zc\ne0\), forcing \(xy\ne0\). Conversely, every sphere point with \(xy\ne0\) admits \(u=zc/x,\ v=zc/y\). These choices give three nonzero, mutually perpendicular vectors: \(x,y\ne0\) prevent any vector from vanishing. The origin also qualifies by choosing \(u,v\ne0\).
+
+For \(c=0\), the equations force \(P=O=C\), so \(PC\) is undefined as a line and the locus is empty. This is the geometric interpretation already explicitly used in the stored solution.
+
+The old key incorrectly includes, for example, \((0,0,2c)\) when \(c\ne0\). The replacement captures the exact locus, agrees with the existing proof, and leaves the question unchanged.
+
+===JSON===
+{"item":"1947_12","endorse":true,"checks":"Verified both before strings against the supplied dossier and checked that the replacement boxed expression equals the new key. Independently proved necessity and sufficiency for all real c. Python standard-library Fraction checks verified 600 admissible rational sphere points, 126 excluded circle points, and 6 admissible origins across six nonzero c values. Exhaustively tested 16807 integer configurations with c=0: all 49 dot-product solutions were degenerate, with zero valid configurations.","required_change":null,"notes_for_human":"REAL wrong_key error. Endorse the patch verbatim under the ordinary geometric interpretation that PU, PV, PC are nondegenerate lines, as explicitly required by the stored solution. This is an independent mathematical sign-off; the dataset was not modified."}
+===END===

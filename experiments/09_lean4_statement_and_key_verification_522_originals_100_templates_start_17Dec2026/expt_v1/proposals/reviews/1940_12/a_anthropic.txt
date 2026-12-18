@@ -1,0 +1,27 @@
+**Verdict: model mistake (medium confidence).** The stored key, the director sphere x² + y² + z² = 1/a + 1/b + 1/c, is the correct and complete answer under the tangency convention the stored solution itself sets up. The models' exceptions are real only under a stricter reading the source does not use, and they arise only for degenerate hyperboloids.
+
+**My derivation.** A plane αx + βy + γz = δ with unit normal n = (α, β, γ) is tangent to ax² + by² + cz² = 1 exactly when α²/a + β²/b + γ²/c = δ² and δ ≠ 0. Write A = diag(a, b, c).
+
+- **Necessity.** Take three mutually orthogonal unit normals nᵢ, with planes through the point P. Then δᵢ = nᵢ·P, so |P|² = Σδᵢ² = Σ nᵢᵀA⁻¹nᵢ = tr A⁻¹ = 1/a + 1/b + 1/c.
+- **Converse.** Let P be on that sphere and set M = A⁻¹ − PPᵀ. Then tr M = 0. Any symmetric matrix with zero trace has an orthonormal basis in which every diagonal entry is zero, so we can choose nᵢ with nᵢᵀMnᵢ = 0. That is exactly the condition (nᵢ·P)² = nᵢᵀA⁻¹nᵢ.
+- **Ellipsoid (a, b, c > 0).** Here nᵢᵀA⁻¹nᵢ > 0, so δᵢ ≠ 0 automatically. Every point of the sphere is in the locus.
+
+**Checks on the models' claimed exceptions (Euclidean tangency only, asymptotic planes excluded):**
+
+1. **a = b = 1, c = −1/2.** Here 1/a + 1/b + 1/c = 0, so the key gives the single point {origin}. Any plane through the origin has δ = 0, so it can never be a genuine tangent plane. The true Euclidean locus is empty.
+2. **a = 1, b = −1, c > 0, P = (0, 0, 1/√c).** Here M = diag(1, −1, 0). Zero diagonal forces each normal to have the form (xᵢ, ±xᵢ, zᵢ). The z-column of the frame is then proportional to (x₂x₃(s₃−s₂), x₃x₁(s₁−s₃), x₁x₂(s₂−s₁)), where the sᵢ are the ± signs. Two of the three signs must be equal, so some zᵢ = 0. That plane passes through the origin (δᵢ = 0), so it is only asymptotic. P is on the sphere but not in the Euclidean locus.
+
+So the exceptions are mathematically correct under strict Euclidean tangency. They occur only when 1/a + 1/b + 1/c = 0 or when one of a+b, b+c, c+a is 0.
+
+**Why I still call it a model mistake:**
+
+- The stored official solution explicitly says that a plane satisfying the tangency condition with δ = 0 is "tangent to Q at infinity", both projectively and as a limit of tangent planes. Under that reading, every zero-diagonal frame works. The locus is then exactly the sphere, including the origin when its radius is 0.
+- The intended classical answer is the director sphere.
+- The disagreement is a choice of tangency convention plus degenerate parameter edge cases. It is not a counterexample to the problem as the source frames it.
+- A grader matching against the sphere is correct for the intended problem. Replacing the key with a punctured-sphere set would penalise the standard answer.
+
+The JSON says "unclear" would also be defensible if strict Euclidean tangency is taken as the governing reading. No numeric script was run: check 1 is immediate and check 2 is the hand argument above.
+
+===JSON===
+{"item": "1940_12", "own_answer": "x^2 + y^2 + z^2 = 1/a + 1/b + 1/c (director sphere); exact under projective tangency (asymptotic planes count as tangent at infinity, as the stored solution says). Under strict Euclidean tangency, degenerate hyperboloids lose some points.", "stored_key_ok": true, "decision": "model_mistake", "confidence": "medium", "checks": "Necessity: |P|^2 = sum delta_i^2 = sum n_i^T A^{-1} n_i = tr A^{-1}. Converse: M = A^{-1} - PP^T has trace 0, so an orthonormal frame with zero diagonal exists, which gives tangency conditions in the projective sense. For an ellipsoid, A^{-1} is positive definite, so delta_i != 0 automatically and the whole sphere is the locus. Euclidean edge cases checked by hand: (a,b,c) = (1,1,-1/2) gives radius 0 and the origin is not attained (delta = 0); (1,-1,c>0) at P = (0,0,1/sqrt c) forces some n_i perpendicular to P via a cross-product sign argument. Both are degenerate hyperboloid cases where only asymptotic planes are available.", "reasoning": "Key = director sphere, correct and complete under the solution's explicitly stated projective-tangency convention (asymptotic planes are 'tangent at infinity'). The models' exceptions need strict Euclidean tangency and only arise when 1/a+1/b+1/c = 0 or a+b, b+c, c+a vanish. That is a convention and edge-case dispute, not a dataset error.", "patch": null, "needs_lean_restatement": false, "notes_for_human": "Not an answer error: the problem text has a typo, 'Find that the locus' should be 'Find the locus'. If strict Euclidean tangency is the governing reading, the exact locus is the sphere minus the points where ((1/b+1/c)x, (1/a+1/c)y, (1/a+1/b)z) = 0. That only differs for degenerate hyperboloids (for example (1,1,-1/2) gives an empty locus, not the origin). Treating 'unclear' as the verdict would also be defensible. The Lean file hardcodes the LHS of the sphere equation in the statement; that is fine for this key."}
+===END===

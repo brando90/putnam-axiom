@@ -1,0 +1,24 @@
+The flag is a REAL error. For \(P(x)=x+x^2\), the actual coefficient is \(b_2=3/2\), whereas the old key gives \(2\).
+
+All three solution `before` strings occur exactly once in the supplied dossier, and the key’s `before` string matches exactly. Applying the patch leaves one boxed expression, identical to the new key.
+
+Independently,
+\[
+e^{P(x)}
+=\prod_{j=1}^{n}\left(\sum_{m_j=0}^{\infty}
+\frac{a_j^{m_j}x^{jm_j}}{m_j!}\right).
+\]
+Collecting terms of degree \(k\) gives precisely the proposed finite sum. It covers \(k=0\), negative coefficients, and zero coefficients under the explicitly stated convention.
+
+The retained parity proof is also correct after the patch: the leading contribution to \(k!b_k\) is the odd integer \(a_1^k\). Every other contribution is even, including the exceptional term \(k(k-1)a_1^{k-2}a_2\). Missing higher coefficients are understood as zero.
+
+Using only Python’s standard library and exact fractions, I compared the proposed sum against the independently derived recurrence
+\[
+b_0=1,\qquad
+kb_k=\sum_{j=1}^{\min(n,k)}ja_jb_{k-j}.
+\]
+All 8,112 comparisons passed across 624 coefficient vectors with \(n=1,\ldots,4\) and \(k=0,\ldots,12\); every tested \(k!b_k\) was an odd integer. The problem remains unchanged and well posed.
+
+===JSON===
+{"item":"2022_B1","endorse":true,"checks":"Verified exact key match and one occurrence of each of the three solution replacement strings in the supplied dossier. Simulated replacements and verified that the sole boxed expression equals the new key. Derived the coefficient formula independently; passed 8112 exact Fraction comparisons against the derivative recurrence across 624 coefficient vectors, and 8112 odd-integer checks for k! b_k. Reviewed the retained parity proof.","required_change":null,"notes_for_human":"REAL wrong_key error; endorse the proposed patch exactly as written. Verification concerns the supplied dossier; no dataset changes were applied. This is the independent GPT/Codex sign-off, not confirmation of a separate Claude sign-off."}
+===END===

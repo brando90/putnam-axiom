@@ -1,0 +1,37 @@
+Write \(U=(u,0,0)\), \(V=(0,v,0)\), \(C=(0,0,c)\), and \(P=(x,y,z)\). Put \(s=x^2+y^2+z^2\). Pairwise orthogonality gives
+\[
+s=xu+yv=xu+zc=yv+zc.
+\]
+Consequently,
+\[
+xu=yv=zc,\qquad s=2zc.
+\]
+The latter is the stored sphere equation, but the former imposes additional restrictions.
+
+For \(c\ne0\), if either \(x=0\) or \(y=0\), then \(zc=0\), hence \(z=0\) and \(s=0\). Thus the only possible point with \(xy=0\) is the origin. Conversely, every sphere point with \(xy\ne0\) works with
+\[
+u=\frac{zc}{x},\qquad v=\frac{zc}{y}.
+\]
+The three connecting vectors are nonzero: \(PU\) has nonzero \(y\)-component, \(PV\) has nonzero \(x\)-component, and \(PC\) has both. The origin also works by choosing \(u,v\ne0\). For \(c=0\), the equations force \(P=C=O\), so \(PC\) is undefined as a geometric line and the locus is empty.
+
+A concrete counterexample to the stored key is \(c=1\), \(P=(0,1,1)\). It satisfies the sphere equation, yet
+\[
+(U-P)\cdot(C-P)=(u,-1,-1)\cdot(0,-1,0)=1
+\]
+for every \(u\). This proves a real key error independently of the degenerate case.
+
+Both proposed patches are correct, minimal, and complete: they replace only the key and the erroneous final sentence, retain the problem, and agree with the preceding solution. Their `before` substrings match the supplied data exactly. The openai piecewise notation makes the cases particularly explicit; neither patch needs amendment. This original item has no template rows to preserve.
+
+===JSON===
+{
+  "item": "1947_12",
+  "final_decision": "real_error",
+  "endorse": {
+    "anthropic": true,
+    "openai": true
+  },
+  "amended_patch": null,
+  "checks": "Derived xu=yv=zc and x^2+y^2+z^2=2zc directly from orthogonality. Python Fraction arithmetic verified 400 rational non-origin witnesses, four origin witnesses, and the anthropic witness c=25, P=(72/5,96/5,18). Recomputed both excluded sphere points: c=1, P=(0,1,1) gives (U-P) dot (C-P)=1; c=25, P=(0,24,18) gives 450, each independently of u. Algebra establishes necessity and sufficiency for the entire proposed locus.",
+  "notes_for_human": "Both patches fully fix the incomplete key and final box; apply either, not both. No problem edit is needed. The c=0 case uses defined geometric lines, consistent with the stored solution; the decisive counterexample has c=1. No dataset files were changed. The shared-state completion log remains uncommitted to preserve concurrent edits and a pre-existing unpushed commit."
+}
+===END===

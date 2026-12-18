@@ -1,0 +1,26 @@
+**Decision: real error, problem defect (high confidence).** The problem as stored asks for an answer it doesn't pin down, and the key is not the minimum.
+
+The original Putnam 1982 A5 is a proof problem: show that $r > 1/1983^3$. The dataset turned it into "find the lowerbound of r". A problem like that has no single answer: any number at or below the smallest value of $r$ is "a lower bound". The only reading that gives one answer is the greatest lower bound, which here is an actual minimum.
+
+**Working out the minimum myself.**
+- Write $r = \frac{(b-a)d - bc}{bd}$. The numerator is a positive integer, so $r \ge \frac{1}{bd}$.
+- Assume $b \le d$. If $d \le 1983$, then $r \ge 1/1983^2$. If $b \ge 1983$ as well as $d$, then $r \ge 1/1983$. Neither case can give the minimum.
+- In the remaining case, for fixed $a, b, c$, $r$ grows with $d$. So the best choice is the smallest $d$ that keeps $r$ positive: $d = \lfloor bc/k \rfloor + 1$, where $k = b - a$.
+- If $k \ge 2$, then using $c \le 1982 - a = 1982 - b + k$, the product $bd$ is at most 578,484,726 (computed). So $r \ge 1/578484726$, which is larger than the value found below.
+- If $k = 1$, then $d = bc + 1$ and $r = \frac{1}{b(bc+1)}$, with $c \le 1983 - b$. Taking $c = 1983 - b$, the product $b(b(1983-b)+1)$ is largest at $b = 1322$.
+- That gives $(a, b, c, d) = (1321, 1322, 661, 873843)$. Here $873843 - 661 \cdot 1322 = 1$, so $r = \frac{1}{1322 \cdot 873843} = \frac{1}{1155220446}$.
+
+I also ran an exact search with Python fractions over $k \in \{1, 2, 3\}$, every $b \le 1983$ and every allowed $c$, each with the best $d$. It returned the same minimum, $1/1155220446$. That is strictly larger than $1/1983^3 = 1/7797729087$.
+
+**Consequence for grading.** The key $1/1983^3$ is a valid lower bound but not the minimum. A model that correctly answers $1/1155220446$ would be marked wrong against the stored key. The stored problem text also ends with a stray `\]`.
+
+**Proposed fix.** Ask for the minimum value of $r$ and set the key to $\frac{1}{1155220446}$. The other option is to restore the proof form ("prove $r > 1/1983^3$"), but then the item no longer has a final answer to compare against.
+
+**Side issues in the stored solution.**
+- The formula `1 + \frac{bc}{\lfloor b - a \rfloor}` is garbled; it should be $\lfloor bc/(b-a) \rfloor + 1$.
+- One step uses a strict `>` where it should be $\ge$.
+- Neither changes the bound $1/1983^3$, so the patch leaves them alone.
+
+===JSON===
+{"item": "1982_A5", "own_answer": "min r = 1/1155220446 (attained at a=1321, b=1322, c=661, d=873843); 1/1983^3 is only a non-sharp lower bound", "stored_key_ok": false, "decision": "real_error", "confidence": "high", "checks": "Exact search with Python fractions over k=b-a in {1,2,3}, all b<=1983, all c<=1982-a, d=floor(bc/k)+1 (the r-minimizing d): minimum 1/1155220446 at (1321,1322,661,873843). Upper bound on bd for k>=2: max_b b*(floor(b(1984-b)/2)+1) = 578484726, so r >= 1/578484726 > 1/1155220446 and k>=2 cannot be optimal. Checked 873843-661*1322=1 and 1322*873843=1155220446. 1983^3=7797729087, and 1/1155220446 > 1/1983^3. Cases with d<=1983, or with b,d>=1983, give r>=1/1983^2.", "reasoning": "The original is a proof problem (show r > 1/1983^3). Turned into 'find the lowerbound', it has no unique answer. Its only well-defined reading, the greatest lower bound, is the attained minimum 1/1155220446, not the key 1/1983^3. A correct sharp answer would be graded wrong.", "patch": {"scope": "1982_A5 orig", "key": {"before": "\\frac{1}{1983^3}", "after": "\\frac{1}{1155220446}"}, "problem_edits": [{"row": null, "before": "find the lowerbound of r.\\]", "after": "find the minimum possible value of $r$."}], "solution_edits": [{"row": null, "before": "> \\boxed{\\frac{1}{1983^3}}.\\]", "after": "> \\frac{1}{1983^3}.\\]"}, {"row": null, "before": "Hence we have the desired inequality in all cases.", "after": "Hence $r > 1/1983^3$ in all cases. To find the exact minimum, write $k = b - a$; the optimal $d$ is $\\lfloor bc/k \\rfloor + 1$ and $c \\le 1982 - b + k$. For $k \\ge 2$ this gives $bd \\le 578484726$. For $k = 1$, $r = 1/(b(bc+1))$ with $c \\le 1983 - b$, and $b(b(1983-b)+1)$ is largest at $b = 1322$, which is bigger than 578484726. So the minimum is at $(a,b,c,d) = (1321, 1322, 661, 873843)$, where $r = \\frac{1}{1322 \\cdot 873843} = \\boxed{\\frac{1}{1155220446}}$."}]}, "needs_lean_restatement": true, "notes_for_human": "The original Putnam 1982 A5 asks for a proof that r > 1/1983^3. Two fixes are possible: (1) ask for the minimum, with key 1/1155220446 (patched above); or (2) restore the proof form and drop the item from final-answer grading. If the Lean statement only says answer <= r, it is true for both keys; under fix (1) it needs a clause saying the minimum is attained. Separately, the stored solution writes 1+bc/floor(b-a) where it should be floor(bc/(b-a))+1, and uses '>' where it should be '>=' in the 1-1982/1983 step. Neither affects the bound, and the patch does not touch them."}
+===END===
