@@ -2,16 +2,17 @@
 
 | Set | Items | Finished | correct | wrong_key | vacuous | over_constrained | problem_defect | unresolved | Core compiles |
 |---|---|---|---|---|---|---|---|---|---|
-| Originals | 522 | 108 | 78 | 3 | 0 | 1 | 2 | 24 | 84/108 |
+| Originals | 522 | 145 | 130 | 3 | 0 | 1 | 3 | 8 | 137/145 |
 | Templates | 100 | 78 | 71 | 4 | 0 | 0 | 3 | 0 | 78/78 |
 
 Unfinished items stay in the denominator (pending: no lane or still running).
 
 ## Calls by model
 
-- claude-opus-5-5 (claude-su): 288
-- gemini-4-carbon-high (Antigravity, Google plan): 197
-- gpt-6-astra high (Stanford Codex): 50
+- claude-opus-5-5 (claude-su): 296
+- gemini-4-carbon-high (Antigravity, Google plan): 203
+- gpt-6-astra high (personal Codex): 106
+- gpt-6-astra high (Stanford Codex): 33
 
 ## wrong_key (7)
 

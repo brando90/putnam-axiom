@@ -141,10 +141,4 @@ G099,D4,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead 
 G099,D5,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2o+2}{3} for free variable var_n = o.,correct
 G099,D6,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2q+2}{3} for free variable var_n = q.,correct
 1940_12,R2,"Item 1940_12: stored reference key x^2 + y^2 + z^2 = 1/a + 1/b + 1/c omits the asymptotic-plane exclusions (b+c)^2 x^2 + (c+a)^2 y^2 + (a+b)^2 z^2 != 0 under abc != 0 (due to truncating the source solution after the necessity step), making the statement false e.g. at (1, 1, -1/2) (empty locus vs {(0,0,0)}) and at (1, 1, -1) (equator z = 0 excluded from the unit sphere).",wrong_key
-1966_A6,R2,"Lean validation is blocked by the missing Mathlib module; this is an environment issue, not evidence of an incorrect key or unfaithful statement.",unresolved
-1966_B1,R2,"Mathlib import failed, preventing compilation validation of an otherwise faithful statement with the correct key.",unresolved
-1967_A2,R2,"Compilation stopped at import Mathlib because the module was absent from the search path; this is an environment failure, not evidence against the mathematical statement.",unresolved
-1967_A3,R2,"Mathlib import resolution failed, so the supplied run does not certify compilation.",unresolved
-1967_A6,R2,Core compilation is unverified because the configured environment cannot resolve Mathlib.,unresolved
-1967_B5,R2,Compilation is blocked by the missing Mathlib search-path entry; the stored derivation is invalid despite its correct final answer.,unresolved
-1968_A5,R2,"Compilation infrastructure cannot resolve Mathlib; mathematical correctness is established independently, but Lean verification remains unconfirmed.",unresolved
+1962_11,1962_11,"The 'find the bounds and return their sum' rewrite of a prove-type inequality is ill-posed. The lower bound is not determined by the stored text, so the key (7n+5)/(2n+2) is not the unique answer.",problem_defect

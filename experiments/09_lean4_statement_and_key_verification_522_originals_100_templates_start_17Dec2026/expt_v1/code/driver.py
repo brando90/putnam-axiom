@@ -109,7 +109,13 @@ def call(item_dir, tag, prompt, fam_pref, avoid_fams=(), timeout=1800):
                 return out, n
             with STATS:
                 l['fails'] += 1
-                if lim: l['dead_until'] = time.time() + 1800 * min(l['fails'], 6)
+                if lim:
+                    l['dead_until'] = time.time() + 900 * min(l['fails'], 4)
+                    mm = re.search(r'resets (\d{1,2})(?::(\d\d))?\s*([ap]m)', (out or '') + (err or ''))
+                    if mm:
+                        hh = int(mm.group(1)) % 12 + (12 if mm.group(3) == 'pm' else 0); tt = time.localtime(); tg = time.mktime((tt.tm_year, tt.tm_mon, tt.tm_mday, hh, int(mm.group(2) or 0), 0, 0, 0, -1))
+                        if tg < time.time(): tg += 86400
+                        l['dead_until'] = tg + 120
                 elif l['fails'] >= 4: l['dead_until'] = time.time() + 900
             log(item_dir.split('/')[-1], tag, 'FAIL', n, 'rc=%s lim=%s %ds %s' % (rc, lim, time.time() - t, (err or '')[-160:].replace('\n', ' ')))
             open(os.path.join(item_dir, tag + '.fail.log'), 'a').write('%s rc=%s lim=%s\n%s\n---\n' % (n, rc, lim, (err or '')[-1500:]))

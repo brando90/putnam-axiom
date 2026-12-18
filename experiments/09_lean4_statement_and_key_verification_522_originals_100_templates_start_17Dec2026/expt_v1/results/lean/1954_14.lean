@@ -1,6 +1,7 @@
 import Mathlib
 
 open Filter Topology
+open scoped BigOperators
 
 namespace PA
 
@@ -12,7 +13,8 @@ noncomputable abbrev answer (a : ℝ) : ℝ :=
 theorem statement (a : ℝ) (ha : 0 < a) :
     Tendsto
       (fun n : ℕ =>
-        ∑ s ∈ Finset.Icc 1 n, ((a + (s : ℝ)) / (n : ℝ)) ^ n)
+        ∑ s ∈ Finset.Icc (1 : ℕ) n,
+          ((a + (s : ℝ)) / (n : ℝ)) ^ n)
       atTop (𝓝 (answer a)) := by
   sorry
 
