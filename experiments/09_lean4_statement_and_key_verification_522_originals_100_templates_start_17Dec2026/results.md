@@ -17,3 +17,9 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 - Cause: real usage limits, not bugs. Stanford Codex (gpt-6-astra): "workspace is out of credits" (from 17:10, 15 OK calls); Gemini 4 Carbon and Neon (Antigravity): 429 RESOURCE_EXHAUSTED, resets in about 65 hours; claude-su (claude-opus-5-5): short rolling limit, intermittent; claude-stanford: model not in its catalog; Vals Codex: sign-in broken (401). No keys, no overage, no personal lane were used.
 - Calls to date: gemini-4-carbon-high 197, claude-opus-5-5 (claude-su) 195, gpt-6-astra high (Stanford Codex) 15.
 - Items whose writer lane was unavailable stay pending (not final); rerunning the driver picks them up from cached calls.
+
+## Batch 4 (21:05 pull): 186 counted items finished (108 originals, 78 templates)
+- After the compile-gate correction below: Originals 108: 78 correct, 3 wrong_key, 1 over_constrained, 2 problem_defect, 24 unresolved. Templates 78: 71 correct, 4 wrong_key, 3 problem_defect.
+- Calls to date: claude-opus-5-5 (claude-su) 288, gemini-4-carbon-high 197, gpt-6-astra high (Stanford Codex) 50.
+- Lanes added at 21:07 (job-1b005c25): `codex_su` and `codex_personal` (last in rotation, per Brando's Dec 16 rule). Vals Codex stays out (401).
+- **Correction (21:30): compile gate.** 24 originals were finalized by the driver after 2 + 2 fix rounds with a core statement that still did not compile (one error). The reader judged them anyway; 22 had been recorded `correct`. The protocol says `correct` needs a Lean-compiling statement, so the aggregate now caps these at `unresolved` and keeps the earlier judgment in `uncompiled_judgment` (items.jsonl). The driver now adds a rescue stage (2 more fix rounds from another family, then a re-read) and caps any item without a compiling core at `unresolved`. The 24 items are rerun with the new driver at the next pull slot; they will move out of `unresolved` only if a compiling statement is produced.

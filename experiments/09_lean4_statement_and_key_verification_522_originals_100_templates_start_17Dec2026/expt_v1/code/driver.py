@@ -28,12 +28,14 @@ def log(*a):
 CODEX = ['exec', '-m', 'gpt-6-astra', '-c', 'model_reasoning_effort=high', '--dangerously-bypass-approvals-and-sandbox', '--skip-git-repo-check']
 LANES = {
   'codex_stanford': dict(fam='openai', model='gpt-6-astra high (Stanford Codex)', par=5, kind='codexvals', cmd='codex-stanford'),
+  'codex_su': dict(fam='openai', model='gpt-6-astra high (codex-su)', par=3, kind='codexvals', cmd='codex-su'),
+  'codex_personal': dict(fam='openai', model='gpt-6-astra high (personal Codex)', par=2, kind='codex', home=HOME + '/.codex', cmd='codex'),
   'claude_stanford': dict(fam='anthropic', model='claude-opus-5-5 (Stanford Claude)', par=3, kind='claude', cmd='claude-stanford'),
   'claude_su':      dict(fam='anthropic', model='claude-opus-5-5 (claude-su)', par=2, kind='claude', cmd=HOME + '/at4007/claude-su-new'),
   'agy_carbon':     dict(fam='google', model='gemini-4-carbon-high (Antigravity, Google plan)', par=3, kind='agy', agy_model='gemini-4-carbon-high', cmd='agy'),
   'agy_neon':       dict(fam='google', model='gemini-4-neon-xhigh (Antigravity, Google plan)', par=2, kind='agy', agy_model='gemini-4-neon-xhigh', cmd='agy'),
 }
-FAMLANES = {'openai': ['codex_stanford'], 'anthropic': ['claude_stanford', 'claude_su'], 'google': ['agy_carbon', 'agy_neon']}
+FAMLANES = {'openai': ['codex_stanford', 'codex_su', 'codex_personal'], 'anthropic': ['claude_stanford', 'claude_su'], 'google': ['agy_carbon', 'agy_neon']}
 FAMS = ['openai', 'anthropic', 'google']
 for n, l in LANES.items():
     l['sem'] = threading.Semaphore(l['par']); l['dead_until'] = 0; l['fails'] = 0; l['n_ok'] = 0; l['n_call'] = 0
@@ -82,7 +84,7 @@ def call(item_dir, tag, prompt, fam_pref, avoid_fams=(), timeout=1800):
         order += [n for n in FAMLANES[f] if n not in order]
     order = [n for n in order if LANES[n]['fam'] not in avoid_fams]
     wd = os.path.abspath(os.path.join(item_dir, 'run_' + tag)); os.makedirs(wd, exist_ok=True)
-    giveup = time.time() + 1500
+    giveup = time.time() + 5400
     while time.time() < min(giveup, DEADLINE):
         tried = False
         for n in order:
@@ -248,12 +250,23 @@ def run_item(it, idx):
                     rtxt2, rlane2 = call(d, 'r2', P.reader_prompt(kind, block, lean, rep), [f for f in (rf, af, wf) if f != wfam], avoid_fams=(wfam,))
                     if rtxt2 is not None:
                         note('r2', rlane2); _, rj2 = parse(rtxt2); reader_final = rj2 or reader_final; rfam = LANES[rlane2]['fam']
+    rescued = False
+    if not rep.get('core_ok') and lean:
+        # rescue: two more fix rounds from a different family; a statement that never compiles cannot be called correct
+        pre_lean = lean
+        lean3, wj3, rep3, wlane3 = compile_loop('z', lean, wj, [n for n in FAMLANES[[f for f in FAMS if f != wfam][0]] if LANES[n]['present']][0] if any(LANES[n]['present'] for n in FAMLANES[[f for f in FAMS if f != wfam][0]]) else wlane)
+        if rep3.get('core_ok'):
+            lean, wj, rep, wlane = lean3, wj3, rep3, wlane3; rescued = True; revised = True
+            wfam = LANES[wlane]['fam']
+            rtxt3, rlane3 = call(d, 'r3', P.reader_prompt(kind, block, lean, rep), [f for f in (rf, af, wf) if f != wfam], avoid_fams=(wfam,))
+            if rtxt3 is not None:
+                note('r3', rlane3); _, rj3 = parse(rtxt3); reader_final = rj3 or reader_final; rfam = LANES[rlane3]['fam']
     wv = verdict_of(wj); rv = verdict_of(reader_final)
     adj = None
     need_adj = rv in ('wrong_key', 'unresolved') or wv != rv
     if need_adj:
         afam = [f for f in FAMS if f not in (wfam, rfam)] + [rfam, wfam]
-        atxt, alane = call(d, 'adj', P.adjudicator_prompt(kind, block, lean or '', rep, wj or {}, reader_final), afam, timeout=2400)
+        atxt, alane = call(d, 'adj2' if rescued else 'adj', P.adjudicator_prompt(kind, block, lean or '', rep, wj or {}, reader_final), afam, timeout=2400)
         if atxt is not None:
             note('adj', alane); _, aj = parse(atxt); adj = aj or {}
     av = verdict_of(adj) if adj is not None else None
@@ -262,8 +275,11 @@ def run_item(it, idx):
         if av == 'unresolved' and wv == rv: final_v = rv
     else:
         final_v = rv
+    uncompiled_verdict = None
+    if not rep.get('core_ok'):
+        uncompiled_verdict = final_v; final_v = 'unresolved'
     skey = it.get('key') if kind == 'orig' else it['original']['key']
-    res = dict(item=name, kind=kind, status='done', final_verdict=final_v, writer_verdict=wv, reader_verdict=rv, adjudicator_verdict=av, revised=revised,
+    res = dict(item=name, kind=kind, status='done', final_verdict=final_v, writer_verdict=wv, reader_verdict=rv, adjudicator_verdict=av, revised=revised, rescued=rescued, uncompiled_judgment=uncompiled_verdict,
                defect_location=(adj or reader_final).get('defect_location'), own_answers=dict(writer=(wj or {}).get('own_answer'), reader=reader_final.get('own_answer'), adjudicator=(adj or {}).get('own_answer')),
                stored_key=skey, compile=dict(core_ok=rep.get('core_ok'), ok=rep.get('ok'), summary=rep.get('summary'), regions=rep.get('regions'), sha256=rep.get('sha256'), seconds=rep.get('seconds')),
                instances_flagged=(adj or reader_final).get('instances_flagged') or [], fidelity_issues=reader_final.get('fidelity_issues'),
