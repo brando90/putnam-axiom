@@ -1,0 +1,623 @@
+item,kind,rows_checked,rows_key_differs_main_vs_branch,main_key_example,branch_key_example
+1938_1,orig,1,0,\frac{1}{6}h(B_1 + B_2 + 4M),\frac{1}{6}h(B_1 + B_2 + 4M)
+1938_10,orig,1,0,"(-3/2, 0)","(-3/2, 0)"
+1938_11,orig,1,0,3\sqrt{3} |m|,3\sqrt{3} |m|
+1938_12,orig,1,0,r^2 = 2a^2 \sin 2\theta,r^2 = 2a^2 \sin 2\theta
+1938_13,orig,1,1,hm,"\left(h(1-m),\ m<1\right)"
+1938_2,orig,1,0,\frac{2}{5}\sqrt{5},\frac{2}{5}\sqrt{5}
+1938_3,orig,1,1,12,\sqrt{2}
+1938_5,orig,1,0,e^2,e^2
+1938_8_i,orig,1,0,d^3,d^3
+1938_8_ii,orig,1,0,2\sqrt{2} - 2,2\sqrt{2} - 2
+1938_9,orig,1,1,"[(-\infty, y^2/y' + 1), (y^2/y' + 1, \infty)]","[(-\infty, \infty), (-\infty, 1 + 1/C), (1 + 1/C, \infty)]"
+1939_1,orig,1,0,\frac{8}{27}(2\sqrt{2} - 1),\frac{8}{27}(2\sqrt{2} - 1)
+1939_10,orig,1,0,\frac{1 - 3x + 18x^2}{(1 - 3x)^3} - 19/27,\frac{1 - 3x + 18x^2}{(1 - 3x)^3} - 19/27
+1939_11,orig,1,1,2x - y = \frac{6}{5},"\left(4x^2 - 4xy + y^2 - 8x - 4y + 4 = 0,\ 2x - y = \frac{6}{5}\right)"
+1939_12_i,orig,1,0,[a^2]f(a) - \{f(1) + f(\sqrt{2}) + \dots + f(\sqrt{[a^2]})\},[a^2]f(a) - \{f(1) + f(\sqrt{2}) + \dots + f(\sqrt{[a^2]})\}
+1939_12_ii,orig,1,0,1.26,1.26
+1939_13_ii,orig,1,0,\frac{Gm^2}{2a^2b} (\sqrt{4a^2 + b^2} - b),\frac{Gm^2}{2a^2b} (\sqrt{4a^2 + b^2} - b)
+1939_14_i,orig,1,0,1,1
+1939_2,orig,1,0,4,4
+1939_3,orig,1,0,x^3 + (a^3 - 3ab + 3c)x^2 + (b^3 - 3abc + 3c^2)x + c^3 = 0,x^3 + (a^3 - 3ab + 3c)x^2 + (b^3 - 3abc + 3c^2)x + c^3 = 0
+1939_4,orig,1,0,2 - z,2 - z
+1939_5,orig,1,0,\sqrt{\frac{a}{g}} \log (1 + \sqrt{2}),\sqrt{\frac{a}{g}} \log (1 + \sqrt{2})
+1939_6_i,orig,1,0,2\pi a^2,2\pi a^2
+1939_6_ii,orig,1,0,\frac{V}{g} \sqrt{V^2 - 2gh},\frac{V}{g} \sqrt{V^2 - 2gh}
+1939_7_i,orig,1,0,4y = 3x^2,4y = 3x^2
+1939_9,orig,1,0,\frac{(4e^2 + 1)\pi}{4e^2},\frac{(4e^2 + 1)\pi}{4e^2}
+1940_1,orig,1,0,0,0
+1940_10_i,orig,1,0,"8r^2 \int_0^1 \frac{1-v^2}{\sqrt{(1-v^2)(1-m^2v^2)}} \, dv","8r^2 \int_0^1 \frac{1-v^2}{\sqrt{(1-v^2)(1-m^2v^2)}} \, dv"
+1940_10_ii,orig,1,0,8[R^2E - (R^2 - r^2)K],8[R^2E - (R^2 - r^2)K]
+1940_12,orig,1,0,x^2 + y^2 + z^2 = \frac{1}{a} + \frac{1}{b} + \frac{1}{c},x^2 + y^2 + z^2 = \frac{1}{a} + \frac{1}{b} + \frac{1}{c}
+1940_13,orig,1,0,"(2, -3, -1)","(2, -3, -1)"
+1940_14,orig,1,0,k + a_1^2 + a_2^2 + \cdots + a_n^2,k + a_1^2 + a_2^2 + \cdots + a_n^2
+1940_3,orig,1,0,cAe^{Ax},cAe^{Ax}
+1940_4,orig,1,0,(x^2 + y^2)x + 2py^2 = 0,(x^2 + y^2)x + 2py^2 = 0
+1940_5,orig,1,0,10,10
+1940_9,orig,1,0,\sin \alpha \log (\sec \alpha + \tan \alpha) = 1,\sin \alpha \log (\sec \alpha + \tan \alpha) = 1
+1941_10,orig,1,0,z''' + 3Pz'' + (2P^2 + P' + 4Q)z' + (4PQ + 2Q')z = 0,z''' + 3Pz'' + (2P^2 + P' + 4Q)z' + (4PQ + 2Q')z = 0
+1941_12,orig,1,0,\frac{1}{2g}(a\omega + g\omega^{-1})^2,\frac{1}{2g}(a\omega + g\omega^{-1})^2
+1941_2,orig,1,0,\frac{n^n - 1}{n - 1} e^{nx} + e^x,\frac{n^n - 1}{n - 1} e^{nx} + e^x
+1941_4,orig,1,0,(x - b)^2(2x - a - c),(x - b)^2(2x - a - c)
+1941_7_ii,orig,1,0,b\sqrt{8} \geq a\sqrt{5},b\sqrt{8} \geq a\sqrt{5}
+1941_9,orig,1,1,"(\log(1 + \sqrt{2}, 1, \infty)","(\log(1 + \sqrt{2}), 1, \infty)"
+1942_10,orig,1,0,5,5
+1942_2,orig,1,0,f(a) + \frac{f(b) - f(a)}{(b - a)^2}(x - a)^2 - \frac{f'(a)}{b - a}(x - a)(x - b),f(a) + \frac{f(b) - f(a)}{(b - a)^2}(x - a)^2 - \frac{f'(a)}{b - a}(x - a)(x - b)
+1942_4,orig,1,1,\arctan(\frac{1}{2}),"y + 3x = kx^2, \arctan(\frac{1}{2})"
+1942_5,orig,1,0,\frac{\pi + \sqrt{\pi^2 + 2\pi - 4}}{2\pi - 4},\frac{\pi + \sqrt{\pi^2 + 2\pi - 4}}{2\pi - 4}
+1946_1,orig,1,0,4,4
+1946_5,orig,1,0,\frac{1}{2} \sqrt{3} abc,\frac{1}{2} \sqrt{3} abc
+1946_7,orig,1,0,2,2
+1946_8,orig,1,0,\frac{1}{3^n}m\left(x - \frac{m}{4}\left(1 - \frac{1}{3^n}\right)\right),\frac{1}{3^n}m\left(x - \frac{m}{4}\left(1 - \frac{1}{3^n}\right)\right)
+1946_9,orig,1,0,\frac{kR^4}{r^2},\frac{kR^4}{r^2}
+1947_1,orig,1,0,1,1
+1947_10,orig,1,0,0,0
+1947_11,orig,1,0,a + b + c + d,a + b + c + d
+1947_12,orig,1,0,x^2 + y^2 + (z - c)^2 = c^2,x^2 + y^2 + (z - c)^2 = c^2
+1947_2,orig,1,0,f(1)^{x^2},f(1)^{x^2}
+1947_5,orig,1,0,\frac{1}{3},\frac{1}{3}
+1947_6,orig,1,0,0,0
+1947_7,orig,1,0,1 + \pi/4,1 + \pi/4
+1947_8,orig,1,1,\frac{M}{n},\frac{M}{2n}
+1948_1,orig,1,0,\sqrt{13},\sqrt{13}
+1948_10,orig,1,1,\frac{4}{(2k + 1)^2\pi^2},"\left(\frac{4}{(2k+1)^2\pi^2},\ B\sin\left(\frac{(2k+1)\pi x}{2}\right)\right)"
+1948_11,orig,1,0,\frac{23}{6},\frac{23}{6}
+1948_12,orig,1,0,0,0
+1948_2,orig,1,0,\frac{4\pi}{3} \cdot \frac{R^2r^2}{R + r},\frac{4\pi}{3} \cdot \frac{R^2r^2}{R + r}
+1948_3,orig,1,0,a_1,a_1
+1948_4,orig,1,0,4\pi r,4\pi r
+1948_5,orig,1,0,n^n (-1)^{(n-1)(n-2)/2},n^n (-1)^{(n-1)(n-2)/2}
+1948_6_i,orig,1,0,\frac{\arcsin x}{\sqrt{1 - x^2}},\frac{\arcsin x}{\sqrt{1 - x^2}}
+1948_7,orig,1,0,1 : (-2 + 2\sqrt{3}i) : (-2 - 2\sqrt{3}i),1 : (-2 + 2\sqrt{3}i) : (-2 - 2\sqrt{3}i)
+1949_11,orig,1,0,e,e
+1949_1_i,orig,1,0,xy + yz + zx + a^2 = 0,xy + yz + zx + a^2 = 0
+1949_2,orig,1,0,(abc)^2,(abc)^2
+1949_5,orig,1,0,4,4
+1950_1,orig,1,0,2,2
+1950_10,orig,1,0,\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}
+1950_11_ii,orig,1,0,2xy = z^2 + a^2,2xy = z^2 + a^2
+1950_3,orig,1,0,a + (b - a)e^{-1/2},a + (b - a)e^{-1/2}
+1950_5,orig,1,0,\infty,\infty
+1950_8,orig,1,0,\pi(a + b),\pi(a + b)
+1950_9,orig,1,1,N/400,\frac{57}{400}
+1951_13,orig,1,0,\frac{2}{\sqrt{3}} (a^2 - 3b)^{1/2},\frac{2}{\sqrt{3}} (a^2 - 3b)^{1/2}
+1951_14,orig,1,0,\frac{\pi^2 r^4}{2},\frac{\pi^2 r^4}{2}
+1951_3,orig,1,0,\frac{1}{3} \left( \log 2 + \frac{\pi}{\sqrt{3}} \right),\frac{1}{3} \left( \log 2 + \frac{\pi}{\sqrt{3}} \right)
+1951_6,orig,1,0,"(-2a, a)","(-2a, a)"
+1952_1,orig,1,0,0,0
+1952_11,orig,1,0,\sqrt{2},\sqrt{2}
+1952_4,orig,1,0,\frac{4\pi}{3\sqrt{3}},\frac{4\pi}{3\sqrt{3}}
+1952_7,orig,1,0,0,0
+1953_10,orig,1,1,sinh x + cosh x,(1 - nx)^{-1/n}
+1953_11,orig,1,0,x^2 + y^2 + z^2 = 3,x^2 + y^2 + z^2 = 3
+1953_14,orig,1,0,12,12
+1953_4,orig,1,0,-\frac{\pi}{2} \log 2,-\frac{\pi}{2} \log 2
+1953_6,orig,1,0,2,2
+1953_7,orig,1,0,p^2 - 2q - 2r = 1,p^2 - 2q - 2r = 1
+1954_12,orig,1,0,f'(0),f'(0)
+1954_14,orig,1,1,e^a + e^{a+1},\frac{e^{a+1}}{e-1}
+1954_4,orig,1,0,\arccos \left( \frac{2}{3} \frac{k}{b} + \frac{1}{3} \frac{b}{k} \right),\arccos \left( \frac{2}{3} \frac{k}{b} + \frac{1}{3} \frac{b}{k} \right)
+1954_6,orig,1,0,0,0
+1954_8,orig,1,0,0,0
+1955_1,orig,1,0,0,0
+1955_4,orig,1,0,\binom{n}{4},\binom{n}{4}
+1955_6,orig,1,0,n = 1,n = 1
+1955_8,orig,1,0,z^2 + (x \sin \theta \pm y \cos \theta)^2 = r^2,z^2 + (x \sin \theta \pm y \cos \theta)^2 = r^2
+1956_1,orig,1,0,"\max (a, 1)","\max (a, 1)"
+1956_13,orig,1,0,1,1
+1956_3,orig,1,0,-\frac{gt}{c} + \frac{g}{c^2} \sin ct - \frac{g}{c^2} + \frac{g}{c^2} \cos ct,-\frac{gt}{c} + \frac{g}{c^2} \sin ct - \frac{g}{c^2} + \frac{g}{c^2} \cos ct
+1956_4,orig,1,1,0,1
+1956_5,orig,1,0,\binom{n-k+1}{k},\binom{n-k+1}{k}
+1956_7,orig,1,0,2,2
+1957_11,orig,1,0,b(n + 2) = a(n),b(n + 2) = a(n)
+1957_3,orig,1,0,k^2 - 1,k^2 - 1
+1957_5,orig,1,0,n,n
+1957_6,orig,1,0,a - 1,a - 1
+1957_8,orig,1,0,1,1
+1957_9,orig,1,0,2/A,2/A
+1958_1,orig,1,0,1,1
+1958_10_Sp,orig,1,0,\sqrt{5}/2,\sqrt{5}/2
+1958_11,orig,1,0,\frac{4}{3},\frac{4}{3}
+1958_11_Sp,orig,1,0,\sqrt{\left[ \log \left( 2 \sin \frac{1}{2}\theta \right) \right]^2 + \frac{1}{4}(\theta - \pi)^2},\sqrt{\left[ \log \left( 2 \sin \frac{1}{2}\theta \right) \right]^2 + \frac{1}{4}(\theta - \pi)^2}
+1958_14_Sp,orig,1,0,1/n + 1/(n - 1) + 1/(n - 2) + \dots + 1,1/n + 1/(n - 1) + 1/(n - 2) + \dots + 1
+1958_1_Sp,orig,1,0,2S(n+1) + S(n),2S(n+1) + S(n)
+1958_2,orig,1,0,\arccos (10/17),\arccos (10/17)
+1958_2_Sp,orig,1,0,2\sqrt{n}+1,2\sqrt{n}+1
+1958_3,orig,1,0,e,e
+1958_3_Sp,orig,1,0,\frac{1}{3 - e} (2e^t - e + 1),\frac{1}{3 - e} (2e^t - e + 1)
+1958_4,orig,1,0,r^{2s - n},r^{2s - n}
+1958_4_Sp,orig,1,0,23,23
+1958_5,orig,1,0,1,1
+1958_6,orig,1,0,\frac{(1+i)(2+i)}{i^3},\frac{(1+i)(2+i)}{i^3}
+1958_7_Sp,orig,1,0,\frac{1}{4},\frac{1}{4}
+1958_8_Sp,orig,1,0,2,2
+1958_8_ii,orig,1,0,0,0
+1958_9_Sp,orig,1,0,1,1
+1959_11,orig,1,0,15,15
+1959_12,orig,1,0,(502x + 915)^2 + (502y - 791)^2 + (502z - 8525)^2 = 251(147)^2,(502x + 915)^2 + (502y - 791)^2 + (502z - 8525)^2 = 251(147)^2
+1959_5,orig,1,0,\frac{400}{3} \left(\frac{3 + \sqrt{73}}{16}\right),\frac{400}{3} \left(\frac{3 + \sqrt{73}}{16}\right)
+1959_8,orig,1,0,\frac{mn(m-1)(n-1)}{4},\frac{mn(m-1)(n-1)}{4}
+1960_1,orig,1,0,(2\alpha_1 + 1)(2\alpha_2 + 1) \cdots (2\alpha_k + 1),(2\alpha_1 + 1)(2\alpha_2 + 1) \cdots (2\alpha_k + 1)
+1960_12,orig,1,0,1,1
+1960_3,orig,1,0,e^{e^{e^e}},e^{e^{e^e}}
+1960_5,orig,1,0,x,x
+1960_6,orig,1,0,2/7,2/7
+1960_8,orig,1,1,"(0, 0","(0, 0)"
+1960_9,orig,1,0,4/3,4/3
+1961_1,orig,1,0,"(e, e)","(e, e)"
+1961_11,orig,1,0,\frac{1}{4}(n^2 - 1),\frac{1}{4}(n^2 - 1)
+1961_13,orig,1,0,\pi/(2\sqrt{3}),\pi/(2\sqrt{3})
+1961_3,orig,1,0,\frac{\pi}{2},\frac{\pi}{2}
+1961_4,orig,1,0,55,55
+1961_5,orig,1,0,62,62
+1961_8,orig,1,0,1,1
+1961_9,orig,1,0,\left(1 - \frac{\alpha}{\beta}\right)^2,\left(1 - \frac{\alpha}{\beta}\right)^2
+1962_11,orig,1,1,frac{7n + 5}{2n + 2},\frac{7n + 5}{2n + 2}
+1962_3,orig,1,0,\frac{(k - 1)^2}{k^2 + k + 1},\frac{(k - 1)^2}{k^2 + k + 1}
+1962_4,orig,1,0,2,2
+1962_5,orig,1,0,n(n+1)2^{n-2},n(n+1)2^{n-2}
+1963_11,orig,1,0,0,0
+1963_3,orig,1,0,\int_1^x \frac{(x-t)^{n-1}}{(n-1)!} \frac{f(t)}{t^n} dt,\int_1^x \frac{(x-t)^{n-1}}{(n-1)!} \frac{f(t)}{t^n} dt
+1963_4,orig,1,0,1,1
+1963_7,orig,1,0,2,2
+1964_1,orig,1,0,\sqrt{3},\sqrt{3}
+1964_10,orig,1,0,n^2 - n + 2,n^2 - n + 2
+1964_3,orig,1,0,\frac{1}{3},\frac{1}{3}
+1964_5,orig,1,0,4,4
+1964_7,orig,1,0,0,0
+1964_8,orig,1,0,2^{n-1},2^{n-1}
+1964_9,orig,1,0,0,0
+1965_A1,orig,1,0,12,12
+1965_A2,orig,1,0,\frac{1}{n}\binom{2n-2}{n-1},\frac{1}{n}\binom{2n-2}{n-1}
+1965_A5,orig,1,0,2^{n-1},2^{n-1}
+1965_B1,orig,1,0,\frac{1}{2},\frac{1}{2}
+1965_B2,orig,1,0,0,0
+1965_B3,orig,1,0,198,198
+1966_A1,orig,1,0,xy,xy
+1966_A2,orig,1,0,\frac{1}{r^2},\frac{1}{r^2}
+1966_A3,orig,1,0,1,1
+1966_A6,orig,1,0,3,3
+1966_B1,orig,1,0,4,4
+1967_A1,orig,1,0,1,1
+1967_A2,orig,1,0,e^(x + x^2/2),e^(x + x^2/2)
+1967_A3,orig,1,0,5,5
+1967_A4,orig,1,0,\frac{1}{2},\frac{1}{2}
+1967_A6,orig,1,0,8,8
+1967_B2,orig,1,0,\frac{8}{9},\frac{8}{9}
+1967_B5,orig,1,0,\frac{1}{2},\frac{1}{2}
+1968_A4,orig,1,0,n^2,n^2
+1968_A5,orig,1,0,8,8
+1968_A6,orig,1,0,2x^3 + 2x^2 - 2,2x^3 + 2x^2 - 2
+1968_B1,orig,1,0,"P(x^\circ = 70^\circ) + P(y^\circ = 70^\circ) - P(\max(x^\circ, y^\circ) = 70^\circ)","P(x^\circ = 70^\circ) + P(y^\circ = 70^\circ) - P(\max(x^\circ, y^\circ) = 70^\circ)"
+1968_B5,orig,1,0,p^2+p,p^2+p
+1969_A2,orig,1,0,(-1)^{n-1}(n-1)2^{n-2},(-1)^{n-1}(n-1)2^{n-2}
+1969_A3,orig,1,1,2\pi m + (n-2)\pi,n+2m-2
+1969_B3,orig,1,0,2,2
+1969_B4,orig,1,0,\frac{1}{4},\frac{1}{4}
+1969_B5,orig,1,0,0,0
+1970_A3,orig,1,1,1444,"(3, 1444)"
+1970_A4,orig,1,0,0,0
+1970_A5,orig,1,0,b,b
+1970_A6,orig,1,1,\frac{1}{2} L_1^2 L_2 L_3 - \frac{1}{6} L_1^3 (L_2 + L_3) + \frac{1}{12} L_1^4,\frac{L_1}{2} - \frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \frac{L_1^3}{12 L_2 L_3}
+1970_B1,orig,1,1,2 \log 5 - 4 + 2 \arctan 2,25e^{2\arctan 2 - 4}
+1970_B2,orig,1,0,83,83
+1971_A3,orig,1,1,2R,2
+1971_A4,orig,1,0,1999,1999
+1971_A5,orig,1,0,19,19
+1971_B2,orig,1,0,\frac{x^3 - x^2 - 1}{2x(x-1)},\frac{x^3 - x^2 - 1}{2x(x-1)}
+1971_B4,orig,1,0,\pi,\pi
+1971_B5,orig,1,1,10R,2\sqrt{x(0)^2+y(0)^2}
+1971_B6,orig,1,0,\frac{2}{3},\frac{2}{3}
+1972_B2,orig,1,0,\frac{2s_0}{v_0},\frac{2s_0}{v_0}
+1972_B3,orig,1,0,1,1
+1973_A1,orig,1,0,\frac{1}{4},\frac{1}{4}
+1973_A4,orig,1,0,3,3
+1973_B3,orig,1,0,"(1, -1, p)","(1, -1, p)"
+1973_B6,orig,1,0,\pi/3,\pi/3
+1974_A1,orig,1,0,11,11
+1974_A3,orig,1,1,p \equiv 5 \pmod{8},"p \equiv 1 \pmod{8},\ p \equiv 5 \pmod{8}"
+1974_A4,orig,1,0,\frac{n}{2^{n-1}}\binom{n-1}{\lfloor (n-1)/2 \rfloor},\frac{n}{2^{n-1}}\binom{n-1}{\lfloor (n-1)/2 \rfloor}
+1974_A5,orig,1,0,y = 1/4,y = 1/4
+1974_A6,orig,1,1,25,"k(n)=\min\{r\in\mathbb{Z}_{\ge 0} : n \mid r!\},\ k(10^6)=25"
+1974_B6,orig,1,1,2^n,\frac{2^n+2\cos\left(\frac{\pi(n-2i)}{3}\right)}{3}
+1975_A2,orig,1,0,"(0, 1)","(0, 1)"
+1975_A4,orig,1,1,1 + \theta^2 + \theta^4 + \cdots + \theta^{2k},\sum_{j=0}^{(m-1)/2} \theta^{2j}
+1975_B1,orig,1,0,7,7
+1975_B3,orig,1,0,\frac{1}{k!},\frac{1}{k!}
+1975_B5,orig,1,0,e^e,e^e
+1976_A3,orig,1,0,"(5, 5, 5, 5)","(5, 5, 5, 5)"
+1976_A4,orig,1,0,(-r^2 - 3r - 1)/(r(r+1)),(-r^2 - 3r - 1)/(r(r+1))
+1976_A5,orig,1,0,2\pi + 2,2\pi + 2
+1976_B1,orig,1,0,\ln 4 - 1,\ln 4 - 1
+1976_B2,orig,1,0,9 + A^2 + B + B^2 + B^3 + B^4 + B^5 + B^6,9 + A^2 + B + B^2 + B^3 + B^4 + B^5 + B^6
+1976_B5,orig,1,0,n!,n!
+1977_A1,orig,1,0,-\frac{7}{8},-\frac{7}{8}
+1977_A3,orig,1,0,g(x+4) - f(x+7) + f(x+5) - f(x+3) + f(x+1),g(x+4) - f(x+7) + f(x+5) - f(x+3) + f(x+1)
+1977_A4,orig,1,0,\frac{x}{1 - x},\frac{x}{1 - x}
+1977_B1,orig,1,0,\frac{2}{3},\frac{2}{3}
+1977_B6,orig,1,0,3h^2,3h^2
+1978_A3,orig,1,0,2,2
+1978_A6,orig,1,0,2n^{3/2},2n^{3/2}
+1978_B1,orig,1,0,13 + 12\sqrt{2},13 + 12\sqrt{2}
+1978_B2,orig,1,0,\frac{7}{4},\frac{7}{4}
+1978_B3,orig,1,0,0,0
+1978_B5,orig,1,0,4,4
+1979_A1,orig,1,0,660,660
+1979_B2,orig,1,0,e^{-1} (b^b / a^a)^{1/(b-a)},e^{-1} (b^b / a^a)^{1/(b-a)}
+1979_B3,orig,1,0,(m - 1)/2,(m - 1)/2
+1979_B4,orig,1,0,e^{3x} + 21,e^{3x} + 21
+1979_B5,orig,1,0,4,4
+1980_A1,orig,1,0,x^2 + bx + c - (1/4),x^2 + bx + c - (1/4)
+1980_A2,orig,1,0,(1 + 4r + 6r^2)(1 + 4s + 6s^2),(1 + 4r + 6r^2)(1 + 4s + 6s^2)
+1980_A3,orig,1,0,\pi/4,\pi/4
+1980_A6,orig,1,0,1/e,1/e
+1980_B1,orig,1,0,1/2,1/2
+1980_B2,orig,1,0,18,18
+1980_B3,orig,1,0,3,3
+1981_A1,orig,1,0,1/8,1/8
+1981_A2,orig,1,0,9,9
+1981_A3,orig,1,0,\infty,\infty
+1981_A4,orig,1,0,\pi,\pi
+1981_A5,orig,1,0,2n-1,2n-1
+1981_A6,orig,1,0,5,5
+1981_B1,orig,1,0,-1,-1
+1981_B2,orig,1,0,12 - 8\sqrt{2},12 - 8\sqrt{2}
+1981_B5,orig,1,0,4,4
+1981_B6,orig,1,0,8/3,8/3
+1982_A1,orig,1,0,"(0, 13/5)","(0, 13/5)"
+1982_A3,orig,1,0,\frac{\pi}{2} \ln \pi,\frac{\pi}{2} \ln \pi
+1982_A5,orig,1,0,\frac{1}{1983^3},\frac{1}{1983^3}
+1982_B1,orig,1,0,2,2
+1982_B2,orig,1,0,\pi (2g - 1)^2,\pi (2g - 1)^2
+1982_B3,orig,1,0,\frac{4}{3}(\sqrt{2} - 1),\frac{4}{3}(\sqrt{2} - 1)
+1983_A1,orig,1,0,2301,2301
+1983_A2,orig,1,0,\sqrt{7},\sqrt{7}
+1983_A6,orig,1,0,\frac{2}{9},\frac{2}{9}
+1983_B1,orig,1,0,8 - \frac{4\pi}{3},8 - \frac{4\pi}{3}
+1983_B3,orig,1,0,4/3,4/3
+1983_B5,orig,1,0,\ln(\frac{4}{\pi}),\ln(\frac{4}{\pi})
+1984_A1,orig,1,0,abc + 2(ab + ac + bc) + \pi(a + b + c) + \frac{4\pi}{3},abc + 2(ab + ac + bc) + \pi(a + b + c) + \frac{4\pi}{3}
+1984_A2,orig,1,0,2,2
+1984_A3,orig,1,0,n^2(a^2-b^2),n^2(a^2-b^2)
+1984_A4,orig,1,0,1 + \frac{3}{4}\sqrt{3},1 + \frac{3}{4}\sqrt{3}
+1984_A5,orig,1,0,1!9!8!4!/25!,1!9!8!4!/25!
+1984_A6,orig,1,0,4,4
+1984_B1,orig,1,0,2x+5,2x+5
+1984_B2,orig,1,0,8,8
+1984_B5,orig,1,0,(-1)^m 2^{m(m-1)/2} m!,(-1)^m 2^{m(m-1)/2} m!
+1984_B6,orig,1,0,\frac{\sqrt{3}}{7},\frac{\sqrt{3}}{7}
+1985_A2,orig,1,0,2/3,2/3
+1985_A3,orig,1,0,e^d - 1,e^d - 1
+1985_A4,orig,1,0,87,87
+1985_A5,orig,1,0,22,22
+1985_A6,orig,1,0,6x^2 + 5x + 1,6x^2 + 5x + 1
+1985_B1,orig,1,0,3,3
+1985_B2,orig,1,0,101^{99},101^{99}
+1985_B4,orig,1,0,\frac{4}{\pi^2},\frac{4}{\pi^2}
+1985_B5,orig,1,0,\frac{\sqrt{\pi}}{\sqrt{1985}}e^{-3970},\frac{\sqrt{\pi}}{\sqrt{1985}}e^{-3970}
+1986_A1,orig,1,0,18,18
+1986_A2,orig,1,0,3,3
+1986_A3,orig,1,0,\frac{\pi}{2},\frac{\pi}{2}
+1986_A4,orig,1,0,4^n + 2 \cdot 3^n - 4 \cdot 2^n + 1,4^n + 2 \cdot 3^n - 4 \cdot 2^n + 1
+1986_B1,orig,1,0,\frac{2}{5},\frac{2}{5}
+1986_B2,orig,1,0,3,3
+1987_A2,orig,1,0,1984,1984
+1987_A4,orig,1,0,(5/3)\sqrt{30},(5/3)\sqrt{30}
+1987_A6,orig,1,0,25,25
+1987_B1,orig,1,0,1,1
+1988_A1,orig,1,0,6,6
+1988_A3,orig,1,0,1/2,1/2
+1988_B3,orig,1,0,(1 + \sqrt{3})/2,(1 + \sqrt{3})/2
+1988_B5,orig,1,0,2n,2n
+1989_A1,orig,1,0,1,1
+1989_A2,orig,1,0,\frac{e^{a^2b^2} - 1}{ab},\frac{e^{a^2b^2} - 1}{ab}
+1989_A3,orig,1,0,1,1
+1989_B1,orig,1,0,\frac{4\sqrt{2} - 5}{3},\frac{4\sqrt{2} - 5}{3}
+1989_B3,orig,1,1,\frac{n!}{3^n} \cdot \prod_{m=1}^n \left( 1 - \frac{1}{2^m} \right) \mu_0,"\frac{n!\,\mu_0}{3^n\prod_{m=1}^{n}\left(1-\frac{1}{2^m}\right)}"
+1989_B5,orig,1,0,2,2
+1990_A1,orig,1,0,n! + 2^n,n! + 2^n
+1990_A3,orig,1,0,5/2,5/2
+1990_A4,orig,1,0,3,3
+1990_A6,orig,1,0,17711,17711
+1990_B1,orig,1,0,0,0
+1990_B3,orig,1,0,2,2
+1990_B6,orig,1,0,1/3,1/3
+1991_A1,orig,1,0,7\pi/2 + 6,7\pi/2 + 6
+1991_A5,orig,1,0,1/3,1/3
+1991_B2,orig,1,0,1,1
+1991_B5,orig,1,0,\lfloor (p + 3)/4 \rfloor,\lfloor (p + 3)/4 \rfloor
+1991_B6,orig,1,0,|\ln(a/b)|,|\ln(a/b)|
+1992_A1,orig,1,0,1 - n,1 - n
+1992_A2,orig,1,0,1992,1992
+1992_A3,orig,1,0,"(m + 1, 2^{m/2}, 2^{m/2})","(m + 1, 2^{m/2}, 2^{m/2})"
+1992_A4,orig,1,1,(-1)^{k/2}k!,0
+1992_A6,orig,1,0,1/8,1/8
+1992_B1,orig,1,0,2n - 3,2n - 3
+1992_B3,orig,1,0,4 + \pi,4 + \pi
+1992_B4,orig,1,0,3984,3984
+1992_B6,orig,1,0,n^2,n^2
+1993_A1,orig,1,0,4/9,4/9
+1993_A6,orig,1,0,2 + \sqrt{3},2 + \sqrt{3}
+1993_B1,orig,1,0,3987,3987
+1993_B2,orig,1,0,0,0
+1993_B3,orig,1,0,(5 - \pi)/4,(5 - \pi)/4
+1994_A2,orig,1,0,\frac{2}{9},\frac{2}{9}
+1994_A4,orig,1,0,1,1
+1994_A6,orig,1,0,512,512
+1994_B1,orig,1,0,9999,9999
+1994_B2,orig,1,0,243/8,243/8
+1994_B3,orig,1,0,1,1
+1994_B4,orig,1,0,\infty,\infty
+1995_A2,orig,1,0,k(k+1),k(k+1)
+1995_B2,orig,1,0,b^{2} = a^{2} + c^{2},b^{2} = a^{2} + c^{2}
+1995_B3,orig,1,1,20250,\begin{cases}45 & n=1\\20250 & n=2\\0 & n\geq 3\end{cases}
+1995_B4,orig,1,0,(3 + \sqrt{5})/2,(3 + \sqrt{5})/2
+1996_A1,orig,1,1,\pi/8,\frac{1+\sqrt{2}}{2}
+1996_A2,orig,1,1,2,1
+1996_B3,orig,1,0,\frac{2n^3 + 3n^2 - 11n + 18}{6},\frac{2n^3 + 3n^2 - 11n + 18}{6}
+1996_B5,orig,1,0,2^{\lfloor (n+2)/2 \rfloor} + 2^{\lfloor (n+1)/2 \rfloor} - 2,2^{\lfloor (n+2)/2 \rfloor} + 2^{\lfloor (n+1)/2 \rfloor} - 2
+1997_A1,orig,1,0,28,28
+1997_A2,orig,1,0,3098,3098
+1997_A3,orig,1,0,\sqrt{e},\sqrt{e}
+1997_A6,orig,1,0,\binom{n-1}{k-1},\binom{n-1}{k-1}
+1997_B1,orig,1,0,n,n
+1997_B3,orig,1,0,1240,1240
+1997_B6,orig,1,0,25/13,25/13
+1998_A1,orig,1,0,(9\sqrt{2} - 6)/7,(9\sqrt{2} - 6)/7
+1998_A4,orig,1,0,3m^2-2m,3m^2-2m
+1998_B1,orig,1,0,6,6
+1998_B2,orig,1,0,\sqrt{2a^2+2b^2},\sqrt{2a^2+2b^2}
+1998_B3,orig,1,0,5\pi\cos\frac{\pi}{5} - 3\pi,5\pi\cos\frac{\pi}{5} - 3\pi
+1998_B5,orig,1,0,1,1
+1999_A1,orig,1,0,3x+2,3x+2
+1999_A4,orig,1,0,9/32,9/32
+1999_B1,orig,1,0,1/3,1/3
+1999_B3,orig,1,0,3,3
+1999_B5,orig,1,0,1-n^2/4,1-n^2/4
+2000_A1,orig,1,0,A^2,A^2
+2000_A3,orig,1,0,3 \sqrt{5},3 \sqrt{5}
+2001_A2,orig,1,0,n/(2n+1),n/(2n+1)
+2001_A4,orig,1,0,\frac{7 - 3 \sqrt{5}}{4},\frac{7 - 3 \sqrt{5}}{4}
+2001_A5,orig,1,0,26,26
+2001_B2,orig,1,0,3^{1/5},3^{1/5}
+2001_B3,orig,1,0,3,3
+2002_A1,orig,1,0,(-k)^n n!,(-k)^n n!
+2002_A6,orig,1,0,2,2
+2002_B1,orig,1,0,1/99,1/99
+2003_A1,orig,1,0,n,n
+2003_A3,orig,1,0,2 \sqrt{2} - 1,2 \sqrt{2} - 1
+2004_B3,orig,1,0,3,3
+2004_B4,orig,1,0,"(x+n,y)","(x+n,y)"
+2004_B5,orig,1,0,2/e,2/e
+2005_A2,orig,1,0,2^{n-2},2^{n-2}
+2005_A5,orig,1,0,\pi \log(2)/8,\pi \log(2)/8
+2005_A6,orig,1,0,n(n-2) 2^{-n+1},n(n-2) 2^{-n+1}
+2005_B1,orig,1,0,(y-2x)(y-2x-1),(y-2x)(y-2x-1)
+2005_B2,orig,1,0,36,36
+2005_B3,orig,1,0,15x^3,15x^3
+2006_A1,orig,1,0,6 \pi^2,6 \pi^2
+2006_A4,orig,1,0,\frac{n+1}{3},\frac{n+1}{3}
+2006_A5,orig,1,0,-n,-n
+2006_A6,orig,1,0,1 - \frac{35}{12\pi^2},1 - \frac{35}{12\pi^2}
+2006_B1,orig,1,0,3 \sqrt{3}/2,3 \sqrt{3}/2
+2006_B3,orig,1,0,\binom{n}{2} + 1,\binom{n}{2} + 1
+2006_B4,orig,1,0,2^k,2^k
+2006_B5,orig,1,0,1/16,1/16
+2006_B6,orig,1,0,\left(\frac{k+1}{k} \right)^k,\left(\frac{k+1}{k} \right)^k
+2007_A1,orig,1,0,-3,-3
+2007_A2,orig,1,0,4,4
+2007_A3,orig,1,0,\frac{k!(k+1)!}{(3k+1)(2k)!},\frac{k!(k+1)!}{(3k+1)(2k)!}
+2007_A4,orig,1,0,10n+1,10n+1
+2007_B3,orig,1,1,\frac{2^{2006}}{\sqrt{5}} \left(\left(\frac{1+\sqrt{5}}{2}\right)^{3997} - \left(\frac{1+\sqrt{5}}{2}\right)^{-3997}\right),\frac{2^{2006}}{\sqrt{5}} \left(\left(\frac{1+\sqrt{5}}{2}\right)^{4017} + \left(\frac{1+\sqrt{5}}{2}\right)^{-4017}\right)
+2007_B4,orig,1,0,2^{n+1},2^{n+1}
+2008_B1,orig,1,0,2,2
+2008_B2,orig,1,0,-1,-1
+2008_B3,orig,1,0,\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2}
+2008_B5,orig,1,0,10,10
+2009_A2,orig,1,0,2^{-1/12} \left(\frac{\sin(6x+\pi/4)}{\cos^2(6x+\pi/4)}\right)^{1/6},2^{-1/12} \left(\frac{\sin(6x+\pi/4)}{\cos^2(6x+\pi/4)}\right)^{1/6}
+2009_A3,orig,1,0,0,0
+2009_B2,orig,1,0,1,1
+2009_B3,orig,1,0,2036,2036
+2009_B4,orig,1,0,2020050,2020050
+2010_A1,orig,1,0,\lceil \frac{n}{2} \rceil,\lceil \frac{n}{2} \rceil
+2010_A2,orig,1,0,x,x
+2010_B2,orig,1,0,3,3
+2010_B3,orig,1,0,1005,1005
+2010_B4,orig,1,0,2x+1,2x+1
+2011_A1,orig,1,0,10053,10053
+2011_A2,orig,1,0,3/2,3/2
+2011_A3,orig,1,0,-2/\pi,-2/\pi
+2011_A4,orig,1,0,k^2,k^2
+2011_B2,orig,1,0,10,10
+2012_A3,orig,1,0,\sqrt{1-x^2},\sqrt{1-x^2}
+2012_A5,orig,1,1,13,17
+2012_B6,orig,1,0,3,3
+2013_B1,orig,1,0,-1,-1
+2013_B2,orig,1,0,3,3
+2013_B6,orig,1,0,(n+1)/2,(n+1)/2
+2014_A2,orig,1,0,\frac{(-1)^{n-1}}{(n-1)!n!},\frac{(-1)^{n-1}}{(n-1)!n!}
+2014_A3,orig,1,0,\frac{3}{7},\frac{3}{7}
+2014_A4,orig,1,0,\frac{1}{3},\frac{1}{3}
+2014_A6,orig,1,0,n^n,n^n
+2014_B1,orig,1,0,9180,9180
+2014_B2,orig,1,0,\log \frac{4}{3},\log \frac{4}{3}
+2014_B3,orig,1,0,2,2
+2014_B5,orig,1,0,6,6
+2015_A2,orig,1,0,181,181
+2015_A3,orig,1,0,13725,13725
+2015_A4,orig,1,0,4/7,4/7
+2015_B1,orig,1,0,2,2
+2015_B2,orig,1,1,42015,12015
+2015_B4,orig,1,0,17/21,17/21
+2015_B5,orig,1,0,4,4
+2015_B6,orig,1,0,\pi^2/16,\pi^2/16
+2016_A1,orig,1,0,8,8
+2016_A2,orig,1,0,\frac{3+\sqrt{5}}{2},\frac{3+\sqrt{5}}{2}
+2016_A3,orig,1,0,\frac{3\pi}{8},\frac{3\pi}{8}
+2016_A4,orig,1,0,mn,mn
+2016_A6,orig,1,0,5/6,5/6
+2016_B1,orig,1,0,e-1,e-1
+2016_B2,orig,1,0,1,1
+2016_B4,orig,1,0,\frac{(2n)!}{4^n n!},\frac{(2n)!}{4^n n!}
+2016_B5,orig,1,0,x^c,x^c
+2016_B6,orig,1,0,1,1
+2017_A1,orig,1,0,\frac{5k^2-5k+2}{2},\frac{5k^2-5k+2}{2}
+2017_A6,orig,1,0,61917364224,61917364224
+2017_B2,orig,1,0,16,16
+2017_B4,orig,1,0,(\log 2)^2,(\log 2)^2
+2017_B5,orig,1,0,504,504
+2017_B6,orig,1,0,\frac{2016!}{1953!}- 63! \cdot 2016,\frac{2016!}{1953!}- 63! \cdot 2016
+2018_A1,orig,1,1,344407/1705848,1
+2018_A2,orig,1,0,0,0
+2018_A3,orig,1,0,480/49,480/49
+2018_B1,orig,1,0,2601,2601
+2018_B3,orig,1,0,278,278
+2018_B6,orig,1,1,2^{3860} \cdot \left(\frac{2018}{2048}\right)^{2018},\frac{1009}{1024}
+2019_A1,orig,1,0,952,952
+2019_A2,orig,1,0,\frac{\pi}{2},\frac{\pi}{2}
+2019_A3,orig,1,0,2019^{-1/2019},2019^{-1/2019}
+2019_A5,orig,1,0,\frac{p-1}{2},\frac{p-1}{2}
+2019_B1,orig,1,0,5n+1,5n+1
+2019_B2,orig,1,0,\frac{8}{\pi^3},\frac{8}{\pi^3}
+2019_B4,orig,1,0,2 \ln 2 - \frac{1}{2},2 \ln 2 - \frac{1}{2}
+2019_B5,orig,1,0,2019/1010,2019/1010
+2019_B6,orig,1,0,k(k+1)/2,k(k+1)/2
+2020_A1,orig,1,0,508536,508536
+2020_A2,orig,1,0,4^k,4^k
+2020_A4,orig,1,0,1/e,1/e
+2020_A5,orig,1,0,F_{4040}-1,F_{4040}-1
+2020_A6,orig,1,0,\pi/4,\pi/4
+2020_B1,orig,1,0,1990,1990
+2020_B2,orig,1,0,3,3
+2020_B3,orig,1,0,1-\log(\delta),1-\log(\delta)
+2020_B4,orig,1,0,\frac{1}{4040},\frac{1}{4040}
+2021_A1,orig,1,0,578,578
+2021_A2,orig,1,0,e,e
+2021_A3,orig,1,0,3,3
+2021_A4,orig,1,0,\frac{\sqrt{2}}{2} \pi \log 2,\frac{\sqrt{2}}{2} \pi \log 2
+2021_A5,orig,1,0,2020,2020
+2021_B1,orig,1,0,2 - \frac{6}{\pi},2 - \frac{6}{\pi}
+2021_B2,orig,1,0,2/3,2/3
+2021_B6,orig,1,1,\frac{1}{4} \left( \frac{2}{3} \right)^{2021},\frac{1}{4}
+2022_A1,orig,1,1,2 \ln\left(2 - \frac{2}{a}\right) - 2,\ln\left(\frac{4}{a^2}\right) - 2
+2022_A2,orig,1,0,2n-2,2n-2
+2022_A3,orig,1,0,2,2
+2022_A4,orig,1,0,2e^{1/2}-3,2e^{1/2}-3
+2022_A5,orig,1,0,290,290
+2022_A6,orig,1,0,n,n
+2022_B1,orig,1,0,k(k-1)a_1^{k-2}a_2,k(k-1)a_1^{k-2}a_2
+2022_B2,orig,1,0,8,8
+2022_B4,orig,1,0,\frac{3k(k+5)}{2},\frac{3k(k+5)}{2}
+2022_B5,orig,1,0,1/4,1/4
+2022_B6,orig,1,0,2,2
+2023_A1,orig,1,0,18,18
+2023_A2,orig,1,0,\pm 1/n!,\pm 1/n!
+2023_A3,orig,1,0,\frac{\pi}{2},\frac{\pi}{2}
+2023_A5,orig,1,0,-\frac{3^{1011}-3}{2},-\frac{3^{1011}-3}{2}
+2023_A6,orig,1,1,n(n+1)/2,\frac{n^2+n}{2}
+2023_B1,orig,1,0,\binom{m+n-2}{m-1},\binom{m+n-2}{m-1}
+2023_B2,orig,1,0,3,3
+2023_B3,orig,1,0,\frac{2n+2}{3},\frac{2n+2}{3}
+2023_B4,orig,1,0,29,29
+2023_B5,orig,1,0,2k^2-4k+3,2k^2-4k+3
+2023_B6,orig,1,0,(-1)^{\lceil n/2 \rceil-1} 2 \lceil \frac{n}{2} \rceil,(-1)^{\lceil n/2 \rceil-1} 2 \lceil \frac{n}{2} \rceil
+G000,tmpl,5,0,\frac{1}{6}r(B_1 + B_2 + 4M),\frac{1}{6}r(B_1 + B_2 + 4M)
+G001,tmpl,5,2,3\sqrt{3} |m|,3\sqrt{3} |k|
+G002,tmpl,5,0,4,4
+G003,tmpl,5,0,\sqrt{\frac{l}{g}} \log (1 + \sqrt{2}),\sqrt{\frac{l}{g}} \log (1 + \sqrt{2})
+G004,tmpl,5,2,2\pi i^2,2\pi r^2
+G005,tmpl,5,0,(x^2 + y^2)x + 2wy^2 = 0,(x^2 + y^2)x + 2wy^2 = 0
+G006,tmpl,5,0,10,10
+G007,tmpl,5,0,f(w) + \frac{f(l) - f(w)}{(l - w)^2}(x - w)^2 - \frac{f'(w)}{l - w}(x - w)(x - l),f(w) + \frac{f(l) - f(w)}{(l - w)^2}(x - w)^2 - \frac{f'(w)}{l - w}(x - w)(x - l)
+G008,tmpl,5,0,40,40
+G009,tmpl,5,0,\frac{1}{2} \sqrt{3} bva,\frac{1}{2} \sqrt{3} bva
+G010,tmpl,5,4,f(15)^{(r/15)^2},f(15)^{(x/15)^2}
+G011,tmpl,5,0,0,0
+G012,tmpl,5,5,a + b + c + d,j + n + p + s
+G013,tmpl,5,1,\frac{4\pi}{3} \cdot \frac{A^2i^2}{A + i},\frac{4\pi}{3} \cdot \frac{A^2q^2}{A + q}
+G014,tmpl,5,0,\frac{23}{6},\frac{23}{6}
+G015,tmpl,5,0,2,2
+G016,tmpl,5,5,N/400,\frac{57}{400}
+G017,tmpl,5,0,\frac{\pi^2 r^4}{2},\frac{\pi^2 r^4}{2}
+G018,tmpl,5,0,0,0
+G019,tmpl,5,0,0,0
+G020,tmpl,5,0,d = 1,d = 1
+G021,tmpl,5,0,h,h
+G022,tmpl,5,0,1,1
+G023,tmpl,5,0,e,e
+G024,tmpl,5,0,12,12
+G025,tmpl,5,0,\frac{1}{g}\binom{2g-2}{g-1},\frac{1}{g}\binom{2g-2}{g-1}
+G026,tmpl,5,1,2^{x-1},2^{b-1}
+G027,tmpl,5,0,\frac{1}{2},\frac{1}{2}
+G028,tmpl,5,0,\frac{1}{r^2},\frac{1}{r^2}
+G029,tmpl,5,5,184,8464
+G030,tmpl,5,0,5,5
+G031,tmpl,5,0,\frac{1}{2},\frac{1}{2}
+G032,tmpl,5,0,z^2,z^2
+G033,tmpl,5,0,"P(e^\circ = 81^\circ) + P(t^\circ = 81^\circ) - P(\max(e^\circ, t^\circ) = 81^\circ)","P(e^\circ = 81^\circ) + P(t^\circ = 81^\circ) - P(\max(e^\circ, t^\circ) = 81^\circ)"
+G034,tmpl,5,0,u^2+u,u^2+u
+G035,tmpl,5,0,(-1)^{d-1}(d-1)2^{d-2},(-1)^{d-1}(d-1)2^{d-2}
+G036,tmpl,5,0,2,2
+G037,tmpl,5,0,0,0
+G038,tmpl,5,0,0,0
+G039,tmpl,5,5,b,a
+G040,tmpl,5,5,\frac{1}{2} L_1^2 L_2 L_3 - \frac{1}{6} L_1^3 (L_2 + L_3) + \frac{1}{12} L_1^4,\frac{L_1}{2} - \frac{L_1^2 (L_2 + L_3)}{6 L_2 L_3} + \frac{L_1^3}{12 L_2 L_3}
+G041,tmpl,5,0,19,19
+G042,tmpl,5,0,\pi,\pi
+G043,tmpl,5,1,\frac{2a_0}{t_0},\frac{2a_0}{u_0}
+G044,tmpl,5,0,1,1
+G045,tmpl,5,0,\frac14,\frac14
+G046,tmpl,5,5,1 + \theta^2 + \theta^4 + \cdots + \theta^{2k},\sum_{j=0}^{(d-1)/2} \theta^{2j}
+G047,tmpl,5,0,e^{852e},e^{852e}
+G048,tmpl,5,0,"(5, 5, 5, 5)","(5, 5, 5, 5)"
+G049,tmpl,5,0,\frac{\sqrt{\pi}}{\sqrt{992}}e^{-1984},\frac{\sqrt{\pi}}{\sqrt{992}}e^{-1984}
+G050,tmpl,5,0,681208,681208
+G051,tmpl,5,0,(1 + \sqrt{728})/2,(1 + \sqrt{728})/2
+G052,tmpl,5,5,1,0
+G053,tmpl,5,0,0,0
+G054,tmpl,5,0,19416,19416
+G055,tmpl,5,5,27.61676392789957,\frac{21\sqrt{6}}{2}
+G056,tmpl,5,0,4101,4101
+G057,tmpl,5,0,0,0
+G058,tmpl,5,0,(5 - \pi)/4,(5 - \pi)/4
+G059,tmpl,5,0,\frac{68}{5929},\frac{68}{5929}
+G060,tmpl,5,5,(784\sqrt{2} - 15904)/-160528,\frac{282296-13916\sqrt{2}}{10033}
+G061,tmpl,5,0,3,3
+G062,tmpl,5,5,\frac{7 - 3*15 \sqrt{5}}{4},\frac{105-45\sqrt{5}}{4}
+G063,tmpl,5,0,1/7100,1/7100
+G064,tmpl,5,0,2^k,2^k
+G065,tmpl,5,0,6443,6443
+G066,tmpl,5,0,-1,-1
+G067,tmpl,5,4,(n+1)/2,(U+1)/2
+G068,tmpl,5,0,\frac{(-1)^{i-1}}{(i-1)!i!},\frac{(-1)^{i-1}}{(i-1)!i!}
+G069,tmpl,5,0,0,0
+G070,tmpl,5,3,\log \frac{35760400}{11960},\log \frac{143065521}{47840}
+G071,tmpl,5,0,6,6
+G072,tmpl,5,0,181,181
+G073,tmpl,5,0,8,8
+G074,tmpl,5,0,\frac{3+\sqrt{5}}{2},\frac{3+\sqrt{5}}{2}
+G075,tmpl,5,0,\frac{5k^2-5k+2}{2},\frac{5k^2-5k+2}{2}
+G076,tmpl,5,0,16,16
+G077,tmpl,5,5,344407/1705848,1
+G078,tmpl,5,0,0,0
+G079,tmpl,5,0,-480/49,-480/49
+G080,tmpl,5,0,2601,2601
+G081,tmpl,5,0,2^{5167} \cdot \left(\frac{2018}{2048}\right)^{1221},2^{5167} \cdot \left(\frac{2018}{2048}\right)^{1221}
+G082,tmpl,5,0,\frac{\pi}{2},\frac{\pi}{2}
+G083,tmpl,5,0,183313/91657,183313/91657
+G084,tmpl,5,0,k(k+1)/2,k(k+1)/2
+G085,tmpl,5,3,1245239249132812515,1245239249921875012
+G086,tmpl,5,0,4^r,4^r
+G087,tmpl,5,2,9906,9904
+G088,tmpl,5,0,e,e
+G089,tmpl,5,0,3,3
+G090,tmpl,5,0,2020,2020
+G091,tmpl,5,5,\frac{1}{4} \left( \frac{2}{3} \right)^{52184},\frac{1}{4}
+G092,tmpl,5,0,43,43
+G093,tmpl,5,0,\pm 1/y!,\pm 1/y!
+G094,tmpl,5,0,\frac{\pi}{2},\frac{\pi}{2}
+G095,tmpl,5,0,-\frac{3^{91985}-3}{2},-\frac{3^{91985}-3}{2}
+G096,tmpl,5,5,d(d+1)/2,\frac{d^2+d}{2}
+G097,tmpl,5,0,\binom{f+x-2}{f-1},\binom{f+x-2}{f-1}
+G098,tmpl,5,0,3,3
+G099,tmpl,5,5,\frac{2n+2}{3},\frac{2p+2}{3}
