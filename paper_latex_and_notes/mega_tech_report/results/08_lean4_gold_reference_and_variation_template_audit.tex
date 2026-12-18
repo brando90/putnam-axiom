@@ -1,37 +1,39 @@
-%% title: Exp 08: Lean 4 + Mathlib Gold Reference and Functional Variation Template Audit (12-17-2026)
+%% title: Exp 08: Lean 4 + Mathlib Gold Reference and Functional Variation Template Audit, Pilot Stopped (12-17-2026)
 %% result-date: 12-17-2026
 %% result-time: 12:28
 %% experiment: 08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026
-%% headline: Machine-checked 32/32 pilot items and 11/11 dual formalizations in Lean 4.22.0 + Mathlib (0 sorry), formally refuting 24/32 targeted main keys and uncovering 24 unpatched Python variation generators plus 74 unpatched v5 PR \#9 keys.
+%% headline: Corrected pilot of 32 inherited records: 10 PROVED (31.25\%, exact 95\% CI 16.12--50.01\%), 18 DISAGREES, 1 FORMALIZED\_UNPROVED, 3 UNFORMALIZABLE; the faithfulness gate failed and the earlier 32/32 claim is withdrawn.
 
 \subsection*{Bottom line}
-Formalizing and proving $32$ stratified Putnam-AXIOM items ($20$ parameterized functional variation templates and $12$ Originals) plus $11$ independent dual formalizations ($44/44$ total Lean~4.22.0 + Mathlib modules passing \path{lean_check.py} with $0$ \texttt{sorry} and core axioms only, $32/32$ negative controls proved, and $32/32$ \texttt{SymPy}/\path{numeric_check.py} checks agreeing) establishes machine-checked verdicts on both static keys and parameterized generators. On canonical \texttt{main}, $24/32$ targeted pilot items ($75.0\%$, targeted Yuval Gerber / December~2026 audit flags plus $8$ clean \texttt{main}-key controls) are formally proved \texttt{DISAGREES}. Across all $105$ registered Python functional variation generators in \path{src/variations/} ($2{,}000$ multi-seed draws), $0/24$ key-buggy generator templates were patched on any branch (\texttt{main}, \path{audit/dataset-key-text-fixes-2026-12-10}, or \path{v5-release-05dec}), and open pull request~\#9 (\path{v5-release-05dec}) still retains $74$ variation rows with byte-identical \texttt{v4} prompts and unpatched buggy \texttt{v4} keys. Formal non-vacuity and bound witnesses additionally uncovered novel defects missed by informal text audits: vacuous $|z|=r$ complex domains in \texttt{1947\_10} ($0$ solutions exist in $\mathbb{C}^2$ for all $r \ge 2$), upper-vs-lower bound inversion in \texttt{1966\_A2} ($1/r^2$ is the greatest lower bound while the asked upper bound is $+\infty$), bidirectional lattice hop errors in \texttt{2021\_A1} (failing on $2/7$ of all integers $n \equiv 0,6 \pmod 7$ and $n \in \{2,3,4,11,18\}$), and double numerator/denominator addition errors in \texttt{2018\_A1} ($1{,}705{,}848 \ne 1{,}702{,}521$). Autonomous background Waves~1--4 (\texttt{tmux} session \texttt{putnam-axiom-lean4-gold-audit}) are dispatched for the remaining corpus.
+\textbf{Correction (12-18-2026).} An earlier version of this section claimed that all $32$ pilot records were machine-verified ($32/32$ proved, $11/11$ dual formalizations, $24/32$ refuted keys). That claim is withdrawn. The faithfulness gate failed on a checked counterexample (the continuous zero function for \texttt{1947\_2}), and the repaired pilot (\path{pilot_repair/REPORT.md}, commit \texttt{7d8c0a3}) gives: of the $32$ inherited records, $10$ are \texttt{PROVED} ($31.25\%$; exact 95\% Clopper--Pearson interval $16.12\%$--$50.01\%$), $18$ are \texttt{DISAGREES} (at least one frozen key fails), $1$ is \texttt{FORMALIZED\_UNPROVED} and $3$ are \texttt{UNFORMALIZABLE} as written. Fourteen of the $22$ explicit templates disagreed with the comparator in each of the sample, edge and frozen groups. Selection targeted known issues, so these rates do not estimate corpus quality. Experiment~08 stopped at the pilot without expanding it, and no dataset file was edited. The $18$ proposed corrections are for review only; no four-reviewer or two-family acceptance is claimed.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l l r r l@{}}
 \toprule
-Audit Slice / Verification Stage & Thinking effort & Verified / Total & Rate (\%) & Key Measured Finding \\ \midrule
-Step 0 cross-branch & \texttt{high} & 1,022 / 1,022 & 100.0 & 74 unpatched buggy v4 keys retained in \texttt{v5-release-05dec} (PR \#9) \\
-\path{PutnamBench} Lean 4 overlap & \texttt{high} & 295 / 522 & 56.5 & 0/295 proved in \texttt{PutnamBench}; 153 pre-1962 outside scope \\
-\path{src/variations/} multi-seed draws & \texttt{high} & 2,000 / 2,000 & 100.0 & 105 templates (5 orphan); 0/24 key-buggy Python templates patched \\
-Pilot Lean 4.22.0 + Mathlib proofs & \texttt{high} & 32 / 32 & 100.0 & 0 \texttt{sorry}, core axioms only, 32/32 negative controls proved \\
-Pilot canonical \texttt{main} key refutations & \texttt{high} & 24 / 32 & 75.0 & 24 targeted \texttt{main} keys formally refuted (\texttt{DISAGREES}); 8 \texttt{main}-key controls pass \\
-Pilot \path{audit_2026-12-10} static keys & \texttt{high} & 32 / 32 & 100.0 & Static JSON keys match; \texttt{2018\_A1} prose sum \& Python generators broken \\
-Dual-formalization faithfulness check & \texttt{high} & 11 / 11 & 100.0 & $34.4\%$ independent second specs (\texttt{Alt\_P01..11}) accept gold \& reject wrong \\
-Independent \texttt{SymPy} / numeric check & \texttt{high} & 32 / 32 & 100.0 & $100.0\%$ agreement across symbolic algebra, BFS, and random sampling \\
+Slice & Thinking effort & Count / Total & Rate (\%) & Note \\ \midrule
+Pilot records \texttt{PROVED} & \texttt{high} & 10 / 32 & 31.25 & all ten reject wrong answers and agree with the independent check \\
+Pilot records \texttt{DISAGREES} & \texttt{high} & 18 / 32 & 56.25 & at least one frozen key fails; 18 corrections proposed \\
+Pilot \texttt{FORMALIZED\_UNPROVED} & \texttt{high} & 1 / 32 & 3.13 & \texttt{1939\_6\_i} enclosed-area proof open \\
+Pilot \texttt{UNFORMALIZABLE} as written & \texttt{high} & 3 / 32 & 9.38 & \texttt{1938\_11}, \texttt{1947\_10}, \texttt{1947\_8} \\
+Explicit templates disagreeing with comparator & \texttt{high} & 14 / 22 & 63.64 & in each of the sample, edge and frozen groups \\
+Independent replay from GitHub \texttt{43d92ef} & n/a (deterministic) & 32 / 32 files exit 0 & --- & one second-statement file needed a 360\,s limit \\
+Inventory: registered generators & \texttt{high} & 105 (100 active) & --- & five without v4 rows; \path{putnam2022.py} has merge-conflict markers \\
+Inventory: \texttt{PutnamBench} overlap & \texttt{high} & 295 / 522 & 56.5 & all 295 have proof holes \\
 \bottomrule
 \end{tabular}}
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Released dataset files in \path{data/} are intentionally unmodified ($0$-byte diff); all proposed dataset and generator fixes are staged in \path{expt_v1/corrections.json} pending Trigger Rule~43 strongest two-family acceptance.
-  \item The $24/32$ ($75.0\%$) \texttt{DISAGREES} rate on canonical \texttt{main} reflects deliberate oversampling of Yuval Gerber / December~2026 audit-flagged items in the pilot, not a uniform random estimate of the full $522$-item Original corpus.
-  \item Remaining $85$ functional variation templates and $507$ Originals are queued in autonomous Waves~1--4 under a $600$\,s per-item proof cap; items exceeding budget without contradiction are labeled \texttt{FORMALIZED\_UNPROVED} and never counted as verified.
+  \item Compilation is not faithfulness. A \texttt{PROVED} record is verified only under the stated reading of the English; \texttt{P02} and \texttt{P08} depend on how ambiguous names are read.
+  \item The inventory counts (105 generators, 100 active, 74 variation rows in the open v5 draft that still carry keys the audit branch changed) are string comparisons and were not themselves machine-proved.
+  \item The eleven second statements were drafted with Claude Opus 5.5 at high thinking effort; the replay was deterministic.
+  \item Released files in \path{data/} are unmodified.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Foreground builder: Antigravity \texttt{Gemini 4 Carbon (High)} (\texttt{effort=high}, \$0.00 API spend); autonomous Wave~1--4 background worker: \texttt{codex-vals} \texttt{gpt-6.2-astra} (\texttt{effort=high}, Tier-0 included subscription, $36\%$ weekly left at launch, $80\%$ weekly ceiling).
-  \item Pinned Lean toolchain \texttt{leanprover/lean4:v4.22.0} + Mathlib \texttt{v4.22.0}, verified via \path{lean_check.py} and Python~3.12 \texttt{sympy 1.14.0} / \path{numeric_check.py}.
-  \item Working record: \path{experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/results.md}, \path{expt_v1/REPORT.md}, \path{expt_v1/corrections.json}, and companion dated Google Doc \url{https://docs.google.com/document/d/17GCMGbj1tHNf34gOgPM-VgZf6vw6lKOTCYIA3T2Cbs4/edit}.
+  \item Pinned toolchain \texttt{leanprover/lean4:v4.22.0} with Mathlib; every pilot source was rebuilt from a fresh checkout and checked with \path{lean_check.py} (only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} allowed).
+  \item Working record: \path{experiments/08_lean4_gold_reference_and_variation_template_audit_start_17Dec2026/results.md}, \path{pilot_repair/REPORT.md}, \path{pilot_repair/results.csv} and \path{pilot_repair/corrections.json}.
+  \item Companion dated Google Doc: \url{https://docs.google.com/document/d/17GCMGbj1tHNf34gOgPM-VgZf6vw6lKOTCYIA3T2Cbs4/edit}.
 \end{itemize}
+</Content>
