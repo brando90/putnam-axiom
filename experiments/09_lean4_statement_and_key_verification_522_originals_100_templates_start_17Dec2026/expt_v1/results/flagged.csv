@@ -148,6 +148,7 @@ G099,D6,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead 
 1975_B3,R2,Source-only side issues: an omitted term in the s_3 example and an unqualified nonattainment claim that fails at k=1.,correct
 1978_A6,R2,"This is a proof problem converted into an answer question ('find the upper bound'). The answer is not unique, because any valid upper bound would do. The Lean statement is faithful to the original Putnam claim.",correct
 1979_B5,R2,"The reader objects to IsGreatest, but the supplied statement already uses IsLUB. The nonattainment observation is correct; it does not invalidate this statement. The writer's verdict is correct under the explicitly stated supremum reading.",correct
+1982_A5,R2,"A proof problem ('show r > 1/1983^3') was turned into 'find the lower bound', which has no unique answer. The key 1/1983^3 is a valid but non-sharp bound; the attained minimum is about 1/1155220446.",problem_defect
 1995_A2,R2,"Invalid asymptotic expansions in the stored solution, despite a correct reference key.",correct
 1996_B5,R2,"Rejected: answer 0 is 2^1+2^0−2=1, not 0; it equals the number of balanced empty strings.",correct
 2005_A2,R2,"The stored key 2^{n-2} is not valid at n = 1, where the true answer is 0. The formalization avoids this by assuming 2 ≤ n, which the problem never states.",over_constrained
