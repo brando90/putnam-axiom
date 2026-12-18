@@ -6,3 +6,8 @@ Status 12-17-2026 12:45: running on skampere1 (job-4e1c69f7, relaunched 12:38; f
 - 30 correct, 0 wrong_key, 0 vacuous, 0 over_constrained in 09's own count; G010 (the 1947_2 template) is owned by Experiment 08 and is not counted (this run said wrong_key: the stored key misses the zero function).
 - Calls: claude-opus-5-5 (claude-su) 33, gemini-4-carbon-high 33. During this first job the Codex lanes failed (the Stanford wrapper was called wrongly, Vals Codex returns 401: its refresh token is used up) and claude-stanford failed once on a model-catalog error. Fix: Stanford Codex now runs through its wrapper, Vals and personal lanes are out of the rotation.
 - Per-item rows: `expt_v1/results/items.csv`, Lean files `expt_v1/results/lean/`, summary `expt_v1/results/summary.md`.
+
+## Batch 2 (16:42 pull): 156 items finished (78 originals, 78 templates), counts exclude 08-owned G010 and 1947_2
+- Originals 78: 72 correct, 3 wrong_key, 1 over_constrained, 2 problem_defect. Templates 78: 71 correct, 4 wrong_key, 3 problem_defect.
+- Examples: 1940_3 and 1947_12 are wrong_key (stored key differs from the reader's derived answer); 1938_13 over_constrained; G081, G092, G072, G070 wrong_key. These are model verdicts after reader and adjudicator, not human checks; see `expt_v1/results/items.csv` for the stage trail.
+- Calls: gemini-4-carbon-high 185, claude-opus-5-5 (claude-su) 178. Only these two lanes worked in the second job: codex_stanford failed (relative working-directory path bug in my driver), claude_stanford failed (model not in that install's catalog), agy_neon failed (flag conflict). Fixed codex_stanford and agy_neon in the third job (16:46); claude_stanford stays failing and is skipped by the lane cooldown.

@@ -63,7 +63,7 @@ def run_lane(name, prompt, timeout, wd):
     if l['kind'] == 'agy':
         env['HOME'] = AGYHOME
         pr = prompt + '\n\nNOTE: no tools are available in this session. Do not run commands, code or search; reason by hand and follow the answer format exactly.'
-        c = [l['cmd'], '--dangerously-skip-permissions', '--model', l['agy_model'], '--effort', 'high', '--print-timeout', '%ds' % timeout, '-p=' + pr]
+        c = [l['cmd'], '--dangerously-skip-permissions', '--model', l['agy_model']] + (['--effort', 'high'] if 'neon' not in l['agy_model'] else []) + ['--print-timeout', '%ds' % timeout, '-p=' + pr]
         p = subprocess.run(c, capture_output=True, text=True, timeout=timeout + 60, env=env, cwd=wd)
         return p.returncode, p.stdout, p.stderr[-3000:]
     raise SystemExit('kind')
@@ -81,7 +81,7 @@ def call(item_dir, tag, prompt, fam_pref, avoid_fams=(), timeout=1800):
     for f in fam_pref:
         order += [n for n in FAMLANES[f] if n not in order]
     order = [n for n in order if LANES[n]['fam'] not in avoid_fams]
-    wd = os.path.join(item_dir, 'run_' + tag); os.makedirs(wd, exist_ok=True)
+    wd = os.path.abspath(os.path.join(item_dir, 'run_' + tag)); os.makedirs(wd, exist_ok=True)
     giveup = time.time() + 1500
     while time.time() < min(giveup, DEADLINE):
         tried = False

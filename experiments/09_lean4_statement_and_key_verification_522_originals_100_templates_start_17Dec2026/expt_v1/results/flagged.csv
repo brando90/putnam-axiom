@@ -12,6 +12,14 @@ G010,D5,"Question asks for f(x) in terms of f(45), but generated key f(45)^{(d/4
 G010,D6,"Question asks for f(x) in terms of f(30), but generated key f(30)^{(s/30)^2} uses free variable s instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses s and u.",wrong_key
 G010,D7,Generated key f(1)^{z} drops the ^2 exponent when i = 1 (mathematically false; should be f(1)^{x^2}) and uses free variable z instead of x; quantifier hardcodes 'for all real $x$ and $y$' while equation uses z and t.,wrong_key
 G010,D8,"Question asks for f(x) in terms of f(100), but generated key f(100)^{(i/100)^2} uses free variable i instead of x (also colliding with imaginary-unit notation); quantifier hardcodes 'for all real $x$ and $y$' while equation uses i and h.",wrong_key
+G021,D1,"Generator omits 'l >= 3' from problem text; at l = 2 a 2-point set of max distance 65 exists with 1 pair at distance 65, so generated key l fails at l = 2.",correct
+G021,D2,"Generator omits 'c >= 3' from problem text; at c = 2 a 2-point set of max distance 62 exists with 1 pair at distance 62, so generated key c fails at c = 2.",correct
+G021,D3,"Generator omits 't >= 3' from problem text; at t = 2 a 2-point set of max distance 27 exists with 1 pair at distance 27, so generated key t fails at t = 2.",correct
+G021,D4,"Generator omits 'k >= 3' from problem text; at k = 2 a 2-point set of max distance 25 exists with 1 pair at distance 25, so generated key k fails at k = 2.",correct
+G021,D5,"Generator omits 'b >= 3' from problem text; at b = 2 a 2-point set of max distance 72 exists with 1 pair at distance 72, so generated key b fails at b = 2.",correct
+G021,D6,"Generator omits 'o >= 3' from problem text; at o = 2 a 2-point set of max distance 84 exists with 1 pair at distance 84, so generated key o fails at o = 2.",correct
+G021,D7,"Generator omits 's >= 3' from problem text; at s = 2 a 2-point set of max distance 1 exists with 1 pair at distance 1, so generated key s fails at s = 2.",correct
+G021,D8,"Generator omits 't >= 3' from problem text; at t = 2 a 2-point set of max distance 100 exists with 1 pair at distance 100, so generated key t fails at t = 2.",correct
 G027,D1,Last differential is `dp_n` but the limit/dimension variable is `u` (generator substitution bug).,correct
 G027,D2,Last differential is `dl_n` but the dimension variable is `v`.,correct
 G027,D3,Last differential is `dq_n` but the dimension variable is `a`.,correct
@@ -30,9 +38,106 @@ G042,D3,"Generator functional_q omits 'distinct, non-antipodal' on foci X, D and
 G042,D4,"Generator functional_q omits 'distinct, non-antipodal' on foci Y, S and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
 G042,D5,"Generator functional_q omits 'distinct, non-antipodal' on foci W, X and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
 G042,D6,"Generator functional_q omits 'distinct, non-antipodal' on foci U, W and omits 'of radius 1' on the sphere (both are present in ORIGINAL and R1-R5).",correct
+G045,D1,Let $UFV$ be any triangle... Given that the area of the triangle $NTJ$ is $\geq n$ (area of triangle $UFV$) find the lowest non-zero value of $n$. (Ill-posed: asks for lowest non-zero n instead of largest n; no minimum exists.),problem_defect
+G045,D2,Let $HLA$ be any triangle... Given that the area of the triangle $VWE$ is $\geq n$ (area of triangle $HLA$) find the lowest non-zero value of $n$. (Ill-posed: asks for lowest non-zero n instead of largest n; no minimum exists.),problem_defect
+G045,D3,Let $HCU$ be any triangle... Given that the area of the triangle $RIP$ is $\geq n$ (area of triangle $HCU$) find the lowest non-zero value of $n$. (Ill-posed: asks for lowest non-zero n instead of largest n; no minimum exists.),problem_defect
+G045,D4,Let $RNC$ be any triangle... Given that the area of the triangle $SMW$ is $\geq n$ (area of triangle $RNC$) find the lowest non-zero value of $n$. (Ill-posed: asks for lowest non-zero n instead of largest n; no minimum exists.),problem_defect
+G045,D5,Let $MJW$ be any triangle... Given that the area of the triangle $CKR$ is $\geq n$ (area of triangle $MJW$) find the lowest non-zero value of $n$. (Ill-posed: asks for lowest non-zero n instead of largest n; no minimum exists.),problem_defect
+G045,D6,Let $LPO$ be any triangle... Given that the area of the triangle $FJS$ is $\geq n$ (area of triangle $LPO$) find the lowest non-zero value of $n$. (Ill-posed: asks for lowest non-zero n instead of largest n; no minimum exists.),problem_defect
 G046,D1,"The key uses k, which is defined only in the solution (2k = r-1) and is not a problem input. It is mathematically right under that reading.",correct
 G046,D2,Same unbound-k key issue (2k = b-1).,correct
 G046,D3,Same unbound-k key issue (2k = v-1).,correct
 G046,D4,Same unbound-k key issue (2k = r-1).,correct
 G046,D5,Same unbound-k key issue (2k = g-1).,correct
 G046,D6,Same unbound-k key issue (2k = l-1).,correct
+G047,D1,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G047,D2,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G047,D3,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G047,D4,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G047,D5,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G047,D6,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G047,D8,"Generator prints f_n(x) = x f'_n(x) instead of f_{n+1}(x) = x f'_n(x), contradicting f_0(x) = e^x at n = 0 and leaving f_n undetermined for n >= 1.",problem_defect
+G053,D1,Generator text mismatch: the left side is (f(x))^2 but the quantified variable and integral limit are n (template hardcodes f(x)). The same defect is in D2-D8. The formal statement and the key 0 are unaffected.,correct
+G054,D1,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^7436 and i^7436) from generator f-string; uses 'i' as power-series variable.,correct
+G054,D2,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^3762 and m^3762) from generator f-string.,correct
+G054,D3,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^6610 and r^6610) from generator f-string.,correct
+G054,D4,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^10972 and w^10972) from generator f-string; uses 'e' as integration variable.,correct
+G054,D5,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^3592 and v^3592) from generator f-string.,correct
+G054,D6,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^18272 and i^18272) from generator f-string; uses 'i' as power-series variable.,correct
+G054,D8,Unbraced multi-digit LaTeX superscripts (\sum_{k=1}^20000 and b^20000) from generator f-string.,correct
+G056,D3,"Generator drew n = 'a' (with m = 'r', k = 'b', a = 2036); sequential replace_map converted \frac{{k}}{{n}} to \frac{b}{a} and then \frac{b}2036, removing variable a from the inequality so no integer b satisfies the condition at r = 1 and no valid a exists (making key 4073 wrong for the rendered text).",correct
+G065,D1-D8,The last segment is written 'X_{n-1} P_n' instead of 'X_{n-1} X_n'. A hardcoded P in the generator text causes this. It is cosmetic only and the key is unaffected.,correct
+G067,D1,"Generated key is (n+1)/2 instead of (L+1)/2 because functional_ans hardcodes \boxed{(n+1)/2}; problem text also misses closing '$' in '1 to $L,'.",correct
+G067,D2,"Generated key is (n+1)/2 instead of (N+1)/2 because functional_ans hardcodes \boxed{(n+1)/2}; problem text also misses closing '$' in '1 to $N,'.",correct
+G067,D3,"Generated key is (n+1)/2 instead of (g+1)/2 because functional_ans hardcodes \boxed{(n+1)/2}; problem text also misses closing '$' in '1 to $g,'.",correct
+G067,D4,"Generated key is (n+1)/2 instead of (p+1)/2 because functional_ans hardcodes \boxed{(n+1)/2}; problem text also misses closing '$' in '1 to $p,'.",correct
+G067,D5,"Generated key is (n+1)/2 instead of (u+1)/2 because functional_ans hardcodes \boxed{(n+1)/2}; problem text also misses closing '$' in '1 to $u,'.",correct
+G067,D6,"Generated key is (n+1)/2 instead of (F+1)/2 because functional_ans hardcodes \boxed{(n+1)/2}; problem text also misses closing '$' in '1 to $F,'.",correct
+G069,D7,"Generator computes ans = 1/3 using Python float division, producing boxed key 0.3333333333333333 rather than exact \frac{1}{3} (relies on numerical tolerance for type=""constant""; key_D7 checks the intended exact value 1/3).",correct
+G070,D1,Even k = 7650: generated key \log(14630625/7650) = \log(k/4) is mathematically wrong; true maximum is \log(58537801/30600). Also unbraced LaTeX `\int_1^7650`.,wrong_key
+G070,D2,"Odd k = 50327: key is mathematically correct, but problem text has unbraced LaTeX `\int_1^50327`.",wrong_key
+G070,D3,Even k = 18304: generated key \log(83759104/18304) = \log(k/4) is mathematically wrong; true maximum is \log(335073025/73216). Also unbraced LaTeX `\int_1^18304`.,wrong_key
+G070,D4,"Odd k = 97913: key is mathematically correct, but problem text has unbraced LaTeX `\int_1^97913`.",wrong_key
+G070,D5,"Odd k = 79775: key is mathematically correct, but problem text has unbraced LaTeX `\int_1^79775`.",wrong_key
+G070,D6,Even k = 81638: generated key \log(1666190761/81638) = \log(k/4) is mathematically wrong; true maximum is \log(6664926321/326552). Also unbraced LaTeX `\int_1^81638`.,wrong_key
+G070,D7,edge_min refused by generator (RuntimeError; parameter domain min=1 also violates `assert k > 1`).,wrong_key
+G070,D8,Even k = 100000: generated key \log(2500000000/100000) = \log(k/4) is mathematically wrong; true maximum is \log(10000200001/400000). Also unbraced LaTeX `\int_1^100000`.,wrong_key
+G070,R1,"Even k = 11960: released stored key \log(143065521/47840) = \log((k+1)^2/(4k)) is mathematically correct, but does not match the current generator's buggy formula encoded in `answer` (`key_R1` fails).",wrong_key
+G070,R2,"Even k = 53524: released stored key \log(2864925625/214096) = \log((k+1)^2/(4k)) is mathematically correct, but does not match the current generator's buggy formula encoded in `answer` (`key_R2` fails).",wrong_key
+G070,R3,"Even k = 87836: released stored key \log(7715338569/351344) = \log((k+1)^2/(4k)) is mathematically correct, but does not match the current generator's buggy formula encoded in `answer` (`key_R3` fails).",wrong_key
+G072,D1,"num=69 (g_{345}): 3 divides 69 so a_3 = 26 = 2 * 13 divides g_{345}; smallest odd prime factor is 13, not 181.",wrong_key
+G072,D2,"num=28 (w_{140}): num = 4 (mod 8) so 181 does not divide w_{140} and 79 | a_{20} | w_{140}; smallest odd prime factor is 79, not 181.",wrong_key
+G072,D3,"num=68 (u_{340}): num = 4 (mod 8) so 181 does not divide u_{340} and 79 | a_{20} | u_{340}; smallest odd prime factor is 79, not 181.",wrong_key
+G072,D4,"num=48 (y_{240}): num is even so 181 does not divide y_{240}, and 769 | a_{48} | y_{240}; smallest odd prime factor is 769, not 181.",wrong_key
+G072,D5,"num=82 (c_{410}): num = 2 (mod 4) so 181 does not divide c_{410} and a_2 = 7 divides c_{410}; smallest odd prime factor is 7, not 181.",wrong_key
+G072,D6,"num=69 (x_{345}): 3 divides 69 so a_3 = 26 = 2 * 13 divides x_{345}; smallest odd prime factor is 13, not 181.",wrong_key
+G072,D7,num=0 (e_0): ill-posed instance because e_0 = 1 has no prime factors; stored key 181 is invalid.,wrong_key
+G072,D8,"num=100 (j_{500}): num = 4 (mod 8) so 181 does not divide j_{500} and 79 | a_{20} | j_{500}; smallest odd prime factor is 79, not 181.",wrong_key
+G081,R1,"Released text was rewritten to ask for the bound 2^5167 c^1221, and the key is correct for that text. The core Lean, which follows the generator, asks for the cardinality, so it does not match this row.",wrong_key
+G081,R2,Same rewritten bound question; the key is correct for the row text but does not match the generator or Lean question.,wrong_key
+G081,R3,Same rewritten bound question; the key is correct for the row text but does not match the generator or Lean question.,wrong_key
+G081,R4,Same rewritten bound question; the key is correct for the row text but does not match the generator or Lean question.,wrong_key
+G081,R5,Same rewritten bound question; the key is correct for the row text but does not match the generator or Lean question.,wrong_key
+G081,D1,"Partial rename (set named Z, question asks about S). The key is a non-integer strict upper bound, not |Z|.",wrong_key
+G081,D2,"Partial rename (I vs S). The key is a strict upper bound, not the cardinality.",wrong_key
+G081,D3,"Partial rename (Z vs S). The key is a strict upper bound, not the cardinality.",wrong_key
+G081,D4,"Partial rename (V vs S). The key is a strict upper bound, not the cardinality.",wrong_key
+G081,D5,"Partial rename (W vs S). The key is a strict upper bound, not the cardinality.",wrong_key
+G081,D6,Partial rename (J vs S). The key is a strict upper bound and even exceeds 7^1573.,wrong_key
+G081,D7,Partial rename (T vs S). The key 2^200(2018/2048)^100 is not an integer and is not |T|.,wrong_key
+G081,D8,Partial rename (T vs S). The key is not an integer and is not |T|.,wrong_key
+G083,D1,"Generator hardcodes '$j/k$' instead of '$t/i$' at the end of functional_q, leaving j and k unbound.",correct
+G083,D2,"Generator hardcodes '$j/k$' instead of '$l/z$' at the end of functional_q, leaving j and k unbound.",correct
+G083,D3,"Generator hardcodes '$j/k$' instead of '$y/o$' at the end of functional_q, leaving j and k unbound.",correct
+G083,D4,"Generator hardcodes '$j/k$' instead of '$d/f$' at the end of functional_q, leaving j and k unbound.",correct
+G083,D5,"Generator hardcodes '$j/k$' instead of '$q/i$' at the end of functional_q, leaving j and k unbound.",correct
+G083,D6,"Generator hardcodes '$j/k$' instead of '$t/f$' at the end of functional_q, leaving j and k unbound.",correct
+G083,D7,"edge_min draw deg = 0 is permitted by RandomInt(0, 100000) but rejected by 'assert deg > 0', causing generator refusal.",correct
+G083,D8,"Generator hardcodes '$j/k$' instead of '$u/h$' at the end of functional_q, leaving j and k unbound.",correct
+G091,R1,"Released row asks the well-posed original constant-C question (stored key 1/4 is correct), which does not match the Python generator `functional_q` or instantiate `theorem statement`.",problem_defect
+G091,R2,"Released row asks the well-posed original constant-C question (stored key 1/4 is correct), which does not match the Python generator `functional_q` or instantiate `theorem statement`.",problem_defect
+G091,R3,"Released row asks the well-posed original constant-C question (stored key 1/4 is correct), which does not match the Python generator `functional_q` or instantiate `theorem statement`.",problem_defect
+G091,R4,"Released row asks the well-posed original constant-K question (stored key 1/4 is correct; constant renamed to K because `var_X = C`), which does not match the Python generator `functional_q` or instantiate `theorem statement`.",problem_defect
+G091,R5,"Released row asks the well-posed original constant-C question (stored key 1/4 is correct), which does not match the Python generator `functional_q` or instantiate `theorem statement`.",problem_defect
+G091,D1,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^50164 is false under every reading.",problem_defect
+G091,D2,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^57837 is false under every reading.",problem_defect
+G091,D3,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^14927 is false under every reading.",problem_defect
+G091,D4,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^6703 is false under every reading.",problem_defect
+G091,D5,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^25065 is false under every reading.",problem_defect
+G091,D6,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^6668 is false under every reading.",problem_defect
+G091,D7,"Edge draw `c_2021 = 0` nonsensically states 'Begin with 3^0 numbers... Apply the trimming process described above, which results in 3^{-1} numbers', in addition to the omitted 'consecutive' / 'smallest possible value' defect.",problem_defect
+G091,D8,"Generator omits 'consecutive' while asking for 'smallest possible value of \mu' (ambiguous), and generated key (1/4)*(2/3)^100000 is false under every reading.",problem_defect
+G092,D7,"For c = 1 the stored key is 1, but |d_1''(0)| = 1 is not > 1. The correct answer is 2, since |d_2''(0)| = 5. `statement 1` with answer 1 is false.",wrong_key
+G096,D1,"Generator functional_q drops auxiliary variable q and bound 1 <= q <= y, asking for 'the total of all possible y values for which Bob can guarantee his victory' while key y(y+1)/2 treats y as a fixed upper bound.",correct
+G096,D2,"Generator functional_q drops auxiliary variable q and bound 1 <= q <= o, asking for 'the total of all possible o values for which Bob can guarantee his victory' while key o(o+1)/2 treats o as a fixed upper bound.",correct
+G096,D3,"Generator functional_q drops auxiliary variable q and bound 1 <= q <= w, asking for 'the total of all possible w values for which Bob can guarantee his victory' while key w(w+1)/2 treats w as a fixed upper bound.",correct
+G096,D4,"Generator functional_q drops auxiliary variable q and bound 1 <= q <= z, asking for 'the total of all possible z values for which Bob can guarantee his victory' while key z(z+1)/2 treats z as a fixed upper bound.",correct
+G096,D5,"Generator functional_q drops auxiliary variable q and bound 1 <= q <= v, asking for 'the total of all possible v values for which Bob can guarantee his victory' while key v(v+1)/2 treats v as a fixed upper bound.",correct
+G096,D6,"Generator functional_q drops auxiliary variable q and bound 1 <= q <= u, asking for 'the total of all possible u values for which Bob can guarantee his victory' while key u(u+1)/2 treats u as a fixed upper bound.",correct
+G099,D1,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2d+2}{3} for free variable var_n = d.,correct
+G099,D2,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2w+2}{3} for free variable var_n = w.,correct
+G099,D3,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2o+2}{3} for free variable var_n = o.,correct
+G099,D4,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2j+2}{3} for free variable var_n = j (and var_X = I visually clashes with index i in I_{i_1}).,correct
+G099,D5,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2o+2}{3} for free variable var_n = o.,correct
+G099,D6,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead of \frac{2q+2}{3} for free variable var_n = q.,correct
+1940_12,R2,"Item 1940_12: stored reference key x^2 + y^2 + z^2 = 1/a + 1/b + 1/c omits the asymptotic-plane exclusions (b+c)^2 x^2 + (c+a)^2 y^2 + (a+b)^2 z^2 != 0 under abc != 0 (due to truncating the source solution after the necessity step), making the statement false e.g. at (1, 1, -1/2) (empty locus vs {(0,0,0)}) and at (1, 1, -1) (equator z = 0 excluded from the unit sphere).",wrong_key
