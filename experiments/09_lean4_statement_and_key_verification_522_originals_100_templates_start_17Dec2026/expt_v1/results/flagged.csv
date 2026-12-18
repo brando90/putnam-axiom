@@ -152,3 +152,4 @@ G099,D6,Generator key is \frac{2n+2}{3} (hardcoded n in functional_ans) instead 
 1996_B5,R2,"Rejected: answer 0 is 2^1+2^0−2=1, not 0; it equals the number of balanced empty strings.",correct
 2005_A2,R2,"The stored key 2^{n-2} is not valid at n = 1, where the true answer is 0. The formalization avoids this by assuming 2 ≤ n, which the problem never states.",over_constrained
 2005_B3,R2,Auxiliary nonvacuity proof fails compilation despite having a valid mathematical witness.,correct
+2006_B6,R2,The additional recurrence equation at n = 0 excludes sequences permitted by the stated source.,over_constrained
