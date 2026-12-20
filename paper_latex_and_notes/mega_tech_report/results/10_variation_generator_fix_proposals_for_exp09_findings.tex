@@ -5,7 +5,7 @@
 %% headline: Seven proposed generator patches reach zero wrong cases on independent oracles (before: 30/59, 68/101, 20/3000 and four ill-posed questions); proposals only, nothing landed.
 
 \subsection*{Bottom line}
-Experiment~09's follow-up named seven variation generators whose question or key is wrong for some draws. For each we wrote a patch on a scratch copy of \path{src/variations/} and checked it against an independent computation. The patched copy has $0$ wrong cases on every oracle, against $30/59$ (G070, all even $k$), $68/101$ (G072) and $20/3000$ (G092) before, and one ill-posed question each for G045, G047, G081 and G091. The existing generator tests give $28$ passed and $1$ skipped. Nothing in \path{src/} or \path{data/} changed, and no human has reviewed the diffs.
+Experiment~09's follow-up named seven variation generators whose question or key is wrong for some draws. For each we wrote a patch on a scratch copy of \path{src/variations/} and checked it against an independent computation. The patched copy has $0$ wrong cases on every oracle, against $30/59$ (G070, all even $k$), $69/101$ (G072) and $20/3000$ (G092) before, and one ill-posed question each for G045, G047, G081 and G091. The existing generator tests give $28$ passed and $1$ skipped. Nothing in \path{src/} or \path{data/} changed, and no human has reviewed the diffs.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l l r r l@{}}
@@ -14,8 +14,8 @@ Generator & Thinking effort & Wrong before & Wrong after & Oracle \\ \midrule
 G045 (1973\_A1) & n/a (code) & 1 / 1 & 0 & grid minimum $1/4$ \\
 G047 (1975\_B5) & n/a (code) & 1 / 1 & 0 & sum equals $e^{pe}$ \\
 G070 (2014\_B2) & n/a (code) & 30 / 59 & 0 & closed form and linear program \\
-G072 (2015\_A2) & n/a (code) & 68 / 101 & 0 & exact recurrence \\
-G081 (2018\_B6) & n/a (code) & 1 / 1 & 0 & $c = 1009/1024$, tight to 1.5\% \\
+G072 (2015\_A2) & n/a (code) & 69 / 101 & 0 & exact recurrence \\
+G081 (2018\_B6) & n/a (code) & 1 / 1 & 0 & exact weight identity and count \\
 G091 (2021\_B6) & n/a (code) & 1 / 1 & 0 & ratio nondecreasing, minimum $1/4$ \\
 G092 (2023\_A1) & n/a (code) & 20 / 3000 & 0 & brute-force least $n$ \\
 \bottomrule
@@ -24,6 +24,7 @@ G092 (2023\_A1) & n/a (code) & 20 / 3000 & 0 & brute-force least $n$ \\
 \subsection*{Caveats}
 \begin{itemize}
   \item The \path{putnam2022.py} merge-conflict resolution is not recommended: the file compiles but its solution text is still wrong.
+  \item A GPT-6 Astra (ultra) review rejected the first G081 patch and required changes to G072 and G091; all are revised and re-checked. The Claude Fable 5.1 max half of the sign-off is pending.
   \item G072 moves \texttt{num} to a value coprime to 6; G081 and G091 reword the question. A human must decide whether they still match the intended problem.
 \end{itemize}
 

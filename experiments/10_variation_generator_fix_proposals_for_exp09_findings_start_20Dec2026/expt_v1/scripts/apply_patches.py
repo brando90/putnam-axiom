@@ -45,20 +45,27 @@ def p_G070(t):  # 2014_B2: val=int((k+1)/2) wrong for even k (switch point is (k
 
 def p_G072(t):  # 2015_A2: key 181 only valid for gcd(num,6)=1; hard-coded k=403 in text
     t = sub(t, "  num = num * 5\n",
-            "  # Key 181 holds exactly when gcd(num, 6) == 1 (checked for 1..100); move to the next valid multiplier.\n"
+            "  # Choose a positive multiplier coprime to 6; divisibility by a_5 = 362 and modular periods mod each odd prime below 181 give smallest odd prime factor 181.\n"
             "  num = max(int(num), 1)\n  while math.gcd(num, 6) != 1:\n    num += 1\n  k_mult = num\n  num = num * 5\n", "G072a")
     t = sub(t, "$k=403$", "$k={k_mult}$", "G072b")
-    return t
+    return sub(t, "and thus by $181$. The answer is",
+               "and thus by $181$. For each odd prime $p<181$ the sequence $a_n \\\\bmod p$ is periodic and none of its terms $a_{{5k}}$ with $k$ coprime to $6$ is $0 \\\\bmod p$, so $181$ is the smallest odd prime factor. The answer is", "G072c")
 
 
-def p_G081(t):  # 2018_B6: q asks for a cardinality, key is the bound 2^M c^L
-    return sub(t, "Determine the maximum possible cardinality of $S$.'",
-               "Find the smallest constant $c$ such that $|S| \\\\leq 2^{{{total_sum}}} c^{{{length}}}$ holds for every such set of sequences, and give the resulting bound $2^{{{total_sum}}} c^{{{length}}}$.'", "G081")
+def p_G081(t):  # 2018_B6 (revised after Codex review): ask for the weighted-sum upper bound, not an optimal constant
+    t = sub(t, "Determine the maximum possible cardinality of $S$.'",
+            "Using the weights $2^{{-s}}$ for the allowed entries $s$, find the upper bound on $|{S}|$ obtained by summing the weights of all sequences of this length.'", "G081a")
+    return sub(t, "The case $k={length}, n={total_sum}$ yields the desired result with the maximum value being",
+               "Equivalently, summing the weights gives $\\\\sum_n a(k,n)2^{{-n}} = (1009/1024)^k$, because $\\\\sum_s 2^{{-s}} = 1009/1024$. The case $k={length}, n={total_sum}$ yields the bound", "G081b")
 
 
 def p_G091(t):  # 2021_B6: 'smallest possible value of mu' has no fixed answer; the proof gives mu_n >= (1/4)(2/3)^n with equality at n=0
     t = sub(t, "what is the smallest possible value of {var_mu}?'",
             "let ${var_mu}_n$ denote the corresponding expected value after $n$ trimming rounds starting from $3^n$ numbers. What is the largest constant $C$ such that ${var_mu}_n \\\\geq C \\\\left(\\\\frac{{2}}{{3}}\\\\right)^n$ for every $n = 0, 1, \\\\dots, {c_2021}$?'", "G091a")
+    t = sub(t, "expected value of ${var_X}_k - \\\\frac{{1}}{{2}}$", "expected value of $|{var_X}_k - \\\\frac{{1}}{{2}}|$", "G091c")
+    t = sub(t, "Partition the sequence into ${var_N}$ triplets", "Partition the sequence into ${var_N}$ consecutive triplets", "G091d")
+    t = sub(t, "'var_N' : generators.RandomVariable('upper'),\n        'c_2021' : generators.RandomInt(0,100000),",
+            "'var_N' : generators.RandomVariable('upper'),\n        'c_2021' : generators.RandomInt(1,100000),", "G091e")
     return sub(t, "The minimum value of {var_mu} is \\\\boxed{{\\\\frac{{1}}{{4}} \\\\left( \\\\frac{{2}}{{3}} \\\\right)^{{{c_2021}}}}}.'",
                "Hence ${var_mu}_n \\\\left(\\\\frac{{3}}{{2}}\\\\right)^n$ is nondecreasing in $n$ with value $\\\\frac{{1}}{{4}}$ at $n=0$, so the largest constant is $C = \\\\boxed{{\\\\frac{{1}}{{4}}}}$.'", "G091b")
 
