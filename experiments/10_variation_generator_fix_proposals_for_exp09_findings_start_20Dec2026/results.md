@@ -16,4 +16,6 @@
 
 Existing tests on the patched copy: 28 passed, 1 skipped. Details: [RESULTS_generator_fix_proposals.md](expt_v1/results/RESULTS_generator_fix_proposals.md). Diffs: [patches/](expt_v1/patches/).
 
+**Companion Google Doc:** <https://docs.google.com/document/d/1UPyupDD6hjH2ITmZ2heQGHsqkPHm3oi_LTPI6LnVrMU/edit>
+
 **TLDR-end:** [putnam-axiom: generator-fixes] Seven proposed generator patches each reach zero wrong cases on independent oracles and keep the existing tests passing; nothing is landed and none has been human-reviewed.
