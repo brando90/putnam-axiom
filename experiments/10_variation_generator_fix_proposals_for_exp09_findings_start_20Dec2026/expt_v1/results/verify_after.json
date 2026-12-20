@@ -1,0 +1,74 @@
+{
+  "label": "after",
+  "pkgroot": "/tmp/pa10_work",
+  "G045_1973_A1": {
+    "min_ratio_grid": 0.25,
+    "key": "\\frac{1}{4}",
+    "question_fixed": true,
+    "wrong": 0
+  },
+  "G047_1975_B5": {
+    "text_has_f_n_plus_1": true,
+    "value_matches_e^(p e)": true,
+    "wrong": 0
+  },
+  "G070_2014_B2": {
+    "cases": 59,
+    "wrong": 0,
+    "wrong_examples": [],
+    "lp_cross_check_ok": true,
+    "lp": {
+      "2": [
+        0.11778,
+        0.11778
+      ],
+      "3": [
+        0.28768,
+        0.28768
+      ],
+      "4": [
+        0.44629,
+        0.44629
+      ],
+      "5": [
+        0.58779,
+        0.58779
+      ],
+      "10": [
+        1.10691,
+        1.10691
+      ],
+      "20": [
+        1.70702,
+        1.70702
+      ]
+    }
+  },
+  "G072_2015_A2": {
+    "cases": 101,
+    "wrong": 0,
+    "exceptions": 0,
+    "wrong_examples": [],
+    "hardcoded_403_in_text": false
+  },
+  "G081_2018_B6": {
+    "question_fixed": true,
+    "max_over_n_of_(a(2000,n)/2^n)^(1/2000)": 0.982932,
+    "c": 0.985352,
+    "bound_holds_strictly": true,
+    "tight_within_1.5pct": true,
+    "wrong": 0
+  },
+  "G091_2021_B6": {
+    "question_fixed": true,
+    "min_ratio": 0.25,
+    "nondecreasing": true,
+    "key": "\\frac{1}{4}",
+    "wrong": 0
+  },
+  "G092_2023_A1": {
+    "cases": 3000,
+    "wrong": 0,
+    "wrong_examples": []
+  }
+}

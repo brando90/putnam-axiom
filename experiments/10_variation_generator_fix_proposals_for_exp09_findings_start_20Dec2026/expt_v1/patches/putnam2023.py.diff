@@ -1,0 +1,11 @@
+--- a/src/variations/putnam2023.py
++++ b/src/variations/putnam2023.py
+@@ -72,7 +72,7 @@
+     g = lambda n: n * (n + 1) * (2 * n + 1) // 6
+     n_prev = 0
+     n_ans = 1
+-    while g(n_ans) < c_2023:
++    while g(n_ans) <= c_2023:
+         n_ans += 1
+         n_prev += 1
+     c_ans = g(n_ans)
