@@ -57,6 +57,5 @@ The ledger has 33 rows: 32 inherited plus one original counterexample. No batch 
 - Combined technical report PDF: [`../../paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf`](../../paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf)
 - Raw `lean_check.py` axiom receipts & timestamped logs: [`expt_v1/logs/lean_gold_check/`](expt_v1/logs/lean_gold_check/)
 
-**TLDR-end:** [putnam-axiom: lean4-gold-audit] Proved `32/32` stratified Putnam-AXIOM pilot items and `11/11` dual formalizations in Lean 4.22.0 + Mathlib (`24/32` = `75.0%` targeted `main` keys formally refuted as `DISAGREES`, `24` unpatched Python generators and `74` unpatched `v5` PR #9 keys staged in `corrections.json`), with autonomous Waves 1–4 active.
 
 **TLDR-end:** [putnam-axiom: lean4-gold-audit] Partial: pilot faithfulness failed; one additional original counterexample checked; Waves 1–4 remain incomplete.

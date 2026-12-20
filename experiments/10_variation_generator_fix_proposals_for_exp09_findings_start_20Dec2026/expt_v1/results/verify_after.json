@@ -16,6 +16,8 @@
   "G070_2014_B2": {
     "cases": 59,
     "wrong": 0,
+    "tex_issues_at_k": [],
+    "k_domain_ok": true,
     "wrong_examples": [],
     "lp_cross_check_ok": true,
     "lp": {
@@ -47,19 +49,22 @@
   },
   "G072_2015_A2": {
     "cases": 101,
-    "no_odd_prime_below_181_divides_a_5k_for_any_k_coprime_to_6": true,
     "wrong": 0,
     "exceptions": 0,
     "wrong_examples": [],
-    "hardcoded_403_in_text": false
+    "no_odd_prime_below_181_divides_a_5k": true,
+    "zero_indices_even_or_div3": true,
+    "sentence_present": true,
+    "variable_names_follow_draw": true,
+    "hardcoded_403_in_text": false,
+    "wording_failures": 0
   },
   "G081_2018_B6": {
     "question_ok": true,
-    "box": "2^{11}\\cdot\\left(\\frac{2018}{2048}\\right)^{7}",
+    "box": "2^{350}\\cdot\\left(\\frac{2018}{2048}\\right)^{100}",
     "box_ok": true,
-    "no_maximum_wording": true,
-    "exact_count_a(7,11)": 210,
-    "bound": 1847.0064815762664,
+    "no_maximum_or_induction_wording": true,
+    "exact_count_a(100,350)_below_bound": true,
     "weight_identity_k1..8": true,
     "wrong": 0
   },
@@ -74,5 +79,14 @@
     "cases": 3000,
     "wrong": 0,
     "wrong_examples": []
+  },
+  "patched_sha256": {
+    "putnam1973.py": "a4f4ae05eab5422854a131acb8bda40a45f671049f3fac47958f546d4d0c16c2",
+    "putnam1975.py": "03529f0f3d20c208f7a45552b55f800b6aaed18c83e030c6ef5c2e5d64aa6e45",
+    "putnam2014.py": "1e04b4a0dae8b5f5eb9e617587c03fa54b090db8d0efaae02800ba53eba0990a",
+    "putnam2015.py": "e77285b6f1cef524b4250cf062f1a38c64bf42ded054e7498f3d54aae367bc08",
+    "putnam2018.py": "82e1de3089836c48ebfacc01cde20ba4099f6337e4612c0998fcb888c3ac0396",
+    "putnam2021.py": "457ac2b55ecff6a7df5e5a57861125abaeb020b9db755f136188f570e967a8d5",
+    "putnam2023.py": "f4bc79335fca8c6b3e28ee79f26c161aad2ba72238753380be506616844be3a3"
   }
 }

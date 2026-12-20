@@ -1,0 +1,26 @@
+QA review request.
+
+# Mega QA question: Putnam-AXIOM correction proposals and generator fixes (12-20-2026)
+
+You are one of four independent reviewers of a pinned snapshot of the Putnam-AXIOM repository. Review text only: do not edit, commit, push, comment on GitHub, or call paid APIs. Find a **concrete counterexample or evidence** for each problem; do not rubber-stamp.
+
+## What is under review
+1. **Experiment 09 proposals** (`experiments/09_*/expt_v1/proposals/`): five proposed data fixes (`PROPOSAL_LIST.md`, `patches.json`, `changelog_proposed.csv`) for the originals `1940_3`, `1947_12`, `2022_B1`, `1962_11`, `1938_13`, plus six items left for a human (`1940_12`, `1941_2`, `1941_4`, `1969_B4`, `1982_A5`, `2005_A2`). Current problem/solution text and keys are in `qa_input/Putnam_AXIOM_Original_v3_audit_branch_61cba2f.json` (do not use `data/` for these items; it is the older main text).
+2. **Experiment 10** (`experiments/10_*/`): seven proposed patches to `src/variations/` generators (`expt_v1/patches/*.diff`: G045 `1973_A1`, G047 `1975_B5`, G070 `2014_B2`, G072 `2015_A2`, G081 `2018_B6`, G091 `2021_B6`, G092 `2023_A1`; `putnam2022.py.diff` is only a merge-conflict resolution, not recommended), their oracle (`expt_v1/scripts/verify_patches.py`), results, and the second-family review in `expt_v1/qa/`.
+3. **Claims** in `experiments/10_*/results.md`, `experiments/08_*/results.md` and `experiments/08_*/pilot_repair/REPORT.md`, and the technical report fragments in `paper_latex_and_notes/mega_tech_report/results/`. Check that every number and every "verified/proved/accepted" statement is supported by the files, and that nothing overclaims (for example: model agreement presented as proof, a sign-off claimed without both families, an oracle that cannot fail).
+
+## Required output
+Findings in severity order (Blocker, Major, Minor). Each finding names a file, quotes the text, and gives your evidence (a derivation, a counterexample, a computation you ran in a scratch directory, or a contradiction between files). Then state exactly what you could not check. Finish with **exactly one** last line, with nothing after it:
+
+`VERDICT: MERGE` (the proposals and claims are correct enough to land as proposals) or `VERDICT: DO-NOT-MERGE` (at least one Blocker). Do not write the word "verdict" followed by a vote anywhere else in your reply.
+
+Also record, in your reply, the model identifier and effort you ran with if you can see them.
+
+Return text only: do not edit files, commit, push, or write to GitHub.
+Give a concrete counterexample or evidence for each finding, ordered Blocker, Major, Minor,
+each naming a file or line. If there are no findings, say "No findings" and why.
+Then end with one last line of plain text (no backticks, bold or other formatting) that is exactly
+VERDICT: MERGE
+or exactly
+VERDICT: DO-NOT-MERGE
+with nothing after it.

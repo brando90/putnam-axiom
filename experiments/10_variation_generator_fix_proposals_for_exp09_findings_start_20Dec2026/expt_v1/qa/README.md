@@ -1,6 +1,6 @@
 # Second-family sign-off (Codex half), 12-20-2026
 
-**TLDR:** GPT-6 Astra at ultra reviewed UB9's 5 proposed data fixes, his 6 unclear items and my 7 generator patches. Four of the five data fixes are accepted as written (`1940_3` needs one change), my G081 patch was rejected and G072 and G091 needed corrections (all three now revised and re-checked), and the Claude Fable 5.1 max half is still pending.
+**TLDR:** GPT-6 Astra at ultra reviewed UB9's 5 proposed data fixes, his 6 unclear items and my 7 generator patches. Four of the five data fixes were accepted as written (`1940_3` needs one change), my first G081 patch was rejected and G072 and G091 needed corrections. I revised all three afterwards; **Codex has not reviewed the revised versions**. The Claude Fable 5.1 max half is still pending, so nothing is signed off.
 
 - **Reviewer:** `codex exec`, runtime `gpt-6-astra`, effort `ultra`, read from the session's turn context in `~/.codex/sessions/2026/12/20/rollout-2026-12-20T10-52-34-*.jsonl` (the model could not see its own identifier). Personal Codex plan, no paid API. 1 model, 1 stage; the review report says items were split among same-family Codex reviewers.
 - **Report:** [codex_signoff.md](codex_signoff.md); prompt: [prompt.md](prompt.md).
@@ -12,10 +12,10 @@
 | Data `1947_12`, `2022_B1`, `1962_11`, `1938_13` | ACCEPT |
 | Unclear `1940_12`, `1941_2`, `1941_4`, `2005_A2` | PATCH |
 | Unclear `1969_B4`, `1982_A5` | RECLASSIFY as proof |
-| Generators G045, G047, G070, G092 | ACCEPT |
-| G072 | ACCEPT_WITH_CHANGE, applied: states why 181 is smallest |
-| G091 | ACCEPT_WITH_CHANGE, applied: absolute value, consecutive triplets, c_2021 at least 1 |
-| G081 | REJECT as first written; replaced with the weighted-sum question, re-checked |
+| Generators G045, G047, G070, G092 | ACCEPT (G092: loop correction only; G070's TeX braces were found later by mega QA) |
+| G072 | ACCEPT_WITH_CHANGE (revised by me; not re-reviewed) |
+| G091 | ACCEPT_WITH_CHANGE (revised by me; not re-reviewed) |
+| G081 | REJECT as first written; rewritten by me, not re-reviewed |
 | `putnam2022.py` merge resolution | NOT CERTIFIED (unverified) |
 
 ## What the review changed here

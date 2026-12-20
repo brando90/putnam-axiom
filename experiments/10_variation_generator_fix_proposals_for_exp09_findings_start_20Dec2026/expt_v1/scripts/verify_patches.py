@@ -59,6 +59,14 @@ def check_g070(PV):  # 2014_B2: max = log((k+1)^2/(4k)); LP cross-check
         want = math.log((k + 1) ** 2 / (4 * k))
         if m is None or abs(math.log(int(m.group(1)) / int(m.group(2))) - want) > 1e-9:
             wrong.append((k, got))
+    tex_bad = []
+    for k in (2, 3, 9, 10, 76003, 99999):
+        o = f(f="f", x="e", k=k)
+        txt = o["problem"] + " " + o["solution"]
+        if re.search(r"\^\d\d", txt) or "dx" in txt or "d e" not in txt.replace("\\,d{e}", "d e").replace("\\,de", "d e"):
+            tex_bad.append(k)
+    gen_low = getattr(f.generators["k"], "low", getattr(f.generators["k"], "min", None))
+    k_domain_ok = gen_low is not None and gen_low >= 2
     lp = {}
     for k in (2, 3, 4, 5, 10, 20):
         N = 4000
@@ -68,7 +76,7 @@ def check_g070(PV):  # 2014_B2: max = log((k+1)^2/(4k)); LP cross-check
         res = linprog(-w, A_eq=[h], b_eq=[0], bounds=[(-1, 1)] * N, method="highs")
         lp[k] = (-res.fun, math.log((k + 1) ** 2 / (4 * k)))
     lp_ok = all(abs(a - b) < 2e-3 for a, b in lp.values())
-    return {"cases": 59, "wrong": len(wrong) + (0 if lp_ok else 1), "wrong_examples": wrong[:5], "lp_cross_check_ok": lp_ok,
+    return {"cases": 59, "wrong": len(wrong) + (0 if lp_ok else 1) + len(tex_bad) + (0 if k_domain_ok else 1), "tex_issues_at_k": tex_bad, "k_domain_ok": k_domain_ok, "wrong_examples": wrong[:5], "lp_cross_check_ok": lp_ok,
             "lp": {str(k): [round(a, 5), round(b, 5)] for k, (a, b) in lp.items()}}
 
 
@@ -77,7 +85,7 @@ def check_g072(PV):  # 2015_A2: smallest odd prime factor of a_{5*num}
     a = [1, 2]
     for i in range(2, 520):
         a.append(4 * a[-1] - a[-2])
-    odd_primes = [p for p in range(3, 400) if all(p % q for q in range(2, int(p**0.5) + 1))]
+    odd_primes = [p for p in range(3, 2000) if all(p % q for q in range(2, int(p**0.5) + 1))]
 
     def spf(n):
         for p in odd_primes:
@@ -85,20 +93,28 @@ def check_g072(PV):  # 2015_A2: smallest odd prime factor of a_{5*num}
                 return p
         return None
 
+    def effective(num):
+        m = max(num, 1)
+        while math.gcd(m, 6) != 1:
+            m += 1
+        return m
+
     wrong, errs = [], []
     for num in range(0, 101):
         try:
-            sol = f(var_a="a", var_n="n", num=num)["solution"]
+            out = f(var_a="a", var_n="n", num=num)
         except Exception as e:  # noqa: BLE001
             errs.append((num, type(e).__name__))
             continue
-        q = f(var_a="a", var_n="n", num=num)["problem"]
+        q, sol = out["problem"], out["solution"]
         m = re.search(r"factor of \$a_\{(\d+)\}\$", q)
         idx = int(m.group(1)) if m else None
         want = spf(a[idx]) if idx is not None else None
         if boxed(sol) != str(want):
             wrong.append((num, idx, boxed(sol), want))
-    all_k_ok = True
+        elif idx is not None and idx != 5 * effective(num):  # requested multiplier -> generated index
+            wrong.append((num, idx, "index_mapping", 5 * effective(num)))
+    all_k_ok = zero_idx_ok = True
     for p in [q for q in odd_primes if q < 181]:
         seq = [1, 2]
         while True:  # period of (a_n mod p) via the pair of consecutive terms returning to (1, 2)
@@ -107,15 +123,21 @@ def check_g072(PV):  # 2015_A2: smallest odd prime factor of a_{5*num}
                 break
         per = len(seq) - 2
         Lcm = per * 6 // math.gcd(per, 6)
+        for n in range(1, 2 * Lcm + 1):
+            if seq[n % per] % p == 0 and n % 2 == 1 and n % 3 != 0:
+                zero_idx_ok = False  # a zero at an odd index not divisible by 3 would break the sentence in the solution
         for k in range(1, Lcm + 1):
             if math.gcd(k, 6) == 1 and seq[(5 * k) % per] % p == 0:
                 all_k_ok = False
-    sentence = "smallest odd prime factor" in f(var_a="a", var_n="n", num=7)["solution"] and "periodic" in f(var_a="a", var_n="n", num=7)["solution"]
-    hard403 = "k=403" in f(var_a="a", var_n="n", num=7)["solution"] or "k = 403" in f(var_a="a", var_n="n", num=7)["solution"]
-    if not all_k_ok or not sentence or hard403:
-        wrong.append(("all_k_or_text", all_k_ok, sentence, hard403))
-    return {"cases": 101, "no_odd_prime_below_181_divides_a_5k_for_any_k_coprime_to_6": all_k_ok, "wrong": len(wrong), "exceptions": len(errs), "wrong_examples": wrong[:6],
-            "hardcoded_403_in_text": "k=403" in f(var_a="a", var_n="n", num=7)["solution"] or "k = 403" in f(var_a="a", var_n="n", num=7)["solution"]}
+    sol7 = f(var_a="z", var_n="m", num=7)["solution"]
+    sentence = "periodic modulo" in sol7 and "even or divisible by $3$" in sol7 and "smallest odd prime factor" in sol7
+    names_ok = "$z_m$ is periodic" in sol7 and "a_n" not in sol7 and "a_{5k}" not in sol7
+    hard403 = "k=403" in sol7 or "k = 403" in sol7
+    wording = int(not (all_k_ok and zero_idx_ok and sentence and names_ok) or hard403)
+    return {"cases": 101, "wrong": len(wrong) + len(errs), "exceptions": len(errs), "wrong_examples": wrong[:6],
+            "no_odd_prime_below_181_divides_a_5k": all_k_ok, "zero_indices_even_or_div3": zero_idx_ok,
+            "sentence_present": sentence, "variable_names_follow_draw": names_ok, "hardcoded_403_in_text": hard403,
+            "wording_failures": wording}
 
 
 def check_g047(PV):  # 1975_B5: sum_n f_n(p)/n! = e^{p e}, text uses f_{n+1}
@@ -154,31 +176,32 @@ def check_g045(PV):  # 1973_A1: min area ratio 1/4
 
 def check_g081(PV):  # 2018_B6: weighted-sum upper bound 2^M (1009/1024)^L
     f = PV["2018"]["B6"]
-    out = f(S="T", length=7, total_sum=4)  # total_sum is shifted by +length inside the generator -> M = 11
+    out = f(S="T", length=100, total_sum=250)  # in sampling range; M = total_sum + length = 350
     q, sol = out["problem"], out["solution"]
-    M, L = 11, 7
+    M, L = 350, 100
     S = (1, 2, 3, 4, 5, 6, 10)
-    # exact count a(L, M) and exact weight identity sum_n a(L,n) 2^-n = (1009/1024)^L
-    a = {0: 1}
+    # exact count a(L, M) by DP; exact weight identity sum_n a(k,n) 2^-n = (1009/1024)^k for k = 1..8
+    cnt = {0: 1}
+    count = None
     ok_identity = True
-    for k in range(1, 9):
-        b = {}
-        for n, v in a.items():
+    for k in range(1, L + 1):
+        nxt = {}
+        for n, v in cnt.items():
             for s_ in S:
-                b[n + s_] = b.get(n + s_, 0) + v
-        a = b
-        ok_identity &= sum(Fraction(v, 2**n) for n, v in a.items()) == Fraction(1009, 1024) ** k
-        if k == L:
-            count = a.get(M, 0)
+                nxt[n + s_] = nxt.get(n + s_, 0) + v
+        cnt = nxt
+        if k <= 8:
+            ok_identity &= sum(Fraction(v, 2**n) for n, v in cnt.items()) == Fraction(1009, 1024) ** k
+    count = cnt.get(M, 0)
     bound = Fraction(2**M) * Fraction(1009, 1024) ** L
     box = (boxed(sol) or "").replace(" ", "")
     ok_q = ("$T$" in q and "|T|" in q and "weights" in q and "maximum possible cardinality" not in q and "smallest constant" not in q
             and "|S|" not in q)
-    ok_box = box == "2^{11}\\cdot\\left(\\frac{2018}{2048}\\right)^{7}"
-    ok_word = "maximum value" not in sol
+    ok_box = box == "2^{350}\\cdot\\left(\\frac{2018}{2048}\\right)^{100}"
+    ok_word = "maximum value" not in sol and "induction" not in sol and "weights $2^{-n}$" in sol
     ok = ok_q and ok_box and ok_word and ok_identity and count <= bound
-    return {"question_ok": ok_q, "box": box, "box_ok": ok_box, "no_maximum_wording": ok_word, "exact_count_a(7,11)": count,
-            "bound": float(bound), "weight_identity_k1..8": ok_identity, "wrong": 0 if ok else 1}
+    return {"question_ok": ok_q, "box": box, "box_ok": ok_box, "no_maximum_or_induction_wording": ok_word,
+            "exact_count_a(100,350)_below_bound": bool(count <= bound), "weight_identity_k1..8": ok_identity, "wrong": 0 if ok else 1}
 
 
 def check_g091(PV):  # 2021_B6: largest C with mu_n >= C (2/3)^n for all n = 1/4
@@ -219,9 +242,15 @@ def main():
             res[name] = fn(PV)
         except Exception as e:  # noqa: BLE001
             res[name] = {"error": f"{type(e).__name__}: {e}", "wrong": -1}
+    hp = Path(a.pkgroot) / "patched_sha256.json"
+    if hp.exists():
+        res["patched_sha256"] = json.loads(hp.read_text())
+    else:
+        import hashlib
+        res["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((Path(a.pkgroot) / "variations").glob("putnam*.py"))}
     Path(a.out).write_text(json.dumps(res, indent=2, default=str) + "\n")
     print(json.dumps({k: (v.get("wrong") if isinstance(v, dict) else v) for k, v in res.items()}))
-    if a.label == "after" and any(isinstance(v, dict) and v.get("wrong") != 0 for v in res.values()):
+    if a.label == "after" and any(isinstance(v, dict) and (v.get("wrong") != 0 or v.get("wording_failures")) for v in res.values() if isinstance(v, dict) and "wrong" in v):
         sys.exit(1)
 
 
