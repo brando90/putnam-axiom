@@ -1,0 +1,44 @@
+{
+ "A_matched100/K1": {
+  "changed_and_comparable_items": 10,
+  "originals": 1,
+  "variations": 9,
+  "draft_key_matched_by_more_models": 8,
+  "ties": 2,
+  "old_key_matched_by_more_models": 0,
+  "old_wins_items": [],
+  "originals_matched_by_no_model_under_either_key": 1
+ },
+ "A_matched100/K2": {
+  "changed_and_comparable_items": 10,
+  "originals": 1,
+  "variations": 9,
+  "draft_key_matched_by_more_models": 8,
+  "ties": 2,
+  "old_key_matched_by_more_models": 0,
+  "old_wins_items": [],
+  "originals_matched_by_no_model_under_either_key": 1
+ },
+ "B_full/K1": {
+  "changed_and_comparable_items": 64,
+  "originals": 19,
+  "variations": 45,
+  "draft_key_matched_by_more_models": 50,
+  "ties": 14,
+  "old_key_matched_by_more_models": 0,
+  "old_wins_items": [],
+  "originals_matched_by_no_model_under_either_key": 9
+ },
+ "B_full/K2": {
+  "changed_and_comparable_items": 66,
+  "originals": 21,
+  "variations": 45,
+  "draft_key_matched_by_more_models": 50,
+  "ties": 15,
+  "old_key_matched_by_more_models": 1,
+  "old_wins_items": [
+   "O:1947_12"
+  ],
+  "originals_matched_by_no_model_under_either_key": 10
+ }
+}
