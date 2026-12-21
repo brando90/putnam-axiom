@@ -4,7 +4,7 @@
 **Predicted vs actual time:** no estimate was given for this overnight task; actual about 20 minutes of agent time.
 **Thinking effort:** patches drafted with Claude Sonnet 5.5 at high; checks are deterministic code.
 
-| Generator (problem) | Thinking effort | Defects before | Defects after | Check |
+| Generator (problem) | Thinking effort | Defects before | Failures in these checks after | Check |
 |---|---|---|---|---|
 | G045 (1973_A1) | n/a (code) | 1 ill-posed question | 0 | key 1/4 vs grid minimum; question phrase |
 | G047 (1975_B5) | n/a (code) | 1 misprinted recursion | 0 | sum equals e^{pe}; generated box; question phrase |
@@ -24,3 +24,6 @@ Existing tests on the patched copy (seven patches, `putnam2022.py` left excluded
 
 ## Mega QA (12-20-2026), pinned snapshot 8fea329
 Four seats requested: Claude Opus 5.5 at max, Codex (xhigh), Cursor agent (Grok 4.7), Gemini. Result: **INCOMPLETE and DO-NOT-MERGE**: Claude and Codex reported DO-NOT-MERGE, Cursor's reply ended with DO-NOT-MERGE but broke the format check, and Gemini hit its quota (rerun pending). Findings and what changed: [qa/MEGA_QA_12-20-2026.md](expt_v1/qa/MEGA_QA_12-20-2026.md).
+
+## Light QA (12-20-2026 evening)
+One Codex review (`1 model, 1 stage`) of the revised patches: no blocker or major defect, verdict MERGE as proposals, six minor findings handled ([qa/light_qa_12-20-2026/README.md](expt_v1/qa/light_qa_12-20-2026/README.md)). It does not close the mega QA, which still needs UB9's Experiment 09 fixes, all four seats and the Fable 5.1 max sign-off.

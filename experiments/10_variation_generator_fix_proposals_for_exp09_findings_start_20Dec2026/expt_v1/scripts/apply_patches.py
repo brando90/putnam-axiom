@@ -39,13 +39,15 @@ def region(text: str, start_marker: str):
 
 
 def p_G045(t):  # 1973_A1: ill-posed 'lowest non-zero value of n'
-    return sub(t, "find the lowest non-zero value of $n$.'",
-               "find the largest value of $n$ for which this inequality is guaranteed for every such choice of points.'", "G045")
+    t = sub(t, "find the lowest non-zero value of $n$.'",
+            "find the largest value of $n$ for which this inequality is guaranteed for every such choice of points.'", "G045a")
+    return sub(t, "This gives us \\\\boxed{{\\\\frac{1}{4}}}.", "This gives us $\\\\boxed{{\\\\frac{1}{4}}}$.", "G045b")
 
 
 def p_G047(t):  # 1975_B5: recursion printed as f_n = x f_n' (contradicts n=0); 'all terms positive' is false at k = 0
     t = sub(t, "$f_n(x) = xf\\'_n(x)$ for $n = 0, 1, 2,", "$f_{{n+1}}(x) = xf\\'_n(x)$ for $n = 0, 1, 2,", "G047a")
-    return sub(t, "since all terms are positive", "since all terms are nonnegative", "G047b")
+    t = sub(t, "since all terms are positive", "since all terms are nonnegative", "G047b")
+    return sub(t, "Find \\\\sum_{{n=0}}^\\\\infty \\\\frac{{f_n({p})}}{{n!}} in terms of e.'", "Find $\\\\sum_{{n=0}}^\\\\infty \\\\frac{{f_n({p})}}{{n!}}$ in terms of $e$.'", "G047c")
 
 
 def p_G070(t):  # 2014_B2: val=int((k+1)/2) wrong for even k; keep TeX braces around substituted limits; stale dx; k=1 crash
@@ -96,8 +98,13 @@ def p_G081(t):  # 2018_B6: ask for the weighted-sum upper bound; replace the ind
     end_marker = "where we used directly the induction hypothesis to obtain the inequality on the second line. "
     j = t.index(end_marker, i) + len(end_marker)
     t = t[:i] + _G081_PROOF + t[j:]
-    return sub(t, "The case $k={length}, n={total_sum}$ yields the desired result with the maximum value being",
-               "The case $k={length}, n={total_sum}$ yields the bound", "G081b")
+    t = sub(t, "The case $k={length}, n={total_sum}$ yields the desired result with the maximum value being",
+            "The case $k={length}, n={total_sum}$ yields the bound", "G081b")
+    k = t.index("yields the bound", a)
+    b1 = t.index("\\\\boxed{{", k)
+    t = t[:b1] + "$" + t[b1:]
+    e = t.index("}}}}.'", b1)
+    return t[:e] + "}}}}$.'" + t[e + len("}}}}.'"):]
 
 
 def p_G091(t):  # 2021_B6: 'smallest possible value of mu' has no fixed answer; the proof gives mu_n >= (1/4)(2/3)^n with equality at n=0
@@ -112,7 +119,8 @@ def p_G091(t):  # 2021_B6: 'smallest possible value of mu' has no fixed answer; 
 
 
 def p_G092(t):  # 2023_A1: strict inequality (> c) needs <=, off by one when c is a square pyramidal number
-    return sub(t, "while g(n_ans) < c_2023:", "while g(n_ans) <= c_2023:", "G092")
+    t = sub(t, "while g(n_ans) < c_2023:", "while g(n_ans) <= c_2023:", "G092a")
+    return sub(t, "|f_{n}''(0)| = ", "|{f}_{n}''(0)| = ", "G092b")
 
 
 PATCHES = {

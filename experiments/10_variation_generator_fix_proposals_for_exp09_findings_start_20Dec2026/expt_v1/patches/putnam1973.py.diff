@@ -1,11 +1,13 @@
 --- a/src/variations/putnam1973.py
 +++ b/src/variations/putnam1973.py
-@@ -62,7 +62,7 @@
+@@ -62,8 +62,8 @@
          Z : str = 'Z'
      ) -> dict:
  
 -    functional_q : str = f'Let ${A}{B}{C}$ be any triangle. Let ${X}, {Y}, {Z}$ be points on the sides ${B}{C}, {C}{A}, {A}{B}$ respectively. Suppose the distances ${B}{X} \\leq {X}{C}, {C}{Y} \\leq {Y}{A}, {A}{Z} \\leq {Z}{B}$. Given that the area of the triangle ${X}{Y}{Z}$ is $\\geq n$ (area of triangle ${A}{B}{C}$) find the lowest non-zero value of $n$.'
+-    functional_ans : str = f'(a) If ${X}, {Y}, {Z}$ are at the midpoints of the sides, the area of $\\triangle {X}{Y}{Z}$ is one fourth of the area of $\\triangle {A}{B}{C}$. Also, as long as ${B}{X} \\leq {X}{C}, {C}{Y} \\leq {Y}{A}$ and ${A}{Z} \\leq {Z}{B}$, moving one of ${X}, {Y}, {Z}$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle {X}{Y}{Z}$ since the altitude to the fixed base of $\\triangle {X}{Y}{Z}$ decreases or remains constant. This gives us \\boxed{{\\frac{1}{4}}}.'
 +    functional_q : str = f'Let ${A}{B}{C}$ be any triangle. Let ${X}, {Y}, {Z}$ be points on the sides ${B}{C}, {C}{A}, {A}{B}$ respectively. Suppose the distances ${B}{X} \\leq {X}{C}, {C}{Y} \\leq {Y}{A}, {A}{Z} \\leq {Z}{B}$. Given that the area of the triangle ${X}{Y}{Z}$ is $\\geq n$ (area of triangle ${A}{B}{C}$) find the largest value of $n$ for which this inequality is guaranteed for every such choice of points.'
-     functional_ans : str = f'(a) If ${X}, {Y}, {Z}$ are at the midpoints of the sides, the area of $\\triangle {X}{Y}{Z}$ is one fourth of the area of $\\triangle {A}{B}{C}$. Also, as long as ${B}{X} \\leq {X}{C}, {C}{Y} \\leq {Y}{A}$ and ${A}{Z} \\leq {Z}{B}$, moving one of ${X}, {Y}, {Z}$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle {X}{Y}{Z}$ since the altitude to the fixed base of $\\triangle {X}{Y}{Z}$ decreases or remains constant. This gives us \\boxed{{\\frac{1}{4}}}.'
++    functional_ans : str = f'(a) If ${X}, {Y}, {Z}$ are at the midpoints of the sides, the area of $\\triangle {X}{Y}{Z}$ is one fourth of the area of $\\triangle {A}{B}{C}$. Also, as long as ${B}{X} \\leq {X}{C}, {C}{Y} \\leq {Y}{A}$ and ${A}{Z} \\leq {Z}{B}$, moving one of ${X}, {Y}, {Z}$ to the midpoint of its side, while leaving the other two fixed, does not increase the area of $\\triangle {X}{Y}{Z}$ since the altitude to the fixed base of $\\triangle {X}{Y}{Z}$ decreases or remains constant. This gives us $\\boxed{{\\frac{1}{4}}}$.'
      
      return {
+         'problem' : functional_q,

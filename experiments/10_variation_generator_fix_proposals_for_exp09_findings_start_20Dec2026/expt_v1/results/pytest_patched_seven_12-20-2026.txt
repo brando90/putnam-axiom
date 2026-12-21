@@ -1,5 +1,5 @@
 ============================= test session starts ==============================
-platform darwin -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/brandomiranda/.cache/uv/builds-v0/.tmp5d0yWt/bin/python
+platform darwin -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/brandomiranda/.cache/uv/builds-v0/.tmp48kJWD/bin/python
 cachedir: .pytest_cache
 rootdir: /private/tmp/pa10_root
 collecting ... collected 29 items
@@ -51,4 +51,4 @@ tests/test_variation_generators.py::test_every_generator_module_compiles_except_
     functional_q : str = f'Let ${N}$ be the positive integer consisting of 1998 decimal digits, all of which are 1; that is, \[{N}=1111\cdots 11.\] Determine the ${i}$th digit after the decimal point in the decimal expansion of $\sqrt{{{N}}}$.'
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 28 passed, 1 skipped, 6 warnings in 2.24s ===================
+================== 28 passed, 1 skipped, 6 warnings in 2.29s ===================

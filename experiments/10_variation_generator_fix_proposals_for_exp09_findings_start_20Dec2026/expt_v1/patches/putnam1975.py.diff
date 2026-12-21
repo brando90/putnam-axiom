@@ -6,7 +6,7 @@
      eexp = f'{{{p}e}}' if p != 1 else 'e'
 -    functional_q : str = f'Let $f_0(x) = e^x$ and $f_n(x) = xf\'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{{n=0}}^\\infty \\frac{{f_n({p})}}{{n!}} in terms of e.'
 -    functional_ans : str = f'Since $f_0(x) = \\sum_{{k=0}}^\\infty \\frac{{x^k}}{{k!}}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{{k=0}}^\\infty \\frac{{k^n x^k}}{{k!}}. \\] Then, since all terms are positive, one has \\[ \\sum_{{n=0}}^\\infty \\frac{{f_n({p})}}{{n!}} = \\sum_{{n=0}}^\\infty \\sum_{{k=0}}^\\infty \\frac{{k^n{e}}}{{k! n!}} = \\sum_{{k=0}}^\\infty \\frac{{{e1}}}{{k!}} \\sum_{{n=0}}^\\infty \\frac{{k^n}}{{n!}} = \\sum_{{k=0}}^\\infty \\frac{{e^k{e}}}{{k!}} = \\boxed{{e^{eexp}}}. \\]'
-+    functional_q : str = f'Let $f_0(x) = e^x$ and $f_{{n+1}}(x) = xf\'_n(x)$ for $n = 0, 1, 2, \\dots$ Find \\sum_{{n=0}}^\\infty \\frac{{f_n({p})}}{{n!}} in terms of e.'
++    functional_q : str = f'Let $f_0(x) = e^x$ and $f_{{n+1}}(x) = xf\'_n(x)$ for $n = 0, 1, 2, \\dots$ Find $\\sum_{{n=0}}^\\infty \\frac{{f_n({p})}}{{n!}}$ in terms of $e$.'
 +    functional_ans : str = f'Since $f_0(x) = \\sum_{{k=0}}^\\infty \\frac{{x^k}}{{k!}}$, one easily shows by mathematical induction that \\[ f_n(x) = \\sum_{{k=0}}^\\infty \\frac{{k^n x^k}}{{k!}}. \\] Then, since all terms are nonnegative, one has \\[ \\sum_{{n=0}}^\\infty \\frac{{f_n({p})}}{{n!}} = \\sum_{{n=0}}^\\infty \\sum_{{k=0}}^\\infty \\frac{{k^n{e}}}{{k! n!}} = \\sum_{{k=0}}^\\infty \\frac{{{e1}}}{{k!}} \\sum_{{n=0}}^\\infty \\frac{{k^n}}{{n!}} = \\sum_{{k=0}}^\\infty \\frac{{e^k{e}}}{{k!}} = \\boxed{{e^{eexp}}}. \\]'
      return {
          'problem' : functional_q,

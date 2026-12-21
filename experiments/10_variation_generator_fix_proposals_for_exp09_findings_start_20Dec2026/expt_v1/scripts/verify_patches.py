@@ -242,14 +242,16 @@ def main():
             res[name] = fn(PV)
         except Exception as e:  # noqa: BLE001
             res[name] = {"error": f"{type(e).__name__}: {e}", "wrong": -1}
+    import hashlib
+    res["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((Path(a.pkgroot) / "variations").glob("putnam*.py"))}
     hp = Path(a.pkgroot) / "patched_sha256.json"
     if hp.exists():
-        res["patched_sha256"] = json.loads(hp.read_text())
-    else:
-        import hashlib
-        res["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((Path(a.pkgroot) / "variations").glob("putnam*.py"))}
+        man = json.loads(hp.read_text())
+        res["patched_manifest_matches_sources"] = all(res["source_sha256"].get(k) == v for k, v in man.items())
     Path(a.out).write_text(json.dumps(res, indent=2, default=str) + "\n")
     print(json.dumps({k: (v.get("wrong") if isinstance(v, dict) else v) for k, v in res.items()}))
+    if a.label == "after" and res.get("patched_manifest_matches_sources") is False:
+        sys.exit(1)
     if a.label == "after" and any(isinstance(v, dict) and (v.get("wrong") != 0 or v.get("wording_failures")) for v in res.values() if isinstance(v, dict) and "wrong" in v):
         sys.exit(1)
 
