@@ -17,4 +17,6 @@
 
 Full report: [RESULTS_old_vs_corrected_rescoring.md](expt_v1/results/RESULTS_old_vs_corrected_rescoring.md). The draft keys are unreviewed; this is a sensitivity analysis.
 
+**Companion Google Doc (12-20-2026):** <https://docs.google.com/document/d/1onAZYcZ7YtDqGWdkUdKO_vCCfW8EzIeQ7cc9o7LsjM4/edit>
+
 **TLDR-end:** [putnam-axiom: old-vs-corrected-rescoring] Draft key corrections leave rankings intact and bring the matched-pair variation drop from a median of 10.77 pp to 0.0 pp; the draft keys are unreviewed and a light QA is recorded in `expt_v1/qa/`.

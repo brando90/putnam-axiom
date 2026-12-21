@@ -15,5 +15,7 @@
 ## Structure
 `expt_v1/scripts/rescore_old_vs_corrected.py` (scoring, summaries), `expt_v1/scripts/analyze_paired_drop.py` (paired drop), `expt_v1/results/` (`slot_scores.csv`, `model_summary.csv`, `rank_stability.json`, `changed_keys_model_consensus.csv`, `paired_drop_matched100.json`, `RESULTS_old_vs_corrected_rescoring.md`).
 
+**Companion Google Doc (12-20-2026):** <https://docs.google.com/document/d/1onAZYcZ7YtDqGWdkUdKO_vCCfW8EzIeQ7cc9o7LsjM4/edit>
+
 ## Status (12-20-2026)
 Complete. See [results.md](results.md).
