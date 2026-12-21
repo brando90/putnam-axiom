@@ -1,0 +1,33 @@
+%% title: Exp 11: Old vs Draft-Corrected Keys, Re-scoring Archived Outputs (12-20-2026)
+%% result-date: 12-20-2026
+%% result-time: 20:40
+%% experiment: 11_old_vs_corrected_key_rescoring_of_archived_outputs_start_20Dec2026
+%% headline: Draft key corrections leave model rankings intact (Spearman 0.9991 to 1.0) but the matched-pair original-minus-variation drop falls from a median of 10.77 pp to 0.0 pp; the draft keys are unreviewed.
+
+\subsection*{Bottom line}
+We re-scored archived outputs of $15$ models on the matched-100 slots and of $7$ models on all $522$ originals and $500$ variations against three key sets: the released keys, the audit branch's draft keys, and those plus five proposed fixes. No model calls were made. Slots whose problem text also changed ($75$ originals, $170$ variations) are excluded, because the archived answer belongs to an obsolete question. Our old-key scores reproduce Experiment~07 exactly ($0$ mismatches of $30$). Rankings are stable (Spearman $0.9991$ to $1.0$), but accuracy on key-changed variation slots rises by about $12$\,pp for the strong models, and on the $65$ matched pairs whose original and variation are both unchanged the median original-minus-variation drop falls from $10.77$\,pp to $0.0$\,pp ($0$ of $15$ models keep a positive 95\% interval). On no changed, comparable item do more models match the old key than the draft key. The draft keys are unreviewed, so this is a sensitivity analysis, not a corrected benchmark.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r l@{}}
+\toprule
+Measure & Thinking effort & Old keys & Draft keys & Note \\ \midrule
+Rank stability, matched variations (Spearman) & per model, in report & --- & 0.9991 & 15 models \\
+Rank stability, full variations (Spearman) & per model, in report & --- & 1.0 & 7 models \\
+Median drop on 65 matched pairs (pp) & per model, in report & 10.77 & 0.0 & paired bootstrap \\
+Strong-model gain on key-changed variation slots (pp) & per model, in report & --- & about 12 & 41 of 45 slots flip up \\
+Changed keys where old beats draft & --- & --- & 0 of 77 & matched 10, full 67 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Draft-key provenance is mixed and unreviewed; agreement with models is not independent if edits followed model answers.
+  \item About a third of matched variation slots changed text and are excluded from the paired result.
+  \item Fifteen changed, comparable originals are matched by no model under either key.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Pure CPU, Python 3.12, math-verify, sympy, scipy; grader \texttt{mv\_v2} of Experiment~07; 10,000-draw paired bootstrap (seed 20261220).
+  \item Working record: \path{experiments/11_old_vs_corrected_key_rescoring_of_archived_outputs_start_20Dec2026/results.md}.
+\end{itemize}
