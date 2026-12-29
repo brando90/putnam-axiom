@@ -1,0 +1,23 @@
+{
+  "seat": "astra_ultra",
+  "account_profile": "personal-codex (~/.codex)",
+  "packet_id": "var_b4",
+  "n_items": 23,
+  "returncode": 0,
+  "elapsed_sec": 556.51,
+  "thread_id": "01a2bf27-703a-79b3-b053-838383591ec7",
+  "verified_model": "gpt-6-astra",
+  "verified_effort": "ultra",
+  "rollout_path": "/Users/brandomiranda/.codex/sessions/2026/12/28/rollout-2026-12-28T18-16-03-01a2bf27-703a-79b3-b053-838383591ec7.jsonl",
+  "usage": {
+    "input_tokens": 1300655,
+    "cached_input_tokens": 1217697,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 19798,
+    "reasoning_output_tokens": 6339
+  },
+  "schema_valid": true,
+  "validation_msg": "ok",
+  "paid_api_spend_usd": 0.0,
+  "stderr_tail": "58Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"eight-sleep\" reason=\"startup still pending; omitted from this turn\"\n2026-12-29T00:17:48.020487Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"pipedream\" reason=\"startup still pending; omitted from this turn\"\n2026-12-29T00:17:53.858554Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"pipedream\" reason=\"startup still pending; omitted from this turn\"\n2026-12-29T00:17:53.858570Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"eight-sleep\" reason=\"startup still pending; omitted from this turn\"\n"
+}

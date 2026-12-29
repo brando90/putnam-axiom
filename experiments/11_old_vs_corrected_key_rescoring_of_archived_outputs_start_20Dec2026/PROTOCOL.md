@@ -9,4 +9,4 @@
 **Pass/fail.** Rank-stability criterion above. Everything else is descriptive.
 **Not claimed.** That the draft keys are right. Their provenance is mixed and unreviewed.
 
-**Update 12-20-2026 21:05 CST (after light QA).** Added: consensus counts per key set (each with its own changed-and-comparable items), a template-cluster bootstrap for the full panel (the five variations of one original resampled together), and wording that the shifts are conditional on comparable slots, not bounds. The row bootstrap in `model_summary.csv` is kept as a secondary, narrower interval.
+**Update 12-20-2026 20:40 CST (commit `0c30147`, after light QA; timestamp reconciled 12-28-2026).** Added: consensus counts per key set (each with its own changed-and-comparable items), a template-cluster bootstrap for the full panel (the five variations of one original resampled together), and wording that the shifts are conditional on comparable slots, not bounds. The row bootstrap in `model_summary.csv` is kept as a secondary, narrower interval.

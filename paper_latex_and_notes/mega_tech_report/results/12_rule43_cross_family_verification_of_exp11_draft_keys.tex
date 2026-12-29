@@ -1,0 +1,36 @@
+%% title: Exp 12: Rule 43 Cross-Family Verification of Exp 11 Draft Keys and Verified-Key Re-Scoring (12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 19:00
+%% experiment: 12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026
+%% headline: Blind GPT-6 Astra (ultra) verification of all 130 Exp 11 draft key edits accepts 64/130 strictly (91/130 lenient, 39/130 rejected) and 32/45 comparable variation edits; re-scoring keeps rankings stable (Spearman >= 0.9991) and the 65-pair median drop at 1.54 pp strict / 0.0 pp lenient (data/ untouched).
+
+\subsection*{Bottom line}
+We audited all $130$ draft answer-key edits ($37$ Originals and $93$ Functional Variations across $24$ template groups from \texttt{9ce5bf2}, originally drafted by \texttt{claude-opus-5-5}) plus $5$ Experiment~09 K2 Original patches in isolated blind \texttt{/tmp} sandboxes (zero archived model outputs exposed) using OpenAI \texttt{gpt-6-astra} at \texttt{ultra} thinking effort with Python~3.12 and \texttt{SymPy} ($0.00$ USD API spend). Across all $130$ K1 edits, $64/130$ ($49.23\%$, Clopper--Pearson 95\% CI $[40.36\%, 58.14\%]$) pass strictly, $91/130$ ($70.0\%$) pass leniently (including $27$ convention caveats), and $39/130$ ($30.0\%$) are rejected. Crucially, on the $45$ text-unchanged comparable variation edits driving Experiment~11, $32/45$ ($71.11\%$) pass strictly ($41/45 = 91.11\%$ lenient). Re-scoring Experiment~11's $10{,}154$ archived model-slot rows while reverting every non-accepted edit to K0 (\texttt{K1\_strict}) preserves cross-model rank stability (Spearman $\rho \ge 0.9991$) and still collapses the $65$-pair Original-minus-Variation median drop from $10.77$\,pp to $1.54$\,pp ($0.0$\,pp under \texttt{K1\_lenient}, $0.0$\,pp across $65$ retained unchanged-text pairs [$0$ mutually defective audited edits] under \texttt{K1\_clean\_excl}). Released \path{data/} gold files remain untouched ($0$ bytes modified; Seat~B \texttt{claude-fable-5-1} at \texttt{max} effort status: \texttt{PENDING}).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r l@{}}
+\toprule
+Slice or Re-Scoring Measure & Thinking effort & Items / Pairs & Strict or K0 & Lenient or Verified & Note / 95\% CI \\ \midrule
+All K1 draft key edits (accepted / $N$) & \texttt{ultra} (checker) & 130 & 64 (49.23\%) & 91 (70.0\%) & Rejected: 39/130 (30.0\%) \\
+K1 Originals (accepted / $N$) & \texttt{ultra} (checker) & 37 & 16 (43.24\%) & 22 (59.46\%) & Rejected: 15/37 \\
+K1 Variations, 24 groups (accepted / $N$) & \texttt{ultra} (checker) & 93 & 48 (51.61\%) & 69 (74.19\%) & Rejected: 24/93 \\
+Comparable K1 Variations (\texttt{text\_same=1}) & \texttt{ultra} (checker) & 45 & 32 (71.11\%) & 41 (91.11\%) & Matched-100 Var: 6/9 strict (8/9 len.) \\
+K2 Exp~09 Original proposals & \texttt{ultra} (checker) & 5 & 2 (40.0\%) & 4 (80.0\%) & Rejected: 1/5 \\
+Full-var gain, \texttt{opus55} (pp) & default (archived) & 330 (76 clust.) & +9.7 (strict) & +12.42 (len.) & Strict CI $[3.8, 16.82]$ \\
+Full-var gain, \texttt{astra6} (pp) & \texttt{max} (archived) & 330 (76 clust.) & +9.7 (strict) & +12.42 (len.) & Strict CI $[3.63, 16.62]$ \\
+Min rank stability across 4 panel-splits ($\rho$) & per model & 15 / 7 models & 0.9991 (strict) & 0.9991 (len.) & Criterion $\rho \ge 0.95$ met \\
+Matched-pair median Orig$-$Var drop (pp) & per model & 65 pairs & 10.77 (K0) & 1.54 / 0.0 & Strict / Lenient (0.0 on 65 retained) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Trigger Rule~43 two-family status: 1/2 seats complete (gpt-6-astra ultra complete; claude-fable-5-1 max pending); \path{data/} gold files remain completely untouched ($0$ bytes modified). Disaggregating the $39/130$ rejections: $14$ had \texttt{K0\_VALID} (including $6$ unbound private-proof-symbol keys on \texttt{1975\_A4}/\texttt{1971\_B5} with $0/63$ \texttt{mv\_v2} score differences on \texttt{1975\_A4}), $9$ were unfaithful text rewrites where K0 was wrong, and $16$ had edge-case or rewrite defects.
+  \item As in Experiment~11, the $65$ retained matched pairs exclude $35$ pairs whose problem text changed on the audit branch, and surviving \texttt{Variations\_v4} pairs still include near-copy variable renames ($198/500$ fail \path{src/variation_guard.py}).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Producer: \texttt{claude-opus-5-5} (audit branch \texttt{9ce5bf2}); Seat~A checker: \texttt{gpt-6-astra} (\texttt{ultra}, \texttt{codex exec} on \texttt{personal-codex}, isolated \texttt{/tmp} workspace, Python~3.12 + \texttt{sympy==1.14.0}); re-scorer: \texttt{mv\_v2}, $10{,}000$-draw paired \& template-cluster bootstrap (seed $20261220$).
+  \item Canonical record: \path{experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/results.md}; Companion Google Doc: \url{https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit}.
+\end{itemize}

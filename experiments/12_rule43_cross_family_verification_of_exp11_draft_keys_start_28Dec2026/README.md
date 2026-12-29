@@ -52,15 +52,17 @@ experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2
 ## Dependencies
 
 - Released datasets on `origin/main` (`0c4e988`): `data/Putnam_AXIOM_Original_v3.json`, `data/Putnam-AXIOM_Variations_v4/test.json`.
-- Audit branch draft keys (`9ce5bf2`): `origin/audit/dataset-key-text-fixes-2026-12-10` and `experiments/09_.../expt_v1/proposals/patches.json`.
-- Archived model generations and scorer: `experiments/02_...`, `experiments/03_...`, `experiments/11_...`, and `src/lm_evaluation_harness/tasks/putnam_axiom/utils.py` (`v2.0`).
+- Audit branch draft keys (`9ce5bf2`): `origin/audit/dataset-key-text-fixes-2026-12-10` and `experiments/09_lean4_statement_and_key_verification_522_originals_100_templates_start_17Dec2026/expt_v1/proposals/patches.json`.
+- Archived model generations and scorer: `experiments/02_frontier_models_original_vs_variations_nov2026/`, `experiments/03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/`, `experiments/11_old_vs_corrected_key_rescoring_of_archived_outputs_start_20Dec2026/`, and `src/lm_evaluation_harness/tasks/putnam_axiom/utils.py` (`v2.0`).
+
+**Companion Google Doc (12-28-2026):** <https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit>
 
 ## Status (12-28-2026)
 
 | Step | Thinking effort | Status | Notes |
 |---|---|---|---|
-| Protocol & 130+5 blind manifest freeze | `n/a (deterministic)` | `Done` | Frozen prior to measured calls |
-| Seat A: `gpt-6-astra` (`ultra`) audit (`130` `K1` + `5` `K2`) | `ultra` | `In Progress` | `personal-codex` (`codex exec`), `$0.00` API spend |
-| Seat B: `claude-fable-5-1` (`max`) audit / preflight | `max` | `Pending` | Probed via `clauded-vals` / `clauded-su` (`clauded` on hold) |
-| Pure-CPU verified-key re-scoring of Exp 11 archive | `n/a (deterministic)` | `Pending` | Runs after item ledger completes |
-| QA & Companion Google Doc sync | `high` / `ultra` | `Pending` | `agy` (`gemini-4-carbon-high`) + Codex QA |
+| Protocol & 130+5 blind manifest freeze | `n/a (deterministic)` | `Done` | Frozen at `1377c1a` prior to measured calls |
+| Seat A: `gpt-6-astra` (`ultra`) audit (`130` `K1` + `5` `K2`) | `ultra` | `Done` | `135/135` (`100%`) `SymPy`/numerically verified via `personal-codex` (`$0.00` spend) |
+| Seat B: `claude-fable-5-1` (`max`) audit / preflight | `max` | `Pending` | Live `18:40 CST` post-reset preflight on `vals-claude` & `stanford-claude` returned Hypertext Transfer Protocol (HTTP) 429 credit gate (`fable51_max_preflight_receipt.json`); `clauded` personal untouched on hold |
+| Pure-CPU verified-key re-scoring of Exp 11 archive | `n/a (deterministic)` | `Done` | `10,154` slot-rows re-scored across `K0`, `K1_strict`, `K1_lenient`, `K1_clean_excl`, `K1_draft`; `54` total `pytest` tests collected (`53 passed, 1 skipped` locally; `51 passed, 3 skipped` in Continuous Integration without `lm_eval`) |
+| Quality Assurance (QA) & Companion Google Doc sync | `high` / `ultra` | `Done` | Companion Google Doc synced; Antigravity (`agy`, `gemini-4-carbon-high`) QA (`expt_v1/qa/agy_qa_12-28-2026/`) reconciled (`7/7` findings fixed) + Exp 11 Codex (`gpt-6-astra` `ultra`) post-fix re-check `MERGE` |

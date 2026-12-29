@@ -14,4 +14,4 @@
 | Minor 2: "one snapshot-1 draw" true for the matched panel only; "close models swap" is a tie | **Fixed** |
 | Minor 3: "upper-end estimate" unsupported | **Removed**; shifts are described as conditional on comparable slots |
 | Minor 4: protocol says excluded slots are never re-scored, but the CSV stores numbers for them | **Fixed** wording in PROTOCOL and the report |
-| Not established: run-time metadata; 20:40 stamp was in the future | **Fixed**: times restated (scoring 20:01 to 20:20 CST); TeX result time 20:25 |
+| Not established: run-time metadata; 20:40 stamp was in the future | **Fixed** (reconciled 12-28-2026 to actual git commit time `20:40 CST` at `0c30147`; TeX result time `20:25`; fresh post-fix re-check in `../postfix_recheck_12-28-2026/`) |

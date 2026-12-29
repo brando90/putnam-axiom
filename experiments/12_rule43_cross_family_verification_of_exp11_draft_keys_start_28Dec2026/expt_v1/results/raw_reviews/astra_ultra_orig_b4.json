@@ -1,0 +1,145 @@
+{
+  "packet_id": "orig_b4",
+  "reviews": [
+    {
+      "audit_id": "K1:O:1996_A2",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Relative to the midpoint of the centers, M is half the sum of vectors of lengths 1 and 3. Its distance ranges over [1,2], with every direction attained, so the annulus has width 1. K0 gives the outer radius instead. SymPy verified the squared radial expression and both endpoints."
+    },
+    {
+      "audit_id": "K1:O:2007_B3",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With alpha=(1+sqrt(5))/2, x_n=2^(n-1)F_(2n+3)=2^(n-1)(alpha^(2n+3)+alpha^(-2n-3))/sqrt(5). Its recurrence defect is -2^n alpha^(-2n-3), strictly between -1 and 0, proving the floor recurrence. Thus n=2007 requires exponent 4017 and a plus sign. Exact integer-square-root computation verified every term through n=2007. The key is correct, although the supplied target solution retains incorrect intermediate signs."
+    },
+    {
+      "audit_id": "K1:O:2012_A5",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\left(\\{(p,1):p\\text{ prime}\\}\\cup\\{(2,2)\\},\\ 17\\right)",
+      "rationale": "The admissible pairs are exactly (p,1) for every prime p, together with (2,2). A full affine cycle has order p^n; its homogeneous (n+1)-dimensional matrix is unipotent, ruling out all other pairs by its order bound. Translations establish n=1, and a two-dimensional shear establishes (2,2). The first four coordinate sums total 17. Exhaustive small-field checks confirm the boundary cases. However, the statement explicitly also asks for all pairs, which the scalar boxed key omits. The target solution also incorrectly uses M=0 rather than M=1 for n=1."
+    },
+    {
+      "audit_id": "K1:O:2015_B2",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "42015",
+      "rationale": "Exact simulation gives s_1201=12015 and s_4201=42015 using zero-based indexing. The sums strictly increase, and the computation confirms 12015 is the smallest term ending in 2015. Nevertheless, the original asks for any such number, so 42015 already answers it correctly. Adding smallest changes a valid original question."
+    },
+    {
+      "audit_id": "K1:O:2018_A1",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\left(\\{(673,1358114),(674,340033),(1009,2018),(2018,1009),(340033,674),(1358114,673)\\},\\ 1\\right)",
+      "rationale": "The equation becomes (3a-2018)(3b-2018)=2018^2. Exact divisor enumeration gives the six listed pairs, and both coordinate sums equal 1702521, so the target ratio 1 is correct. However, replacing Find all ordered pairs with Consider all ordered pairs deletes an explicit requested part. Rejection uses the verdict clause for gratuitously changing a valid original problem, not a claim that the K0 key was correct."
+    },
+    {
+      "audit_id": "K1:O:2018_B6",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "|S|=[x^{3860}](x+x^2+x^3+x^4+x^5+x^6+x^{10})^{2018}",
+      "rationale": "The original fixes S completely, leaving no optimization parameter; its cardinality is the displayed coefficient, not K0's strict upper bound. Exact coefficient computation confirms this. For the revised problem, summing a(k,m)2^(-m) gives (1009/1024)^k; at most 9k+1 totals occur, proving both sufficiency and sharpness of c=1009/1024. That key is correct, but replacing a fixed cardinality with a universal exponential-bound constant changes the mathematical question rather than faithfully repairing its wording."
+    },
+    {
+      "audit_id": "K1:O:2021_B6",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\mu=2\\int_0^{1/2}T^{\\circ2021}(x)\\,dx,\\qquad T(x)=3x^2-2x^3",
+      "rationale": "The original fixes one expectation and supplies no variable over which to minimize. Its exact value is the displayed integral, strictly greater than (1/4)(2/3)^2021. The median CDF satisfies F_n=T composed with F_(n-1); the inverse-CDF contraction gives mu_n>(2/3)mu_(n-1) for n>=1. Thus the revised constant is indeed 1/4, forced by its newly included n=0 case. SymPy checked the contraction identity and exact integrals through n=4. Optimizing this new uniform constant does not preserve the original fixed-expectation question."
+    },
+    {
+      "audit_id": "K1:O:2022_A1",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Put t=|a| and r_±=(1±sqrt(1-t^2))/t. Exactly one intersection occurs for b<L or b>U, where L=ln(1+r_-^2)-t*r_- and U=ln(1+r_+^2)-t*r_+. Equality gives two intersections; intermediate b gives three. The identities r_-r_+=1 and t(r_-+r_+)=2 yield L+U=ln(4/a^2)-2. SymPy verified the identities, and numerical root counts checked both slope signs and all boundary regimes."
+    },
+    {
+      "audit_id": "K1:O:2023_A6",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Bob can force even parity for every even game size by responding with the partner in adjacent pairs; for odd sizes, an inductive strategy forces odd parity, including the forced n=1 case. Complete minimax enumeration confirms this through size 12. Consequently the unrestricted original sum diverges and its finite triangular-number key lacks a cutoff. Introducing q and 1<=q<=n faithfully supplies that missing finite range and separates the summation variable from its bound. The target sum is n(n+1)/2, also checked symbolically."
+    },
+    {
+      "audit_id": "K2:O:1938_13",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "On the ellipsoid, Ax+By+Cz ranges over [-m,m], giving distance h*max(0,1-m). The plane is strictly outside exactly when m<1; tangency at m=1 and intersection at m>1 both give zero distance. Symbolic support points and exact examples checked all three regimes. The tuple packages both requested parts, using the standard nondegenerate plane/ellipsoid convention and strict meaning of outside."
+    },
+    {
+      "audit_id": "K2:O:1940_3",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\begin{cases}\\text{every continuous }f:I\\to\\mathbb R,&n=1,\\\\ f(x)=Ce^{Bx},\\ C,B\\in\\mathbb R,\\ B^{n-1}=n,&n\\ge2.\\end{cases}",
+      "rationale": "Writing h'=f gives (h')^n=n*h^(n-1)*h'. For n=1 this is an identity, so every continuous function works; f(x)=x disproves the target's completeness. For n>=2, |h'|<=n^(1/(n-1))|h| and continuity show that h is zero or h'/h is constant, giving the stated exponential family, including f=0. K0 additionally misses negative B for odd n>=3. SymPy verified the exponential branches for n=2 through 9 and the n=1 counterexample."
+    },
+    {
+      "audit_id": "K2:O:1947_12",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Orthogonality implies x^2+y^2+z^2=2cz and xu=yv=cz. For c!=0, nonorigin points therefore require xy!=0; conversely u=cz/x and v=cz/y realize every such sphere point. The origin also works. For c=0 the equations force P=O, making PC degenerate, so the locus is empty under the standard geometric convention of nonzero perpendicular directions. SymPy verified elimination, reconstruction, and an excluded sphere point. K0 omits these restrictions; the set-builder key requires semantic grading."
+    },
+    {
+      "audit_id": "K2:O:1962_11",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Literally, the original binomial sum equals 1 and its unspecified lower bound does not determine a unique answer; the key also lacks the backslash in frac. Its supplied derivation clearly identifies the intended fractions j/n and lower bound (3n+1)/(2n+2), which the rewrite restores explicitly. Strict convexity gives that trapezoidal lower bound, while a Riemann-sum estimate gives an upper bound below 2. The specified bounds sum to (7n+5)/(2n+2). SymPy checked the integral, sum, literal binomials, and strict inequalities for n=2 through 100."
+    },
+    {
+      "audit_id": "K2:O:2022_B1",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Expanding exp(P(x)) as the product of exp(a_j*x^j) gives exactly the target sum over nonnegative integer indices with sum(j*m_j)=k. It includes b_0=1, b_1=a_1, and n=1, with zero-exponent factors interpreted as 1. K0 is only an intermediate coefficient from a parity argument: for P=x+x^2 and k=2, b_2=3/2 while K0 gives 2. SymPy verified symbolic coefficients through k=8 for four arbitrary coefficients."
+    }
+  ]
+}

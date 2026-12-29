@@ -165,6 +165,10 @@ def main():
         c_acc = sum(1 for r in rows_slice if r["active_verdict"] == "ACCEPT")
         c_cav = sum(1 for r in rows_slice if r["active_verdict"] == "ACCEPT_WITH_CONVENTION_CAVEAT")
         c_rej_k0 = sum(1 for r in rows_slice if r["active_verdict"] == "REJECT_K0_ALREADY_CORRECT")
+        c_rej_k0_true_valid = sum(
+            1 for r in rows_slice if r["active_verdict"] == "REJECT_K0_ALREADY_CORRECT" and r["seat_a_k0_status"] == "K0_VALID"
+        )
+        c_rej_unfaithful_k0_wrong = c_rej_k0 - c_rej_k0_true_valid
         c_rej_k1 = sum(1 for r in rows_slice if r["active_verdict"] == "REJECT_K1_WRONG_OR_INCOMPLETE")
         c_lenient = c_acc + c_cav
         c_rej_tot = c_rej_k0 + c_rej_k1
@@ -178,6 +182,8 @@ def main():
             "lenient_accept_pct": round(c_lenient / n * 100, 2) if n else 0.0,
             "lenient_accept_cp95": cp95(c_lenient, n),
             "reject_k0_already_correct": c_rej_k0,
+            "reject_k0_truly_valid": c_rej_k0_true_valid,
+            "reject_unfaithful_rewrite_k0_wrong": c_rej_unfaithful_k0_wrong,
             "reject_k1_wrong_or_incomplete": c_rej_k1,
             "reject_total": c_rej_tot,
             "reject_pct": round(c_rej_tot / n * 100, 2) if n else 0.0,
@@ -258,8 +264,10 @@ def main():
     for r in slot_rows:
         by_pms[(r["panel"], r["model"], r["split"])].append(r)
 
-    rng = np.random.default_rng(SEED)
     POLICIES = ["K1_strict", "K1_lenient", "K1_clean_excl", "K1_draft", "K2_strict", "K2_lenient"]
+    # Per-policy deterministic RNG streams so identical score vectors across policies receive identical bootstrap intervals
+    rng_row_by_pol = {pol: np.random.default_rng(SEED) for pol in POLICIES}
+    rng_clust_by_pol = {pol: np.random.default_rng(SEED + 1) for pol in POLICIES}
     model_summary_out = []
 
     for (pname, model, split), rows in sorted(by_pms.items()):
@@ -301,8 +309,8 @@ def main():
             acc_old = round(float(np.mean(old_vals) * 100.0), 2)
             acc_new = round(float(np.mean(new_vals) * 100.0), 2)
             d_arr = np.array(diffs_flat, dtype=float)
-            rm, rlo, rhi = paired_boot_ci(d_arr, rng)
-            cm, clo, chi = cluster_boot_ci([np.array(v, dtype=float) for v in diffs_by_cluster.values()], rng)
+            rm, rlo, rhi = paired_boot_ci(d_arr, rng_row_by_pol[pol])
+            cm, clo, chi = cluster_boot_ci([np.array(v, dtype=float) for v in diffs_by_cluster.values()], rng_clust_by_pol[pol])
 
             if pol == "K1_draft":
                 assert abs(acc_new - float(exp11_row["K1_acc_new_on_comparable_pct"])) < 1e-6
@@ -424,9 +432,23 @@ def main():
             "k1_comparable_all_64": summarize_slice([r for r in k1_rows if r["text_same"] == 1]),
             "k1_orig_comparable_19": summarize_slice([r for r in k1_rows if r["split"] == "orig" and r["text_same"] == 1]),
             "k1_var_comparable_45": summarize_slice([r for r in k1_rows if r["split"] == "var" and r["text_same"] == 1]),
+            "k1_matched100_var_comparable_9": summarize_slice(
+                [r for r in k1_rows if r["split"] == "var" and r["matched100"] == 1 and r["text_same"] == 1]
+            ),
             "k1_matched100_comparable_10": summarize_slice([r for r in k1_rows if r["matched100"] == 1 and r["text_same"] == 1]),
             "k1_text_changed_66": summarize_slice([r for r in k1_rows if r["text_same"] == 0]),
             "k2_overlay_5": summarize_slice(k2_rows),
+        },
+        "private_proof_symbol_note": {
+            "items": ["K1:O:1975_A4", "K1:V:230", "K1:V:231", "K1:V:232", "K1:V:233", "K1:O:1971_B5"],
+            "mv_v2_score_diffs_on_1975_A4_family": sum(
+                1
+                for r in slot_rows
+                if r["key"] in {"O:1975_A4", "V:230", "V:231", "V:232", "V:233"} and r["mv_K0"] != r["mv_K1"]
+            ),
+            "mv_v2_slots_checked_on_1975_A4_family": sum(
+                1 for r in slot_rows if r["key"] in {"O:1975_A4", "V:230", "V:231", "V:232", "V:233"}
+            ),
         },
         "rejected_or_caveated_items": [
             {

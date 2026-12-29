@@ -18,7 +18,14 @@ import numpy as np
 R = Path(__file__).resolve().parents[1] / "results"
 REPO = Path(__file__).resolve().parents[4]
 rows = list(csv.DictReader(open(R / "slot_scores.csv")))
-old_csv = {(c["panel"], c["key"]): c for c in csv.DictReader(open(R / "changed_keys_model_consensus.csv"))} if (R / "changed_keys_model_consensus.csv").exists() else {}
+old_csv = {}
+if (R / "changed_keys_model_consensus.csv").exists():
+    for c in csv.DictReader(open(R / "changed_keys_model_consensus.csv")):
+        if "key_set" in c and c["key_set"]:
+            old_csv[(c["panel"], c["key_set"], c["key"])] = c
+        else:
+            old_csv[(c["panel"], "K1", c["key"])] = c
+            old_csv[(c["panel"], "K2", c["key"])] = c
 
 # ---- 1. consensus per key set
 by_pk = collections.defaultdict(list)
@@ -36,8 +43,9 @@ for panel in ("A_matched100", "B_full"):
                 n_old = sum(int(r["mv_K0"]) for r in rs)
                 n_new = sum(int(r[f"mv_{K}"]) for r in rs)
                 items.append((k, len(rs), n_old, n_new))
+                prev = old_csv.get((panel, K, k), {})
                 out_rows.append({"panel": panel, "key_set": K, "key": k, "n_models": len(rs), "n_match_old_key": n_old, f"n_match_{K}_key": n_new,
-                                 "old_key": old_csv.get((panel, k), {}).get("old_key", ""), "draft_key": old_csv.get((panel, k), {}).get(f"{K}_key", "")})
+                                 "old_key": prev.get("old_key", ""), "draft_key": prev.get(f"{K}_key") or prev.get("draft_key", "")})
         orig = [i for i in items if i[0].startswith("O:")]
         summary[f"{panel}/{K}"] = {
             "changed_and_comparable_items": len(items), "originals": len(orig), "variations": len(items) - len(orig),

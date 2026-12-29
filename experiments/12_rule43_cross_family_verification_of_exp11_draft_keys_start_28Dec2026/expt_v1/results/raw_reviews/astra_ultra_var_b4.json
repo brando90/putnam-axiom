@@ -1,0 +1,235 @@
+{
+  "packet_id": "var_b4",
+  "reviews": [
+    {
+      "audit_id": "K1:V:195",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For positive semiaxes n>a>b, the maximum circular-section radius is the middle semiaxis a. A central plane through the middle axis attains this radius; translating the plane cannot increase it. Symbolic quadratic-form restrictions and numerical circle points were checked. K0 incorrectly gives b. Convention caveat: positivity of the semiaxis parameters is implicit; for arbitrary nonzero signed parameters, the answer is the median of their absolute values."
+    },
+    {
+      "audit_id": "K1:V:196",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For positive semiaxes t>q>w, the maximum circular-section radius is q. Symbolic quadratic-form restrictions verify an attaining central section, and numerical circle points agree. K0 retains the undefined template symbol b. Convention caveat: positivity is implicit; with arbitrary nonzero signed parameters, the answer is the median of their absolute values."
+    },
+    {
+      "audit_id": "K1:V:197",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 uses x both as a coordinate and a semiaxis parameter, so the displayed surface is not the claimed ellipsoid. Renaming the parameter s faithfully repairs that collision. For positive a>s>n, the largest circle has radius s, verified by symbolic quadratic-form restrictions and numerical circle points. Convention caveat: positive semiaxis parameters are implicit; otherwise the answer is the median of their absolute values."
+    },
+    {
+      "audit_id": "K1:V:198",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For positive semiaxes p>n>m, the maximum circular-section radius is n. An attaining central section and its quadratic-form restriction were verified symbolically and numerically. K0 retains the undefined template symbol b. Convention caveat: positivity is implicit; arbitrary nonzero signed parameters instead require the median of their absolute values."
+    },
+    {
+      "audit_id": "K1:V:199",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For positive semiaxes k>d>o, the maximum circular-section radius is d. An attaining central section and its quadratic-form restriction were verified symbolically and numerically. K0 retains the undefined template symbol b. Convention caveat: positivity is implicit; arbitrary nonzero signed parameters instead require the median of their absolute values."
+    },
+    {
+      "audit_id": "K1:V:275",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For y=A*x-B*x^3, equal areas require b^2*(2*A-3*B*b^2)/4=0. Excluding the degenerate root gives b=sqrt(2*A/(3*B)) and height A*b/3. With A=63 and B=28, the height is 21*sqrt(6)/2. Both intersections and equal positive areas were verified symbolically and numerically. K0's decimal is numerically wrong."
+    },
+    {
+      "audit_id": "K1:V:276",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Equal areas for y=A*x-B*x^3 give b=sqrt(2*A/(3*B)) and height A*b/3. For A=34 and B=44, these are sqrt(561)/33 and 34*sqrt(561)/99. Symbolic integration and numerical integration verify two positive intersections and equal positive areas. K0's decimal is wrong. Consistently renaming the real height parameter i to c preserves the mathematical question."
+    },
+    {
+      "audit_id": "K1:V:277",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Equal areas for y=A*x-B*x^3 give b=sqrt(2*A/(3*B)) and height A*b/3. For A=77 and B=90, these are sqrt(1155)/45 and 77*sqrt(1155)/135. Symbolic integration and numerical integration verify two positive intersections and equal positive areas. K0's decimal is wrong. Renaming the real height parameter i to c is harmless alpha-renaming."
+    },
+    {
+      "audit_id": "K1:V:278",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Equal areas require b^2*(144-6*b^2)/4=0. The nondegenerate larger intersection is b=2*sqrt(6), giving n=72*b-2*b^3=48*sqrt(6). Both intersections and equal positive areas were checked symbolically and numerically. K0's decimal differs substantially from the correct value."
+    },
+    {
+      "audit_id": "K1:V:279",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Equal areas give b=sqrt(50/33)=5*sqrt(66)/33 and q=25*b/3=125*sqrt(66)/99. The zero root is inadmissible because it does not create two regions. Symbolic and numerical checks confirm both intersections and equal positive areas. K0's decimal is mathematically wrong, not merely an approximate presentation."
+    },
+    {
+      "audit_id": "K1:V:455",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\int_0^{1/2}\\left[(2a)^M+2\\sum_{j=M+1-L}^{M-1}\\binom{M}{j}a^j\\big((1-a)^{M-j}-a^{M-j}\\big)\\right]da,\\quad M=3^{52184},\\ L=2^{52184}\\quad\\text{(original unrestricted-partition minimum). The rewritten target has sharp constant }1/4.",
+      "rationale": "Under the original unrestricted partitions, attainable final sample ranks are exactly 2^D through 3^D+1-2^D; selecting the attainable value closest to 1/2 gives the corrected minimum. Even the attainable global sample median has expected deviation at most 1/(2*sqrt(3^D+2)), below K0 for every supplied D. For the target, the CDF recurrence h(x)=3*x^2-2*x^3 gives mu_n>=(2/3)*mu_(n-1), while n=0 forces the sharp constant 1/4. Exact small-depth integrals and all 280 depth-two partitions were checked. The rewrite changes admissible partitions and replaces the requested minimum by a different sharp-constant question. Rejection uses the different-question clause of REJECT_K0_ALREADY_CORRECT; K0's key itself is wrong."
+    },
+    {
+      "audit_id": "K1:V:456",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\int_0^{1/2}\\left[(2a)^M+2\\sum_{j=M+1-L}^{M-1}\\binom{M}{j}a^j\\big((1-a)^{M-j}-a^{M-j}\\big)\\right]da,\\quad M=3^{16011},\\ L=2^{16011}\\quad\\text{(original unrestricted-partition minimum). The rewritten target has sharp constant }1/4.",
+      "rationale": "At depth 16011, unrestricted partitions can retain exactly sample ranks 2^16011 through 3^16011+1-2^16011. The corrected integral is the expected distance of the closest attainable sample to 1/2. An attainable global sample median already disproves K0's claimed minimum. For consecutive groups, the verified median CDF recurrence implies mu_n>=(2/3)*mu_(n-1), and n=0 makes 1/4 the target's sharp constant. Nevertheless, the rewrite changes both the grouping rule and the optimized quantity. Rejection uses the different-question clause of REJECT_K0_ALREADY_CORRECT, not an endorsement of K0's key."
+    },
+    {
+      "audit_id": "K1:V:457",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\int_0^{1/2}\\left[(2a)^M+2\\sum_{j=M+1-L}^{M-1}\\binom{M}{j}a^j\\big((1-a)^{M-j}-a^{M-j}\\big)\\right]da,\\quad M=3^{86870},\\ L=2^{86870}\\quad\\text{(original unrestricted-partition minimum). The rewritten target has sharp constant }1/4.",
+      "rationale": "The original unrestricted-partition minimum is obtained by retaining the sample closest to 1/2 among ranks 2^86870 through 3^86870+1-2^86870. K0 is wrong: even an attainable global sample median has smaller expected deviation. The target's consecutive-group recurrence gives mu_n>=(2/3)*mu_(n-1), and the included n=0 forces coefficient 1/4. Symbolic integrals, numerical recurrence checks, and exhaustive depth-two partitions support these conclusions. The new coefficient problem is not a faithful repair of the original minimum problem. The different-question clause determines the rejection verdict."
+    },
+    {
+      "audit_id": "K1:V:458",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\int_0^{1/2}\\left[(2a)^M+2\\sum_{j=M+1-L}^{M-1}\\binom{M}{j}a^j\\big((1-a)^{M-j}-a^{M-j}\\big)\\right]da,\\quad M=3^{83819},\\ L=2^{83819}\\quad\\text{(original unrestricted-partition minimum). The rewritten target has sharp constant }1/4.",
+      "rationale": "The original minimum permits unrestricted partitions and equals the expected distance of the closest attainable order statistic, with attainable ranks 2^83819 through 3^83819+1-2^83819. K0's value exceeds even the expected deviation achievable by the global sample median. The target coefficient 1/4 is correct by the verified median CDF recurrence and equality at n=0. Using K avoids collision with random variable C. However, adding consecutive groups and changing the objective to a uniform coefficient alters the mathematical question. Rejection invokes the different-question clause, despite K0's key also being wrong."
+    },
+    {
+      "audit_id": "K1:V:459",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\int_0^{1/2}\\left[(2a)^M+2\\sum_{j=M+1-L}^{M-1}\\binom{M}{j}a^j\\big((1-a)^{M-j}-a^{M-j}\\big)\\right]da,\\quad M=3^{6629},\\ L=2^{6629}\\quad\\text{(original unrestricted-partition minimum). The rewritten target has sharp constant }1/4.",
+      "rationale": "For the original unrestricted partitions, attainable ranks are 2^6629 through 3^6629+1-2^6629; choosing the closest attainable sample gives the corrected minimum. An attainable global sample median already has expected deviation below K0's proposed value. For the target, symbolic and numerical checks verify the median recurrence and mu_n>=(2/3)*mu_(n-1); n=0 forces the sharp coefficient 1/4. The target changes both admissible partitions and the requested quantity. Rejection follows the different-question clause of REJECT_K0_ALREADY_CORRECT, not mathematical correctness of K0."
+    },
+    {
+      "audit_id": "K1:V:335",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 retains undefined n; the unique winning first placement is at (U+1)/2. Outside the end zone, losing positions have occupied-label sum (U+1)/2 modulo U+1. For U=1, the only placement wins because removal would repeat the initial position. History-dependent minimax verified board sizes 1,3,5, and exhaustive reduced-game checks covered odd sizes through 13. The text edit only closes a missing math delimiter."
+    },
+    {
+      "audit_id": "K1:V:336",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The unique winning first placement is (I+1)/2; K0's n is undefined. For odd board size I>=3, losing positions outside the end zone have occupied-label sum (I+1)/2 modulo I+1. The one-space case also satisfies the key. Full history-dependent checks at sizes 1,3,5 and exhaustive reduced-game checks through size 13 passed. Closing the missing math delimiter preserves the statement."
+    },
+    {
+      "audit_id": "K1:V:337",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The unique winning first placement is (D+1)/2, including D=1. K0 incorrectly retains undefined n. The occupied-label sum modulo D+1 characterizes losing positions outside the end zone. History-dependent minimax at sizes 1,3,5 and exhaustive reduced-game checks at odd sizes through 13 verified the result. The wording change only repairs a missing math delimiter."
+    },
+    {
+      "audit_id": "K1:V:339",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 retains undefined n instead of T. The unique winning first placement is (T+1)/2: outside the end zone, losing positions have occupied-label sum (T+1)/2 modulo T+1. For T=1, placement immediately wins because removal repeats the initial position. History-dependent checks at sizes 1,3,5 and exhaustive reduced-game checks through 13 passed. The text repair only closes the missing math delimiter."
+    },
+    {
+      "audit_id": "K1:V:425",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Divisibility requires at least 9 trailing zeros and a positive multiple of four ones, since order_101(10)=4. With q=floor((3156250000-9)/4)=789062497, the count is q*(3156250000-9+1)-2*q*(q+1)=1245239249921875012. K0 is too small by 789062497. Exact arithmetic and direct divisibility checks for every candidate pattern up to 80 digits passed. The text edit faithfully repairs enumerate braces."
+    },
+    {
+      "audit_id": "K1:V:427",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Divisibility requires at least 5 trailing zeros and a positive multiple of four ones. For q=floor((5050000-5)/4)=1262498, the count is q*(5050000-5+1)-2*q*(q+1)=3187804925004. K0 is too small by 1262498. Factorization, multiplicative order, exact counting, and direct divisibility checks through 80 digits passed. Repairing doubled enumerate braces does not change the problem."
+    },
+    {
+      "audit_id": "K1:V:429",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "At least 8 trailing zeros and a positive multiple of four ones are necessary and sufficient. With q=floor((315625000-8)/4)=78906248, the count is q*(315625000-8+1)-2*q*(q+1)=12452391867968760. K0 is too large by 157812496. Exact arithmetic and direct divisibility checks of all candidate patterns through 80 digits agree. The text repair only fixes doubled enumerate braces."
+    },
+    {
+      "audit_id": "K1:V:218",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\frac{2a_0}{t_0}\\ \\text{in K0 notation; equivalently }\\frac{2a_0}{u_0}\\ \\text{in target notation}.",
+      "rationale": "Under the usual positive-distance, positive-terminal-velocity convention, concavity gives v(t)>=u_0*t/T and a_0>=u_0*T/2. Constant acceleration attains T=2*a_0/u_0; symbolic integration verifies the bound and equality case. K0 explicitly names its velocity parameter t_0, so its key 2*a_0/t_0 was already correct. The rewrite only renames that parameter; notation collisions in K0's solution do not invalidate the key. Positivity is a genuine convention: allowing terminal velocity zero would permit arbitrarily large T via v(t)=6*a_0*t*(T-t)/T^3 in either version."
+    }
+  ]
+}

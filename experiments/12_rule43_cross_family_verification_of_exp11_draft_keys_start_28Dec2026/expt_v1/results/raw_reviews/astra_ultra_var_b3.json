@@ -1,0 +1,235 @@
+{
+  "packet_id": "var_b3",
+  "reviews": [
+    {
+      "audit_id": "K1:V:145",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For a convex polygon in a side-46 square, each coordinate has total variation at most 92, and each coordinate increment has magnitude at most 46. Thus the squared side lengths sum to at most 4*46^2=8464. The square itself attains equality, disproving K0=184. Exact arithmetic and 200 numerical convex-hull checks confirm the bound."
+    },
+    {
+      "audit_id": "K1:V:146",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For a convex polygon in a side-31 square, each coordinate has total variation at most 62, and each coordinate increment has magnitude at most 31. Thus the squared side lengths sum to at most 4*31^2=3844. The square itself attains equality, disproving K0=124. Exact arithmetic and 200 numerical convex-hull checks confirm the bound."
+    },
+    {
+      "audit_id": "K1:V:147",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For a convex polygon in a side-5 square, each coordinate has total variation at most 10, and each coordinate increment has magnitude at most 5. Thus the squared side lengths sum to at most 4*5^2=100. The square itself attains equality, disproving K0=20. Exact arithmetic and 200 numerical convex-hull checks confirm the bound."
+    },
+    {
+      "audit_id": "K1:V:148",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For a convex polygon in a side-26 square, each coordinate has total variation at most 52, and each coordinate increment has magnitude at most 26. Thus the squared side lengths sum to at most 4*26^2=2704. The square itself attains equality, disproving K0=104. Exact arithmetic and 200 numerical convex-hull checks confirm the bound."
+    },
+    {
+      "audit_id": "K1:V:149",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For a convex polygon in a side-44 square, each coordinate has total variation at most 88, and each coordinate increment has magnitude at most 44. Thus the squared side lengths sum to at most 4*44^2=7744. The square itself attains equality, disproving K0=176. Exact arithmetic and 200 numerical convex-hull checks confirm the bound."
+    },
+    {
+      "audit_id": "K1:V:260",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With n ones, N_n=sum(b^(2j),j=0,...,n-1). N_1=1 is not prime; at b=64, N_2=4097=17*241 is composite. For even n>=4, b^2+1 is a proper divisor. For odd n>=3, N_n=((b^n-1)/(b-1))*((b^n+1)/(b+1)), with both integer factors greater than 1. Hence the count is 0. SymPy verified the factorization and polynomial identities; all lengths n=1,...,30 were checked."
+    },
+    {
+      "audit_id": "K1:V:261",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With n ones, N_n=sum(b^(2j),j=0,...,n-1). N_1=1 is not prime; at b=15, N_2=226=2*113 is composite. For even n>=4, b^2+1 is a proper divisor. For odd n>=3, N_n=((b^n-1)/(b-1))*((b^n+1)/(b+1)), with both integer factors greater than 1. Hence the count is 0. SymPy verified the factorization and polynomial identities; all lengths n=1,...,30 were checked."
+    },
+    {
+      "audit_id": "K1:V:262",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With n ones, N_n=sum(b^(2j),j=0,...,n-1). N_1=1 is not prime; at b=57, N_2=3250=2*5^3*13 is composite. For even n>=4, b^2+1 is a proper divisor. For odd n>=3, N_n=((b^n-1)/(b-1))*((b^n+1)/(b+1)), with both integer factors greater than 1. Hence the count is 0. SymPy verified the factorization and polynomial identities; all lengths n=1,...,30 were checked."
+    },
+    {
+      "audit_id": "K1:V:263",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With n ones, N_n=sum(b^(2j),j=0,...,n-1). N_1=1 is not prime; at b=48, N_2=2305=5*461 is composite. For even n>=4, b^2+1 is a proper divisor. For odd n>=3, N_n=((b^n-1)/(b-1))*((b^n+1)/(b+1)), with both integer factors greater than 1. Hence the count is 0. SymPy verified the factorization and polynomial identities; all lengths n=1,...,30 were checked."
+    },
+    {
+      "audit_id": "K1:V:264",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With n ones, N_n=sum(b^(2j),j=0,...,n-1). N_1=1 is not prime; at b=83, N_2=6890=2*5*13*53 is composite. For even n>=4, b^2+1 is a proper divisor. For odd n>=3, N_n=((b^n-1)/(b-1))*((b^n+1)/(b+1)), with both integer factors greater than 1. Hence the count is 0. SymPy verified the factorization and polynomial identities; all lengths n=1,...,30 were checked."
+    },
+    {
+      "audit_id": "K1:V:385",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factoring (3o-2018)(3x-2018)=2018^2 and enumerating positive divisors congruent to 1 modulo 3 gives exactly (673,1358114), (674,340033), (1009,2018), and their reversals. Both coordinate sums are 1702521, so the ratio is 1; K0 is wrong. Exact divisor enumeration and substitution verified all six pairs. Convention caveat: the box supplies the final requested ratio, while the target solution supplies the complete requested pair list."
+    },
+    {
+      "audit_id": "K1:V:386",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factoring (3a-2018)(3m-2018)=2018^2 and enumerating positive divisors congruent to 1 modulo 3 gives exactly (673,1358114), (674,340033), (1009,2018), and their reversals. Both coordinate sums are 1702521, so the ratio is 1; K0 is wrong. Exact divisor enumeration and substitution verified all six pairs. Convention caveat: the box supplies the final requested ratio, while the target solution supplies the complete requested pair list."
+    },
+    {
+      "audit_id": "K1:V:387",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factoring (3o-2018)(3v-2018)=2018^2 and enumerating positive divisors congruent to 1 modulo 3 gives exactly (673,1358114), (674,340033), (1009,2018), and their reversals. Both coordinate sums are 1702521, so the ratio is 1; K0 is wrong. Exact divisor enumeration and substitution verified all six pairs. Convention caveat: the box supplies the final requested ratio, while the target solution supplies the complete requested pair list."
+    },
+    {
+      "audit_id": "K1:V:388",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factoring (3d-2018)(3m-2018)=2018^2 and enumerating positive divisors congruent to 1 modulo 3 gives exactly (673,1358114), (674,340033), (1009,2018), and their reversals. Both coordinate sums are 1702521, so the ratio is 1; K0 is wrong. Exact divisor enumeration and substitution verified all six pairs. Convention caveat: the box supplies the final requested ratio, while the target solution supplies the complete requested pair list."
+    },
+    {
+      "audit_id": "K1:V:389",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factoring (3r-2018)(3t-2018)=2018^2 and enumerating positive divisors congruent to 1 modulo 3 gives exactly (673,1358114), (674,340033), (1009,2018), and their reversals. Both coordinate sums are 1702521, so the ratio is 1; K0 is wrong. Exact divisor enumeration and substitution verified all six pairs. Convention caveat: the box supplies the final requested ratio, while the target solution supplies the complete requested pair list."
+    },
+    {
+      "audit_id": "K1:V:050",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "f(x)=\\begin{cases}0,&f(15)=0,\\\\f(15)^{(x/15)^2},&f(15)>0.\\end{cases}\\quad f(15)<0\\text{ is impossible.}",
+      "rationale": "K0 quantifies x,y but uses unbound r,b, so literally it underdetermines f. Correcting the quantifiers is faithful, although a stray closing display delimiter remains. For a nonzero solution, f(0)=1 and repeated halving plus continuity forces f>0; log(f(sqrt(t))) is continuous and additive on t>=0, giving f(x)=exp(c*x^2). The zero function is also a solution. Thus the target power formula is valid only on the positive branch: when f(15)=0 and x=0 it gives undefined 0^0 instead of 0. Mentioning the zero branch in the solution does not repair the box. SymPy verified the positive family and the zero-function counterexample."
+    },
+    {
+      "audit_id": "K1:V:052",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "f(x)=\\begin{cases}0,&f(55)=0,\\\\f(55)^{(x/55)^2},&f(55)>0.\\end{cases}\\quad f(55)<0\\text{ is impossible.}",
+      "rationale": "K0 uses f as both the function and an equation variable, while quantifying different variables; it has no coherent literal interpretation. The target faithfully repairs this collision. The complete continuous solution family is f identically zero or f(x)=exp(c*x^2), c real. Thus the target power formula is valid only on the positive branch: when f(55)=0 and x=0 it gives undefined 0^0 instead of 0. Mentioning the zero branch in the solution does not repair the box. SymPy verified the positive family and the zero-function counterexample."
+    },
+    {
+      "audit_id": "K1:V:053",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "f(x)=\\begin{cases}0,&f(50)=0,\\\\f(50)^{(x/50)^2},&f(50)>0.\\end{cases}\\quad f(50)<0\\text{ is impossible.}",
+      "rationale": "K0 quantifies x,y but uses unbound k,h, so literally it underdetermines f. Correcting the quantifiers is faithful, although a stray closing display delimiter remains. The complete continuous solution family is f identically zero or f(x)=exp(c*x^2), c real. Thus the target power formula is valid only on the positive branch: when f(50)=0 and x=0 it gives undefined 0^0 instead of 0. Mentioning the zero branch in the solution does not repair the box. SymPy verified the positive family and the zero-function counterexample."
+    },
+    {
+      "audit_id": "K1:V:054",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "f(x)=\\begin{cases}0,&f(60)=0,\\\\f(60)^{(x/60)^2},&f(60)>0.\\end{cases}\\quad f(60)<0\\text{ is impossible.}",
+      "rationale": "K0 quantifies x,y but uses unbound z,j, so literally it underdetermines f. Correcting the quantifiers is faithful, although a stray closing display delimiter remains. The complete continuous solution family is f identically zero or f(x)=exp(c*x^2), c real. Thus the target power formula is valid only on the positive branch: when f(60)=0 and x=0 it gives undefined 0^0 instead of 0. Mentioning the zero branch in the solution does not repair the box. SymPy verified the positive family and the zero-function counterexample."
+    },
+    {
+      "audit_id": "K1:V:350",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Bracing the upper limits faithfully restores the endpoint 11960 specified by the interval. The maximizing function is +1 up to m=(11960+1)/2=11961/2, then -1. It has integral zero; for any admissible f, (g-f)(1/t-1/m)>=0 proves optimality. Its value is log(m^2/11960), exactly the target key. K0 switches at 11960/2, giving integral -1 rather than 0 and the wrong maximum. Symbolic integration, quadrature, and a discrete linear program agree."
+    },
+    {
+      "audit_id": "K1:V:351",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Bracing the upper limits faithfully restores the endpoint 53524 specified by the interval. The maximizing function is +1 up to m=(53524+1)/2=53525/2, then -1. It has integral zero; for any admissible f, (g-f)(1/t-1/m)>=0 proves optimality. Its value is log(m^2/53524), exactly the target key. K0 switches at 53524/2, giving integral -1 rather than 0 and the wrong maximum. Symbolic integration, quadrature, and a discrete linear program agree."
+    },
+    {
+      "audit_id": "K1:V:352",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Bracing the upper limits faithfully restores the endpoint 87836 specified by the interval. The maximizing function is +1 up to m=(87836+1)/2=87837/2, then -1. It has integral zero; for any admissible f, (g-f)(1/t-1/m)>=0 proves optimality. Its value is log(m^2/87836), exactly the target key. K0 switches at 87836/2, giving integral -1 rather than 0 and the wrong maximum. Symbolic integration, quadrature, and a discrete linear program agree."
+    },
+    {
+      "audit_id": "K1:V:134",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "2^{b-1}\\quad\\text{(target notation; equivalently K0 }2^{x-1}\\text{)}",
+      "rationale": "Every prefix must be an interval of integers. Starting at k among 1,...,n leaves k-1 left extensions and n-k right extensions, giving binomial(n-1,k-1) orderings. Summing over k gives 2^(n-1), including n=1. Exhaustive enumeration for n=1,...,8 gives 1,2,4,8,16,32,64,128. K0 is already exact. Renaming x to b is mathematically faithful but fixes no defect, so the edit should be rejected."
+    }
+  ]
+}

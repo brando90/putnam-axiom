@@ -1,0 +1,245 @@
+{
+  "packet_id": "var_b1",
+  "reviews": [
+    {
+      "audit_id": "K1:V:060",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The four distinct integer differences from the root multiply to 4. Exhaustive enumeration of its signed divisors gives only {-2,-1,1,2}, whose sum is zero; hence 4l=j+n+p+s. K0 retains incorrect template symbols."
+    },
+    {
+      "audit_id": "K1:V:061",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The four distinct integer differences from the root multiply to 4. Exhaustive enumeration of its signed divisors gives only {-2,-1,1,2}, whose sum is zero; hence 4c=r+u+m+t. K0 retains incorrect template symbols."
+    },
+    {
+      "audit_id": "K1:V:062",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The four distinct integer differences from the root multiply to 4. Exhaustive enumeration of its signed divisors gives only {-2,-1,1,2}, whose sum is zero; hence 4z=d+n+y+x. K0 retains incorrect template symbols."
+    },
+    {
+      "audit_id": "K1:V:063",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The four distinct integer differences from the root multiply to 4. Exhaustive enumeration of its signed divisors gives only {-2,-1,1,2}, whose sum is zero; hence 4w=q+b+g+p. K0 retains incorrect template symbols. The original answer is q+b+e+p; the target merely renames e to g and the root x to w. Its solution still uses x, a proof-notation inconsistency that does not invalidate the target statement/key."
+    },
+    {
+      "audit_id": "K1:V:064",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The four distinct integer differences from the root multiply to 4. Exhaustive enumeration of its signed divisors gives only {-2,-1,1,2}, whose sum is zero; hence 4s=c+o+h+k. K0 retains incorrect template symbols."
+    },
+    {
+      "audit_id": "K1:V:200",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Writing a=L_1, b=L_2, c=L_3, independence gives E[min]=integral from 0 to min(a,b,c) of (1-t/a)(1-t/b)(1-t/c) dt. For a<=b<=c, SymPy gives a/2-a^2(b+c)/(6bc)+a^3/(12bc). K0 omits division by abc: at a=b=c=2 it gives 4 instead of 1/2. The ordering is faithful under the explicit convention of relabeling the interchangeable intervals; positive lengths are implicit in length-uniform sampling. Equal-length and permutation checks pass."
+    },
+    {
+      "audit_id": "K1:V:201",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Writing a=A_1, b=A_2, c=A_3, independence gives E[min]=integral from 0 to min(a,b,c) of (1-t/a)(1-t/b)(1-t/c) dt. For a<=b<=c, SymPy gives a/2-a^2(b+c)/(6bc)+a^3/(12bc). K0 omits division by abc: at a=b=c=2 it gives 4 instead of 1/2. The ordering is faithful under the explicit convention of relabeling the interchangeable intervals; positive lengths are implicit in length-uniform sampling. Equal-length and permutation checks pass."
+    },
+    {
+      "audit_id": "K1:V:202",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Writing a=Z_1, b=Z_2, c=Z_3, independence gives E[min]=integral from 0 to min(a,b,c) of (1-t/a)(1-t/b)(1-t/c) dt. For a<=b<=c, SymPy gives a/2-a^2(b+c)/(6bc)+a^3/(12bc). K0 omits division by abc: at a=b=c=2 it gives 4 instead of 1/2. The ordering is faithful under the explicit convention of relabeling the interchangeable intervals; positive lengths are implicit in length-uniform sampling. Equal-length and permutation checks pass."
+    },
+    {
+      "audit_id": "K1:V:203",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Writing a=S_1, b=S_2, c=S_3, independence gives E[min]=integral from 0 to min(a,b,c) of (1-t/a)(1-t/b)(1-t/c) dt. For a<=b<=c, SymPy gives a/2-a^2(b+c)/(6bc)+a^3/(12bc). K0 omits division by abc: at a=b=c=2 it gives 4 instead of 1/2. The ordering is faithful under the explicit convention of relabeling the interchangeable intervals; positive lengths are implicit in length-uniform sampling. Equal-length and permutation checks pass."
+    },
+    {
+      "audit_id": "K1:V:204",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Writing a=M_1, b=M_2, c=M_3, independence gives E[min]=integral from 0 to min(a,b,c) of (1-t/a)(1-t/b)(1-t/c) dt. For a<=b<=c, SymPy gives a/2-a^2(b+c)/(6bc)+a^3/(12bc). K0 omits division by abc: at a=b=c=2 it gives 4 instead of 1/2. The ordering is faithful under the explicit convention of relabeling the interchangeable intervals; positive lengths are implicit in length-uniform sampling. Equal-length and permutation checks pass."
+    },
+    {
+      "audit_id": "K1:V:300",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "At height s the cone radius is R(1-s/H), while the inscribed top square has circumradius s/sqrt(2). Thus s=RH/(R+H/sqrt(2)). Substituting R=284, H=28, SymPy verifies the target exactly and checks 0<s<H and base containment. K0 equals s/284, not the side length."
+    },
+    {
+      "audit_id": "K1:V:301",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "At height s the cone radius is R(1-s/H), while the inscribed top square has circumradius s/sqrt(2). Thus s=RH/(R+H/sqrt(2)). Substituting R=358, H=150, SymPy verifies the target exactly and checks 0<s<H and base containment. K0 equals s/358, not the side length."
+    },
+    {
+      "audit_id": "K1:V:302",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "At height s the cone radius is R(1-s/H), while the inscribed top square has circumradius s/sqrt(2). Thus s=RH/(R+H/sqrt(2)). Substituting R=65, H=484, SymPy verifies the target exactly and checks 0<s<H and base containment. K0 equals s/65, not the side length."
+    },
+    {
+      "audit_id": "K1:V:303",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "At height s the cone radius is R(1-s/H), while the inscribed top square has circumradius s/sqrt(2). Thus s=RH/(R+H/sqrt(2)). Substituting R=445, H=327, SymPy verifies the target exactly and checks 0<s<H and base containment. K0 equals s/445, not the side length."
+    },
+    {
+      "audit_id": "K1:V:304",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "At height s the cone radius is R(1-s/H), while the inscribed top square has circumradius s/sqrt(2). Thus s=RH/(R+H/sqrt(2)). Substituting R=252, H=386, SymPy verifies the target exactly and checks 0<s<H and base containment. K0 equals s/252, not the side length."
+    },
+    {
+      "audit_id": "K1:V:480",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "For the unchanged K0 question: every positive integer is a winning size, and the sum diverges to +\\infty. For the newly bounded target: d(d+1)/2.",
+      "rationale": "Bob can force even parity for every even size by pairing consecutive integers, and odd parity for every odd size by induction, including size 1. Exhaustive minimax for sizes 1 through 14 confirms these outcomes. Therefore the bounded target sum is indeed d(d+1)/2, verified symbolically. However, K0 asks for all winning sizes without any upper bound, so its sum diverges. Inserting q<=d changes the mathematical question rather than merely clarifying the parity wording."
+    },
+    {
+      "audit_id": "K1:V:481",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "For the unchanged K0 question: every positive integer is a winning size, and the sum diverges to +\\infty. For the newly bounded target: m(m+1)/2.",
+      "rationale": "Bob can force even parity for every even size by pairing consecutive integers, and odd parity for every odd size by induction, including size 1. Exhaustive minimax for sizes 1 through 14 confirms these outcomes. Therefore the bounded target sum is indeed m(m+1)/2, verified symbolically. However, K0 asks for all winning sizes without any upper bound, so its sum diverges. Inserting q<=m changes the mathematical question rather than merely clarifying the parity wording."
+    },
+    {
+      "audit_id": "K1:V:482",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "For the unchanged K0 question: every positive integer is a winning size, and the sum diverges to +\\infty. For the newly bounded target: x(x+1)/2.",
+      "rationale": "Bob can force even parity for every even size by pairing consecutive integers, and odd parity for every odd size by induction, including size 1. Exhaustive minimax for sizes 1 through 14 confirms these outcomes. Therefore the bounded target sum is indeed x(x+1)/2, verified symbolically. However, K0 asks for all winning sizes without any upper bound, so its sum diverges. Inserting q<=x changes the mathematical question rather than merely clarifying the parity wording."
+    },
+    {
+      "audit_id": "K1:V:483",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "For the unchanged K0 question: every positive integer is a winning size, and the sum diverges to +\\infty. For the newly bounded target: o(o+1)/2.",
+      "rationale": "Bob can force even parity for every even size by pairing consecutive integers, and odd parity for every odd size by induction, including size 1. Exhaustive minimax for sizes 1 through 14 confirms these outcomes. Therefore the bounded target sum is indeed o(o+1)/2, verified symbolically. However, K0 asks for all winning sizes without any upper bound, so its sum diverges. Inserting q<=o changes the mathematical question rather than merely clarifying the parity wording."
+    },
+    {
+      "audit_id": "K1:V:484",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "For the unchanged K0 question: every positive integer is a winning size, and the sum diverges to +\\infty. For the newly bounded target: h(h+1)/2.",
+      "rationale": "Bob can force even parity for every even size by pairing consecutive integers, and odd parity for every odd size by induction, including size 1. Exhaustive minimax for sizes 1 through 14 confirms these outcomes. Therefore the bounded target sum is indeed h(h+1)/2, verified symbolically. However, K0 asks for all winning sizes without any upper bound, so its sum diverges. Inserting q<=h changes the mathematical question rather than merely clarifying the parity wording."
+    },
+    {
+      "audit_id": "K1:V:006",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "3\\sqrt{3}|m| (original); equivalently 3\\sqrt{3}|k| after renaming.",
+      "rationale": "For y^2=2px with p nonzero, parametrizing (pt^2/2,pt) gives the other endpoint parameter -t-2/t for a normal chord. Its squared length is 4p^2(t^2+1)^3/t^4, minimized at t^2=2 with value 27p^2. SymPy verifies the derivative and endpoint limits. Thus K0 already has the exact answer 3sqrt(3)|m|; renaming m to k preserves the question but fixes no boxed-key defect. Calling the curve a parabola excludes p=0."
+    },
+    {
+      "audit_id": "K1:V:009",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 collides the coefficient with coordinate y: y^2=2yx factors into the two lines y=0 and y=2x, not a parabola; its nonzero normal chords have infimum zero and no shortest member. Replacing the coefficient by c faithfully repairs that collision. For c nonzero, the normal-chord squared length is 4c^2(t^2+1)^3/t^4, with verified minimum 27c^2. The key is correct under the standard convention that \"parabola\" excludes c=0; at c=0 no such shortest chord exists."
+    },
+    {
+      "audit_id": "K1:V:436",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Each allowed lattice step increases x+y by at most 7, so at least ceil(69326/7)=9904 jumps are required. The exact identity 4949(3,4)+4954(4,3)+(0,5)=(34663,34663) attains this in 9904 jumps. Both coordinates, the step count, and the lower bound were checked computationally; K0's 9906 is not minimal."
+    },
+    {
+      "audit_id": "K1:V:437",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Each allowed lattice step increases x+y by at most 7, giving the lower bound 140658/7=20094. The exact construction 10047(3,4)+10047(4,3)=(70329,70329) uses precisely 20094 jumps. Computational checks verify the endpoint and matching bound; K0's 20096 is not minimal."
+    }
+  ]
+}

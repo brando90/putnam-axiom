@@ -1,0 +1,95 @@
+{
+  "packet_id": "orig_b2",
+  "reviews": [
+    {
+      "audit_id": "K1:O:1954_14",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "The original bound-sum is unspecified. If sharp bounds on the limit are intended, their sum is \\frac{2e^{a+1}}{e-1}; if the stipulated bounds are e^a and e^{a+1}, their sum is e^a+e^{a+1}. The rewritten limit itself is \\frac{e^{a+1}}{e-1}.",
+      "rationale": "Writing r=n-s gives summands (1+(a-r)/n)^n, bounded by e^{a-r}. The summable geometric majorant and termwise limits give L=e^{a+1}/(e-1), confirmed symbolically and numerically. Thus the target key correctly evaluates the limit. However, K0 requests a sum of unspecified bounds, and e^a<L<e^{a+1} is only one possible bounding pair. Replacing that requested sum by L changes the requested quantity rather than specifying the missing bounds. The rejection concerns statement faithfulness, not the limit calculation."
+    },
+    {
+      "audit_id": "K1:O:1956_4",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factor P into n real first-order factors. The identity (D-lambda)f=e^{lambda x}(e^{-lambda x}f)' and Rolle's theorem reduce the guaranteed distinct-zero count by at most one per factor, leaving at least one zero. This is sharp: P(z)=z^n and f(x)=product_{j=0}^n(x-j) on [0,n] give f^(n)=(n+1)!(x-n/2), with exactly one zero. SymPy verified the identity and examples for n=1 through 10. K0 cannot determine an exact count, since f identically zero is also allowed; asking for the minimum guaranteed count faithfully repairs that ambiguity."
+    },
+    {
+      "audit_id": "K1:O:1960_8",
+      "k0_status": "K0_TYPO_OR_MALFORMED_LATEX",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Monotonicity of log(x)/x on either side of e gives the unequal positive solutions (2,4) and (4,2). Mixed signs are impossible; two negative entries reduce to the same positive equation plus matching parity, yielding (-2,-4) and (-4,-2). Zero supplies no solution where exponentiation is defined. Their componentwise sum is (0,0). Exact rational enumeration over [-60,60]^2 agrees. K0 has the correct recognizable value but lacks its closing parenthesis; the target fixes that genuine delimiter defect."
+    },
+    {
+      "audit_id": "K1:O:1962_11",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "No unique bound-sum is specified. With the explicit bounds (3n+1)/(2n+2) and 2, the sum is \\frac{7n+5}{2n+2}. If sharp uniform bounds over all integers n>1 are requested instead, their sum is \\frac54+\\frac{e}{e-1}.",
+      "rationale": "Literally, K0's binomial sum equals 1. Replacing binomial notation by fractions matches the intended integral calculation, and restoring the backslash repairs the key's typography. But the target still does not specify which lower bound to use or require a particular bounding method. Convexity proves (3n+1)/(2n+2)<S_n<2, so the proposed expression is conditionally correct for that pair; 1<S_n<2 gives the different sum 3. The sharp uniform endpoints are S_2=5/4 and lim S_n=e/(e-1), since S_n increases. Symbolic identities and n=2 through 100 checks passed. The remaining underdetermination prevents acceptance as an exact reference key."
+    },
+    {
+      "audit_id": "K1:O:1969_A3",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The triangles' total angle sum is pi times their number. Summing at vertices instead gives (n-2)pi+2m pi, hence the number is n+2m-2, including m=0. K0 incorrectly boxes the angle sum rather than the requested count. SymPy independently solved Euler's relation together with edge-face incidence, and 49 constructed triangulations verified the count and preserved area."
+    },
+    {
+      "audit_id": "K1:O:1970_A3",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Among nonzero repeated two-digit suffixes, only 44 is a square residue modulo 100. Four trailing fours are impossible because 4444 is 12 modulo 16, not a square residue. Three trailing fours occur at 38^2=1444, and checking all smaller nonnegative roots establishes minimality. Exact residue enumeration verified these claims. K0 omits the requested length, and its prose incorrectly says 4; the correct length is 3. The tuple is complete when interpreted in the statement's order: (length, smallest square)."
+    },
+    {
+      "audit_id": "K1:O:1970_A6",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For positive lengths and u=min(L_1,L_2,L_3), the expectation is integral_0^u product_i(1-t/L_i) dt. SymPy gives u-u^2 sum_i(1/L_i)/2+u^3 sum_{i<j}(1/(L_i L_j))/3-u^4/(4L_1 L_2 L_3); setting u=L_1 gives exactly the target. Numerical quadrature also agrees for ordered, unordered, and equal lengths. K0 omits normalization: when every length is 2 it gives 4 instead of 1/2. The ordering is harmless under the standard convention of relabeling this symmetric problem; positivity is required for uniform probability with respect to interval length."
+    },
+    {
+      "audit_id": "K1:O:1970_B1",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Factoring n^2 from each factor cancels the external n^-4. The logarithm becomes the Riemann sum (1/n)sum_{i=1}^{2n} log(1+(i/n)^2), tending to integral_0^2 log(1+x^2) dx=2 log 5-4+2 arctan 2. Exponentiating gives 25e^{2 arctan 2-4}. SymPy verified the integral and exponential identity, and normalized products converge numerically to this value. K0 gives the logarithm rather than the requested limit."
+    },
+    {
+      "audit_id": "K1:O:1971_A3",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "For fixed admissible R, the original minimum is 2R d(R), where d(R)=min{ |det(u,v)| : u,v in Z^2, det(u,v)!=0, ||u||_infinity,||v||_infinity<=floor(2R), ||u||^2 ||v||^2 ||u-v||^2=4R^2 det(u,v)^2 }, with unqualified norms Euclidean. In particular, at R=1 the minimum is 4. If R is allowed to vary, the absolute minimum is sqrt(2). The rewritten universal-coefficient question has answer 2.",
+      "rationale": "Since twice the area is a positive integer D, abc=2RD. Thus the target's universal coefficient is correctly 2, attained by (0,0),(1,0),(0,1). However, this replaces the original fixed-radius minimum problem with minimization of abc/R across radii. At R=1 the original minimum is 4, not 2R: exact enumeration after translating a vertex to the origin is exhaustive because all chord coordinates have magnitude at most 2. If R varies, the squared side lengths are positive integers and cannot all equal 1, so the global minimum is sqrt(2), attained by the unit right triangle. The finite determinant formula supplies the original minimum for every admissible fixed R and was checked at four radii. This verdict uses the stated rejection clause for altering a valid original problem, not a claim that K0's key was correct."
+    }
+  ]
+}

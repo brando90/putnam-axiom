@@ -1,0 +1,105 @@
+{
+  "packet_id": "orig_b1",
+  "reviews": [
+    {
+      "audit_id": "K1:O:1938_13",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\left(h\\max\\{1-m,0\\},\\ m<1\\right)",
+      "rationale": "On the ellipsoid, Ax+By+Cz ranges over [-m,m], so the distance is h max(1-m,0); strict exteriority is m<1. K0 gives the support distance hm instead. The target omits the intersecting/tangent branch m>=1. For the unit sphere and plane 2x+1=0, the true distance is zero but h(1-m)=-1/2. SymPy verified the support point and this intersection counterexample."
+    },
+    {
+      "audit_id": "K1:O:1938_3",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\text{Inflection at }t=0;\\quad \\text{no global maximum speed exists},\\quad \\sup_t v(t)=+\\infty.",
+      "rationale": "SymPy gives v^2=16t^6+9t^4+8t^3-6t^2+2 and x'y''-x''y'=6t(2t^3-2t-1), whose sign changes at zero while v(0)>0. Also (v^2)'(0)=0 and (v^2)''(0)=-12, proving the target local maximum sqrt(2). However, speed tends to infinity as t tends to infinity, so the original global maximum does not exist and K0=12 is wrong. Replacing the global question with a local one is unfaithful. The rejection uses the verdict definition's gratuitous-question-alteration clause, not a claim that K0's key was correct."
+    },
+    {
+      "audit_id": "K1:O:1938_9",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Integrating (y'/y^2)'=0 gives y=1/[1+C(1-x)] with C=y'(1). For C=0 the solution is identically one on the real line; otherwise its pole is 1+1/C and the maximal interval is the component containing x=1. The target correctly orders all three cases. K0 omits the constant branch, although its endpoint expression equals 1+1/C when C is nonzero. Naming C and specifying maximal intervals faithfully clarifies the original request. SymPy verified the ODE, initial data, constant branch, and pole signs."
+    },
+    {
+      "audit_id": "K1:O:1939_11",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Tangency forces the normalized conic coefficients A=1, C=1/4, D=-2, E=-1; the parabola condition gives B=+/-1, with the plus sign producing a double line. The nondegenerate choice is the target parabola. SymPy verified both tangencies and the transformation u=2x-y, v=x+2y, giving (u-6/5)^2=(16/5)(v-4/5), hence the stated axis. K0 omits the requested parabola equation. Accept the pair as (parabola, axis), using the standard nondegenerate-parabola convention. Both supplied solutions also misprint an unrequested vertex: it is (16/25,2/25), not (16/25,22/25)."
+    },
+    {
+      "audit_id": "K1:O:1941_9",
+      "k0_status": "K0_TYPO_OR_MALFORMED_LATEX",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The first sum is a Riemann sum for integral_0^1 (1+x^2)^(-1/2) dx=log(1+sqrt(2)). The second lies between n/sqrt(n^2+n) and n/sqrt(n^2+1), both tending to one. The third has n^2 terms and is at least n/sqrt(2), so diverges to positive infinity. SymPy verified the integral and limits, and numerical sums checked the three behaviors. The target repairs K0's missing closing parenthesis without changing the values."
+    },
+    {
+      "audit_id": "K1:O:1942_4",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "REJECT_K1_WRONG_OR_INCOMPLETE",
+      "target_key_mathematically_correct": false,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\{y+3x=kx^2:k\\in\\mathbb R\\}\\cup\\{x=0\\}.\\quad a\\ne0:\\ \\theta=\\arctan(1/2)\\text{ for finite }k,\\ \\theta=\\pi/4\\text{ for }x=0.\\quad a=0\\text{ (degenerate original): }\\theta=\\pi/4\\text{ for finite }k,\\ \\theta=\\arctan(2)\\text{ for }x=0.",
+      "rationale": "Elimination gives x+(3x+2y)y'=0, so the orthogonal differential equation is x dy-(3x+2y) dx=0. Its trajectories include both y+3x=kx^2 and the omitted vertical line x=0. SymPy verified that at (0,a/4), a nonzero original parabola has horizontal tangent, establishing x=0 as a genuine orthogonal trajectory. At the origin, the generic slopes -1 and -3 give atan(1/2), but the vertical trajectory gives pi/4. The degenerate a=0 double line instead gives pi/4 and atan(2), respectively. K0 omits the trajectory family; the target still omits an actual trajectory and its exceptional angle."
+    },
+    {
+      "audit_id": "K1:O:1947_8",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\frac{M}{n}\\text{ is a valid upper bound; the sharp bound is }\\frac{M}{2n}\\quad(n\\ge1,\\ M\\ge0).",
+      "rationale": "Under the explicitly stated closed-interval interpretation, K0=M/n already is a valid upper bound. Integrating |f(x)-f(k/n)|<=M(k/n-x) on each cell gives the sharper bound M/(2n), attained by f(x)=Mx. SymPy verified the cell integral and equality, including n=1 and M=0. Correcting the interval brackets is faithful, but requiring the least upper bound strengthens the original request and does not establish a defect in K0. This K0_VALID classification uses the stated closed-interval intent; a literal open-interval reading of the conflicting parentheses would leave f(1) undefined."
+    },
+    {
+      "audit_id": "K1:O:1948_10",
+      "k0_status": "K0_INCOMPLETE_OR_EDGE_CASE",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "Differentiating the split integral gives lambda f''=-f, f(0)=0, and f'(1)=0. Lambda=0 or lambda<0 allows only the zero solution. Positive eigenvalues are 4/((2k+1)^2 pi^2), with f(x)=B sin((2k+1)pi x/2), k=0,1,... and B nonzero. SymPy verified the integral identity for symbolic nonnegative integer k and the boundary conditions. K0 omits the requested eigenfunctions. Accept the target as the pair (lambda,f), with the essential k and B restrictions supplied in its solution rather than inside the box."
+    },
+    {
+      "audit_id": "K1:O:1950_9",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "The original unspecified N-year sample lacks a starting year and sampling rule; N/400 also confuses sample size with the favorable-year count. The target supplies uniform sampling over a full calendar cycle. A 400-year cycle has 97 leap years and 146097 days, divisible by seven. Direct elapsed-day counting, independently checked against Python datetime, gives Christmas weekday counts Monday through Sunday [56,58,57,57,58,56,58], hence 57/400 for Wednesday. Several shifted 400-year windows agree. This uses the standard Gregorian weekday alignment; the listed leap-year rules alone do not fix that alignment."
+    },
+    {
+      "audit_id": "K1:O:1953_10",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "UNFAITHFUL_OR_ALTERS_PROBLEM",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "u=y+z=\\begin{cases}(1-nx)^{-1/n},&n\\ne0,\\ 1-nx>0,\\\\ e^x,&n=0,\\ x\\in\\mathbb R;\\end{cases}\\qquad y=\\frac{u+u^{-1}}2,\\quad z=\\frac{u-u^{-1}}2.",
+      "rationale": "Setting u=y+z and v=y-z gives u'=u^(n+1), v'=-v u^n, and uv=1. Thus u=(1-nx)^(-1/n) for n nonzero on the real interval 1-nx>0 containing zero, while n=0 gives u=e^x, y=cosh(x), z=sinh(x). SymPy checked the full system, initial data, invariant, positive and negative n cases, and the n-to-zero limit. K0 gives only the n=0 answer. The target formula is correct in its narrowed scope, but excluding the valid n=0 case is unfaithful; rejection invokes the gratuitous-question-alteration clause. The supplied separation line also has a retained typo: its denominator should be u^(n+1), not u^(n-1)."
+    }
+  ]
+}

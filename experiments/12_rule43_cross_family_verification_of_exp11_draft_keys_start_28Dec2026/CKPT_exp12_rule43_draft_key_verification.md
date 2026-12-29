@@ -1,30 +1,30 @@
 # Checkpoint: Experiment 12 — Rule 43 Cross-Family Verification of Exp 11 Draft Keys
 
 - **Created:** 12-28-2026 18:10 CST
-- **Last updated:** 12-28-2026 18:10 CST
+- **Last updated:** 12-28-2026 18:42 CST
 - **Canonical repo path:** `/Users/brandomiranda/putnam-axiom`
-- **Isolated worktree path:** `/Users/brandomiranda/.worktrees/putnam-axiom/exp12-rule43-1228` (detached off `origin/main` at `0c4e988`)
-- **Task & cleanup owner:** Antigravity conversation `cc2dc114-0ebd-4900-870b-f251711d72a0` (dispatched by coordinator `53c7a2d9-e6d7-4938-ae96-2c1d487d6d57`)
-- **Current state:** `RUNNING` — Protocol frozen; building `8` blind verification packets (`130` `K1` + `5` `K2` items).
+- **Isolated worktree path:** `/Users/brandomiranda/.worktrees/putnam-axiom/exp12-rule43-1228` (created off `0c4e988`, pre-run freeze committed at `1377c1a`; removed after final `origin/main` push verification)
+- **Task & cleanup owner:** Antigravity conversation `cc2dc114-0ebd-4900-870b-f251711d72a0`
+- **Current state:** `COMPLETE (Seat A 135/135 DONE; Seat B claude-fable-5-1 max PENDING subscription entitlement; data/ untouched)`
+- **Notifier:** Antigravity conversation `cc2dc114-0ebd-4900-870b-f251711d72a0` (`[RUN DONE]` email To `brando.science@gmail.com` CC all 4 Brando addresses).
 
 ## Account & Round-Robin Routing Receipt
 
-- `round-robin` picker check (`12-28-2026 18:01 CST` on `~/agent-sync/round-robin/accounts.json`):
-  - `personal-codex` (`codexd`): `99.0%` weekly left (`Above reserve`), `$0.00` cash spend. Selected for Seat A (`gpt-6-astra`, `Thinking effort: ultra`) and Experiment 11 fresh post-fix Codex QA re-check (`0c4e988`). Preflight verified in `~/.codex/sessions/2026/12/28/rollout-2026-12-28T18-08-00-01a2bf20-1150-7140-b3ca-8772f6d72e35.jsonl` (`model=gpt-6-astra`, `effort=ultra`).
-  - `personal-google-agy` (`agy`): `73.0%` 5h left, `92.0%` weekly left (`$0.00` cash spend). Selected for independent `agy` QA (`gemini-4-carbon-high`, without `--new-project`).
-  - `vals-claude` (`clauded-vals`): `0%` 5h left until `18:40 CST` (`12-28-2026 16:40 PT`), `68.0%` weekly left. Scheduled for Seat B (`claude-fable-5-1`, `Thinking effort: max`) subscription probe at `>= 18:40 CST`.
-  - `stanford-claude` (`clauded-su`): `0%` 5h left until `19:10 CST` (`12-28-2026 17:10 PT`). Fallback probe if `vals-claude` fails and session remains active past `19:10 CST`.
-  - `personal-claude` (`clauded`): On **Claude hold** — strictly excluded (`0` calls).
+- `personal-codex` (`codexd`, `99.0%` weekly left, `$0.00` cash spend):
+  - Seat A (`gpt-6-astra`, `Thinking effort: ultra`): `8/8` packets (`130/130` `K1` + `5/5` `K2` items) completed and schema-validated; every packet rollout `turn_context` verified `model=gpt-6-astra`, `effort=ultra`.
+  - Fresh post-fix Light QA re-check of Experiment 11 (`0c4e988`): `VERDICT: MERGE` (`0` Blocker, `0` Major, `2` Minor findings — both Minor findings fixed and verified).
+- `vals-claude` (`~/.claude-vals`) & `stanford-claude` (`~/.claude-su`) live post-`18:40 CST` preflight (`expt_v1/results/raw_reviews/fable51_max_preflight_receipt.json`, `$0.00` spend):
+  - `vals-claude` (`18:40:22 CST`): HTTP 429 `"You've hit your individual spend limit"`.
+  - `stanford-claude` (`18:40:24 CST`): HTTP 429 `"Usage credits are required for this model."`.
+  - `personal-claude` (`~/.claude`): strictly excluded on **Claude hold** (`0` calls).
+  - Per Hard Rule 8 & Trigger Rule 43, no non-Fable-5.1 model was substituted for Seat B, Seat B remains `PENDING`, and `data/` gold files remain `100%` untouched (`0` bytes modified).
+- `personal-google-agy` (`agy`, `gemini-4-carbon-high`, `$0.00` spend): independent QA review of Experiment 12, Experiment 11 post-fix reconciliation, Ranked `README.md` Guide, and `docs/HONEST_VENUE_ERRATA_AND_AWARD_ASSESSMENT_12-28-2026.md`.
 
-## Completed Steps
-
-1. Synced `~/agent-sync` under `lockf`, fetched `~/agents-config` `origin/main` read-only, fetched `~/putnam-axiom` (`0c4e988`), verified `29 GiB` free on `/System/Volumes/Data` and `50 passed, 1 skipped` in Python 3.12 `pytest`.
-2. Created isolated worktree `/Users/brandomiranda/.worktrees/putnam-axiom/exp12-rule43-1228`.
-3. Wrote frozen `README.md`, `PROTOCOL.md`, live `results.md`, and `CKPT_exp12_rule43_draft_key_verification.md`.
-
-## Next Exact Resume Command
+## Next Exact Resume Command (When Eligible Subscription Grants `claude-fable-5-1` `max`)
 
 ```bash
-cd /Users/brandomiranda/.worktrees/putnam-axiom/exp12-rule43-1228
-~/.local/bin/uv run --python ~/.local/bin/python3.12 --with sympy==1.14.0 --with "antlr4-python3-runtime==4.11" --with "math-verify[antlr4_11_0]" --with numpy --with scipy python experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/scripts/build_manifest_and_packets.py
+cd ~/putnam-axiom
+~/.local/bin/python3.12 experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/scripts/run_rule43_batches.py --seat fable51_max --packets all --concurrency 4
+~/.local/bin/uv run --python ~/.local/bin/python3.12 --with sympy==1.14.0 --with "antlr4-python3-runtime==4.11" --with "math-verify[antlr4_11_0]" --with numpy --with scipy python experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/scripts/rescore_verified_keys.py
+~/.local/bin/python3.12 experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/scripts/generate_exp12_report_and_tex.py --gdoc-url "https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit"
 ```

@@ -1,0 +1,235 @@
+{
+  "packet_id": "var_b2",
+  "reviews": [
+    {
+      "audit_id": "K1:V:080",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 does not specify which N years are sampled and confuses sample size with the Wednesday count; N/400 is not determined by its statement. Specifying a uniform complete cycle faithfully resolves that ambiguity. The 400-year cycle has 146097 days, divisible by seven. Independent weekday arithmetic and Python datetime both count 57 Wednesdays for December 11, giving 57/400. This uses the conventional Gregorian weekday epoch; leap-year rules alone do not fix weekday names."
+    },
+    {
+      "audit_id": "K1:V:081",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 does not specify which N years are sampled and confuses sample size with the Wednesday count; N/400 is not determined by its statement. Specifying a uniform complete cycle faithfully resolves that ambiguity. The 400-year cycle has 146097 days, divisible by seven. Independent weekday arithmetic and Python datetime both count 57 Wednesdays for December 3, giving 57/400. This uses the conventional Gregorian weekday epoch; leap-year rules alone do not fix weekday names."
+    },
+    {
+      "audit_id": "K1:V:082",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 does not specify which N years are sampled and confuses sample size with the Wednesday count; N/400 is not determined by its statement. Specifying a uniform complete cycle faithfully resolves that ambiguity. The 400-year cycle has 146097 days, divisible by seven. Independent weekday arithmetic and Python datetime both count 57 Wednesdays for December 17, giving 57/400. This uses the conventional Gregorian weekday epoch; leap-year rules alone do not fix weekday names."
+    },
+    {
+      "audit_id": "K1:V:083",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 does not specify which N years are sampled and confuses sample size with the Wednesday count; N/400 is not determined by its statement. Specifying a uniform complete cycle faithfully resolves that ambiguity. The 400-year cycle has 146097 days, divisible by seven. Independent weekday arithmetic and Python datetime both count 56 Wednesdays for December 8, giving 7/50. This uses the conventional Gregorian weekday epoch; leap-year rules alone do not fix weekday names."
+    },
+    {
+      "audit_id": "K1:V:084",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT_WITH_CONVENTION_CAVEAT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 does not specify which N years are sampled and confuses sample size with the Wednesday count; N/400 is not determined by its statement. Specifying a uniform complete cycle faithfully resolves that ambiguity. The 400-year cycle has 146097 days, divisible by seven. Independent weekday arithmetic and Python datetime both count 58 Wednesdays for December 9, giving 29/200. This uses the conventional Gregorian weekday epoch; leap-year rules alone do not fix weekday names."
+    },
+    {
+      "audit_id": "K1:V:230",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\sum_{j=0}^{(d-1)/2} \\theta^{2j}",
+      "rationale": "K0 explicitly defines z=4k+2 in its supplied solution, so 2k=d-1 and its boxed polynomial already equals the target sum. Since theta^d=-1, that sum is (1-theta^(d+1))/(1-theta^2)=1/(1-theta); theta is not +/-1 because d>1 is odd. SymPy verified polynomial remainders for every odd parameter from 3 through 51. The key replacement is equivalent, although separate proof-text typos can be corrected."
+    },
+    {
+      "audit_id": "K1:V:231",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\sum_{j=0}^{(o-1)/2} \\theta^{2j}",
+      "rationale": "K0 explicitly defines s=4k+2 in its supplied solution, so 2k=o-1 and its boxed polynomial already equals the target sum. Since theta^o=-1, that sum is (1-theta^(o+1))/(1-theta^2)=1/(1-theta); theta is not +/-1 because o>1 is odd. SymPy verified polynomial remainders for every odd parameter from 3 through 51. The key replacement is equivalent, although separate proof-text typos can be corrected."
+    },
+    {
+      "audit_id": "K1:V:232",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\sum_{j=0}^{(v-1)/2} \\theta^{2j}",
+      "rationale": "K0 explicitly defines d=4k+2 in its supplied solution, so 2k=v-1 and its boxed polynomial already equals the target sum. Since theta^v=-1, that sum is (1-theta^(v+1))/(1-theta^2)=1/(1-theta); theta is not +/-1 because v>1 is odd. SymPy verified polynomial remainders for every odd parameter from 3 through 51. The key replacement is equivalent, although separate proof-text typos can be corrected."
+    },
+    {
+      "audit_id": "K1:V:233",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\sum_{j=0}^{(z-1)/2} \\theta^{2j}",
+      "rationale": "K0 explicitly defines r=4k+2 in its supplied solution, so 2k=z-1 and its boxed polynomial already equals the target sum. Since theta^z=-1, that sum is (1-theta^(z+1))/(1-theta^2)=1/(1-theta); theta is not +/-1 because z>1 is odd. SymPy verified polynomial remainders for every odd parameter from 3 through 51. The key replacement is equivalent, although separate proof-text typos can be corrected."
+    },
+    {
+      "audit_id": "K1:V:234",
+      "k0_status": "K0_AMBIGUOUS_OR_ILL_POSED",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "K0 uses i both for the positive integer order and for the imaginary unit in the same exponent. Reading both occurrences as the integer gives theta=e^(2*pi), contradicting the primitive-root assertion. Renaming the order q faithfully repairs this collision. For odd f>1, theta^f=-1 and theta is not +/-1, so the target geometric sum equals (1+theta)/(1-theta^2)=1/(1-theta). SymPy checked all odd f from 3 through 51."
+    },
+    {
+      "audit_id": "K1:V:310",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With A=(0,0), B=(1,0), C=(0,1), write E=(u,1-u), F=(0,v), G=(1-w,0). The midpoint conditions give u(1+v)=v(1+w)=w(1+u)=1. Their unique solution on the sides is u=v=w=(sqrt(5)-1)/2; the other algebraic root is outside the sides. The determinant gives area ratio (7-3*sqrt(5))/4. SymPy verifies the target after multiplying by 15. K0 omits this factor on 7 and gives a negative area."
+    },
+    {
+      "audit_id": "K1:V:311",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With A=(0,0), B=(1,0), C=(0,1), write E=(u,1-u), F=(0,v), G=(1-w,0). The midpoint conditions give u(1+v)=v(1+w)=w(1+u)=1. Their unique solution on the sides is u=v=w=(sqrt(5)-1)/2; the other algebraic root is outside the sides. The determinant gives area ratio (7-3*sqrt(5))/4. SymPy verifies the target after multiplying by 9. K0 omits this factor on 7 and gives a negative area."
+    },
+    {
+      "audit_id": "K1:V:312",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With A=(0,0), B=(1,0), C=(0,1), write E=(u,1-u), F=(0,v), G=(1-w,0). The midpoint conditions give u(1+v)=v(1+w)=w(1+u)=1. Their unique solution on the sides is u=v=w=(sqrt(5)-1)/2; the other algebraic root is outside the sides. The determinant gives area ratio (7-3*sqrt(5))/4. SymPy verifies the target after multiplying by 52. K0 omits this factor on 7 and gives a negative area."
+    },
+    {
+      "audit_id": "K1:V:313",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With A=(0,0), B=(1,0), C=(0,1), write E=(u,1-u), F=(0,v), G=(1-w,0). The midpoint conditions give u(1+v)=v(1+w)=w(1+u)=1. Their unique solution on the sides is u=v=w=(sqrt(5)-1)/2; the other algebraic root is outside the sides. The determinant gives area ratio (7-3*sqrt(5))/4. SymPy verifies the target after multiplying by 63. K0 omits this factor on 7 and gives a negative area."
+    },
+    {
+      "audit_id": "K1:V:314",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "With A=(0,0), B=(1,0), C=(0,1), write E=(u,1-u), F=(0,v), G=(1-w,0). The midpoint conditions give u(1+v)=v(1+w)=w(1+u)=1. Their unique solution on the sides is u=v=w=(sqrt(5)-1)/2; the other algebraic root is outside the sides. The determinant gives area ratio (7-3*sqrt(5))/4. SymPy verifies the target after multiplying by 10. K0 omits this factor on 7 and gives a negative area."
+    },
+    {
+      "audit_id": "K1:V:495",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For p>=2, almost surely the longest zigzag has length 2 plus the number of interior local extrema. Each interior point is an extremum in four of the six possible relative orders, so the mean is 2+(p-2)*2/3=(2p+2)/3. Exhaustive permutation checks through length eight include the boundary p=2. K0 retains an undefined n. Renaming the dummy length a to m avoids overloading the statistic name without changing the mathematical question."
+    },
+    {
+      "audit_id": "K1:V:496",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For t>=2, the longest zigzag length is almost surely 2 plus the number of interior local extrema. Each extremum has probability 2/3, giving 2+(t-2)*2/3=(2t+2)/3. Exhaustive permutation enumeration through length eight confirms the formula and the t=2 boundary. Ties have probability zero. K0 uses the stale, undefined parameter n instead of t."
+    },
+    {
+      "audit_id": "K1:V:497",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For r>=2, retaining the endpoints of monotone runs gives the longest zigzag, of length 2 plus the number of interior local extrema. Each contributes probability 2/3, yielding (2r+2)/3. Exhaustive permutation enumeration through length eight verifies this identity, including r=2; ties have probability zero. K0 incorrectly leaves the parameter as undefined n."
+    },
+    {
+      "audit_id": "K1:V:498",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For d>=2, the expected longest zigzag length is 2+(d-2)*2/3=(2d+2)/3: each interior observation is a local extremum with probability 2/3. Exhaustive permutation checks through length eight verify both the maximum-length identity and the d=2 boundary. K0 retains undefined n. Renaming the generic real sequence from i_j to u_j separates its dummy variables from the subsequence indices and preserves the original question."
+    },
+    {
+      "audit_id": "K1:V:499",
+      "k0_status": "K0_WRONG_KEY",
+      "verdict": "ACCEPT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "NOT_APPLICABLE_TEXT_SAME",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "",
+      "rationale": "For d>=2, the maximum zigzag length is almost surely 2 plus the number of interior local extrema. Four of six relative orders make the middle observation an extremum, so the expectation is (2d+2)/3. Exhaustive permutation enumeration through length eight verifies the identity and d=2; ties have probability zero. K0 leaves an undefined n where the statement uses d."
+    },
+    {
+      "audit_id": "K1:V:020",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "2\\pi r^2",
+      "rationale": "For any positive radius b, x=2b*cos(t)+b*cos(2t) and y=2b*sin(t)-b*sin(2t) give (x*y'-y*x')/2=b^2*(1-cos(3t)). SymPy integrates this over [0,2*pi] to 2*pi*b^2. K0 explicitly uses i as a radius, with no imaginary-unit collision. Thus its box is correct and i-to-r is a faithful but unnecessary renaming. Both supplied solutions retain an incorrect expanded integrand despite their correct final keys."
+    },
+    {
+      "audit_id": "K1:V:024",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "2\\pi s^2",
+      "rationale": "The hypocycloid parametrization x=2a*cos(t)+a*cos(2t), y=2a*sin(t)-a*sin(2t) gives half the signed cross product a^2*(1-cos(3t)); SymPy integration over [0,2*pi] yields 2*pi*a^2. K0 is already exact. Replacing a by s preserves the question but repairs no key defect. Both supplied solutions retain an incorrect expanded integrand, which is distinct from the correct boxed answers."
+    },
+    {
+      "audit_id": "K1:V:066",
+      "k0_status": "K0_VALID",
+      "verdict": "REJECT_K0_ALREADY_CORRECT",
+      "target_key_mathematically_correct": true,
+      "text_rewrite_faithful": "FAITHFUL_FIX",
+      "sympy_or_numeric_verified": true,
+      "corrected_key_if_rejected": "\\frac{4\\pi A^2q^2}{3(A+q)}",
+      "rationale": "Put the sphere centers at (-A,0) and (q,0). Their common outer tangent is y=((q-A)*x+2*A*q)/(2*sqrt(A*q)), with contact abscissae +/-2*A*q/(A+q). SymPy integration of the cone disks minus the sphere disks gives 4*pi*A^2*q^2/(3*(A+q)). K0 already has this formula with the real radius i. The renaming is harmless but unnecessary. Equal radii exclude a finite cone; the cylinder limit gives the same continuous formula, 2*pi*A^3/3."
+    }
+  ]
+}

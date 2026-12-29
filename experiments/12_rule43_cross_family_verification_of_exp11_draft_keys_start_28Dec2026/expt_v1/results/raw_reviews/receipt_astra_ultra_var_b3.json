@@ -1,0 +1,23 @@
+{
+  "seat": "astra_ultra",
+  "account_profile": "personal-codex (~/.codex)",
+  "packet_id": "var_b3",
+  "n_items": 23,
+  "returncode": 0,
+  "elapsed_sec": 436.76,
+  "thread_id": "01a2bf27-703b-7923-80d3-fd66cec3d320",
+  "verified_model": "gpt-6-astra",
+  "verified_effort": "ultra",
+  "rollout_path": "/Users/brandomiranda/.codex/sessions/2026/12/28/rollout-2026-12-28T18-16-03-01a2bf27-703b-7923-80d3-fd66cec3d320.jsonl",
+  "usage": {
+    "input_tokens": 401254,
+    "cached_input_tokens": 350845,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16513,
+    "reasoning_output_tokens": 5098
+  },
+  "schema_valid": true,
+  "validation_msg": "ok",
+  "paid_api_spend_usd": 0.0,
+  "stderr_tail": "Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.\n2026-12-29T00:16:05.241809Z  WARN codex_mcp_startup: MCP server unavailable server_name=\"pipedream\" reason=\"startup still pending; omitted from this turn\"\n"
+}
