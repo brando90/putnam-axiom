@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_id",
+    "reviews"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "string"
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "audit_id",
+          "k0_status",
+          "verdict",
+          "target_key_mathematically_correct",
+          "text_rewrite_faithful",
+          "sympy_or_numeric_verified",
+          "corrected_key_if_rejected",
+          "rationale"
+        ],
+        "properties": {
+          "audit_id": {
+            "type": "string"
+          },
+          "k0_status": {
+            "type": "string",
+            "enum": [
+              "K0_VALID",
+              "K0_WRONG_KEY",
+              "K0_INCOMPLETE_OR_EDGE_CASE",
+              "K0_TYPO_OR_MALFORMED_LATEX",
+              "K0_AMBIGUOUS_OR_ILL_POSED"
+            ]
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "ACCEPT",
+              "ACCEPT_WITH_CONVENTION_CAVEAT",
+              "REJECT_K0_ALREADY_CORRECT",
+              "REJECT_K1_WRONG_OR_INCOMPLETE"
+            ]
+          },
+          "target_key_mathematically_correct": {
+            "type": "boolean"
+          },
+          "text_rewrite_faithful": {
+            "type": "string",
+            "enum": [
+              "NOT_APPLICABLE_TEXT_SAME",
+              "FAITHFUL_FIX",
+              "UNFAITHFUL_OR_ALTERS_PROBLEM"
+            ]
+          },
+          "sympy_or_numeric_verified": {
+            "type": "boolean"
+          },
+          "corrected_key_if_rejected": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
