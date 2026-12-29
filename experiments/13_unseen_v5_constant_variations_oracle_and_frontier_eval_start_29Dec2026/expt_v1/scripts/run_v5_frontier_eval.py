@@ -61,7 +61,7 @@ def extract_codex_rollout(thread_id: str | None) -> dict:
     meta = {"thread_id": thread_id, "verified_model": None, "verified_effort": None}
     if not thread_id:
         return meta
-    matches = glob.glob(os.path.expanduser(f"~/.codex/sessions/2026/12/*/*{thread_id}*.jsonl"))
+    matches = glob.glob(os.path.expanduser(f"~/.codex/sessions/*/*/*/*{thread_id}*.jsonl"))
     if matches:
         with open(matches[0], encoding="utf-8") as f:
             for line in f:
@@ -215,14 +215,15 @@ def call_gemini4_carbon_high(prompt: str, empty_ro_dir: Path, timeout_s: int = 6
     text = j.get("result") or j.get("response") or j.get("text") or (out if not j else "")
     num_turns = j.get("num_turns")
     is_err = bool(j.get("is_error"))
-    # Enforce single-turn no-tool compliance when num_turns is reported
-    turn_ok = (num_turns is None) or (num_turns == 1)
-    ok = (p.returncode == 0) and (not is_err) and bool(str(text).strip()) and turn_ok
+    # Fail closed on missing num_turns or missing model identity (Codex QA M5)
+    turn_ok = (num_turns == 1)
+    reported_model = j.get("model")
+    ok = (p.returncode == 0) and (not is_err) and bool(str(text).strip()) and turn_ok and bool(reported_model)
     return {
         "ok": ok,
         "text": str(text) if ok else "",
         "elapsed_sec": elapsed,
-        "verified_models": [j.get("model") or "gemini-4-carbon-high"],
+        "verified_models": [reported_model] if reported_model else [],
         "verified_effort": "high",
         "account": "personal-google-agy (agy)",
         "num_turns": num_turns,

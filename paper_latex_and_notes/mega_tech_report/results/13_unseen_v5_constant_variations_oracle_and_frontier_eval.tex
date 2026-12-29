@@ -1,0 +1,32 @@
+%% title: Exp 13: Clean Variations v5 Constant-Perturbation Candidate and 3-Lab Frontier Evaluation (12-29-2026)
+%% result-date: 12-29-2026
+%% result-time: 14:09
+%% experiment: 13_unseen_v5_constant_variations_oracle_and_frontier_eval_start_29Dec2026
+%% headline: Pre-registered 3-lab frontier eval (138 recovered slots / 172 saved records, 0.00 USD) on frozen 23-template Variations v5 constant/significant panel (22/23 strictly parameter-unseen, 14/23 generator bugs fixed in candidate, data/src untouched) shows no observed drop: median mv v2 drop 0.0 pp, 0/3 Holm-sig, 0/69 discordant model-pairs p=1.0000.
+
+\subsection*{Bottom line}
+To test whether Experiment~12's collapse of the Original-minus-Variation drop on \texttt{Variations\_v4} ($10.77\to 0.00$--$1.54$\,pp; $31.25\to 0.00$\,pp on $16$ unchanged string-changed constant pairs) was caused by $65/100$ selection bias or May-2025 Hugging Face leakage, we built an unpromoted, deterministically checked (\texttt{seed=exp13\_v5\_unseen\_20261229}) \texttt{Variations\_v5} candidate on a frozen, selected $23$-template clean-Original constant/significant panel ($14/23$ fixing documented \path{src/variations/} bugs, avoiding a \texttt{math\_verify==0.9.0} numeric-chopping false positive on $5/5$ released \texttt{1985\_B5} v4 rows; $0/23$ exact string overlap, $22/23$ strictly parameter-unseen after post-QA disclosure of \texttt{2018\_A3} parameter reuse from v4 sets 1--2; \texttt{2015\_A2} omitted; \path{data/} and \path{src/} remain $0$ bytes untouched). Pre-registered (\path{PREREG.md} at \texttt{0d184d3}) single-call evaluations across $3$ frontier labs ($138/138$ recovered slots across $172$ saved records including $34$ pre-reset 5h quota fails on \texttt{vals-claude}, $0.00$ USD API spend) yield pre-registered verdict \texttt{NULL\_OR\_SATURATED\_CONSTANT\_PERTURBATION}: no observed \texttt{mv\_v2} drop ($0.0$\,pp median/mean, $0/3$ Holm--Bonferroni significant, $0/69$ discordant model-pairs, descriptive sign $p=1.0000$; identical $0.00$\,pp on post-hoc strictly parameter-unseen $n=22$ and on \texttt{claude-opus-5-5}'s initial pre-reset slice $6/23$ vs.\ $6/23$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r l r r@{}}
+\toprule
+Model & Thinking effort & Valid/46 & Orig \texttt{mv\_v2} & VarV5 \texttt{mv\_v2} & Drop pp [95\% CI] & $(n_{10}, n_{01})$ & $p_{\text{Holm}}$ \\ \midrule
+\texttt{claude-opus-5-5} (rec.) & \texttt{high} & 46/46 & 22/23 (95.65\%) & 22/23 (95.65\%) & 0.0 [0.0, 0.0] & (0, 0) & 1.0000 \\
+\texttt{claude-opus-5-5} (init.) & \texttt{high} & 12/46 & 6/23 (26.09\%) & 6/23 (26.09\%) & 0.0 [0.0, 0.0] & (0, 0) & n/a \\
+\texttt{gpt-6-astra} & \texttt{high} & 46/46 & 22/23 (95.65\%) & 22/23 (95.65\%) & 0.0 [0.0, 0.0] & (0, 0) & 1.0000 \\
+\texttt{gemini-4-carbon-high} & \texttt{high} & 46/46 & 22/23 (95.65\%) & 22/23 (95.65\%) & 0.0 [0.0, 0.0] & (0, 0) & 1.0000 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item All $3/3$ \texttt{mv\_v2} misses ($22/23$ on both splits) occur solely on \texttt{2014\_B2} because \texttt{math\_verify==0.9.0} parses bare \texttt{\textbackslash{}log} as base-10 while every model wrote \texttt{\textbackslash{}ln}; under \texttt{em\_v2} (natural log), all $3$ models achieve $23/23$ ($100.0\%$) on both splits ($22/22$ on post-hoc strictly parameter-unseen $n=22$ excluding \texttt{2018\_A3}).
+  \item Statistical boundary: degenerate $[0.0, 0.0]$ bootstrap CIs and $0/69$ shared-template discordances ($1$ draw/template) establish no observed drop on this frozen $N=23$ panel, not population equivalence; exact two-sided McNemar $80\%$ power requires $\approx 32.20$\,pp unadjusted ($\approx 36.79$\,pp at Holm $\alpha=0.05/3$).
+  \item Execution \& Rule~43 boundary: $0$ observed tool calls across all $138$ recovered slots ($46/46$ Codex rollouts verified; Claude ran with \texttt{--tools ""} under local global agent instructions); all candidate files remain unpromoted inside Experiment~13 with \path{data/} and \path{src/} untouched pending Rule~43 Seat~B (\texttt{claude-fable-5-1} \texttt{max}) and human approval.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Pre-registration commit: \texttt{0d184d3}; canonical 4-shot \texttt{lm-eval-harness} prompt body; production \texttt{mv\_v2} primary and \texttt{em\_v2} secondary graders; $10{,}000$-draw paired bootstrap (seed $20261229$) and exact McNemar with Holm--Bonferroni ($K=3$).
+  \item Canonical record: \path{experiments/13_unseen_v5_constant_variations_oracle_and_frontier_eval_start_29Dec2026/results.md}; QA reconciliation: \path{expt_v1/qa/QA_RECONCILIATION_12-29-2026.md}; Companion Google Doc: \url{https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit}.
+\end{itemize}

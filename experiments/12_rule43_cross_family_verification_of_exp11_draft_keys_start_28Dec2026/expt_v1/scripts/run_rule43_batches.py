@@ -243,11 +243,15 @@ def probe_fable51_profile(profile_dir: str, profile_label: str) -> dict:
         return {
             "profile_label": profile_label,
             "profile_dir": profile_dir,
+            "model": "claude-fable-5-1",
+            "effort": "max",
             "returncode": proc.returncode,
             "elapsed_sec": elapsed,
             "ok": proc.returncode == 0 and "OK_FABLE51_MAX" in out and not (parsed and parsed.get("is_error")),
-            "stdout": out[:1200],
-            "stderr": err[:1200],
+            "api_error_status": parsed.get("api_error_status") if isinstance(parsed, dict) else None,
+            "result": parsed.get("result") if isinstance(parsed, dict) else None,
+            "stdout": out,
+            "stderr": err,
             "paid_api_spend_usd": 0.0,
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         }

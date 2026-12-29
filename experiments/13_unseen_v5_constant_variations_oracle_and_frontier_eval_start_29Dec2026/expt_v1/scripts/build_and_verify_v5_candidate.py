@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Build and independently oracle-verify Experiment 13's clean unseen Variations_v5
-constant/significant benchmark candidate (23 matched pairs = 46 problems), strictly
-inside experiments/13_.../expt_v1/data/ (src/ and data/ remain 0 bytes touched).
+"""Build and verify Experiment 13's frozen 23-template Variations_v5 constant/significant
+benchmark candidate (23 matched pairs = 46 problems), strictly inside
+experiments/13_.../expt_v1/data/ (src/ and data/ remain 0 bytes touched).
 
-Every single Original AND Unseen v5 Variation is checked by:
-  1. An independent deterministic Python / SymPy / LP / constructive-proof mathematical oracle
-     computing the exact answer from the problem parameters & verifying all edge/sign conditions.
-  2. Zero overlap with Putnam-AXIOM_Variations_v4 (100% unseen 12-29-2026 seed parameters).
+Every Original AND Unseen v5 Variation is checked by:
+  1. Independent Python / SymPy / LP / constructive-witness verification checks
+     (classified explicitly in ORACLE_VERIFICATION_TIERS as exact computation, analytical
+     bound + witness, or small-case/symbolic check; both supplied Original and generated
+     Variation boxed keys are verified via verify_supplied_original_key).
+  2. Zero exact whitespace-normalized text overlap with Putnam-AXIOM_Variations_v4
+     (note post-QA M1 disclosure: 2018_A3 reuses parameter n=10 / -480/49 from v4 sets 1-2,
+     so 22/23 pairs are strictly parameter-unseen).
   3. 100% answer-changing (v5_boxed_answer != orig_boxed_answer under both string and mv_v2).
   4. 100% production mv_v2 gold self-parse PASS (46/46).
-  5. src/variation_guard.py PASS (0 unallowed near-copy failures; 1966_B1 explicitly tracked
-     as small_constant_change with changed answer 4 -> 4*x^2).
-  6. Full 100-template x 5-draw scratch v5 readiness census documenting all generator defects.
+  5. src/variation_guard.py PASS (0 unallowed near-copy failures; 5 small_constant_change
+     entries with changed boxed answers tracked in renamed_allowlist.json).
 """
 from __future__ import annotations
 
@@ -42,10 +45,14 @@ import utils as pax_v2
 
 SEED_TAG = "exp13_v5_unseen_20261229"
 
-# Exhaustive partition of all 37 constant+significant templates in Variations_v4:
+# Frozen partition of all 37 constant+significant templates in Variations_v4 for Exp 13:
 #   - 23 clean-Original, mathematically well-posed, numerically answer-changing templates (INCLUDED)
 #   -  5 templates whose released Original statement itself is ill-posed or typo'd (EXCLUDED)
-#   -  8 templates whose boxed answer is invariant to the perturbed constant (EXCLUDED)
+#   -  7 templates whose boxed answer is strictly invariant to the perturbed constant (EXCLUDED)
+#   -  1 template (2015_A2) originally excluded under an assumed gcd(num,6)=1 invariant; post-QA
+#      audit (Codex M2) verified src/variations/putnam2015.py does NOT enforce gcd(num,6)=1 (e.g.,
+#      a_10 -> 7, a_15 -> 13), so 2015_A2 is omitted from this frozen 23-template panel and
+#      preserved as a candidate for any future separately preregistered v5 expansion.
 #   -  1 template whose boxed answer is a non-numeric symbolic probability identity (EXCLUDED)
 EXCLUDED_CONSTANT_TEMPLATES = {
     "1947_2": "released_original_ill_posed_or_typo (omits f=0 branch; O_txt_same=0 in Exp 11/12)",
@@ -60,7 +67,7 @@ EXCLUDED_CONSTANT_TEMPLATES = {
     "1958_3": "answer_invariant_under_constant (boxed answer always e)",
     "1990_B1": "answer_invariant_under_constant (boxed answer always 0)",
     "2013_B1": "answer_invariant_under_constant (boxed answer always -1)",
-    "2015_A2": "answer_invariant_under_constant (boxed answer always 181 for gcd(num,6)=1)",
+    "2015_A2": "omitted_from_frozen_panel (originally marked invariant for gcd(num,6)=1; post-QA M2 noted putnam2015.py does not enforce gcd(num,6)=1, so a_10->7 / a_15->13 remain eligible for future v5 expansion)",
     "1968_B1": "non_numeric_symbolic_probability_identity (P(x^circ=k^circ)+P(y^circ=k^circ)-P(max=...))",
 }
 
@@ -89,6 +96,83 @@ INCLUDED_23_IDS = [
     "2023_A1",
     "2023_A5",
 ]
+
+# Independently derived expected Original boxed keys for all 23 included templates,
+# used by verify_supplied_original_key() so corrupted Original keys (e.g. \boxed{999})
+# are always rejected (closing Codex QA M3).
+EXPECTED_ORIGINAL_KEYS = {
+    "1946_1": "4",
+    "1966_B1": "4",
+    "1985_B5": r"\frac{\sqrt{\pi}}{\sqrt{1985}}e^{-3970}",
+    "1986_A1": "18",
+    "1988_B3": r"\frac{1+\sqrt{3}}{2}",
+    "1989_A1": "1",
+    "1992_A2": "1992",
+    "1993_A1": r"\frac{4}{9}",
+    "1993_B1": "3987",
+    "1994_A2": r"\frac{2}{9}",
+    "1998_A1": r"\frac{9\sqrt{2}-6}{7}",
+    "1998_B5": "1",
+    "2001_A4": r"\frac{7-3\sqrt{5}}{4}",
+    "2002_B1": r"\frac{1}{99}",
+    "2011_A1": "10053",
+    "2014_A4": r"\frac{1}{3}",
+    "2014_B2": r"\log\frac{4}{3}",
+    "2018_A3": r"\frac{480}{49}",
+    "2019_B5": r"\frac{2019}{1010}",
+    "2020_A1": "508536",
+    "2021_A1": "578",
+    "2023_A1": "18",
+    "2023_A5": r"-\frac{3^{1011}-3}{2}",
+}
+
+# Explicit classification of verification strength per template (Codex QA M3):
+ORACLE_VERIFICATION_TIERS = {
+    "1946_1": "exact_lp_and_analytical_bound",
+    "1966_B1": "analytical_bound_plus_attainment_witness",
+    "1985_B5": "exact_symbolic_integral_and_quadrature",
+    "1986_A1": "exact_algebraic_optimization",
+    "1988_B3": "analytical_density_bound_plus_numeric_check",
+    "1989_A1": "analytical_factorization_plus_exact_primality",
+    "1992_A2": "exact_symbolic_derivative_and_integral",
+    "1993_A1": "exact_algebraic_and_numerical_quadrature",
+    "1993_B1": "exact_exhaustive_denominator_search",
+    "1994_A2": "exact_symbolic_geometry_and_quadrature",
+    "1998_A1": "exact_algebraic_geometry",
+    "1998_B5": "exact_arbitrary_precision_isqrt",
+    "2001_A4": "analytical_affine_area_formula_plus_sympy",
+    "2002_B1": "exact_rational_dp_recurrence",
+    "2011_A1": "analytical_exclusion_plus_constructive_witness",
+    "2014_A4": "finite_support_lp_and_moment_witness",
+    "2014_B2": "exact_symbolic_integral_and_lp_check",
+    "2018_A3": "analytical_cubic_bound_plus_candidate_check",
+    "2019_B5": "analytical_identity_plus_small_degree_sympy",
+    "2020_A1": "exact_divisibility_and_residue_summation",
+    "2021_A1": "analytical_parity_bound_plus_constructive_witness",
+    "2023_A1": "exact_symbolic_second_derivative_and_sum",
+    "2023_A5": "analytical_degree_reduction_plus_small_n_sympy",
+}
+
+
+def verify_supplied_original_key(cid: str, supplied_orig_box: str | None) -> None:
+    """Verify that the supplied Original boxed key matches the independently derived key."""
+    assert supplied_orig_box is not None, f"{cid}: missing supplied Original boxed key"
+    expected = EXPECTED_ORIGINAL_KEYS[cid]
+    # Check both exact normalized equivalence (em_v2) and mv_v2
+    em_ok = pax_v2.is_equiv(
+        pax_v2.normalize_final_answer(supplied_orig_box),
+        pax_v2.normalize_final_answer(expected),
+    )
+    mv_ok = pax_v2.score_math_verify(
+        f"\\boxed{{{supplied_orig_box}}}",
+        f"\\boxed{{{expected}}}",
+        require_boxed=True,
+    ) == 1
+    assert em_ok and mv_ok, (
+        f"{cid}: supplied Original key {supplied_orig_box!r} != expected {expected!r} "
+        f"(em_ok={em_ok}, mv_ok={mv_ok})"
+    )
+
 
 _SAFE_LOWER = [c for c in "bcdfghjklmnpqrstuvwxyz" if c not in ("e", "i", "o", "l")]
 _SAFE_UPPER = [c for c in "ABCDEFGHJKLMNPQRSTUVWXYZ" if c not in ("I", "O", "E")]
@@ -882,6 +966,7 @@ def _oracle_verify_and_build(cid: str, orig: dict, v4_rows: list[dict], rng: ran
         raise ValueError(f"Unhandled template: {cid}")
 
     # Universal deterministic quality gates on EVERY generated pair:
+    verify_supplied_original_key(cid, orig_box)
     assert re.sub(r"\s+", " ", v_prob).strip() not in v4_probs_norm, f"{cid}: collided with v4!"
     assert re.sub(r"\s+", " ", v_prob).strip() != re.sub(r"\s+", " ", orig["problem"]).strip(), f"{cid}: identical to orig!"
     v_box = vg.boxed_answer(v_sol)
@@ -960,7 +1045,7 @@ def main():
     (DATA_OUT / "renamed_allowlist.json").write_text(
         json.dumps(
             {
-                "description": "Experiment 13 candidate allowlist: small_constant_change items with changed boxed answer (1966_B1 only).",
+                "description": "Experiment 13 candidate allowlist (5 entries): 1966_B1 (explicitly tagged, sim=0.8953) plus 4 small_constant_change templates with raw similarity >= 0.95 (1994_A2, 1998_A1, 2020_A1, 2021_A1); all 5 change their boxed answer.",
                 "rows": allow_rows,
             },
             indent=2,

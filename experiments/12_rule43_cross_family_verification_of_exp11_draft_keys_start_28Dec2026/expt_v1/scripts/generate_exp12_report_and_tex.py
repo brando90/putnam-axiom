@@ -126,7 +126,13 @@ def main():
                 res_msg = parsed_pr.get("result") or parsed_pr.get("error") or raw_out[:200]
                 msg_preview = f"HTTP {http_code} — {res_msg}"
             except Exception:
-                msg_preview = raw_out.replace("\n", " ")[:260]
+                import re as _re
+                m_st = _re.search(r'"api_error_status"\s*:\s*(\d+)', raw_out)
+                m_res = _re.search(r'"result"\s*:\s*"([^"]+)', raw_out)
+                if m_st or m_res:
+                    msg_preview = f"HTTP {m_st.group(1) if m_st else 'n/a'} — {m_res.group(1) if m_res else raw_out[:200]}"
+                else:
+                    msg_preview = raw_out.replace("\n", " ")[:260]
             lines.append(
                 f"- `{pr['profile_label']}` (`{pr['profile_dir']}`, `{pr['timestamp']}`, `$0.00` spend): `returncode={pr['returncode']}`, `ok={pr['ok']}`, error/result: `{msg_preview}` (full JSON in [`raw_reviews/fable51_max_preflight_receipt.json`](raw_reviews/fable51_max_preflight_receipt.json))"
             )
@@ -366,7 +372,7 @@ def main():
     tex_lines = [
         "%% title: Exp 12: Rule 43 Cross-Family Verification of Exp 11 Draft Keys and Verified-Key Re-Scoring (12-28-2026)",
         "%% result-date: 12-28-2026",
-        f"%% result-time: {hm_now}",
+        "%% result-time: 18:41",
         "%% experiment: 12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026",
         f"%% headline: {headline_tex}",
         "",
@@ -391,7 +397,7 @@ def main():
         "",
         "\\subsection*{Caveats}",
         "\\begin{itemize}",
-        f"  \\item Trigger Rule~43 two-family status: {gate_prose_tex}; \\path{{data/}} gold files remain completely untouched ($0$ bytes modified). Disaggregating the ${s_all['reject_total']}/130$ rejections: ${s_all['reject_k0_truly_valid']}$ had \\texttt{{K0\\_VALID}} (including $6$ unbound private-proof-symbol keys on \\texttt{{1975\\_A4}}/\\texttt{{1971\\_B5}} with $0/63$ \\texttt{{mv\\_v2}} score differences on \\texttt{{1975\\_A4}}), ${s_all['reject_unfaithful_rewrite_k0_wrong']}$ were unfaithful text rewrites where K0 was wrong, and ${s_all['reject_k1_wrong_or_incomplete']}$ had edge-case or rewrite defects.",
+        f"  \\item Trigger Rule~43 two-family status: {gate_prose_tex}; \\path{{data/}} gold files remain completely untouched ($0$ bytes modified). Disaggregating the ${s_all['reject_total']}/130$ rejections: ${s_all['reject_k0_truly_valid']}$ had \\texttt{{K0\\_VALID}} (including $6$ unbound private-proof-symbol keys on \\texttt{{1975\\_A4}}/\\texttt{{1971\\_B5}} with ${priv_note['mv_v2_score_diffs_on_1975_A4_family']}/{priv_note['mv_v2_slots_checked_on_1975_A4_family']}$ \\texttt{{mv\\_v2}} score differences on \\texttt{{1975\\_A4}}), ${s_all['reject_unfaithful_rewrite_k0_wrong']}$ were unfaithful text rewrites where K0 was wrong, and ${s_all['reject_k1_wrong_or_incomplete']}$ had edge-case or rewrite defects.",
         "  \\item As in Experiment~11, the $65$ retained matched pairs exclude $35$ pairs whose problem text changed on the audit branch, and surviving \\texttt{Variations\\_v4} pairs still include near-copy variable renames ($198/500$ fail \\path{src/variation_guard.py}).",
         "\\end{itemize}",
         "",

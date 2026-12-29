@@ -1,5 +1,5 @@
 {
-  "description": "Experiment 13 candidate allowlist: small_constant_change items with changed boxed answer (1966_B1 only).",
+  "description": "Experiment 13 candidate allowlist (5 entries): 1966_B1 (explicitly tagged, sim=0.8953) plus 4 small_constant_change templates with raw similarity >= 0.95 (1994_A2, 1998_A1, 2020_A1, 2021_A1); all 5 change their boxed answer.",
   "rows": [
     {
       "item": "1966_B1",

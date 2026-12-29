@@ -69,3 +69,54 @@ def test_exp13_mv_v2_self_parse_and_separation():
         v_box = d["var_v5"]["boxed_key"]
         assert o_box != v_box
         assert pax_v2.score_math_verify(f"\\boxed{{{o_box}}}", f"\\boxed{{{v_box}}}", require_boxed=True) == 0, pid
+
+
+def test_exp13_post_run_summary_and_provenance():
+    summary_path = EXP13 / "expt_v1/results/exp13_summary.json"
+    slots_path = EXP13 / "expt_v1/results/exp13_slot_scores.csv"
+    if not summary_path.exists():
+        return
+    import csv
+
+    s = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert s["paid_api_spend_usd"] == 0.0
+    assert s["data_and_src_bytes_modified"] == 0
+    assert s["h13a_verdict"] == "NULL_OR_SATURATED_CONSTANT_PERTURBATION"
+    assert s["total_saved_records"] == 172
+    assert s["total_recovered_slots"] == 138
+    assert s["total_quota_fail_records"] == 34
+    assert len(s["models"]) == 3
+    for m in s["models"]:
+        assert m["valid_calls"] == 46
+        assert m["total_calls"] == 46
+        assert m["tool_violations"] == 0
+        assert m["full_23"]["n_pairs"] == 23
+        assert m["full_23"]["drop_mv_pp"] == 0.0
+        assert m["full_23"]["drop_em_pp"] == 0.0
+        assert m["strictly_unseen_param_22"]["n_pairs"] == 22
+        assert m["strictly_unseen_param_22"]["drop_mv_pp"] == 0.0
+        assert m["strictly_unseen_param_22"]["drop_em_pp"] == 0.0
+
+    rows = list(csv.DictReader(open(slots_path, encoding="utf-8")))
+    assert len(rows) == 138
+    assert all(int(r["ok"]) == 1 and int(r["tool_calls"]) == 0 for r in rows)
+
+
+def test_exp13_original_key_negative_control_rejects_wrong_key():
+    """Negative control (Codex QA M3): mutating a supplied Original key must fail verification."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "exp13_builder",
+        EXP13 / "expt_v1/scripts/build_and_verify_v5_candidate.py",
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    # Valid Original keys pass for all 23 included templates
+    origs = json.loads((EXP13 / "expt_v1/data/original_23.json").read_text(encoding="utf-8"))
+    for o in origs:
+        cid = f"{o['year']}_{o['id']}"
+        mod.verify_supplied_original_key(cid, mod.vg.boxed_answer(o["solution"]))
+    # Mutated Original key (\boxed{999} on 1946_1) must be rejected
+    with pytest.raises(AssertionError):
+        mod.verify_supplied_original_key("1946_1", "999")

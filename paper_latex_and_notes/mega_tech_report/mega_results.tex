@@ -7,6 +7,7 @@
 3 & 12-20-2026 & 10 & Seven proposed generator patches pass key and rendering checks (before: 30/59 keys, 68/101 inputs, 20/3000 and four ill-posed questions); wording is not certified, proposals only, nothing landed, mega QA of the first version returned DO-NOT-MERGE. \\
 4 & 12-20-2026 & 11 & Under unreviewed draft keys, model rankings stay intact (Spearman 0.9991 to 1.0) and the matched-pair original-minus-variation drop goes from a median of 10.77 pp to 0.0 pp; a sensitivity analysis, not a corrected benchmark. \\
 5 & 12-28-2026 & 12 & Blind GPT-6 Astra (ultra) verification of all 130 Exp 11 draft key edits accepts 64/130 strictly (91/130 lenient, 39/130 rejected) and 32/45 comparable variation edits; re-scoring keeps rankings stable (Spearman >= 0.9991) and the 65-pair median drop at 1.54 pp strict / 0.0 pp lenient (data/ untouched). \\
+6 & 12-29-2026 & 13 & Pre-registered 3-lab frontier eval (138 recovered slots / 172 saved records, 0.00 USD) on frozen 23-template Variations v5 constant/significant panel (22/23 strictly parameter-unseen, 14/23 generator bugs fixed in candidate, data/src untouched) shows no observed drop: median mv v2 drop 0.0 pp, 0/3 Holm-sig, 0/69 discordant model-pairs p=1.0000. \\
 \bottomrule
 \end{longtable}
 
@@ -32,5 +33,10 @@
 
 \clearpage
 \section{Exp 12: Rule 43 Cross-Family Verification of Exp 11 Draft Keys and Verified-Key Re-Scoring (12-28-2026)}
-\ResultMeta{5}{12}{12-28-2026 19:00}{12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026}
+\ResultMeta{5}{12}{12-28-2026 18:41}{12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026}
 \input{results/12_rule43_cross_family_verification_of_exp11_draft_keys}
+
+\clearpage
+\section{Exp 13: Clean Variations v5 Constant-Perturbation Candidate and 3-Lab Frontier Evaluation (12-29-2026)}
+\ResultMeta{6}{13}{12-29-2026 14:09}{13_unseen_v5_constant_variations_oracle_and_frontier_eval_start_29Dec2026}
+\input{results/13_unseen_v5_constant_variations_oracle_and_frontier_eval}

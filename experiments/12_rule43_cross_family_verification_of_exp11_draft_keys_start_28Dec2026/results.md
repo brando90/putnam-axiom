@@ -1,7 +1,7 @@
 # Experiment 12 Live Results: Rule 43 Cross-Family Verification of Experiment 11 Draft Answer Keys
 
-**Status:** COMPLETE (started 12-28-2026 18:10 CST; completed 12-29-2026 12:59 CST)
-**Last updated:** 12-29-2026 12:59 CST
+**Status:** COMPLETE (started 12-28-2026 18:10 CST; completed 12-29-2026 14:09 CST)
+**Last updated:** 12-29-2026 14:09 CST
 **Predicted vs actual time:** predicted `35 mins (± 15 mins)`; actual `31 mins` for all `8` blind Seat A packets + deterministic re-scoring (`18:10`–`18:41 CST`), plus post-QA verification and rebuild.
 **Thinking effort:** Seat A `ultra` (`gpt-6-astra` via `personal-codex`, verified in `turn_context`); Seat B `max` (`claude-fable-5-1`, `PENDING`); deterministic central processing unit (CPU) re-scoring `n/a (code)`; archived model thinking efforts reported per model in [`RESULTS_rule43_draft_key_verification.md`](expt_v1/results/RESULTS_rule43_draft_key_verification.md).
 
