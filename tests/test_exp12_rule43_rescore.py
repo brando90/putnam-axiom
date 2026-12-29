@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 EXP12 = REPO / "experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026"
@@ -29,6 +30,7 @@ FORBIDDEN_MODEL_SLUGS = (
 
 
 def _load_rescore_mod():
+    pytest.importorskip("scipy", reason="rescore_verified_keys.py needs scipy; CI workflow installs it only if tests.yml lists it")
     p = EXP12 / "expt_v1/scripts/rescore_verified_keys.py"
     spec = importlib.util.spec_from_file_location("exp12_rescore", p)
     mod = importlib.util.module_from_spec(spec)
