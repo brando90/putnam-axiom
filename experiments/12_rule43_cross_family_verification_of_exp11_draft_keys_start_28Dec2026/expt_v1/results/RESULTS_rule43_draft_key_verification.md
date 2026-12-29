@@ -1,7 +1,7 @@
 # Experiment 12: Trigger Rule 43 Cross-Family Verification of Experiment 11 Draft Answer Keys and Verified-Key Re-Scoring (12-28-2026)
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/results/RESULTS_rule43_draft_key_verification.md>
-**As of:** 12-28-2026 19:00 CST
+**As of:** 12-29-2026 12:59 CST
 
 **TLDR:** Blind mathematical verification by `gpt-6-astra` (`ultra`, `130/130` K1 + `5/5` K2 complete; `1/2` Trigger Rule 43 seats complete, `claude-fable-5-1` `max` pending subscription entitlement) across all `130` Experiment 11 `K1` draft answer-key edits (`37` Originals + `93` Functional Variations across `24` template groups; originally drafted by `claude-opus-5-5`) plus `5` Experiment 09 `K2` Original patches strictly accepts `64/130` (`49.23%`, exact Clopper-Pearson 95% confidence interval [CP95] `[40.36%, 58.14%]`), accepts `91/130` (`70.0%`, CP95 `[61.34%, 77.72%]`) including convention caveats (`27`), and rejects `39/130` (`30.0%`, CP95 `[22.28%, 38.66%]`). Crucially, on the `45` text-unchanged comparable variation edits that drive Experiment 11, `32/45` (`71.11%`) pass strictly (`41/45 = 91.11%` lenient), so re-scoring Experiment 11's `10,154` archived model-slot outputs under **strictly verified keys** preserves rank stability (`Spearman >= 0.9991`) and keeps the matched-pair Original-minus-Variation median drop collapsed (`10.77` percentage points [pp] under released `K0` keys -> `1.54` pp under `K1_strict`, `0.0` pp under `K1_lenient`, `0.0` pp on `65` retained unchanged-text pairs [`0` mutually defective audited edits] under `K1_clean_excl`). All `data/` gold files remain untouched (`0` bytes modified; `$0.00` paid application programming interface [API] spend).
 
@@ -23,8 +23,8 @@ Experiment 11 (`0c4e988`) demonstrated that substituting the unreviewed `audit/d
 
 ### Seat B (`claude-fable-5-1`, `max`) Subscription Preflight Receipt
 
-- `vals-claude` (`~/.claude-vals`, `2026-12-28T18:40:22-0600`, `$0.00` spend): `returncode=1`, `ok=False`, error/result: `{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"2b827c2e-6c3b-4cbe-af2b-cbf61743120f","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"outpu` (full JSON in [`raw_reviews/fable51_max_preflight_receipt.json`](raw_reviews/fable51_max_preflight_receipt.json))
-- `stanford-claude` (`~/.claude-su`, `2026-12-28T18:40:24-0600`, `$0.00` spend): `returncode=1`, `ok=False`, error/result: `{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"0162a813-b5cb-4a57-a690-ade105762ff7","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"outpu` (full JSON in [`raw_reviews/fable51_max_preflight_receipt.json`](raw_reviews/fable51_max_preflight_receipt.json))
+- `vals-claude` (`~/.claude-vals`, `2026-12-29T12:59:14-0600`, `$0.00` spend): `returncode=1`, `ok=False`, error/result: `{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"4bf9d7a7-c24e-45b1-b4a8-be10d71ec40b","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"outpu` (full JSON in [`raw_reviews/fable51_max_preflight_receipt.json`](raw_reviews/fable51_max_preflight_receipt.json))
+- `stanford-claude` (`~/.claude-su`, `2026-12-29T12:59:19-0600`, `$0.00` spend): `returncode=1`, `ok=False`, error/result: `{"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"191d6d76-42d3-429d-8111-e5d71e063c3c","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"outpu` (full JSON in [`raw_reviews/fable51_max_preflight_receipt.json`](raw_reviews/fable51_max_preflight_receipt.json))
 
 ## H12a: Mathematical Verification Rates Across Slices
 
@@ -180,6 +180,21 @@ Total non-strict items across all `135` audited cells (`Checker Thinking effort:
 | `glm53` | default (unset) | `4.62` `[-4.62, 15.38]` | `1.54` `[-9.23, 10.77]` | `1.54` `[-9.23, 10.77]` | `1.54` `[-9.23, 10.77]` | `1.54` `[-9.23, 10.77]` |
 | `qwen2math7b` | n/a (non-reasoning) | `3.08` `[-4.62, 10.77]` | `0.0` `[-7.69, 7.69]` | `1.54` `[-4.62, 9.23]` | `1.54` `[-4.62, 9.23]` | `1.54` `[-4.62, 9.23]` |
 | `gpt4o` | n/a (non-reasoning) | `-1.54` `[-10.77, 7.69]` | `-3.08` `[-13.85, 7.69]` | `-4.62` `[-13.85, 4.62]` | `-4.62` `[-13.85, 4.62]` | `-4.62` `[-13.85, 4.62]` |
+
+### Stratified 65-Pair Breakdown (Constant vs. Variable & Answer-Changed Subsets, 12-29-2026)
+
+To test whether Experiment 12's drop collapse on the `65` unchanged pairs was merely diluted by same-answer variable renames, we stratify the `65` pairs by generator `type`, whether the verified variation answer differs from the original, and raw `SequenceMatcher` similarity:
+
+| Stratum (`65`-pair subset) | Thinking effort | Pairs (`n`) | `K0` Median (Mean) Drop pp | `K1_strict` Median (Mean) Drop pp | `K1_lenient` Median (Mean) Drop pp |
+|---|---|---:|---:|---:|---:|
+| Genuine `constant` + changed answer | per-model archived; `n/a (CPU)` | 16 | `31.25` (`27.08`) | `0.0` (`0.42`) | `0.0` (`0.42`) |
+| All `type=constant` | per-model archived; `n/a (CPU)` | 20 | `25.0` (`21.0`) | `0.0` (`-0.33`) | `0.0` (`-0.33`) |
+| All changed-answer (verified key) | per-model archived; `n/a (CPU)` | 34 | `20.59` (`17.06`) | `2.94` (`2.35`) | `0.0` (`0.39`) |
+| All `type=variable` | per-model archived; `n/a (CPU)` | 44 | `4.55` (`4.09`) | `2.27` (`2.42`) | `0.0` (`0.91`) |
+| Pure `variable` + same answer | per-model archived; `n/a (CPU)` | 27 | `0.0` (`1.23`) | `0.0` (`1.23`) | `0.0` (`1.23`) |
+| `type=significant` | per-model archived; `n/a (CPU)` | 1 | `0.0` (`0.0`) | `0.0` (`0.0`) | `0.0` (`0.0`) |
+| Low similarity (`ratio < 0.90`) | per-model archived; `n/a (CPU)` | 39 | `10.26` (`8.89`) | `0.0` (`0.17`) | `0.0` (`0.17`) |
+| High similarity (`ratio >= 0.90`) | per-model archived; `n/a (CPU)` | 26 | `11.54` (`9.74`) | `3.85` (`3.59`) | `0.0` (`1.03`) |
 
 ## Caveats and Scientific Boundaries
 

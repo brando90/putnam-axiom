@@ -1,0 +1,30 @@
+{
+  "description": "Experiment 13 candidate allowlist: small_constant_change items with changed boxed answer (1966_B1 only).",
+  "rows": [
+    {
+      "item": "1966_B1",
+      "set": "1",
+      "kind": "small_constant_change"
+    },
+    {
+      "item": "1994_A2",
+      "set": "1",
+      "kind": "small_constant_change"
+    },
+    {
+      "item": "1998_A1",
+      "set": "1",
+      "kind": "small_constant_change"
+    },
+    {
+      "item": "2020_A1",
+      "set": "1",
+      "kind": "small_constant_change"
+    },
+    {
+      "item": "2021_A1",
+      "set": "1",
+      "kind": "small_constant_change"
+    }
+  ]
+}

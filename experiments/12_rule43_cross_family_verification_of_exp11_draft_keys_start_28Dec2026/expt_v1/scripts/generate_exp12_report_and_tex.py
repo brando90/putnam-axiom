@@ -273,6 +273,35 @@ def main():
             f"`{d0['drop_new_pp']}` `{d0['drop_new_ci95']}` |"
         )
 
+    strat = summary.get("stratified_65_pair_breakdown") or {}
+    if strat:
+        lines.extend([
+            "",
+            "### Stratified 65-Pair Breakdown (Constant vs. Variable & Answer-Changed Subsets, 12-29-2026)",
+            "",
+            "To test whether Experiment 12's drop collapse on the `65` unchanged pairs was merely diluted by same-answer variable renames, we stratify the `65` pairs by generator `type`, whether the verified variation answer differs from the original, and raw `SequenceMatcher` similarity:",
+            "",
+            "| Stratum (`65`-pair subset) | Thinking effort | Pairs (`n`) | `K0` Median (Mean) Drop pp | `K1_strict` Median (Mean) Drop pp | `K1_lenient` Median (Mean) Drop pp |",
+            "|---|---|---:|---:|---:|---:|",
+        ])
+        strat_order = [
+            ("genuine_constant_changed_answer", "Genuine `constant` + changed answer"),
+            ("type_constant", "All `type=constant`"),
+            ("changed_answer_corrected", "All changed-answer (verified key)"),
+            ("type_variable", "All `type=variable`"),
+            ("pure_variable_same_answer", "Pure `variable` + same answer"),
+            ("type_significant", "`type=significant`"),
+            ("sim_lt_090", "Low similarity (`ratio < 0.90`)"),
+            ("sim_ge_090", "High similarity (`ratio >= 0.90`)"),
+        ]
+        for key, label in strat_order:
+            if key in strat:
+                st_r = strat[key]
+                lines.append(
+                    f"| {label} | per-model archived; `n/a (CPU)` | {st_r['n_pairs']} | `{st_r['K0_median_pp']}` (`{st_r['K0_mean_pp']}`) | "
+                    f"`{st_r['K1_strict_median_pp']}` (`{st_r['K1_strict_mean_pp']}`) | `{st_r['K1_lenient_median_pp']}` (`{st_r['K1_lenient_mean_pp']}`) |"
+                )
+
     lines.extend([
         "",
         "## Caveats and Scientific Boundaries",

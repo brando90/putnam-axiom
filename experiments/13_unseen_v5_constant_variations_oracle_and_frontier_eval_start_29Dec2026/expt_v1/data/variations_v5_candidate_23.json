@@ -1,0 +1,237 @@
+[
+  {
+    "year": "1946",
+    "id": "1",
+    "problem": "Suppose that the function $n(w) = aw^2 + bw + c$, where $a$, $b$, $c$ are real constants, satisfies the condition $|n(w)| \\leq 20$ for $|w| \\leq 1$. Find the upper bound of $|n'(w)|$ for $|w| \\leq 1$.",
+    "solution": "Since $|n(w)| \\leq 20$ on $[-1,1]$, Markov's inequality for quadratics (or writing $n'(1)=\\frac{3}{2}n(1)-2n(0)+\\frac{1}{2}n(-1)$) yields $|n'(w)| \\leq 4\\cdot 20=80$, attained by $n(w)=20(2w^2-1)$. The upper bound is $\\boxed{80}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1966",
+    "id": "B1",
+    "problem": "Let a convex polygon $L$ be contained in a square of side length 55. Find the sharp upper bound on the sum of the squares of the side lengths of $L$.",
+    "solution": "Projecting the edges of convex polygon $L$ onto two orthogonal sides of the square of length 55, each side is covered at most twice, so each orthogonal projection sum of squares is at most $2\\cdot 55^2 = 6050$. By the Pythagorean theorem, the sum of squared side lengths is at most $4\\cdot 55^2 = \\boxed{12100}$, attained by the square itself.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false,
+    "near_copy_kind": "small_constant_change"
+  },
+  {
+    "year": "1985",
+    "id": "B5",
+    "problem": "Given that $\\int_{-\\infty}^\\infty e^{-x^2}\\,dx = \\sqrt{\\pi}$, evaluate the integral $\\int_0^\\infty t^{-1/2} e^{-3(t + t^{-1})}\\,dt$.",
+    "solution": "Substituting $u = \\sqrt{t} - t^{-1/2}$ (or $t = s^2$) gives $e^{-6}\\int_{-\\infty}^\\infty e^{-3u^2}\\,du = \\boxed{\\frac{\\sqrt{\\pi}}{\\sqrt{3}}e^{-6}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1986",
+    "id": "A1",
+    "problem": "For all real numbers $x$ satisfying $x^4 + 48400 \\leq 521 x^2$, find the maximum value of $f(x) = x^3 - 3x$.",
+    "solution": "The inequality factors as $(x^2 - 121)(x^2 - 400) \\leq 0$, so $x \\in [-20, -11] \\cup [11, 20]$. Since $f'(x) = 3(x^2-1) > 0$ on $|x| > 1$, the maximum occurs at $x = 20$, giving $f(20) = \\boxed{7940}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1988",
+    "id": "B3",
+    "problem": "For every positive integer $n \\in \\mathbb{N} = \\{1, 2, \\dots\\}$, let $y_n$ be the minimum value of $|s - v\\sqrt{3135}|$ over all nonnegative integers $s$ and $v$ with $s + v = n$. Find the smallest positive real number $h$ such that $y_n \\leq h$ for all $n \\in \\mathbb{N}$.",
+    "solution": "Since $\\sqrt{3135}$ is irrational, the values $s - v\\sqrt{3135} = n - v(1+\\sqrt{3135})$ have step $1+\\sqrt{3135}$ and are dense modulo $1+\\sqrt{3135}$, so $\\sup_n y_n = \\boxed{(1 + \\sqrt{3135})/2}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1989",
+    "id": "A1",
+    "problem": "Consider all positive integers written in base 23 whose base-23 digits are alternating 1's and 0's, beginning and ending with 1 (i.e., $1, 101, 10101, \\dots$ in base 23). How many of these numbers are prime?",
+    "solution": "For $k=0$, $N_0 = 1$ is not prime. For $k=1$, $N_1 = 23^2 + 1 = 530$ is composite (factorization {2: 1, 5: 1, 53: 1}). For every $k \\geq 2$, $N_k$ is composite (divisible by $N_1$ when $k$ is odd, and factoring via $(b^{k+1}-1)/(b-1) \\cdot (b^{k+1}+1)/(b+1)$ when $k$ is even). Thus the count of primes is $\\boxed{0}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1992",
+    "id": "A2",
+    "problem": "Define $C(\\alpha)$ to be the coefficient of $j^{968}$ in the power series about $j = 0$ of $(1 + j)^\\alpha$. Evaluate \\[ \\int_0^1 \\left( C(-z-1) \\sum_{k=1}^{968} \\frac{1}{z+k} \\right)\\,dz. \\]",
+    "solution": "Since 968 is even, $C(-z-1) = \\prod_{k=1}^{968} \\frac{z+k}{k}$, whose derivative is the integrand. By the fundamental theorem of calculus, the integral equals $C(-2) - C(-1) = (968+1) - 1 = \\boxed{968}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1993",
+    "id": "A1",
+    "problem": "The horizontal line $y = d$ intersects the curve $y = 10x - 13x^3$ in the first quadrant at two points, forming two regions: the first is bounded by the $y$-axis, the line $y = d$, and the curve; the second lies under the curve and above the line $y = d$ between their two intersection points. Find the exact value of $d$ so that the areas of the two regions are equal.",
+    "solution": "Let $b > 0$ be the larger intersection abscissa. Equal areas gives $\\int_0^b (d - (10x - 13x^3))\\,dx = 0$ with $d = 10b - 13b^3$, yielding $b = \\sqrt{\\frac{20}{39}}$ and $d = \\boxed{\\frac{20 \\sqrt{195}}{117}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1993",
+    "id": "B1",
+    "problem": "Find the smallest positive integer $f$ such that for every integer $j$ with $0 < j < 1211$, there exists an integer $b$ for which \\[ \\frac{j}{1211} < \\frac{b}{f} < \\frac{j+1}{1212}. \\]",
+    "solution": "For $f = 2423$, taking $b = 2j+1$ satisfies the inequality for all $0 < j < 1211$. At $j = 1210$, $b/f < 1211/1212$ forces $b \\leq f-2$, hence $f > 2422$, so $f = \\boxed{2423}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "1994",
+    "id": "A2",
+    "problem": "Let $Z$ be the area of the region in the first quadrant bounded by the line $y = \\frac{1}{47} x$, the $x$-axis, and the ellipse $\\frac{1}{529} x^2 + y^2 = 1$. Find the positive number $m$ such that $Z$ is equal to the area of the region in the first quadrant bounded by the line $y = mx$, the $y$-axis, and the ellipse $\\frac{1}{529} x^2 + y^2 = 1$.",
+    "solution": "Scaling $x_1 = x/23$ maps the ellipse to the unit circle and the line $y = \\frac{1}{47} x$ to $y = \\frac{23}{47} x_1$. Reflecting across $y = x_1$ gives $y = \\frac{47}{23} x_1 = \\frac{47}{529} x$, so $m = \\boxed{\\frac{47}{529}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false,
+    "near_copy_kind": "small_constant_change"
+  },
+  {
+    "year": "1998",
+    "id": "A1",
+    "problem": "A right circular cone has base of radius 64 and height 57. A cube is inscribed in the cone so that one face of the cube is contained in the base of the cone. What is the side-length of the cube?",
+    "solution": "In the axial cross-section through a diagonal of the base square, similar triangles give $\\frac{s}{57} = \\frac{64 - s\\sqrt{2}/2}{64}$, hence $s = \\frac{7296}{128 + 57\\sqrt{2}} = \\boxed{\\frac{466944}{4943} - \\frac{207936 \\sqrt{2}}{4943}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false,
+    "near_copy_kind": "small_constant_change"
+  },
+  {
+    "year": "1998",
+    "id": "B5",
+    "problem": "Let $H$ be the positive integer with 1998 decimal digits, all of them 1; that is, \\[H = 1111\\cdots 11.\\] Find the 259th digit after the decimal point of $\\sqrt{H}$.",
+    "solution": "Since $H=(10^{1998}-1)/9$, $\\sqrt{H} = \\frac{10^{999}}{3}\\sqrt{1-10^{-1998}} = \\frac{10^{999}}{3} - \\frac{1}{6}10^{-999} + O(10^{-2997})$, so digits 1 through 999 after the decimal point are 3 (and the 1000th is 1). Hence the 259th digit is $\\boxed{3}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2001",
+    "id": "A4",
+    "problem": "Triangle $ABC$ has area 86. Points $E, F, G$ lie on sides $BC, CA, AB$ respectively such that $AE$ bisects $BF$ at point $R$, $BF$ bisects $CG$ at point $S$, and $CG$ bisects $AE$ at point $T$. Find the exact area of triangle $RST$.",
+    "solution": "By affine scaling from the unit-area case (where $r=s=t=(\\sqrt{5}-1)/2$ gives area $(7-3\\sqrt{5})/4$), the area of triangle $RST$ is $86 \\cdot \\frac{7-3\\sqrt{5}}{4} = \\boxed{\\frac{86(7 - 3\\sqrt{5})}{4}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2002",
+    "id": "B1",
+    "problem": "Shanille O'Keal shoots free throws on a basketball court. She hits the first shot and misses the second, and thereafter the probability that she hits the next shot is equal to the proportion of shots she has hit so far. What is the probability that she hits exactly 160 of her first 250 shots?",
+    "solution": "By induction (Polya urn), after $N$ shots the number of hits is uniform on $\\{1, 2, \\dots, N-1\\}$. For $N = 250$ and $1 \\leq 160 \\leq 249$, the probability is $\\boxed{\\frac{1}{249}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2011",
+    "id": "A1",
+    "problem": "Define a \\textit{growing spiral} in the plane to be a sequence of points with integer coordinates $L_0 = (0,0), L_1, \\dots, L_n$ such that $n \\geq 2$ and: \\begin{itemize} \\item the directed line segments $L_0 L_1, L_1 L_2, \\dots, L_{n-1} L_n$ are in the successive coordinate directions east (for $L_0 L_1$), north, west, south, east, etc.; \\item the lengths of these line segments are positive and strictly increasing. \\end{itemize} [Picture omitted.] How many of the points $(c,z)$ with integer coordinates $0 \\leq c \\leq 704, 0 \\leq z \\leq 704$ \\emph{cannot} be the last point, $L_n$, of any growing spiral?",
+    "solution": "The unreachable points in $[0,704]^2$ are $(0,z)$ ($0\\leq z\\leq 704$: $705$), $(c,0)$ and $(c,1)$ ($1\\leq c\\leq 704$: $2\\cdot 704$), $(c,2)$ ($2\\leq c\\leq 704$: $703$), and $(c,3)$ ($3\\leq c\\leq 704$: $702$), totaling $5\\cdot 704 - 2 = \\boxed{3518}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2014",
+    "id": "A4",
+    "problem": "Suppose $H$ is a random variable that takes on only nonnegative integer values, with $E[H] = 1$, $E[H^2] = 2$, and $E[H^3] = 5$. (Here $E[Y]$ denotes the expectation of the random variable $Y$.) Determine the smallest possible value of the probability of the event $H = 490$.",
+    "solution": "The distribution $P(H=0)=\\frac{1}{3}$, $P(H=1)=\\frac{1}{2}$, $P(H=3)=\\frac{1}{6}$ satisfies $\\sum p_k = 1$, $E[H]=1$, $E[H^2]=2$, $E[H^3]=5$, and assigns $P(H=490) = \\boxed{0}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2014",
+    "id": "B2",
+    "problem": "Suppose that $m$ is a function on the interval $[1, 186]$ such that $-1 \\leq m(s) \\leq 1$ for all $s$ and $\\int_1^{186} m(s)\\,ds = 0$. How large can $\\int_1^{186} \\frac{m(s)}{s}\\,ds$ be?",
+    "solution": "Since $1/s$ is decreasing, the maximum is achieved by $m(s) = 1$ on $[1, 187/2]$ and $m(s) = -1$ on $[187/2, 186]$, yielding $\\log\\frac{(186+1)^2}{4\\cdot 186} = \\boxed{\\log\\frac{34969}{744}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2018",
+    "id": "A3",
+    "problem": "Determine the least possible value of $\\sum_{i=1}^{10} \\sin(3z_i)$ for real numbers $z_1, z_2, \\dots, z_{10}$ satisfying $\\sum_{i=1}^{10} \\sin(z_i) = 0$.",
+    "solution": "Since $\\sin(3t) = 3\\sin t - 4\\sin^3 t$, $\\sum \\sin(3z_i) = -4\\sum y_i^3$ where $y_i = \\sin(z_i) \\in [-1,1]$ and $\\sum y_i = 0$. Maximizing $\\sum y_i^3$ gives $3$ entries equal to $1$ and $7$ equal to $-3/7$, so the minimum is $-4(3 - 27/49) = \\boxed{-\\frac{480}{49}}$.",
+    "type": "significant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2019",
+    "id": "B5",
+    "problem": "Let $D_c$ be the $c$th Fibonacci number, defined by $D_1 = D_2 = 1$ and $D_c = D_{c-1} + D_{c-2}$ for all $c \\geq 3$. Let $u(f)$ be the polynomial of degree $7973$ such that $u(2s+1) = D_{2s+1}$ for $s = 0, 1, 2, \\dots, 7973$. Find positive integers $v$ and $t$ such that $u(15949) = D_v - D_t$, and give the answer as the fraction $v/t$.",
+    "solution": "By finite differences on odd-indexed Fibonacci numbers, $u(2N+3) = D_{2N+3} - D_{N+2}$ for all $N \\geq 1$. Setting $N = 7973$ gives $(v, t) = (15949, 7975)$, so $v/t = \\boxed{\\frac{15949}{7975}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2020",
+    "id": "A1",
+    "problem": "How many positive integers $B$ satisfy all of the following three conditions? \\begin{enumerate} \\item[(i)] $B$ is divisible by 20200. \\item[(ii)] $B$ has at most 20200 decimal digits. \\item[(iii)] The decimal digits of $B$ are a string of consecutive ones followed by a string of consecutive zeros. \\end{enumerate}",
+    "solution": "Writing $B=(10^a-10^b)/9$ with $0\\leq b<a\\leq 20200$, divisibility by $20200=2^{3}\\cdot 5^{2}\\cdot 101$ holds iff $b\\geq 3$ and $4 \\mid (a-b)$. Summing $\\lfloor (20200-b)/4 \\rfloor$ for $b=3,\\dots,20200-1$ gives $\\boxed{50984802}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false,
+    "near_copy_kind": "small_constant_change"
+  },
+  {
+    "year": "2021",
+    "id": "A1",
+    "problem": "A grasshopper starts at the origin in the coordinate plane and makes a sequence of hops. Each hop has length $5$, and after each hop the grasshopper is at a point whose coordinates are both integers; thus, there are $12$ possible locations for the grasshopper after the first hop. What is the smallest number of hops needed for the grasshopper to reach the point $(3772, 3772)$?",
+    "solution": "Every length-$5$ integer vector has odd coordinate sum $dx+dy \\leq 7$, so reaching $(3772,3772)$ (coordinate sum $7544$, even) requires an even number of hops $h \\geq 2\\lceil 3772/7 \\rceil = 1078$. This bound is achieved constructively, so the minimum is $\\boxed{1078}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false,
+    "near_copy_kind": "small_constant_change"
+  },
+  {
+    "year": "2023",
+    "id": "A1",
+    "problem": "For a positive integer $b$, let $t_b(j) = \\prod_{k=1}^b \\cos(kj)$. Find the smallest positive integer $b$ such that $|t_b''(0)| > 35720$.",
+    "solution": "Since $|t_b''(0)| = \\sum_{k=1}^b k^2 = \\frac{b(b+1)(2b+1)}{6}$, at $b=47$ the sum equals $35720$ (not strictly greater), while at $b=48$ it exceeds $35720$. Thus the smallest $b$ is $\\boxed{48}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  },
+  {
+    "year": "2023",
+    "id": "A5",
+    "problem": "For a nonnegative integer $d$, let $w(d)$ be the number of ones in the base-3 representation of $d$. Find the sum of all complex numbers $s$ (counted with multiplicity) such that \\[ \\sum_{d=0}^{3^{1073}-1} (-2)^{w(d)} (s+d)^{2149} = 0. \\]",
+    "solution": "As in Putnam 2023 A5, the polynomial has degree $3$ (the leading $21073$ powers vanish by finite differences in base $3$), and by symmetry under $d \\mapsto 3^{1073}-1-d$ the three roots average to $-\\frac{3^{1073}-1}{2}$, so their sum is $-3\\cdot\\frac{3^{1073}-1}{2} = \\boxed{-\\frac{3^{1074} - 3}{2}}$.",
+    "type": "constant",
+    "answer_type": "numerical",
+    "variation": "1",
+    "rename_only": false
+  }
+]

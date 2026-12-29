@@ -397,6 +397,77 @@ def main():
             "per_model": per_model,
         }
 
+    # Stratified matched-pair drop breakdown on the 65 comparable matched-100 pairs
+    import difflib as _difflib
+    orig_v4_list = json.loads(
+        subprocess.run(
+            ["git", "-C", str(REPO), "show", "0c4e988:data/Putnam-AXIOM_Variations_v4/original.json"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+    )
+    orig_v4_by_id = {f"{o['year']}_{o['id']}": o for o in orig_v4_list}
+
+    def _last_box(sol: str) -> str:
+        idx = sol.rfind("\\boxed{")
+        if idx < 0:
+            return ""
+        depth, out = 0, []
+        for ch in sol[idx + 7:]:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                if depth == 0:
+                    break
+                depth -= 1
+            out.append(ch)
+        return "".join(out).strip().replace(" ", "")
+
+    strata_pairs = collections.defaultdict(list)
+    for i in range(100):
+        v_obj = var_test[i * 5]
+        oid = f"{v_obj['year']}_{v_obj['id']}"
+        o_obj = orig_v4_by_id[oid]
+        okey, vkey = f"O:{oid}", f"V:{i * 5:03d}"
+        ro, rv = by_mk[(m100_models[0], okey)], by_mk[(m100_models[0], vkey)]
+        if ro["text_same_K1"] != "1" or rv["text_same_K1"] != "1":
+            continue
+        sim = _difflib.SequenceMatcher(None, o_obj["problem"], v_obj["problem"]).ratio()
+        o_ans = _last_box(o_obj["solution"])
+        v_ans = _last_box(v_obj["solution"])
+        if vkey in k1_verdict_by_key and k1_verdict_by_key[vkey]["active_verdict"] in ("ACCEPT", "ACCEPT_WITH_CONVENTION_CAVEAT"):
+            v_ans_corr = k1_verdict_by_key[vkey]["target_boxed_key"].replace(" ", "")
+        else:
+            v_ans_corr = v_ans
+        same_ans_corr = (o_ans == v_ans_corr)
+        vtype = v_obj.get("type", "unknown")
+        strata_pairs[f"type_{vtype}"].append((okey, vkey))
+        strata_pairs["same_answer_corrected" if same_ans_corr else "changed_answer_corrected"].append((okey, vkey))
+        strata_pairs["sim_ge_090" if sim >= 0.90 else "sim_lt_090"].append((okey, vkey))
+        if vtype == "constant" and not same_ans_corr:
+            strata_pairs["genuine_constant_changed_answer"].append((okey, vkey))
+        if vtype == "variable" and same_ans_corr:
+            strata_pairs["pure_variable_same_answer"].append((okey, vkey))
+
+    stratified_paired_out = {}
+    for sname, spairs in sorted(strata_pairs.items()):
+        srec = {"n_pairs": len(spairs)}
+        for pol in ("K0", "K1_strict", "K1_lenient"):
+            drops = []
+            for m in m100_models:
+                if pol == "K0":
+                    vals = [int(by_mk[(m, o)]["mv_K0"]) - int(by_mk[(m, v)]["mv_K0"]) for o, v in spairs]
+                else:
+                    vals = [
+                        slot_score_under_policy(by_mk[(m, o)], pol)[0] - slot_score_under_policy(by_mk[(m, v)], pol)[0]
+                        for o, v in spairs
+                    ]
+                drops.append(float(np.mean(vals) * 100.0))
+            srec[f"{pol}_median_pp"] = round(st.median(drops), 2)
+            srec[f"{pol}_mean_pp"] = round(st.mean(drops), 2)
+        stratified_paired_out[sname] = srec
+
     (RESULTS_DIR / "verified_paired_drop_matched100.json").write_text(json.dumps(paired_out, indent=2) + "\n", encoding="utf-8")
 
     # Summary JSON
@@ -469,6 +540,7 @@ def main():
         ],
         "rank_stability": rank_out,
         "paired_drop_headlines": {k: {kk: vv for kk, vv in v.items() if kk != "per_model"} for k, v in paired_out.items()},
+        "stratified_65_pair_breakdown": stratified_paired_out,
     }
     (RESULTS_DIR / "rule43_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({

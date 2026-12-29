@@ -1,0 +1,439 @@
+{
+  "experiment": "13_unseen_v5_constant_variations_oracle_and_frontier_eval_start_29Dec2026",
+  "seed_tag": "exp13_v5_unseen_20261229",
+  "status": "UNPROMOTED_CANDIDATE (data/ and src/ strictly untouched; Rule 43 Seat B claude-fable-5-1 max pending before any data/ promotion)",
+  "total_constant_significant_in_v4": 37,
+  "n_pairs_included": 23,
+  "n_tasks_total": 46,
+  "n_excluded_constant_templates": 14,
+  "excluded_templates": {
+    "1947_2": "released_original_ill_posed_or_typo (omits f=0 branch; O_txt_same=0 in Exp 11/12)",
+    "1950_9": "released_original_ill_posed_or_typo (unspecified N-year calendar window; O_txt_same=0)",
+    "1975_B5": "released_original_ill_posed_or_typo (f_n(x)=x f'_n(x) typo in released Original; O_txt_same=0)",
+    "2018_B6": "released_original_ill_posed_or_typo (fixed-set cardinality vs bound; O_txt_same=0)",
+    "2021_B6": "released_original_ill_posed_or_typo (fixed expectation vs uniform constant; O_txt_same=0)",
+    "1947_10": "answer_invariant_under_constant (boxed answer always 0)",
+    "1955_1": "answer_invariant_under_constant (boxed answer always 0)",
+    "1957_5": "answer_invariant_symbolic_rename (boxed answer is variable letter n -> w)",
+    "1957_8": "answer_invariant_under_constant (boxed answer always 1)",
+    "1958_3": "answer_invariant_under_constant (boxed answer always e)",
+    "1990_B1": "answer_invariant_under_constant (boxed answer always 0)",
+    "2013_B1": "answer_invariant_under_constant (boxed answer always -1)",
+    "2015_A2": "answer_invariant_under_constant (boxed answer always 181 for gcd(num,6)=1)",
+    "1968_B1": "non_numeric_symbolic_probability_identity (P(x^circ=k^circ)+P(y^circ=k^circ)-P(max=...))"
+  },
+  "v4_overlap_count": 0,
+  "oracle_verified_count": 23,
+  "mv_v2_self_parse_pass_count": 46,
+  "variation_guard_failures_with_allowlist": 0,
+  "variation_guard_strict_no_allowlist_items": [
+    "1994_A2",
+    "1998_A1",
+    "2020_A1",
+    "2021_A1"
+  ],
+  "n_pairs_excluded_in_exp11_12_text_changed": 7,
+  "n_pairs_key_broken_in_v4_K1": 7,
+  "n_pairs_with_src_generator_bug_fixed": 14,
+  "tasks_jsonl_sha256": "ff4b5406240912500c9763efc0f4747c90aa9b0a10dca9b9196eaede383dc5d8",
+  "pairs": [
+    {
+      "pair_id": "1946_1",
+      "type": "constant",
+      "src_bug_fixed": "unrenamed_variable_x_in_putnam1946",
+      "params": {
+        "x": "w",
+        "p": "n",
+        "bound": 20
+      },
+      "orig_boxed_key": "4",
+      "var_boxed_key": "80",
+      "similarity_ratio": 0.8672,
+      "oracle_verified": true,
+      "oracle_note": "LP max |f'(1)| over 41-point grid on [-1,1] confirms orig=4 and var=80; fixed un-renamed |x|<=1.",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1966_B1",
+      "type": "constant",
+      "src_bug_fixed": "formula_bug_4x_to_4x2_in_putnam1966b1",
+      "params": {
+        "side": 55,
+        "P": "L"
+      },
+      "orig_boxed_key": "4",
+      "var_boxed_key": "12100",
+      "similarity_ratio": 0.8953,
+      "oracle_verified": true,
+      "oracle_note": "Pythagorean projection bound 4*s^2 attained by square of side s: orig=4, var=12100; fixed 4*x -> 4*x^2 bug.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "1985_B5",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "a": 3
+      },
+      "orig_boxed_key": "\\frac{\\sqrt{\\pi}}{\\sqrt{1985}}e^{-3970}",
+      "var_boxed_key": "\\frac{\\sqrt{\\pi}}{\\sqrt{3}}e^{-6}",
+      "similarity_ratio": 0.4538,
+      "oracle_verified": true,
+      "oracle_note": "SymPy integral + scipy.integrate.quad (a=2,3,5 rel err <1e-7) confirm sqrt(pi/a)*exp(-2a) for orig=1985 and var=3.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1986_A1",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "a": 11,
+        "b": 20,
+        "c1": 48400,
+        "c2": 521
+      },
+      "orig_boxed_key": "18",
+      "var_boxed_key": "7940",
+      "similarity_ratio": 0.4397,
+      "oracle_verified": true,
+      "oracle_note": "SymPy domain/critical-point verification confirms orig=18 and var=7940 (a=11, b=20).",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1988_B3",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "num": 56,
+        "rad": 3135,
+        "c": "s",
+        "d": "v",
+        "r": "y",
+        "g": "h"
+      },
+      "orig_boxed_key": "(1+\\sqrt{3})/2",
+      "var_boxed_key": "(1+\\sqrt{3135})/2",
+      "similarity_ratio": 0.1619,
+      "oracle_verified": true,
+      "oracle_note": "Irrationality check + numerical n=1..4000 supremum confirm (1+sqrt(D))/2 for D=3 and D=3135.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1989_A1",
+      "type": "constant",
+      "src_bug_fixed": "hardcoded_answer_1_in_putnam1989a1",
+      "params": {
+        "base": 23,
+        "b2_plus_1_factors": {
+          "2": 1,
+          "5": 1,
+          "53": 1
+        }
+      },
+      "orig_boxed_key": "1",
+      "var_boxed_key": "0",
+      "similarity_ratio": 0.0888,
+      "oracle_verified": true,
+      "oracle_note": "SymPy factorint confirms 10^2+1=101 is prime (orig=1) while 23^2+1=530={2: 1, 5: 1, 53: 1} and N_2..N_6 are composite (var=0); fixed hard-coded 1 bug.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "1992_A2",
+      "type": "constant",
+      "src_bug_fixed": "unbraced_multidigit_exponent_in_putnam1992a2",
+      "params": {
+        "c": 484,
+        "m": 968,
+        "x": "j",
+        "y": "z"
+      },
+      "orig_boxed_key": "1992",
+      "var_boxed_key": "968",
+      "similarity_ratio": 0.9372,
+      "oracle_verified": true,
+      "oracle_note": "SymPy exact integration for m=2,4,6 + FTC identity confirm integral=m for even m (orig=1992, var=968); fixed unbraced exponent.",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1993_A1",
+      "type": "constant",
+      "src_bug_fixed": "wrong_polynomial_degree_and_float_in_putnam1993a1",
+      "params": {
+        "m": 10,
+        "n": 13,
+        "c": "d"
+      },
+      "orig_boxed_key": "4/9",
+      "var_boxed_key": "\\frac{20\\sqrt{195}}{117}",
+      "similarity_ratio": 0.3037,
+      "oracle_verified": true,
+      "oracle_note": "SymPy exact integral solution confirms orig=4/9 and var=\\frac{20 \\sqrt{195}}{117} (m=10, n=13); fixed quadratic/float bug.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "1993_B1",
+      "type": "constant",
+      "src_bug_fixed": "replace_map_sequential_collision_in_putnam1993b1",
+      "params": {
+        "m": "j",
+        "n": "f",
+        "k": "b",
+        "a": 1211
+      },
+      "orig_boxed_key": "3987",
+      "var_boxed_key": "2423",
+      "similarity_ratio": 0.9076,
+      "oracle_verified": true,
+      "oracle_note": "Exact brute force (a=2..25) + exhaustive witness check on a=1211 confirm 2a+1 (orig=3987, var=2423); fixed replace_map collision.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1994_A2",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "a": 47,
+        "b": 23,
+        "A": "Z"
+      },
+      "orig_boxed_key": "\\frac{2}{9}",
+      "var_boxed_key": "\\frac{47}{529}",
+      "similarity_ratio": 0.9841,
+      "oracle_verified": true,
+      "oracle_note": "Exact ellipse-parametrization area check confirms m=a/b^2 for orig=2/9 and var=\\frac{47}{529} (a=47, b=23).",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "1998_A1",
+      "type": "constant",
+      "src_bug_fixed": "missing_r_and_sign_bug_in_putnam1998a1",
+      "params": {
+        "h": 57,
+        "r": 64
+      },
+      "orig_boxed_key": "(9\\sqrt{2}-6)/7",
+      "var_boxed_key": "\\frac{466944}{4943}-\\frac{207936\\sqrt{2}}{4943}",
+      "similarity_ratio": 0.9794,
+      "oracle_verified": true,
+      "oracle_note": "SymPy similar-triangle solve confirms orig=(9sqrt(2)-6)/7 and var=\\frac{466944}{4943} - \\frac{207936 \\sqrt{2}}{4943} > 0 (h=57, r=64); fixed missing r & sign bug.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "1998_B5",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "N": "H",
+        "i": 259
+      },
+      "orig_boxed_key": "1",
+      "var_boxed_key": "3",
+      "similarity_ratio": 0.9448,
+      "oracle_verified": true,
+      "oracle_note": "Exact 4000-digit math.isqrt confirms 1000th digit=1 (orig) and 259th digit=3 (var).",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2001_A4",
+      "type": "constant",
+      "src_bug_fixed": "missing_area_factor_on_7_in_putnam2001a4",
+      "params": {
+        "area": 86
+      },
+      "orig_boxed_key": "\\frac{7-3\\sqrt{5}}{4}",
+      "var_boxed_key": "\\frac{86(7-3\\sqrt{5})}{4}",
+      "similarity_ratio": 0.3625,
+      "oracle_verified": true,
+      "oracle_note": "SymPy affine scaling confirms area*(7-3sqrt(5))/4 > 0 for orig=1 and var=86; fixed missing factor on 7.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "2002_B1",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "m": 160,
+        "n": 90,
+        "total": 250
+      },
+      "orig_boxed_key": "1/99",
+      "var_boxed_key": "\\frac{1}{249}",
+      "similarity_ratio": 0.9217,
+      "oracle_verified": true,
+      "oracle_note": "Exact Fraction Polya-urn DP (N=2..25) confirms uniform 1/(N-1): orig=1/99, var=1/249.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2011_A1",
+      "type": "constant",
+      "src_bug_fixed": "unrenamed_P_n_in_putnam2011a1",
+      "params": {
+        "x": "c",
+        "y": "z",
+        "P": "L",
+        "n": 704
+      },
+      "orig_boxed_key": "10053",
+      "var_boxed_key": "3518",
+      "similarity_ratio": 0.7783,
+      "oracle_verified": true,
+      "oracle_note": "Constructive 2-step/6-step spiral witness verification on n=5,6,8 confirms 5n-2 (orig=10053, var=3518); fixed un-renamed P_n.",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2014_A4",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "X": "H",
+        "x": 490
+      },
+      "orig_boxed_key": "\\frac{1}{3}",
+      "var_boxed_key": "0",
+      "similarity_ratio": 0.8681,
+      "oracle_verified": true,
+      "oracle_note": "Exact moment witness + LP over k=0..24 confirm min P(X=0)=1/3 (orig) and min P(X=490)=0 (var).",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2014_B2",
+      "type": "constant",
+      "src_bug_fixed": "exp10_G070_even_k_and_braced_limits_in_putnam2014b2",
+      "params": {
+        "f": "m",
+        "x": "s",
+        "k": 186
+      },
+      "orig_boxed_key": "\\log\\frac{4}{3}",
+      "var_boxed_key": "\\log\\frac{34969}{744}",
+      "similarity_ratio": 0.8822,
+      "oracle_verified": true,
+      "oracle_note": "SymPy exact integral + 2000-bin LP confirm log((k+1)^2/(4k)) on orig k=3 (log 4/3) and EVEN var k=186 (\\log\\frac{34969}{744}); Exp 10 G070 fix.",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "2018_A3",
+      "type": "significant",
+      "src_bug_fixed": "none",
+      "params": {
+        "is_cos": false,
+        "x": "z"
+      },
+      "orig_boxed_key": "480/49",
+      "var_boxed_key": "-\\frac{480}{49}",
+      "similarity_ratio": 0.915,
+      "oracle_verified": true,
+      "oracle_note": "Exact KKT boundary enumeration confirms max sum(y^3)=120/49 -> orig=+480/49, significant var=-480/49.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2019_B5",
+      "type": "constant",
+      "src_bug_fixed": "unrenamed_j_over_k_in_putnam2019b5",
+      "params": {
+        "deg": 7973,
+        "F": "D",
+        "j": "v",
+        "k": "t"
+      },
+      "orig_boxed_key": "2019/1010",
+      "var_boxed_key": "\\frac{15949}{7975}",
+      "similarity_ratio": 0.4,
+      "oracle_verified": true,
+      "oracle_note": "SymPy polynomial interpolation (deg=2..8) + gcd=1 confirm (2d+3)/(d+2): orig=2019/1010, var=15949/7975; fixed un-renamed j/k.",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2020_A1",
+      "type": "constant",
+      "src_bug_fixed": "mod4_sum_bug_and_double_brace_in_putnam2020a1",
+      "params": {
+        "N": "B",
+        "x": 3,
+        "y": 2,
+        "k": 20200,
+        "m": 3
+      },
+      "orig_boxed_key": "508536",
+      "var_boxed_key": "50984802",
+      "similarity_ratio": 0.984,
+      "oracle_verified": true,
+      "oracle_note": "Exact summation + closed-form check confirm orig=508536 and var=50984802 (k=20200, m=3, old buggy formula gave 50989851); fixed mod-4 & double-brace bugs.",
+      "v4_was_excluded_text_changed": true,
+      "v4_had_key_change_K1": true
+    },
+    {
+      "pair_id": "2021_A1",
+      "type": "constant",
+      "src_bug_fixed": "greedy_off_by_2_bug_in_putnam2021a1",
+      "params": {
+        "n": 3772,
+        "old_buggy_answer": 1080,
+        "witness_tail_hops": 6
+      },
+      "orig_boxed_key": "578",
+      "var_boxed_key": "1078",
+      "similarity_ratio": 0.9788,
+      "oracle_verified": true,
+      "oracle_note": "Parity lower bound + explicit length-5 step construction confirm orig=578 and var=1078 (n=3772, old buggy generator gave 1080); fixed greedy off-by-2 bug.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2023_A1",
+      "type": "constant",
+      "src_bug_fixed": "exp10_G092_strict_ineq_and_double_brace_in_putnam2023a1",
+      "params": {
+        "n": "b",
+        "x": "j",
+        "f": "t",
+        "c_2023": 35720,
+        "exact_pyramidal_m": 47
+      },
+      "orig_boxed_key": "18",
+      "var_boxed_key": "48",
+      "similarity_ratio": 0.6836,
+      "oracle_verified": true,
+      "oracle_note": "SymPy 2nd-derivative check (n=1..6) + exact square-pyramidal boundary check confirm orig=18 and var=48 (c=35720=S(47)); Exp 10 G092 + double-brace fix.",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    },
+    {
+      "pair_id": "2023_A5",
+      "type": "constant",
+      "src_bug_fixed": "none",
+      "params": {
+        "fn_f": "w",
+        "var_k": "d",
+        "var_z": "s",
+        "n": 1073
+      },
+      "orig_boxed_key": "-\\frac{3^{1011}-3}{2}",
+      "var_boxed_key": "-\\frac{3^{1074}-3}{2}",
+      "similarity_ratio": 0.4375,
+      "oracle_verified": true,
+      "oracle_note": "SymPy exact polynomial Vieta check (n=1,2,3) confirms degree=3 and root sum=-(3^(n+1)-3)/2 (orig n=1010, var n=1073).",
+      "v4_was_excluded_text_changed": false,
+      "v4_had_key_change_K1": false
+    }
+  ]
+}
