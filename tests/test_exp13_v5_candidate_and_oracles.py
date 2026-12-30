@@ -106,6 +106,8 @@ def test_exp13_original_key_negative_control_rejects_wrong_key():
     """Negative control (Codex QA M3): mutating a supplied Original key must fail verification."""
     import importlib.util
 
+    pytest.importorskip("scipy", reason="build_and_verify_v5_candidate.py needs scipy; CI workflow installs it only if tests.yml lists it")
+
     spec = importlib.util.spec_from_file_location(
         "exp13_builder",
         EXP13 / "expt_v1/scripts/build_and_verify_v5_candidate.py",
