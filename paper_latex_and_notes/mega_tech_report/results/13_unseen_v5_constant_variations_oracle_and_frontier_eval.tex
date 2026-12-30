@@ -20,7 +20,7 @@ Model & Thinking effort & Valid/46 & Orig \texttt{mv\_v2} & VarV5 \texttt{mv\_v2
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item All $3/3$ \texttt{mv\_v2} misses ($22/23$ on both splits) occur solely on \texttt{2014\_B2} because \texttt{math\_verify==0.9.0} parses bare \texttt{\textbackslash{}log} as base-10 while every model wrote \texttt{\textbackslash{}ln}; under \texttt{em\_v2} (natural log), all $3$ models achieve $23/23$ ($100.0\%$) on both splits ($22/22$ on post-hoc strictly parameter-unseen $n=22$ excluding \texttt{2018\_A3}).
+  \item Each model's sole miss on each split was \texttt{2014\_B2}. The grader \texttt{math\_verify} (0.9.0) interprets bare \texttt{\textbackslash{}log} as base 10. All three models wrote \texttt{\textbackslash{}ln}. Under \texttt{em\_v2}, all three scored $23/23$ on each split and $22/22$ after excluding \texttt{2018\_A3} in a post hoc check.
   \item Statistical boundary: degenerate $[0.0, 0.0]$ bootstrap CIs and $0/69$ shared-template discordances ($1$ draw/template) establish no observed drop on this frozen $N=23$ panel, not population equivalence; exact two-sided McNemar $80\%$ power requires $\approx 32.20$\,pp unadjusted ($\approx 36.79$\,pp at Holm $\alpha=0.05/3$).
   \item Execution \& Rule~43 boundary: $0$ observed tool calls across all $138$ recovered slots ($46/46$ Codex rollouts verified; Claude ran with \texttt{--tools ""} under local global agent instructions); all candidate files remain unpromoted inside Experiment~13 with \path{data/} and \path{src/} untouched pending Rule~43 Seat~B (\texttt{claude-fable-5-1} \texttt{max}) and human approval.
 \end{itemize}

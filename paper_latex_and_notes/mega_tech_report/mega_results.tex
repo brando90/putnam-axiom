@@ -8,6 +8,8 @@
 4 & 12-20-2026 & 11 & Under unreviewed draft keys, model rankings stay intact (Spearman 0.9991 to 1.0) and the matched-pair original-minus-variation drop goes from a median of 10.77 pp to 0.0 pp; a sensitivity analysis, not a corrected benchmark. \\
 5 & 12-28-2026 & 12 & Blind GPT-6 Astra (ultra) verification of all 130 Exp 11 draft key edits accepts 64/130 strictly (91/130 lenient, 39/130 rejected) and 32/45 comparable variation edits; re-scoring keeps rankings stable (Spearman >= 0.9991) and the 65-pair median drop at 1.54 pp strict / 0.0 pp lenient (data/ untouched). \\
 6 & 12-29-2026 & 13 & Pre-registered 3-lab frontier eval (138 recovered slots / 172 saved records, 0.00 USD) on frozen 23-template Variations v5 constant/significant panel (22/23 strictly parameter-unseen, 14/23 generator bugs fixed in candidate, data/src untouched) shows no observed drop: median mv v2 drop 0.0 pp, 0/3 Holm-sig, 0/69 discordant model-pairs p=1.0000. \\
+7 & 12-30-2026 & 14 & Across 15 models, mean accuracy rose 9.9 points on 67 comparable variations under draft keys. Kendall rank correlation was 0.995 [0.948, 1.000]. \\
+8 & 12-30-2026 & 15 & Any four of six edits removed at least half the median gap across 15 models on 65 pairs. No set of three did. One withdrawal already exceeded the earlier two-point limit. \\
 \bottomrule
 \end{longtable}
 
@@ -40,3 +42,13 @@
 \section{Exp 13: Clean Variations v5 Constant-Perturbation Candidate and 3-Lab Frontier Evaluation (12-29-2026)}
 \ResultMeta{6}{13}{12-29-2026 14:09}{13_unseen_v5_constant_variations_oracle_and_frontier_eval_start_29Dec2026}
 \input{results/13_unseen_v5_constant_variations_oracle_and_frontier_eval}
+
+\clearpage
+\section{Experiment 14. Model rankings under different answer keys}
+\ResultMeta{7}{14}{12-30-2026 12:20}{14_benchmark_noise_vs_model_rankings_putnam_veribench_imagenot_mini_start_30Dec2026}
+\input{results/14_noise_and_model_rankings}
+
+\clearpage
+\section{Experiment 15. How many proposed edits matter?}
+\ResultMeta{8}{15}{12-30-2026 17:01}{15_matched65_key_subset_sensitivity_start_30Dec2026}
+\input{results/15_matched65_key_sensitivity}

@@ -6,6 +6,8 @@
 
 As of 12-30-2026 17:01 CST, the [preregistered analysis](PREREG.md) is complete. The second mathematical review is pending. No released keys changed. [Companion document](https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit).
 
+[Detailed results and all nine edits](expt_v1/results/RESULTS_key_sensitivity.md) · [One-page evidence sheet](../../paper_latex_and_notes/mega_tech_report/erratum_evidence.pdf) · [Erratum packet](../../docs/ERRATUM_PACKET_12-30-2026.md)
+
 ## Evidence
 
 | Analysis | Thinking effort | Median gap in points [95% interval] | Denominator |
