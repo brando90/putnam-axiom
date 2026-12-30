@@ -1,0 +1,7 @@
+# Experiment 15 • Matched-pair sensitivity • 12-30-2026
+
+**Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/15_matched65_key_subset_sensitivity_start_30Dec2026/README.md>
+
+**TLDR:** This experiment tests whether the benchmark's apparent reasoning gap depends on one disputed answer-key edit. The [preregistration](PREREG.md) fixes the half-gap criterion and all controls.
+
+As of 12-30-2026 16:56 CST the protocol is frozen for local Python 3 computation. [Inputs](inputs.sha256) pin the pair map, archived scores, verdict ledger and endpoint checks. The [execution brief](expt_v1/cc.md) covers reproduction. [Results](results.md) are a live dependency of the erratum and pending second-family review. Keep this folder active through adjudication. Thinking effort for arithmetic is inapplicable.
