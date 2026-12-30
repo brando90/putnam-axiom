@@ -1,0 +1,136 @@
+template,key,verdict,model,thinking_effort,mv_gap_change,em_gap_change
+1947_11,V:060,ACCEPT,astra6,max,-1,-1
+1947_11,V:060,ACCEPT,astra62,max,-1,-1
+1947_11,V:060,ACCEPT,deepseekv41flash,default (unset),0,0
+1947_11,V:060,ACCEPT,fable52max,max,-1,-1
+1947_11,V:060,ACCEPT,gem38flash,high,-1,-1
+1947_11,V:060,ACCEPT,gemini4_argon_high,high,-1,-1
+1947_11,V:060,ACCEPT,gemini4_carbon_high,high,-1,-1
+1947_11,V:060,ACCEPT,gemini4_neon_xhigh,xhigh,-1,-1
+1947_11,V:060,ACCEPT,glm53,default (unset),-1,-1
+1947_11,V:060,ACCEPT,gpt4o,n/a (non-reasoning),0,0
+1947_11,V:060,ACCEPT,gpt55,high,0,0
+1947_11,V:060,ACCEPT,kimik3,default (unset),-1,-1
+1947_11,V:060,ACCEPT,opus55,default (unset),-1,-1
+1947_11,V:060,ACCEPT,qwen2math7b,n/a (non-reasoning),0,0
+1947_11,V:060,ACCEPT,sonnet55,default (unset),-1,-1
+1966_B1,V:145,ACCEPT,astra6,max,-1,-1
+1966_B1,V:145,ACCEPT,astra62,max,-1,-1
+1966_B1,V:145,ACCEPT,deepseekv41flash,default (unset),-1,-1
+1966_B1,V:145,ACCEPT,fable52max,max,-1,-1
+1966_B1,V:145,ACCEPT,gem38flash,high,-1,-1
+1966_B1,V:145,ACCEPT,gemini4_argon_high,high,-1,-1
+1966_B1,V:145,ACCEPT,gemini4_carbon_high,high,-1,-1
+1966_B1,V:145,ACCEPT,gemini4_neon_xhigh,xhigh,-1,-1
+1966_B1,V:145,ACCEPT,glm53,default (unset),0,0
+1966_B1,V:145,ACCEPT,gpt4o,n/a (non-reasoning),0,0
+1966_B1,V:145,ACCEPT,gpt55,high,-1,-1
+1966_B1,V:145,ACCEPT,kimik3,default (unset),-1,-1
+1966_B1,V:145,ACCEPT,opus55,default (unset),-1,-1
+1966_B1,V:145,ACCEPT,qwen2math7b,n/a (non-reasoning),-1,-1
+1966_B1,V:145,ACCEPT,sonnet55,default (unset),-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,astra6,max,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,astra62,max,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,deepseekv41flash,default (unset),0,0
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,fable52max,max,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,gem38flash,high,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,gemini4_argon_high,high,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,gemini4_carbon_high,high,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,gemini4_neon_xhigh,xhigh,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,glm53,default (unset),0,0
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,gpt4o,n/a (non-reasoning),-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,gpt55,high,-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,kimik3,default (unset),0,0
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,opus55,default (unset),-1,-1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,qwen2math7b,n/a (non-reasoning),1,1
+1970_A5,V:195,ACCEPT_WITH_CONVENTION_CAVEAT,sonnet55,default (unset),-1,-1
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,astra6,max,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,astra62,max,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,deepseekv41flash,default (unset),0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,fable52max,max,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,gem38flash,high,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,gemini4_argon_high,high,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,gemini4_carbon_high,high,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,gemini4_neon_xhigh,xhigh,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,glm53,default (unset),0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,gpt4o,n/a (non-reasoning),0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,gpt55,high,0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,kimik3,default (unset),0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,opus55,default (unset),0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,qwen2math7b,n/a (non-reasoning),0,0
+1975_A4,O:1975_A4,REJECT_K0_ALREADY_CORRECT,sonnet55,default (unset),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,astra6,max,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,astra62,max,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,deepseekv41flash,default (unset),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,fable52max,max,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,gem38flash,high,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,gemini4_argon_high,high,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,gemini4_carbon_high,high,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,gemini4_neon_xhigh,xhigh,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,glm53,default (unset),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,gpt4o,n/a (non-reasoning),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,gpt55,high,0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,kimik3,default (unset),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,opus55,default (unset),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,qwen2math7b,n/a (non-reasoning),0,0
+1975_A4,V:230,REJECT_K0_ALREADY_CORRECT,sonnet55,default (unset),0,0
+1989_A1,V:260,ACCEPT,astra6,max,-1,-1
+1989_A1,V:260,ACCEPT,astra62,max,-1,-1
+1989_A1,V:260,ACCEPT,deepseekv41flash,default (unset),-1,-1
+1989_A1,V:260,ACCEPT,fable52max,max,-1,-1
+1989_A1,V:260,ACCEPT,gem38flash,high,-1,-1
+1989_A1,V:260,ACCEPT,gemini4_argon_high,high,-1,-1
+1989_A1,V:260,ACCEPT,gemini4_carbon_high,high,-1,-1
+1989_A1,V:260,ACCEPT,gemini4_neon_xhigh,xhigh,-1,-1
+1989_A1,V:260,ACCEPT,glm53,default (unset),0,0
+1989_A1,V:260,ACCEPT,gpt4o,n/a (non-reasoning),-1,-1
+1989_A1,V:260,ACCEPT,gpt55,high,-1,-1
+1989_A1,V:260,ACCEPT,kimik3,default (unset),-1,-1
+1989_A1,V:260,ACCEPT,opus55,default (unset),-1,-1
+1989_A1,V:260,ACCEPT,qwen2math7b,n/a (non-reasoning),-1,-1
+1989_A1,V:260,ACCEPT,sonnet55,default (unset),-1,-1
+1993_A1,V:275,ACCEPT,astra6,max,-1,-1
+1993_A1,V:275,ACCEPT,astra62,max,-1,-1
+1993_A1,V:275,ACCEPT,deepseekv41flash,default (unset),-1,-1
+1993_A1,V:275,ACCEPT,fable52max,max,-1,-1
+1993_A1,V:275,ACCEPT,gem38flash,high,-1,-1
+1993_A1,V:275,ACCEPT,gemini4_argon_high,high,-1,-1
+1993_A1,V:275,ACCEPT,gemini4_carbon_high,high,-1,-1
+1993_A1,V:275,ACCEPT,gemini4_neon_xhigh,xhigh,-1,-1
+1993_A1,V:275,ACCEPT,glm53,default (unset),-1,-1
+1993_A1,V:275,ACCEPT,gpt4o,n/a (non-reasoning),0,0
+1993_A1,V:275,ACCEPT,gpt55,high,-1,-1
+1993_A1,V:275,ACCEPT,kimik3,default (unset),-1,-1
+1993_A1,V:275,ACCEPT,opus55,default (unset),-1,-1
+1993_A1,V:275,ACCEPT,qwen2math7b,n/a (non-reasoning),0,0
+1993_A1,V:275,ACCEPT,sonnet55,default (unset),-1,-1
+1998_A1,V:300,ACCEPT,astra6,max,-1,-1
+1998_A1,V:300,ACCEPT,astra62,max,-1,-1
+1998_A1,V:300,ACCEPT,deepseekv41flash,default (unset),-1,-1
+1998_A1,V:300,ACCEPT,fable52max,max,-1,-1
+1998_A1,V:300,ACCEPT,gem38flash,high,-1,-1
+1998_A1,V:300,ACCEPT,gemini4_argon_high,high,-1,-1
+1998_A1,V:300,ACCEPT,gemini4_carbon_high,high,-1,-1
+1998_A1,V:300,ACCEPT,gemini4_neon_xhigh,xhigh,-1,-1
+1998_A1,V:300,ACCEPT,glm53,default (unset),0,0
+1998_A1,V:300,ACCEPT,gpt4o,n/a (non-reasoning),0,0
+1998_A1,V:300,ACCEPT,gpt55,high,-1,-1
+1998_A1,V:300,ACCEPT,kimik3,default (unset),-1,-1
+1998_A1,V:300,ACCEPT,opus55,default (unset),-1,-1
+1998_A1,V:300,ACCEPT,qwen2math7b,n/a (non-reasoning),0,0
+1998_A1,V:300,ACCEPT,sonnet55,default (unset),-1,-1
+2001_A4,V:310,ACCEPT,astra6,max,-1,-1
+2001_A4,V:310,ACCEPT,astra62,max,-1,-1
+2001_A4,V:310,ACCEPT,deepseekv41flash,default (unset),-1,-1
+2001_A4,V:310,ACCEPT,fable52max,max,-1,-1
+2001_A4,V:310,ACCEPT,gem38flash,high,-1,-1
+2001_A4,V:310,ACCEPT,gemini4_argon_high,high,-1,-1
+2001_A4,V:310,ACCEPT,gemini4_carbon_high,high,-1,-1
+2001_A4,V:310,ACCEPT,gemini4_neon_xhigh,xhigh,-1,-1
+2001_A4,V:310,ACCEPT,glm53,default (unset),0,0
+2001_A4,V:310,ACCEPT,gpt4o,n/a (non-reasoning),0,0
+2001_A4,V:310,ACCEPT,gpt55,high,-1,-1
+2001_A4,V:310,ACCEPT,kimik3,default (unset),-1,-1
+2001_A4,V:310,ACCEPT,opus55,default (unset),-1,-1
+2001_A4,V:310,ACCEPT,qwen2math7b,n/a (non-reasoning),0,0
+2001_A4,V:310,ACCEPT,sonnet55,default (unset),-1,-1

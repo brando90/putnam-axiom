@@ -1,0 +1,1954 @@
+{
+  "pairs": 65,
+  "control_pairs": 57,
+  "models": {
+    "astra6": {
+      "id": "gpt-6-astra",
+      "thinking_effort": "max",
+      "ineligible_slots": 0
+    },
+    "astra62": {
+      "id": "gpt-6.2-astra",
+      "thinking_effort": "max",
+      "ineligible_slots": 0
+    },
+    "deepseekv41flash": {
+      "id": "DeepSeek V4.1 Flash 1017",
+      "thinking_effort": "default (unset)",
+      "ineligible_slots": 27
+    },
+    "fable52max": {
+      "id": "claude-fable-5-2",
+      "thinking_effort": "max",
+      "ineligible_slots": 0
+    },
+    "gem38flash": {
+      "id": "gemini-3.8-flash",
+      "thinking_effort": "high",
+      "ineligible_slots": 0
+    },
+    "gemini4_argon_high": {
+      "id": "gemini-4-argon-high",
+      "thinking_effort": "high",
+      "ineligible_slots": 0
+    },
+    "gemini4_carbon_high": {
+      "id": "gemini-4-carbon-high",
+      "thinking_effort": "high",
+      "ineligible_slots": 4
+    },
+    "gemini4_neon_xhigh": {
+      "id": "gemini-4-neon-xhigh",
+      "thinking_effort": "xhigh",
+      "ineligible_slots": 0
+    },
+    "glm53": {
+      "id": "GLM 5.3",
+      "thinking_effort": "default (unset)",
+      "ineligible_slots": 83
+    },
+    "gpt4o": {
+      "id": "gpt-4o",
+      "thinking_effort": "n/a (non-reasoning)",
+      "ineligible_slots": 0
+    },
+    "gpt55": {
+      "id": "gpt-5.5",
+      "thinking_effort": "high",
+      "ineligible_slots": 0
+    },
+    "kimik3": {
+      "id": "Kimi K3",
+      "thinking_effort": "default (unset)",
+      "ineligible_slots": 22
+    },
+    "opus55": {
+      "id": "claude-opus-5-5",
+      "thinking_effort": "default (unset)",
+      "ineligible_slots": 0
+    },
+    "qwen2math7b": {
+      "id": "Qwen/Qwen2-Math-7B-Instruct",
+      "thinking_effort": "n/a (non-reasoning)",
+      "ineligible_slots": 0
+    },
+    "sonnet55": {
+      "id": "claude-sonnet-5-5",
+      "thinking_effort": "default (unset)",
+      "ineligible_slots": 0
+    }
+  },
+  "keys": {
+    "O:1975_A4": "REJECT_K0_ALREADY_CORRECT",
+    "V:060": "ACCEPT",
+    "V:145": "ACCEPT",
+    "V:195": "ACCEPT_WITH_CONVENTION_CAVEAT",
+    "V:230": "REJECT_K0_ALREADY_CORRECT",
+    "V:260": "ACCEPT",
+    "V:275": "ACCEPT",
+    "V:300": "ACCEPT",
+    "V:310": "ACCEPT"
+  },
+  "mv": {
+    "median_counts": {
+      "released": 7,
+      "strict": 1,
+      "lenient": 0,
+      "draft": 0,
+      "control": 0
+    },
+    "by_model": {
+      "astra6": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "astra62": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "deepseekv41flash": {
+        "released": 8,
+        "strict": 3,
+        "lenient": 3,
+        "draft": 3,
+        "control": 3
+      },
+      "fable52max": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "gem38flash": {
+        "released": 8,
+        "strict": 2,
+        "lenient": 1,
+        "draft": 1,
+        "control": 1
+      },
+      "gemini4_argon_high": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "gemini4_carbon_high": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "gemini4_neon_xhigh": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "glm53": {
+        "released": 3,
+        "strict": 1,
+        "lenient": 1,
+        "draft": 1,
+        "control": 0
+      },
+      "gpt4o": {
+        "released": -1,
+        "strict": -2,
+        "lenient": -3,
+        "draft": -3,
+        "control": -3
+      },
+      "gpt55": {
+        "released": 7,
+        "strict": 2,
+        "lenient": 1,
+        "draft": 1,
+        "control": 0
+      },
+      "kimik3": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 1,
+        "draft": 1,
+        "control": 2
+      },
+      "opus55": {
+        "released": 5,
+        "strict": -1,
+        "lenient": -2,
+        "draft": -2,
+        "control": -2
+      },
+      "qwen2math7b": {
+        "released": 2,
+        "strict": 0,
+        "lenient": 1,
+        "draft": 1,
+        "control": 2
+      },
+      "sonnet55": {
+        "released": 9,
+        "strict": 3,
+        "lenient": 2,
+        "draft": 2,
+        "control": 2
+      }
+    },
+    "grid": [
+      {
+        "mode": "withdraw",
+        "keys": [],
+        "median_count": 1,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:300"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:310"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 7,
+        "passes": false
+      },
+      {
+        "mode": "add",
+        "keys": [],
+        "median_count": 1,
+        "passes": true
+      },
+      {
+        "mode": "add",
+        "keys": [
+          "V:195"
+        ],
+        "median_count": 0,
+        "passes": true
+      }
+    ],
+    "range_min_max_pass_total": {
+      "0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "1": [
+        2,
+        2,
+        6,
+        6
+      ],
+      "2": [
+        3,
+        3,
+        15,
+        15
+      ],
+      "3": [
+        4,
+        4,
+        0,
+        20
+      ],
+      "4": [
+        5,
+        5,
+        0,
+        15
+      ],
+      "5": [
+        6,
+        6,
+        0,
+        6
+      ],
+      "6": [
+        7,
+        7,
+        0,
+        1
+      ]
+    },
+    "robust_to_one": true,
+    "minimum_breaks": [
+      [
+        "V:060",
+        "V:145",
+        "V:260"
+      ],
+      [
+        "V:060",
+        "V:145",
+        "V:275"
+      ],
+      [
+        "V:060",
+        "V:145",
+        "V:300"
+      ],
+      [
+        "V:060",
+        "V:145",
+        "V:310"
+      ],
+      [
+        "V:060",
+        "V:260",
+        "V:275"
+      ],
+      [
+        "V:060",
+        "V:260",
+        "V:300"
+      ],
+      [
+        "V:060",
+        "V:260",
+        "V:310"
+      ],
+      [
+        "V:060",
+        "V:275",
+        "V:300"
+      ],
+      [
+        "V:060",
+        "V:275",
+        "V:310"
+      ],
+      [
+        "V:060",
+        "V:300",
+        "V:310"
+      ],
+      [
+        "V:145",
+        "V:260",
+        "V:275"
+      ],
+      [
+        "V:145",
+        "V:260",
+        "V:300"
+      ],
+      [
+        "V:145",
+        "V:260",
+        "V:310"
+      ],
+      [
+        "V:145",
+        "V:275",
+        "V:300"
+      ],
+      [
+        "V:145",
+        "V:275",
+        "V:310"
+      ],
+      [
+        "V:145",
+        "V:300",
+        "V:310"
+      ],
+      [
+        "V:260",
+        "V:275",
+        "V:300"
+      ],
+      [
+        "V:260",
+        "V:275",
+        "V:310"
+      ],
+      [
+        "V:260",
+        "V:300",
+        "V:310"
+      ],
+      [
+        "V:275",
+        "V:300",
+        "V:310"
+      ]
+    ],
+    "all_caveat_combinations_pass": true,
+    "control_exceeds_half": false,
+    "bootstrap_95_pp": {
+      "released": [
+        3.0769,
+        18.4615
+      ],
+      "strict": [
+        0.0,
+        4.6154
+      ],
+      "lenient": [
+        0.0,
+        0.0
+      ],
+      "reduction": [
+        3.0769,
+        16.9231
+      ],
+      "control": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "em": {
+    "median_counts": {
+      "released": 7,
+      "strict": 1,
+      "lenient": 0,
+      "draft": 0,
+      "control": 0
+    },
+    "by_model": {
+      "astra6": {
+        "released": 8,
+        "strict": 2,
+        "lenient": 1,
+        "draft": 1,
+        "control": 1
+      },
+      "astra62": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "deepseekv41flash": {
+        "released": 8,
+        "strict": 3,
+        "lenient": 3,
+        "draft": 3,
+        "control": 3
+      },
+      "fable52max": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "gem38flash": {
+        "released": 8,
+        "strict": 2,
+        "lenient": 1,
+        "draft": 1,
+        "control": 1
+      },
+      "gemini4_argon_high": {
+        "released": 6,
+        "strict": 0,
+        "lenient": -1,
+        "draft": -1,
+        "control": -1
+      },
+      "gemini4_carbon_high": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "gemini4_neon_xhigh": {
+        "released": 7,
+        "strict": 1,
+        "lenient": 0,
+        "draft": 0,
+        "control": 0
+      },
+      "glm53": {
+        "released": 3,
+        "strict": 1,
+        "lenient": 1,
+        "draft": 1,
+        "control": 0
+      },
+      "gpt4o": {
+        "released": -2,
+        "strict": -3,
+        "lenient": -4,
+        "draft": -4,
+        "control": -4
+      },
+      "gpt55": {
+        "released": 7,
+        "strict": 2,
+        "lenient": 1,
+        "draft": 1,
+        "control": 0
+      },
+      "kimik3": {
+        "released": 6,
+        "strict": 0,
+        "lenient": 0,
+        "draft": 0,
+        "control": 1
+      },
+      "opus55": {
+        "released": 6,
+        "strict": 0,
+        "lenient": -1,
+        "draft": -1,
+        "control": -1
+      },
+      "qwen2math7b": {
+        "released": 2,
+        "strict": 0,
+        "lenient": 1,
+        "draft": 1,
+        "control": 2
+      },
+      "sonnet55": {
+        "released": 8,
+        "strict": 2,
+        "lenient": 1,
+        "draft": 1,
+        "control": 1
+      }
+    },
+    "grid": [
+      {
+        "mode": "withdraw",
+        "keys": [],
+        "median_count": 1,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:300"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:310"
+        ],
+        "median_count": 2,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 3,
+        "passes": true
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 4,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 5,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 6,
+        "passes": false
+      },
+      {
+        "mode": "withdraw",
+        "keys": [
+          "V:060",
+          "V:145",
+          "V:260",
+          "V:275",
+          "V:300",
+          "V:310"
+        ],
+        "median_count": 7,
+        "passes": false
+      },
+      {
+        "mode": "add",
+        "keys": [],
+        "median_count": 1,
+        "passes": true
+      },
+      {
+        "mode": "add",
+        "keys": [
+          "V:195"
+        ],
+        "median_count": 0,
+        "passes": true
+      }
+    ],
+    "range_min_max_pass_total": {
+      "0": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "1": [
+        2,
+        2,
+        6,
+        6
+      ],
+      "2": [
+        3,
+        3,
+        15,
+        15
+      ],
+      "3": [
+        4,
+        4,
+        0,
+        20
+      ],
+      "4": [
+        5,
+        5,
+        0,
+        15
+      ],
+      "5": [
+        6,
+        6,
+        0,
+        6
+      ],
+      "6": [
+        7,
+        7,
+        0,
+        1
+      ]
+    },
+    "robust_to_one": true,
+    "minimum_breaks": [
+      [
+        "V:060",
+        "V:145",
+        "V:260"
+      ],
+      [
+        "V:060",
+        "V:145",
+        "V:275"
+      ],
+      [
+        "V:060",
+        "V:145",
+        "V:300"
+      ],
+      [
+        "V:060",
+        "V:145",
+        "V:310"
+      ],
+      [
+        "V:060",
+        "V:260",
+        "V:275"
+      ],
+      [
+        "V:060",
+        "V:260",
+        "V:300"
+      ],
+      [
+        "V:060",
+        "V:260",
+        "V:310"
+      ],
+      [
+        "V:060",
+        "V:275",
+        "V:300"
+      ],
+      [
+        "V:060",
+        "V:275",
+        "V:310"
+      ],
+      [
+        "V:060",
+        "V:300",
+        "V:310"
+      ],
+      [
+        "V:145",
+        "V:260",
+        "V:275"
+      ],
+      [
+        "V:145",
+        "V:260",
+        "V:300"
+      ],
+      [
+        "V:145",
+        "V:260",
+        "V:310"
+      ],
+      [
+        "V:145",
+        "V:275",
+        "V:300"
+      ],
+      [
+        "V:145",
+        "V:275",
+        "V:310"
+      ],
+      [
+        "V:145",
+        "V:300",
+        "V:310"
+      ],
+      [
+        "V:260",
+        "V:275",
+        "V:300"
+      ],
+      [
+        "V:260",
+        "V:275",
+        "V:310"
+      ],
+      [
+        "V:260",
+        "V:300",
+        "V:310"
+      ],
+      [
+        "V:275",
+        "V:300",
+        "V:310"
+      ]
+    ],
+    "all_caveat_combinations_pass": true,
+    "control_exceeds_half": false
+  }
+}
