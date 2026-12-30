@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/putnam-axiom/blob/main/experiments/14_benchmark_noise_vs_model_rankings_putnam_veribench_imagenot_mini_start_30Dec2026/README.md>
 
-**TLDR:** Tests the claim of "ImageNot: A contrast with ImageNet preserves model rankings" (Olawale Salaudeen and Moritz Hardt, arXiv 2404.02112) on our own benchmarks: when noise or key errors hit every model, do rankings stay put while absolute scores drop? Status: E1 (Putnam-AXIOM) and E3 (VeriBench) are complete on archived per-item scores at $0; E2 (scaled-down ImageNot reproduction, train from scratch) is built and smoke-tested, its runs are pending free GPU capacity. See [`results.md`](results.md).
+**TLDR:** Tests the claim of "ImageNot: A contrast with ImageNet preserves model rankings" (Olawale Salaudeen and Moritz Hardt, arXiv 2404.02112) on our own benchmarks: when noise or key errors hit every model, do rankings stay put while absolute scores drop? Status: E1 (Putnam-AXIOM) and E3 (VeriBench) are complete on archived per-item scores at $0; E2 (scaled-down ImageNot reproduction, train from scratch) ran as a reduced CPU recipe (60 runs): ranking tau 0.911, equal to seed noise; the full GPU recipe did not run. See [`results.md`](results.md).
 
 ## Hypothesis and decision criterion
 - **Question (Brando Miranda, 12-30-2026):** if the noise or penalty is systematic enough that all models are penalized the same way, only absolute values change and the ranking does not.
@@ -17,6 +17,6 @@
 `expt_v1/scripts/` (E1, E1c, E3 analyses and tables), `expt_v1/results/` (JSON, tables, logs), `expt_v1/plots/`, `expt_v1/inputs/` (VeriBench matrices), `expt_v1/imagenot_mini/` (E2 code, class lists, manifest, aggregation), [`results.md`](results.md), [`CKPT_exp14_ranking_noise.md`](CKPT_exp14_ranking_noise.md).
 
 ## Status (12-30-2026)
-E1, E1c, E3 complete. E2 not yet run (see `results.md`).
+E1, E1c, E3 complete. E2 complete in its reduced CPU form (see `results.md`); the full GPU recipe is open.
 
 **TLDR-end:** [putnam-axiom: ranking-vs-noise] Systematic key errors on Putnam-AXIOM and VeriBench leave model rankings essentially unchanged while simulated absolute scores move about 8 to 39 pp (the real key change moves them up to 12 pp), but independent per-cell noise and errors that favour weaker models do reorder them.

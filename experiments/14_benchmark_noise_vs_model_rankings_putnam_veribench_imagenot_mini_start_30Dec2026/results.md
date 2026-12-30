@@ -1,12 +1,13 @@
 # Experiment 14 Live Results: does systematic benchmark noise change model rankings? (12-30-2026)
 
-**Status:** E1, E1c, E3 COMPLETE (CPU, $0, no model calls). E2 (ImageNot-mini, train from scratch) built and smoke-tested, runs pending free GPU capacity (see E2 section).
+**Status:** E1, E1c, E3 COMPLETE (CPU, $0, no model calls). E2 (ImageNot-mini-CPU, 60 runs trained from scratch, reduced recipe) COMPLETE; the full GPU recipe did not run.
 **Thinking effort:** `n/a (code)` for every analysis here. The archived model outputs scored in E1 were produced at the per-model efforts in the table below.
 
 ## Headline
 - **Putnam-AXIOM, real key change (released keys to draft keys):** rankings preserved. Kendall tau 1.000 on originals and 0.995 [0.948, 1.000] on the 15-model matched variation split, while mean accuracy on variations moves +9.9 pp (originals +0.0 pp). The shift is **not uniform**: strong models gain about 12 pp, weak ones about 3 pp, so "every model is penalized the same way" does not hold in absolute terms here: the nine strongest models gain +11.9 pp, glm53 +4.5, gpt4o and qwen2math7b +3.0. The order survives because the gain is largest for the models that already lead.
 - **Simulated systematic noise (E1, E3):** a wrong key on random items, or on the easiest items, leaves the ranking nearly intact even when mean accuracy falls 39 pp (S1 at p=0.5: tau 0.86 to 0.95; S3: tau at least 0.96). VeriBench's top four systems keep their order under whole-task defects (V1 to V3) up to p=0.5, and the real floor-vs-high scoring change keeps the top-4 order (tau 1.000).
 - **Where rankings DO change:** (1) independent per-cell grader noise (S2): tau 0.71 to 0.87 at p=0.1 and 0 at p=0.5, with a different top model in 36 to 77% of draws at p=0.1; (2) wrong keys that credit failing models (S4): tau 0.83 to 0.95 at p=0.1 (matched panels 0.83 and 0.85), top-1 model changes in 18 to 67% of draws; (3) a defect that hits only the best system (VeriBench V4): the top-4 order breaks at p=0.4 (analytic break-even 1 - 0.554/0.900 = 0.384); (4) ImageNot-style contrast on Putnam-AXIOM (originals vs variations, E1c): tau 0.917 [0.680, 0.942] for 15 models, a visible but modest reordering while accuracy drops 9.4 pp.
+- **ImageNot-style reproduction (E2, reduced CPU recipe, 10 architectures, ImageNet-100 vs name-disjoint Places-100, 3 seeds):** ranking preserved up to two near-ties, Kendall tau-b 0.911 [0.822, 1.000], Spearman 0.976, equal to the seed-to-seed tau (0.91 to 0.94), while mean accuracy drops 1.2 pp. The paper's tau = 1 is not reproduced exactly; our contrast and recipe are much smaller.
 - **Not a ranking claim:** the original-minus-variation drop itself does change under the draft keys (Experiment 11: median 10.77 pp to 0.0 pp). Rankings can survive while a derived quantity does not.
 
 ## Models scored in E1 (archived outputs of Experiments 02 and 03)
@@ -113,8 +114,31 @@ Real before/after: Kendall tau-b floor vs high ranking, all 10 systems: 0.816 (t
 | V3 flaky check: each system-task cell zeroed w.p. p | 1.00 [1.00,1.00] / 1.00 / 0.000 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.024 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.047 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.094 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.141 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.188 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.235 / 0.00 / 0.00 |
 | V4 key error hitting only the top system's cells | 1.00 [1.00,1.00] / 1.00 / 0.000 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.011 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.023 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.045 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.067 / 0.00 / 0.00 | 0.95 [0.93,1.00] / 0.73 / 0.090 / 0.82 / 0.82 | 0.93 [0.93,0.93] / 0.67 / 0.112 / 1.00 / 1.00 |
 
-## E2 ImageNot-mini (scaled-down reproduction): pending
-See the E2 section appended below when runs land. What exists: data on Sherlock (ImageNet-1k 100 classes vs Places365 100 name-disjoint classes, 64 px), `train.py`, a 54-run manifest, aggregation including the paper's second analysis and a post-hoc label-noise analysis. Blocker: Brando's Sherlock gpu jobs are at the per-user submit cap of 100, so no GPU job can be submitted; the CS GPU hosts are unreachable (Kerberos KDC down).
+## E2 ImageNot-mini-CPU (scaled-down ImageNot reproduction, trained from scratch): COMPLETE
+**What it is:** 100 ImageNet-1k classes (reference benchmark) vs 100 name-disjoint Places365 classes (the contrast benchmark; the paper's ImageNot is a different, web-scale contrast set whose images are not released). 10 architectures, 3 seeds each, 60 runs, trained from scratch on Sherlock `normal` (CPU, job 57506767, all 60 COMPLETED, about 50 run-hours at 8 CPUs each, no diverged run). **Reduced recipe, not the GPU one:** 32 px, 400 train images per class, 16 epochs, fp32; the full GPU recipe (64 px, 650 per class, 30 epochs, 9 architectures) did not run because Sherlock `gpu` submits were refused and the CS hosts were unreachable. Convnets plus `vit_s8` and `convnext_tiny` (Rule R10 asks for transformer-only; the paper's CNN set is a stated deviation).
+
+| Architecture | ImageNet-100 acc % (mean ± sd, 3 seeds) | rank | Places-100 acc % | rank |
+|---|---|---:|---|---:|
+| densenet121 | 41.4 ± 0.3 | 1 | 39.3 ± 0.3 | 1 |
+| googlenet | 40.0 ± 0.1 | 2 | 37.2 ± 0.1 | 3 |
+| resnet18 | 39.6 ± 0.3 | 3 | 38.1 ± 0.1 | 2 |
+| resnet50 | 34.3 ± 0.4 | 4 | 32.4 ± 1.5 | 5 |
+| efficientnet_b0 | 33.9 ± 1.3 | 5 | 32.8 ± 1.7 | 4 |
+| mobilenet_v3_large | 33.2 ± 0.0 | 6 | 32.3 ± 0.2 | 6 |
+| convnext_tiny | 29.9 ± 0.3 | 7 | 29.0 ± 0.6 | 7 |
+| vgg11_bn | 28.7 ± 0.1 | 8 | 27.9 ± 0.2 | 8 |
+| vit_s8 | 14.8 ± 0.4 | 9 | 13.7 ± 0.8 | 9 |
+| alexnet | 9.8 ± 0.7 | 10 | 11.0 ± 0.1 | 10 |
+
+- **Ranking agreement ImageNet-100 vs Places-100:** Kendall tau-b 0.911 [95% CI 0.822, 1.000], Spearman 0.976 [0.939, 1.000], Pearson of accuracies 0.998, slope 0.92 (bootstrap over test images and seeds, 2000 draws).
+- **Absolute scores:** mean accuracy over the 10 architectures 30.6% on ImageNet-100 and 29.4% on Places-100 (drop 1.2 pp). The contrast here is mild, so this does not test a large drop.
+- **Which pairs flip:** two adjacent pairs swap, googlenet/resnet18 (0.4 pp apart on ImageNet) and resnet50/efficientnet_b0 (0.4 pp apart). Both gaps are inside seed noise (seed sd up to 1.7 pp for efficientnet_b0 and 1.5 pp for resnet50).
+- **Seed-to-seed reference:** mean pairwise tau between seeds of the same dataset is 0.941 (ImageNet-100) and 0.911 (Places-100). The cross-dataset tau (0.911) is at the seed-noise level: the data change moves the ranking no more than retraining does.
+- **Label-noise add-on (post hoc, predictions fixed, test labels flipped, 200 draws):** symmetric flips up to 50% leave tau against the clean ranking at 0.98 to 0.99; flips between confusable class pairs up to 50% leave it at 0.96. The confusable pairs are derived from the same test predictions, so that arm is circular by construction.
+- **Chronological gains (the paper's second analysis):** Pearson of consecutive-architecture gains between the two datasets 0.996 [0.989, 0.998], Spearman 0.983.
+- **Paper comparison:** the paper reports tau = 1 on 9 pretrained/trained models; here tau-b is 0.911, with no ranking mismatch beyond two near-ties. This agrees in direction, not in exactness, and our setting (small images, short training, 10 archs) is much noisier than the paper's.
+
+Plot: `expt_v1/plots/e2_imagenot_mini_cpu_rank_and_noise.png`. Raw runs and per-run predictions: `expt_v1/imagenot_mini/results_cpu/`.
 
 ## What the paper itself reports (checked against the arXiv source, not from memory)
 - Nine architectures give identical rankings on ImageNet, ImageNot and CIFAR10 (rank table in the paper's combined rankings figure; tau = 1 on 9 models, chance probability 1/9! = 2.8e-6). The ImageNet reference ranking comes from pretrained Torch Hub models, the ImageNot ranking from models trained from scratch. ImageNet accuracies range 0.57 (AlexNet) to 0.85 (EfficientNet V2 L); ImageNot about 0.4 to about 0.6 (`05_Experiments.tex`, lines 11 and 37).
@@ -122,8 +146,9 @@ See the E2 section appended below when runs land. What exists: data on Sherlock 
 
 ## Limits (stated plainly)
 - E1 and E3 reuse archived scores; the draft keys are unreviewed and rankings of near-tied models rest on 67 to 87 comparable items per panel.
+- E2 is the reduced CPU recipe (32 px, 400 per class, 16 epochs), not the paper's setting or the planned GPU recipe; absolute accuracies are low (10 to 41%) and the Places contrast is mild (about 1 pp).
 - Simulations are assumptions about noise, not measurements of real noise. S1 to S4 and V1 to V4 are chosen to span ability-blind, ability-correlated and weak-favouring errors.
 - VeriBench has only four separable systems; six open-weight systems tie near 0.
 - No claim about benchmarks outside these three.
 
-**TLDR-end:** [putnam-axiom: ranking-vs-noise] Real and simulated systematic key errors leave Putnam-AXIOM and VeriBench rankings (tau 0.95 to 1.0) intact while absolute scores move up to 39 pp; independent noise, weak-favouring wrong keys and errors aimed at the top system do reorder models; the scaled ImageNot reproduction is pending GPU access.
+**TLDR-end:** [putnam-axiom: ranking-vs-noise] Real and simulated systematic key errors leave Putnam-AXIOM and VeriBench rankings (tau 0.95 to 1.0) intact while absolute scores move up to 39 pp; independent noise, weak-favouring wrong keys and errors aimed at the top system do reorder models; the scaled-down ImageNot reproduction (reduced CPU recipe) gives tau 0.91, equal to seed noise.

@@ -2,7 +2,7 @@
 
 - **Created:** 12-30-2026
 - **Task owner:** ultimate_brando9 (Brando's assistant), asked by Brando Miranda on 12-30-2026
-- **Current state:** `E1, E1c, E3 COMPLETE (CPU, $0). E2 (ImageNot-mini) code built and smoke-tested; runs pending free GPU capacity or the CPU fallback.`
+- **Current state:** `E1, E1c, E3 COMPLETE (CPU, $0). E2 ImageNot-mini-CPU COMPLETE (60 runs, reduced recipe). Full GPU recipe not run.`
 - **Thinking effort:** `n/a (code)` for the analyses; archived model outputs keep the efforts listed in `results.md`.
 
 ## Blockers (E2)
