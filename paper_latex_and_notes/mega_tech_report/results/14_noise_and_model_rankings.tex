@@ -27,4 +27,22 @@ The 67 variation items are a different denominator from the 65 pairs in Experime
 
 \subsection*{Scope and provenance}
 Thinking effort is inapplicable to this arithmetic. The \href{https://github.com/brando90/putnam-axiom/blob/main/experiments/14_benchmark_noise_vs_model_rankings_putnam_veribench_imagenot_mini_start_30Dec2026/results.md}{experiment ledger} lists the original model settings and the separate noise simulations.
-The \href{https://github.com/brando90/putnam-axiom/commit/b314d68}{recorded results} predate the separate image array. No image results are inferred from its launch.
+The \href{https://github.com/brando90/putnam-axiom/commit/b314d68}{archived analysis} predates the image comparison.
+
+% Provenance: Experiment 14 at bf3003d, results.md and results_cpu/analysis_cpu/summary.json.
+\subsection*{Update on 12-30-2026. Independent image comparison}
+The \href{https://github.com/brando90/putnam-axiom/commit/bf3003d}{reduced ImageNot-mini-CPU study} completed all 60 runs. It trained ten architectures on two 100-class datasets with three seeds each, using 32-pixel images, 400 training images per class and 16 epochs. The mean test accuracy was 30.6\% on ImageNet-100 and 29.4\% on Places-100.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cross-dataset comparison & Estimate & 95\% interval\\
+\midrule
+Kendall $\tau_b$ & 0.911 & [0.822, 1.000]\\
+Spearman rank correlation & 0.976 & [0.939, 1.000]\\
+Pearson accuracy correlation & 0.998 & [0.993, 0.999]\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across 2,000 bootstrap draws, the analysis resampled test images within each dataset, sharing image indices across architectures, and resampled seeds within each architecture and dataset. Thinking effort is inapplicable. The difference in mean accuracy was small. This reduced comparison cannot establish stability under a larger distribution change. The full graphics processor recipe did not run.

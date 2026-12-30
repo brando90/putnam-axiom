@@ -4,7 +4,7 @@
 
 **TLDR:** Across 15 archived models and 65 unchanged pairs, the median gap fell from 10.77 to 1.54 percentage points under six strict draft edits. Retaining any four of the six removed at least half the gap. Retaining only three never did.
 
-As of 12-30-2026 17:01 CST, the [preregistered analysis](PREREG.md) is complete. The second mathematical review is pending. No released keys changed. [Companion document](https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit).
+As of 12-30-2026 17:14 CST, the [preregistered analysis](PREREG.md) is complete. The second mathematical review is pending. No released keys changed. [Companion document](https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit).
 
 [Detailed results and all nine edits](expt_v1/results/RESULTS_key_sensitivity.md) · [One-page evidence sheet](../../paper_latex_and_notes/mega_tech_report/erratum_evidence.pdf) · [Erratum packet](../../docs/ERRATUM_PACKET_12-30-2026.md)
 
@@ -30,3 +30,4 @@ Every single withdrawal leaves 3.08 points (6/6) and every double withdrawal lea
 - 12-30-2026 16:57 CST. Stanford subscription preflight for `claude-fable-5-1` (max) returned HTTP 429, usage credits required. No packet sent. First review by `gpt-6-astra` (ultra) remains the only review of 135 items.
 - 12-30-2026 16:59 CST. Exhaustive replay finished on a local processor, $0.00 new paid spend.
 - 12-30-2026 17:00 CST. Independent signed-difference calculation reproduced all 132 policy rows and all five intervals. The two grids per grader share their strict endpoint.
+- 12-30-2026 17:14 CST. [Light quality assurance](expt_v1/results/QA_12-30-2026.md) passed using the authorized fallback (1 model, 1 stage). Both documents compiled cleanly. The dated Google Doc update was read back. No reference approvals changed.
