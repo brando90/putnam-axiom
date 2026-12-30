@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Runs on Sherlock. Packs every finished run into a small bundle (get is ~21 kB/chunk):
   bundle/bundle_preds.npz (key '{arch}_{ds}_s{seed}' -> uint8 test predictions), bundle/bundle_runs.json (per-run JSON without epoch_log),
-  bundle/bundle_epochlogs.json, bundle/test_labels_{ds}.npy.   Usage: python pack_results.py WORK"""
+  bundle/bundle_epochlogs.json, bundle/test_labels_{ds}.npy.   Usage: python pack_results.py WORK [RESULTS_SUBDIR=results [BUNDLE_SUBDIR=bundle]]"""
 import glob, json, os, sys
 import numpy as np
-W = sys.argv[1]; res = os.path.join(W, 'results'); out = os.path.join(W, 'bundle'); os.makedirs(out, exist_ok=True)
+W = sys.argv[1]; res = os.path.join(W, sys.argv[2] if len(sys.argv) > 2 else 'results'); out = os.path.join(W, sys.argv[3] if len(sys.argv) > 3 else 'bundle'); os.makedirs(out, exist_ok=True)
 preds, runs, logs = {}, [], {}
 for f in sorted(glob.glob(os.path.join(res, '*.json'))):
     j = json.load(open(f)); k = os.path.basename(f)[:-5]

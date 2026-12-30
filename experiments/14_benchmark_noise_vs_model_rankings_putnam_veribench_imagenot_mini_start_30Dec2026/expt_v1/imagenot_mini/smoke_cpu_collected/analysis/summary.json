@@ -1,0 +1,900 @@
+{
+ "archs": [
+  "alexnet",
+  "vgg11_bn",
+  "resnet18"
+ ],
+ "n_seeds": {
+  "imagenet100": {
+   "alexnet": 1,
+   "vgg11_bn": 1,
+   "resnet18": 1
+  },
+  "places100": {
+   "alexnet": 1,
+   "vgg11_bn": 1,
+   "resnet18": 1
+  }
+ },
+ "n_test": {
+  "imagenet100": 10000,
+  "places100": 10000
+ },
+ "table": {
+  "alexnet": {
+   "imagenet100": {
+    "mean": 0.01,
+    "std": NaN,
+    "per_seed": [
+     0.01
+    ]
+   },
+   "places100": {
+    "mean": 0.01,
+    "std": NaN,
+    "per_seed": [
+     0.01
+    ]
+   }
+  },
+  "vgg11_bn": {
+   "imagenet100": {
+    "mean": 0.0097,
+    "std": NaN,
+    "per_seed": [
+     0.0097
+    ]
+   },
+   "places100": {
+    "mean": 0.0117,
+    "std": NaN,
+    "per_seed": [
+     0.0117
+    ]
+   }
+  },
+  "resnet18": {
+   "imagenet100": {
+    "mean": 0.0247,
+    "std": NaN,
+    "per_seed": [
+     0.0247
+    ]
+   },
+   "places100": {
+    "mean": 0.0229,
+    "std": NaN,
+    "per_seed": [
+     0.0229
+    ]
+   }
+  }
+ },
+ "rank": {
+  "imagenet100": {
+   "resnet18": 1,
+   "alexnet": 2,
+   "vgg11_bn": 3
+  },
+  "places100": {
+   "resnet18": 1,
+   "vgg11_bn": 2,
+   "alexnet": 3
+  }
+ },
+ "rank_agreement": {
+  "kendall_tau_b": {
+   "point": 0.33333333333333337,
+   "ci95": [
+    0.3333,
+    1.0
+   ]
+  },
+  "spearman": {
+   "point": 0.5,
+   "ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "pearson_acc": {
+   "point": 0.9903454831438856,
+   "ci95": [
+    0.9079,
+    1.0
+   ]
+  },
+  "slope_B_on_A": {
+   "point": 0.8094655242758059,
+   "ci95": [
+    0.5332,
+    1.1508
+   ]
+  },
+  "bootstrap": {
+   "n": 50,
+   "unit": "test images (paired across archs, resampled independently per dataset) x seeds (resampled per arch)"
+  }
+ },
+ "seed_noise_reference_tau": {},
+ "gains": {
+  "chronological_order": [
+   "alexnet",
+   "vgg11_bn",
+   "resnet18"
+  ],
+  "consecutive_gains_A": [
+   -0.0002999999999999999,
+   0.015
+  ],
+  "consecutive_gains_B": [
+   0.0017000000000000001,
+   0.0112
+  ],
+  "pearson_chrono": {
+   "point": 1.0,
+   "ci95": [
+    NaN,
+    NaN
+   ]
+  },
+  "spearman_chrono": {
+   "point": 0.9999999999999999,
+   "ci95": [
+    NaN,
+    NaN
+   ]
+  },
+  "A_rank_order_ascending": [
+   "vgg11_bn",
+   "alexnet",
+   "resnet18"
+  ],
+  "consecutive_gains_A_rankorder": [
+   0.0002999999999999999,
+   0.0147
+  ],
+  "consecutive_gains_B_rankorder": [
+   -0.0017000000000000001,
+   0.0129
+  ],
+  "pearson_rankorder_point": 1.0,
+  "spearman_rankorder_point": 0.9999999999999999,
+  "rank_order_note": "gains in A-rank order are all >=0 by construction on A; their correlation with B gains mostly reflects rank agreement",
+  "relative_improvement_vs_alexnet": {
+   "pearson": {
+    "point": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "slope": 0.7466666666666669
+  }
+ },
+ "noise": {
+  "rates": [
+   0.0,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "draws": 5,
+  "note": "predictions fixed (trained on clean labels); test labels flipped; confusable pairs = greedy matching on pooled confusion of all models/seeds of that dataset (circular by construction: pairs come from the same test predictions)",
+  "symmetric": {
+   "imagenet100": [
+    {
+     "rate": 0.0,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0097,
+      "resnet18": 0.0247
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.05,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0096,
+      "resnet18": 0.0239
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.1,
+     "tau_vs_clean_same_ds_mean": 0.8299659828522119,
+     "tau_ci95": [
+      0.3816,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8732050807568879,
+     "tau_noisy_vs_clean_other_ds_mean": 0.5632993161855453,
+     "tau_other_ci95": [
+      0.3333,
+      0.9816
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0097,
+      "resnet18": 0.0234
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.2,
+     "tau_vs_clean_same_ds_mean": 0.8299659828522119,
+     "tau_ci95": [
+      0.3816,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8732050807568879,
+     "tau_noisy_vs_clean_other_ds_mean": 0.5632993161855453,
+     "tau_other_ci95": [
+      0.3333,
+      0.9816
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0098,
+      "vgg11_bn": 0.0095,
+      "resnet18": 0.0215
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.3,
+     "tau_vs_clean_same_ds_mean": 0.7333333333333334,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8,
+     "tau_noisy_vs_clean_other_ds_mean": 0.6000000000000001,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0097,
+      "vgg11_bn": 0.0098,
+      "resnet18": 0.0192
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.4,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0103,
+      "vgg11_bn": 0.0097,
+      "resnet18": 0.0185
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.5,
+     "tau_vs_clean_same_ds_mean": 0.7333333333333334,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8,
+     "tau_noisy_vs_clean_other_ds_mean": 0.6000000000000001,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0101,
+      "vgg11_bn": 0.01,
+      "resnet18": 0.0175
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    }
+   ],
+   "places100": [
+    {
+     "rate": 0.0,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0117,
+      "resnet18": 0.0229
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.05,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0103,
+      "vgg11_bn": 0.0119,
+      "resnet18": 0.0222
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.1,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0099,
+      "vgg11_bn": 0.0115,
+      "resnet18": 0.0217
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.2,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0097,
+      "vgg11_bn": 0.0117,
+      "resnet18": 0.0202
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.3,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0115,
+      "resnet18": 0.0184
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.4,
+     "tau_vs_clean_same_ds_mean": 0.8299659828522119,
+     "tau_ci95": [
+      0.3816,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8732050807568879,
+     "tau_noisy_vs_clean_other_ds_mean": 0.5632993161855453,
+     "tau_other_ci95": [
+      0.3333,
+      0.9816
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0101,
+      "vgg11_bn": 0.0111,
+      "resnet18": 0.0176
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.5,
+     "tau_vs_clean_same_ds_mean": 0.7333333333333334,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8,
+     "tau_noisy_vs_clean_other_ds_mean": 0.6000000000000001,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0099,
+      "vgg11_bn": 0.011,
+      "resnet18": 0.0155
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    }
+   ]
+  },
+  "confusable_pair": {
+   "imagenet100": [
+    {
+     "rate": 0.0,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0097,
+      "resnet18": 0.0247
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.05,
+     "tau_vs_clean_same_ds_mean": 0.6000000000000001,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.7,
+     "tau_noisy_vs_clean_other_ds_mean": 0.7333333333333334,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0101,
+      "resnet18": 0.0253
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.1,
+     "tau_vs_clean_same_ds_mean": 0.8666666666666668,
+     "tau_ci95": [
+      0.4,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.9,
+     "tau_noisy_vs_clean_other_ds_mean": 0.4666666666666667,
+     "tau_other_ci95": [
+      0.3333,
+      0.9333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0102,
+      "vgg11_bn": 0.0099,
+      "resnet18": 0.0256
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.2,
+     "tau_vs_clean_same_ds_mean": 0.6000000000000001,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.7,
+     "tau_noisy_vs_clean_other_ds_mean": 0.7333333333333334,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0102,
+      "vgg11_bn": 0.0101,
+      "resnet18": 0.0266
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.3,
+     "tau_vs_clean_same_ds_mean": 0.33333333333333337,
+     "tau_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "spearman_vs_clean_mean": 0.5,
+     "tau_noisy_vs_clean_other_ds_mean": 1.0,
+     "tau_other_ci95": [
+      1.0,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0097,
+      "vgg11_bn": 0.0104,
+      "resnet18": 0.0266
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.4,
+     "tau_vs_clean_same_ds_mean": 0.7333333333333334,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.8,
+     "tau_noisy_vs_clean_other_ds_mean": 0.6000000000000001,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0104,
+      "vgg11_bn": 0.0102,
+      "resnet18": 0.0275
+     },
+     "ranking": [
+      "resnet18",
+      "alexnet",
+      "vgg11_bn"
+     ]
+    },
+    {
+     "rate": 0.5,
+     "tau_vs_clean_same_ds_mean": 0.6000000000000001,
+     "tau_ci95": [
+      0.3333,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 0.7,
+     "tau_noisy_vs_clean_other_ds_mean": 0.7333333333333334,
+     "tau_other_ci95": [
+      0.3333,
+      1.0
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0103,
+      "vgg11_bn": 0.011,
+      "resnet18": 0.0277
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    }
+   ],
+   "places100": [
+    {
+     "rate": 0.0,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.01,
+      "vgg11_bn": 0.0117,
+      "resnet18": 0.0229
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.05,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0101,
+      "vgg11_bn": 0.012,
+      "resnet18": 0.0229
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.1,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0098,
+      "vgg11_bn": 0.0124,
+      "resnet18": 0.0235
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.2,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0095,
+      "vgg11_bn": 0.0132,
+      "resnet18": 0.0244
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.3,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0101,
+      "vgg11_bn": 0.0137,
+      "resnet18": 0.0243
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.4,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0096,
+      "vgg11_bn": 0.0149,
+      "resnet18": 0.0243
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    },
+    {
+     "rate": 0.5,
+     "tau_vs_clean_same_ds_mean": 1.0,
+     "tau_ci95": [
+      1.0,
+      1.0
+     ],
+     "spearman_vs_clean_mean": 1.0,
+     "tau_noisy_vs_clean_other_ds_mean": 0.33333333333333337,
+     "tau_other_ci95": [
+      0.3333,
+      0.3333
+     ],
+     "p_top_model_changes": 0.0,
+     "mean_acc_by_arch": {
+      "alexnet": 0.0102,
+      "vgg11_bn": 0.0153,
+      "resnet18": 0.026
+     },
+     "ranking": [
+      "resnet18",
+      "vgg11_bn",
+      "alexnet"
+     ]
+    }
+   ]
+  }
+ }
+}
