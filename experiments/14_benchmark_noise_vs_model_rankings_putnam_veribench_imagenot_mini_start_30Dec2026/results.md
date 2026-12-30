@@ -1,5 +1,7 @@
 # Experiment 14 Live Results: does systematic benchmark noise change model rankings? (12-30-2026)
 
+**Google Doc:** <https://docs.google.com/document/d/1czhzVRRZHbSRtEuRebbA4tcyV6JzHnXavW0mk8Xic7A/edit>
+
 **Status:** E1, E1c, E3 COMPLETE (CPU, $0, no model calls). E2 (ImageNot-mini-CPU, 60 runs trained from scratch, reduced recipe) COMPLETE; the full GPU recipe did not run.
 **Thinking effort:** `n/a (code)` for every analysis here. The archived model outputs scored in E1 were produced at the per-model efforts in the table below.
 
@@ -115,7 +117,7 @@ Real before/after: Kendall tau-b floor vs high ranking, all 10 systems: 0.816 (t
 | V4 key error hitting only the top system's cells | 1.00 [1.00,1.00] / 1.00 / 0.000 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.011 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.023 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.045 / 0.00 / 0.00 | 1.00 [1.00,1.00] / 1.00 / 0.067 / 0.00 / 0.00 | 0.95 [0.93,1.00] / 0.73 / 0.090 / 0.82 / 0.82 | 0.93 [0.93,0.93] / 0.67 / 0.112 / 1.00 / 1.00 |
 
 ## E2 ImageNot-mini-CPU (scaled-down ImageNot reproduction, trained from scratch): COMPLETE
-**What it is:** 100 ImageNet-1k classes (reference benchmark) vs 100 name-disjoint Places365 classes (the contrast benchmark; the paper's ImageNot is a different, web-scale contrast set whose images are not released). 10 architectures, 3 seeds each, 60 runs, trained from scratch on Sherlock `normal` (CPU, job 57506767, all 60 COMPLETED, about 50 run-hours at 8 CPUs each, no diverged run). **Reduced recipe, not the GPU one:** 32 px, 400 train images per class, 16 epochs, fp32; the full GPU recipe (64 px, 650 per class, 30 epochs, 9 architectures) did not run because Sherlock `gpu` submits were refused and the CS hosts were unreachable. Convnets plus `vit_s8` and `convnext_tiny` (Rule R10 asks for transformer-only; the paper's CNN set is a stated deviation).
+**What it is:** 100 ImageNet-1k classes (reference benchmark) vs 100 name-disjoint Places365 classes (the contrast benchmark; the paper's ImageNot is a different, web-scale contrast set whose images are not released). 10 architectures, 3 seeds each, 60 runs, trained from scratch on Sherlock `normal` (CPU, job 57506767, all 60 COMPLETED, about 50 run-hours at 8 CPUs each, no diverged run). **Reduced recipe, not the GPU one:** 32 px, 400 train images per class, 16 epochs, fp32; the full GPU recipe (64 px, 650 per class, 30 epochs, 9 architectures) did not run because Sherlock `gpu` submits were refused and the CS hosts were unreachable. Convnets plus `vit_s8` and `convnext_tiny` (Brando prefers transformer-only architectures; the paper's CNN set is a stated deviation).
 
 | Architecture | ImageNet-100 acc % (mean ± sd, 3 seeds) | rank | Places-100 acc % | rank |
 |---|---|---:|---|---:|
