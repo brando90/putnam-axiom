@@ -1,0 +1,1033 @@
+{
+ "imagenet_source": "benjamin-paine/imagenet-1k-64x64",
+ "contrast_source": "ljnlonoljpiljm/places365-256px",
+ "n_imagenet_names": 1000,
+ "n_places_names": 365,
+ "selection_seed": 0,
+ "imagenet_idx": [
+  1,
+  14,
+  27,
+  31,
+  45,
+  55,
+  77,
+  103,
+  108,
+  141,
+  142,
+  175,
+  196,
+  202,
+  230,
+  231,
+  236,
+  239,
+  247,
+  251,
+  252,
+  261,
+  262,
+  264,
+  267,
+  270,
+  272,
+  279,
+  295,
+  298,
+  299,
+  306,
+  310,
+  311,
+  316,
+  319,
+  331,
+  366,
+  367,
+  386,
+  389,
+  408,
+  412,
+  413,
+  432,
+  452,
+  456,
+  481,
+  485,
+  494,
+  496,
+  497,
+  501,
+  531,
+  553,
+  558,
+  568,
+  569,
+  576,
+  578,
+  582,
+  587,
+  601,
+  614,
+  635,
+  638,
+  643,
+  644,
+  654,
+  672,
+  693,
+  698,
+  706,
+  710,
+  736,
+  738,
+  740,
+  760,
+  783,
+  784,
+  788,
+  790,
+  796,
+  819,
+  823,
+  859,
+  862,
+  874,
+  883,
+  906,
+  909,
+  918,
+  923,
+  926,
+  957,
+  971,
+  982,
+  987,
+  993,
+  996
+ ],
+ "imagenet_names": [
+  "goldfish, Carassius auratus",
+  "indigo bunting, indigo finch, indigo bird, Passerina cyanea",
+  "eft",
+  "tree frog, tree-frog",
+  "Gila monster, Heloderma suspectum",
+  "green snake, grass snake",
+  "wolf spider, hunting spider",
+  "platypus, duckbill, duckbilled platypus, duck-billed platypus, Ornithorhynchus",
+  "sea anemone, anemone",
+  "redshank, Tringa totanus",
+  "dowitcher",
+  "otterhound, otter hound",
+  "miniature schnauzer",
+  "soft-coated wheaten terrier",
+  "Shetland sheepdog, Shetland sheep dog, Shetland",
+  "collie",
+  "Doberman, Doberman pinscher",
+  "Bernese mountain dog",
+  "Saint Bernard, St Bernard",
+  "dalmatian, coach dog, carriage dog",
+  "affenpinscher, monkey pinscher, monkey dog",
+  "keeshond",
+  "Brabancon griffon",
+  "Cardigan, Cardigan Welsh corgi",
+  "standard poodle",
+  "white wolf, Arctic wolf, Canis lupus tundrarum",
+  "coyote, prairie wolf, brush wolf, Canis latrans",
+  "Arctic fox, white fox, Alopex lagopus",
+  "American black bear, black bear, Ursus americanus, Euarctos americanus",
+  "mongoose",
+  "meerkat, mierkat",
+  "rhinoceros beetle",
+  "ant, emmet, pismire",
+  "grasshopper, hopper",
+  "cicada, cicala",
+  "dragonfly, darning needle, devil's darning needle, sewing needle,",
+  "hare",
+  "gorilla, Gorilla gorilla",
+  "chimpanzee, chimp, Pan troglodytes",
+  "African elephant, Loxodonta africana",
+  "barracouta, snoek",
+  "amphibian, amphibious vehicle",
+  "ashcan, trash can, garbage can, wastebin, ash bin, ash-bin, ashbin,",
+  "assault rifle, assault gun",
+  "bassoon",
+  "bonnet, poke bonnet",
+  "bow",
+  "cassette",
+  "CD player",
+  "chime, bell, gong",
+  "Christmas stocking",
+  "church, church building",
+  "cloak",
+  "digital watch",
+  "file, file cabinet, filing cabinet",
+  "flute, transverse flute",
+  "fur coat",
+  "garbage truck, dustcart",
+  "gondola",
+  "gown",
+  "grocery store, grocery, food market, market",
+  "hammer",
+  "hoopskirt, crinoline",
+  "kimono",
+  "magnetic compass",
+  "maillot",
+  "mask",
+  "matchstick",
+  "minibus",
+  "mountain tent",
+  "paddle, boat paddle",
+  "palace",
+  "patio, terrace",
+  "pencil sharpener",
+  "pool table, billiard table, snooker table",
+  "pot, flowerpot",
+  "power drill",
+  "refrigerator, icebox",
+  "screw",
+  "screwdriver",
+  "shoe shop, shoe-shop, shoe store",
+  "shopping basket",
+  "ski mask",
+  "stage",
+  "stethoscope",
+  "toaster",
+  "torch",
+  "trolleybus, trolley coach, trackless trolley",
+  "vase",
+  "Windsor tie",
+  "wok",
+  "crossword puzzle, crossword",
+  "plate",
+  "hot pot, hotpot",
+  "pomegranate",
+  "bubble",
+  "groom, bridegroom",
+  "corn",
+  "gyromitra",
+  "hen-of-the-woods, hen of the woods, Polyporus frondosus, Grifola"
+ ],
+ "places_idx": [
+  0,
+  1,
+  2,
+  3,
+  6,
+  8,
+  10,
+  11,
+  13,
+  16,
+  17,
+  19,
+  22,
+  24,
+  25,
+  26,
+  28,
+  36,
+  38,
+  43,
+  51,
+  57,
+  61,
+  67,
+  68,
+  76,
+  85,
+  87,
+  101,
+  106,
+  108,
+  110,
+  111,
+  116,
+  117,
+  123,
+  125,
+  126,
+  127,
+  129,
+  130,
+  131,
+  132,
+  134,
+  136,
+  137,
+  138,
+  147,
+  150,
+  153,
+  156,
+  162,
+  168,
+  169,
+  170,
+  173,
+  175,
+  193,
+  194,
+  195,
+  199,
+  210,
+  211,
+  217,
+  219,
+  225,
+  226,
+  227,
+  228,
+  231,
+  236,
+  239,
+  241,
+  242,
+  246,
+  253,
+  260,
+  262,
+  265,
+  268,
+  269,
+  270,
+  273,
+  279,
+  281,
+  283,
+  292,
+  293,
+  295,
+  297,
+  298,
+  299,
+  307,
+  308,
+  318,
+  323,
+  341,
+  343,
+  348,
+  352
+ ],
+ "places_names": [
+  "airfield",
+  "airplane cabin",
+  "airport terminal",
+  "alcove",
+  "amusement arcade",
+  "apartment building/outdoor",
+  "aqueduct",
+  "arcade",
+  "archaelogical excavation",
+  "arena/performance",
+  "arena/rodeo",
+  "art gallery",
+  "artists loft",
+  "athletic field/outdoor",
+  "atrium/public",
+  "attic",
+  "auto factory",
+  "bamboo forest",
+  "banquet hall",
+  "basement",
+  "bedchamber",
+  "boardwalk",
+  "booth/indoor",
+  "building facade",
+  "bullring",
+  "campsite",
+  "catacomb",
+  "chalet",
+  "conference center",
+  "corridor",
+  "courthouse",
+  "creek",
+  "crevasse",
+  "desert/sand",
+  "desert/vegetation",
+  "doorway/outdoor",
+  "downtown",
+  "dressing room",
+  "driveway",
+  "elevator/door",
+  "elevator lobby",
+  "elevator shaft",
+  "embassy",
+  "entrance hall",
+  "excavation",
+  "fabric store",
+  "farm",
+  "florist shop/indoor",
+  "forest/broadleaf",
+  "formal garden",
+  "garage/indoor",
+  "gift shop",
+  "gymnasium/indoor",
+  "hangar/indoor",
+  "hangar/outdoor",
+  "hayfield",
+  "highway",
+  "inn/outdoor",
+  "islet",
+  "jacuzzi/indoor",
+  "junkyard",
+  "lecture room",
+  "legislative chamber",
+  "lobby",
+  "locker room",
+  "martial arts gym",
+  "mausoleum",
+  "medina",
+  "mezzanine",
+  "motel",
+  "museum/indoor",
+  "natural history museum",
+  "nursing home",
+  "oast house",
+  "office cubicles",
+  "pantry",
+  "pavilion",
+  "pharmacy",
+  "picnic area",
+  "playground",
+  "playroom",
+  "plaza",
+  "promenade",
+  "rainforest",
+  "recreation room",
+  "residential neighborhood",
+  "ruin",
+  "runway",
+  "sauna",
+  "science museum",
+  "server room",
+  "shed",
+  "skyscraper",
+  "slum",
+  "storage room",
+  "swamp",
+  "tundra",
+  "utility room",
+  "village",
+  "waiting room"
+ ],
+ "n_places_excluded_total": 225,
+ "n_places_excluded_auto_token_overlap": 144,
+ "n_places_excluded_manual": 163,
+ "excluded_auto": {
+  "amusement park": [
+   "park"
+  ],
+  "arch": [
+   "arch"
+  ],
+  "arena/hockey": [
+   "hockey"
+  ],
+  "army base": [
+   "army"
+  ],
+  "art school": [
+   "school"
+  ],
+  "art studio": [
+   "studio"
+  ],
+  "bakery/shop": [
+   "bakery"
+  ],
+  "ball pit": [
+   "ball",
+   "pit"
+  ],
+  "bank vault": [
+   "bank",
+   "vault"
+  ],
+  "bar": [
+   "bar"
+  ],
+  "barn": [
+   "barn"
+  ],
+  "baseball field": [
+   "baseball"
+  ],
+  "basketball court/indoor": [
+   "basketball"
+  ],
+  "bathroom": [
+   "bathroom"
+  ],
+  "beach": [
+   "beach"
+  ],
+  "beach house": [
+   "beach"
+  ],
+  "beauty salon": [
+   "beauty"
+  ],
+  "beer garden": [
+   "beer"
+  ],
+  "beer hall": [
+   "beer"
+  ],
+  "biology laboratory": [
+   "laboratory"
+  ],
+  "boat deck": [
+   "boat"
+  ],
+  "boathouse": [
+   "boathouse"
+  ],
+  "bookstore": [
+   "bookstore"
+  ],
+  "bow window/indoor": [
+   "bow",
+   "window"
+  ],
+  "boxing ring": [
+   "ring"
+  ],
+  "bridge": [
+   "bridge"
+  ],
+  "bus interior": [
+   "bu"
+  ],
+  "bus station/indoor": [
+   "bu"
+  ],
+  "butchers shop": [
+   "butcher"
+  ],
+  "candy store": [
+   "candy"
+  ],
+  "car interior": [
+   "car"
+  ],
+  "carrousel": [
+   "carrousel"
+  ],
+  "castle": [
+   "castle"
+  ],
+  "chemistry lab": [
+   "lab"
+  ],
+  "church/indoor": [
+   "church"
+  ],
+  "church/outdoor": [
+   "church"
+  ],
+  "cliff": [
+   "cliff"
+  ],
+  "closet": [
+   "closet"
+  ],
+  "coast": [
+   "coast"
+  ],
+  "coffee shop": [
+   "coffee"
+  ],
+  "computer room": [
+   "computer"
+  ],
+  "construction site": [
+   "site"
+  ],
+  "corn field": [
+   "corn"
+  ],
+  "dam": [
+   "dam"
+  ],
+  "dining hall": [
+   "dining"
+  ],
+  "dining room": [
+   "dining"
+  ],
+  "engine room": [
+   "engine"
+  ],
+  "fastfood restaurant": [
+   "restaurant"
+  ],
+  "field/cultivated": [
+   "<only generic words>"
+  ],
+  "field/wild": [
+   "<only generic words>"
+  ],
+  "field road": [
+   "<only generic words>"
+  ],
+  "fire escape": [
+   "fire"
+  ],
+  "fire station": [
+   "fire"
+  ],
+  "flea market/indoor": [
+   "market"
+  ],
+  "food court": [
+   "food"
+  ],
+  "football field": [
+   "football"
+  ],
+  "fountain": [
+   "fountain"
+  ],
+  "gas station": [
+   "ga"
+  ],
+  "golf course": [
+   "golf"
+  ],
+  "greenhouse/indoor": [
+   "greenhouse"
+  ],
+  "greenhouse/outdoor": [
+   "greenhouse"
+  ],
+  "home theater": [
+   "theater"
+  ],
+  "hot spring": [
+   "hot"
+  ],
+  "house": [
+   "<only generic words>"
+  ],
+  "hunting lodge/outdoor": [
+   "hunting"
+  ],
+  "ice cream parlor": [
+   "cream",
+   "ice"
+  ],
+  "ice floe": [
+   "ice"
+  ],
+  "ice shelf": [
+   "ice"
+  ],
+  "ice skating rink/indoor": [
+   "ice"
+  ],
+  "ice skating rink/outdoor": [
+   "ice"
+  ],
+  "jail cell": [
+   "cell"
+  ],
+  "japanese garden": [
+   "japanese"
+  ],
+  "lawn": [
+   "lawn"
+  ],
+  "library/indoor": [
+   "library"
+  ],
+  "library/outdoor": [
+   "library"
+  ],
+  "lighthouse": [
+   "lighthouse"
+  ],
+  "loading dock": [
+   "dock"
+  ],
+  "lock chamber": [
+   "lock"
+  ],
+  "manufactured home": [
+   "manufactured"
+  ],
+  "market/indoor": [
+   "market"
+  ],
+  "market/outdoor": [
+   "market"
+  ],
+  "marsh": [
+   "marsh"
+  ],
+  "mosque/outdoor": [
+   "mosque"
+  ],
+  "mountain": [
+   "mountain"
+  ],
+  "mountain path": [
+   "mountain"
+  ],
+  "mountain snowy": [
+   "mountain"
+  ],
+  "movie theater/indoor": [
+   "movie",
+   "theater"
+  ],
+  "music studio": [
+   "studio"
+  ],
+  "nursery": [
+   "nursery"
+  ],
+  "ocean": [
+   "ocean"
+  ],
+  "orchestra pit": [
+   "pit"
+  ],
+  "palace": [
+   "palace"
+  ],
+  "park": [
+   "park"
+  ],
+  "parking garage/indoor": [
+   "parking"
+  ],
+  "parking garage/outdoor": [
+   "parking"
+  ],
+  "parking lot": [
+   "parking"
+  ],
+  "patio": [
+   "patio"
+  ],
+  "phone booth": [
+   "phone"
+  ],
+  "physics laboratory": [
+   "laboratory"
+  ],
+  "pier": [
+   "pier"
+  ],
+  "railroad track": [
+   "track"
+  ],
+  "restaurant": [
+   "restaurant"
+  ],
+  "restaurant kitchen": [
+   "restaurant"
+  ],
+  "restaurant patio": [
+   "patio",
+   "restaurant"
+  ],
+  "rice paddy": [
+   "paddy"
+  ],
+  "river": [
+   "river"
+  ],
+  "rock arch": [
+   "arch",
+   "rock"
+  ],
+  "roof garden": [
+   "roof"
+  ],
+  "rope bridge": [
+   "bridge"
+  ],
+  "shoe shop": [
+   "shoe"
+  ],
+  "shopping mall/indoor": [
+   "shopping"
+  ],
+  "shower": [
+   "shower"
+  ],
+  "ski resort": [
+   "ski"
+  ],
+  "ski slope": [
+   "ski"
+  ],
+  "soccer field": [
+   "soccer"
+  ],
+  "stadium/baseball": [
+   "baseball"
+  ],
+  "stadium/football": [
+   "football"
+  ],
+  "stadium/soccer": [
+   "soccer"
+  ],
+  "stage/indoor": [
+   "stage"
+  ],
+  "stage/outdoor": [
+   "stage"
+  ],
+  "street": [
+   "street"
+  ],
+  "sushi bar": [
+   "bar"
+  ],
+  "swimming hole": [
+   "swimming"
+  ],
+  "swimming pool/indoor": [
+   "pool",
+   "swimming"
+  ],
+  "swimming pool/outdoor": [
+   "pool",
+   "swimming"
+  ],
+  "television room": [
+   "television"
+  ],
+  "television studio": [
+   "studio",
+   "television"
+  ],
+  "throne room": [
+   "throne"
+  ],
+  "tower": [
+   "tower"
+  ],
+  "toyshop": [
+   "toyshop"
+  ],
+  "train interior": [
+   "train"
+  ],
+  "train station/platform": [
+   "train"
+  ],
+  "tree farm": [
+   "tree"
+  ],
+  "tree house": [
+   "tree"
+  ],
+  "trench": [
+   "trench"
+  ],
+  "underwater/ocean deep": [
+   "ocean"
+  ],
+  "valley": [
+   "valley"
+  ],
+  "viaduct": [
+   "viaduct"
+  ],
+  "volcano": [
+   "volcano"
+  ],
+  "volleyball court/outdoor": [
+   "volleyball"
+  ],
+  "water park": [
+   "park"
+  ],
+  "water tower": [
+   "tower"
+  ],
+  "wet bar": [
+   "bar"
+  ],
+  "yard": [
+   "<only generic words>"
+  ]
+ },
+ "excluded_manual": {
+  "alley": "ImageNet alley",
+  "amphitheater": "ImageNet stage (near)",
+  "amusement park": "ImageNet carousel (near)",
+  "aquarium": "ImageNet fish/sea anemone (aquarium scenes show them)",
+  "arch": "ImageNet triumphal arch",
+  "auditorium": "ImageNet stage (near)",
+  "badlands": "ImageNet cliff/valley (near)",
+  "bakery/shop": "ImageNet bakery",
+  "balcony/exterior": "ImageNet patio/terrace (near)",
+  "bank vault": "ImageNet safe (near)",
+  "bar": "ImageNet bar (near)",
+  "barn": "ImageNet barn",
+  "barndoor": "ImageNet barn (near)",
+  "baseball field": "ImageNet ballplayer (near)",
+  "basketball court/indoor": "ImageNet basketball (near)",
+  "bathroom": "ImageNet bathtub (near)",
+  "bazaar/indoor": "ImageNet market (near)",
+  "beach": "ImageNet seashore, sandbar",
+  "bedroom": "ImageNet bed (near)",
+  "beer garden": "ImageNet beer (near)",
+  "beer hall": "ImageNet beer (near)",
+  "berth": "ImageNet dock (near)",
+  "boat deck": "ImageNet boat classes (near)",
+  "boathouse": "ImageNet boathouse",
+  "bookstore": "ImageNet bookshop",
+  "bowling alley": "ImageNet bowling (near)",
+  "boxing ring": "ImageNet ring (near)",
+  "bridge": "ImageNet bridge classes",
+  "bus interior": "ImageNet bus classes (near)",
+  "butchers shop": "ImageNet butcher shop",
+  "butte": "ImageNet cliff (near)",
+  "cabin/outdoor": "ImageNet log cabin (near)",
+  "cafeteria": "ImageNet restaurant (near)",
+  "campus": "ImageNet school (near)",
+  "canal/natural": "ImageNet canoe/canal (near)",
+  "canal/urban": "ImageNet canal (near)",
+  "candy store": "ImageNet confectionery",
+  "canyon": "ImageNet valley/cliff (near)",
+  "car interior": "ImageNet car classes (near)",
+  "carrousel": "ImageNet carousel",
+  "castle": "ImageNet castle",
+  "cemetery": "ImageNet cemetery-like (near)",
+  "church/indoor": "ImageNet church",
+  "church/outdoor": "ImageNet church",
+  "classroom": "ImageNet school (near)",
+  "cliff": "ImageNet cliff",
+  "clothing store": "ImageNet clothing classes (near)",
+  "coast": "ImageNet seashore/promontory",
+  "cockpit": "ImageNet cockpit",
+  "coffee shop": "ImageNet espresso/coffee (near)",
+  "corn field": "ImageNet corn",
+  "corral": "ImageNet livestock/horse (near)",
+  "cottage": "ImageNet cottage-like (near)",
+  "courtyard": "ImageNet patio (near)",
+  "crosswalk": "ImageNet crossing (near)",
+  "dam": "ImageNet dam",
+  "delicatessen": "ImageNet grocery store (near)",
+  "department store": "ImageNet grocery store/shoe shop (near)",
+  "diner/outdoor": "ImageNet restaurant (near)",
+  "drugstore": "ImageNet drugstore",
+  "fastfood restaurant": "ImageNet restaurant",
+  "fire station": "ImageNet fire engine (near)",
+  "fishpond": "ImageNet goldfish (near)",
+  "football field": "ImageNet football helmet (near)",
+  "fountain": "ImageNet fountain",
+  "gas station": "ImageNet gas pump (near)",
+  "general store/indoor": "ImageNet grocery store (near)",
+  "general store/outdoor": "ImageNet grocery store (near)",
+  "glacier": "ImageNet alp/glacier (near)",
+  "golf course": "ImageNet golf ball/cart (near)",
+  "greenhouse/indoor": "ImageNet greenhouse (near)",
+  "greenhouse/outdoor": "ImageNet greenhouse (near)",
+  "harbor": "ImageNet dock/pier",
+  "hardware store": "ImageNet hammer/screwdriver/drill (near)",
+  "home theater": "ImageNet home theater",
+  "hospital room": "ImageNet hospital (near)",
+  "hotel room": "ImageNet hotel (near)",
+  "ice cream parlor": "ImageNet ice cream",
+  "ice skating rink/indoor": "ImageNet ice (near)",
+  "ice skating rink/outdoor": "ImageNet ice (near)",
+  "iceberg": "ImageNet iceberg-like (near)",
+  "igloo": "ImageNet igloo",
+  "jail cell": "ImageNet prison",
+  "jewelry shop": "ImageNet jewelry (near)",
+  "kennel/outdoor": "ImageNet dog breeds (near)",
+  "kindergarden classroom": "ImageNet school (near)",
+  "kitchen": "ImageNet kitchen",
+  "lagoon": "ImageNet lakeside/sandbar (near)",
+  "lake/natural": "ImageNet lakeside",
+  "landing deck": "ImageNet dock/aircraft carrier (near)",
+  "laundromat": "ImageNet washer (near)",
+  "lawn": "ImageNet lawn mower (near)",
+  "library/indoor": "ImageNet library",
+  "library/outdoor": "ImageNet library",
+  "lighthouse": "ImageNet beacon, lighthouse",
+  "living room": "ImageNet couch (near)",
+  "mansion": "ImageNet palace (near)",
+  "moat/water": "ImageNet castle (near)",
+  "mosque/outdoor": "ImageNet mosque",
+  "mountain": "ImageNet alp",
+  "mountain snowy": "ImageNet alp",
+  "movie theater/indoor": "ImageNet movie theater",
+  "ocean": "ImageNet seashore (close)",
+  "office": "ImageNet desk (near)",
+  "oilrig": "ImageNet drilling platform",
+  "orchard": "ImageNet fruit (near)",
+  "pagoda": "ImageNet pagoda (near)",
+  "palace": "ImageNet palace",
+  "pasture": "ImageNet livestock (near)",
+  "pet shop": "ImageNet pet (near)",
+  "phone booth": "ImageNet phone booth",
+  "pier": "ImageNet pier, dock",
+  "pizzeria": "ImageNet pizza",
+  "pond": "ImageNet lakeside (near)",
+  "porch": "ImageNet patio (near)",
+  "pub/indoor": "ImageNet beer/bar (near)",
+  "racecourse": "ImageNet racetrack/racer (near)",
+  "raceway": "ImageNet racer (near)",
+  "raft": "ImageNet boat classes (near)",
+  "restaurant": "ImageNet restaurant",
+  "restaurant kitchen": "ImageNet restaurant/kitchen",
+  "restaurant patio": "ImageNet restaurant/patio",
+  "rock arch": "ImageNet arch (near)",
+  "rope bridge": "ImageNet bridge classes",
+  "sandbox": "ImageNet sandbar (near)",
+  "schoolhouse": "ImageNet school (near)",
+  "shoe shop": "ImageNet shoe shop",
+  "ski resort": "ImageNet ski (near)",
+  "ski slope": "ImageNet ski (near)",
+  "sky": "trivial/ambiguous",
+  "soccer field": "ImageNet soccer ball (near)",
+  "stable": "ImageNet horse/stable (near)",
+  "stadium/baseball": "ImageNet ballplayer (near)",
+  "stadium/football": "ImageNet football (near)",
+  "stadium/soccer": "ImageNet soccer (near)",
+  "staircase": "ImageNet stairs (near)",
+  "supermarket": "ImageNet grocery store",
+  "sushi bar": "ImageNet food (near)",
+  "swimming hole": "ImageNet swimming (near)",
+  "swimming pool/indoor": "ImageNet swimming (near)",
+  "swimming pool/outdoor": "ImageNet swimming (near)",
+  "synagogue/outdoor": "ImageNet church/mosque (near)",
+  "temple/asia": "ImageNet Buddhist temple",
+  "throne room": "ImageNet throne (near)",
+  "ticket booth": "ImageNet booth (near)",
+  "tower": "ImageNet tower classes (near)",
+  "toyshop": "ImageNet toyshop",
+  "train interior": "ImageNet train classes (near)",
+  "tree house": "ImageNet tree (near)",
+  "underwater/ocean deep": "ImageNet coral reef (near)",
+  "valley": "ImageNet valley",
+  "veterinarians office": "ImageNet pets (near)",
+  "viaduct": "ImageNet viaduct",
+  "vineyard": "ImageNet grape (near)",
+  "volcano": "ImageNet volcano",
+  "volleyball court/outdoor": "ImageNet volleyball (near)",
+  "water tower": "ImageNet water tower",
+  "waterfall": "ImageNet geyser-like water (near)",
+  "watering hole": "ImageNet wild animals (near)",
+  "wave": "ImageNet seashore (near)",
+  "wheat field": "ImageNet wheat/ear (near)",
+  "wind farm": "ImageNet windmill (near)",
+  "windmill": "ImageNet windmill"
+ },
+ "check": {
+  "selected_content_tokens_overlapping_any_imagenet_synonym_token": [],
+  "selected_names_whose_head_phrase_equals_an_imagenet_synonym": [],
+  "passed": true
+ },
+ "caveat": "Disjointness is by class NAME (token overlap vs all 1000 ImageNet-1k synonym lists + a hand-reviewed semantic screen); scene images can still contain ImageNet objects (e.g. a kitchen contains a toaster). This is concept-disjoint at the label level only, as in the paper (ImageNot removes synsets that belong to any ImageNet synset/lemma, 03_ImageNot.tex line 36), not image-level disjoint."
+}

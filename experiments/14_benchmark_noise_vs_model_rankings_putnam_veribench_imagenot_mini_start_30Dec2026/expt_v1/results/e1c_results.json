@@ -1,0 +1,90 @@
+{
+ "A_matched100": {
+  "n_models": 15,
+  "n_orig": 100,
+  "n_var": 100,
+  "mean_acc_orig_pct": 71.86666666666667,
+  "mean_acc_var_pct": 62.46666666666666,
+  "mean_drop_pp": 9.400000000000002,
+  "tau_point": 0.9170840819695137,
+  "tau_ci95": [
+   0.6800340025502125,
+   0.9417486825032456
+  ],
+  "spearman_point": 0.9748882844571499,
+  "spearman_ci95": [
+   0.798892276947891,
+   0.983801966519989
+  ],
+  "per_model_acc_orig_pct": {
+   "astra6": 84.0,
+   "astra62": 84.0,
+   "deepseekv41flash": 62.0,
+   "fable52max": 92.0,
+   "gem38flash": 88.0,
+   "gemini4_argon_high": 91.0,
+   "gemini4_carbon_high": 90.0,
+   "gemini4_neon_xhigh": 88.0,
+   "glm53": 32.0,
+   "gpt4o": 27.0,
+   "gpt55": 81.0,
+   "kimik3": 67.0,
+   "opus55": 87.0,
+   "qwen2math7b": 19.0,
+   "sonnet55": 86.0
+  },
+  "per_model_acc_var_pct": {
+   "astra6": 74.0,
+   "astra62": 73.0,
+   "deepseekv41flash": 50.0,
+   "fable52max": 80.0,
+   "gem38flash": 76.0,
+   "gemini4_argon_high": 80.0,
+   "gemini4_carbon_high": 78.0,
+   "gemini4_neon_xhigh": 79.0,
+   "glm53": 28.000000000000004,
+   "gpt4o": 26.0,
+   "gpt55": 72.0,
+   "kimik3": 57.99999999999999,
+   "opus55": 78.0,
+   "qwen2math7b": 12.0,
+   "sonnet55": 73.0
+  }
+ },
+ "B_full": {
+  "n_models": 7,
+  "n_orig": 522,
+  "n_var": 500,
+  "mean_acc_orig_pct": 61.9047619047619,
+  "mean_acc_var_pct": 58.4,
+  "mean_drop_pp": 3.5047619047619043,
+  "tau_point": 0.95,
+  "tau_ci95": [
+   0.6190476190476191,
+   1.0
+  ],
+  "spearman_point": 0.9727272727272728,
+  "spearman_ci95": [
+   0.7500000000000002,
+   1.0
+  ],
+  "per_model_acc_orig_pct": {
+   "astra6": 75.86206896551724,
+   "astra62": 77.77777777777779,
+   "gpt4o": 22.03065134099617,
+   "gpt55": 75.86206896551724,
+   "opus55": 84.09961685823755,
+   "qwen2math7b": 15.134099616858238,
+   "sonnet55": 82.56704980842912
+  },
+  "per_model_acc_var_pct": {
+   "astra6": 72.2,
+   "astra62": 72.2,
+   "gpt4o": 25.2,
+   "gpt55": 70.39999999999999,
+   "opus55": 78.60000000000001,
+   "qwen2math7b": 16.400000000000002,
+   "sonnet55": 73.8
+  }
+ }
+}

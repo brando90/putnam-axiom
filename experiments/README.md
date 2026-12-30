@@ -82,3 +82,4 @@ Git history (`git log --follow -- <folder>`) is the authority for experiment fol
 - `02_frontier_models_original_vs_variations_nov2026/`: started `20Nov2026` (`0a5fa0b`), updated `24Nov2026` (`9e70e7c`).
 - `03_stair_open_and_gemini4_models_original_vs_variations_start_24Nov2026/`: started `24Nov2026`.
 - `04_sec34_ft_provenance_and_repro_100matched_start_04Dec2026/`: started `04Dec2026`.
+- `14_benchmark_noise_vs_model_rankings_putnam_veribench_imagenot_mini_start_30Dec2026/`: started `30Dec2026`.
