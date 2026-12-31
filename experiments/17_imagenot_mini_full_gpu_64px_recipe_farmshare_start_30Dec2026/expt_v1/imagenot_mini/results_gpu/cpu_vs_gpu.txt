@@ -1,0 +1,9 @@
+gpu archs 9 mean acc ImageNet-100 0.5124 Places-100 0.4742 drop pp 3.82 tau {'point': 0.8888888888888888, 'ci95': [0.7222, 0.9444]}
+cpu archs 10 mean acc ImageNet-100 0.3055 Places-100 0.2938 drop pp 1.17 tau {'point': 0.911111111111111, 'ci95': [0.8222, 1.0]}
+imagenet100 cpu vs gpu tau (9 archs) 0.833
+places100 cpu vs gpu tau (9 archs) 0.778
+cpu tau on same 9 archs 0.944
+discordant vgg11_bn convnext_tiny A diff -0.0129 B diff 0.0199
+discordant densenet121 efficientnet_b0 A diff 0.0223 B diff -0.0027
+noise symmetric imagenet100 rate 0.5 [(0.0, 1.0), (0.05, 1.0), (0.1, 1.0), (0.2, 0.998), (0.3, 0.991), (0.4, 0.988), (0.5, 0.983)]
+acc drop at sym 0.5 A 0.3053

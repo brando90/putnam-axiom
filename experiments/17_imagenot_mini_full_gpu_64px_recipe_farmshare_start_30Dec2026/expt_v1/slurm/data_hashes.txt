@@ -1,0 +1,3 @@
+imagenet100 {'xtr': '9f4ca3ddccb2564e', 'ytr': '181c626ccb0eab84', 'xte': '9590f1406ce1a0e9', 'yte': '236fa83352a7f205'}
+places100 {'xtr': 'bd1b71c513fc869f', 'ytr': '181c626ccb0eab84', 'xte': 'b1ee2404100fa276', 'yte': '33a32f8bc4b5862d'}
+# sha256 prefixes of the uint8 image and label arrays. Identical on FarmShare (this run) and Sherlock (Experiment 14 build): same prep_data.py and classes.json.

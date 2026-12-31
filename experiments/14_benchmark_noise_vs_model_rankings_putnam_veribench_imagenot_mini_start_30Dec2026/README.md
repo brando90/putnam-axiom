@@ -17,6 +17,6 @@
 `expt_v1/scripts/` (E1, E1c, E3 analyses and tables), `expt_v1/results/` (JSON, tables, logs), `expt_v1/plots/`, `expt_v1/inputs/` (VeriBench matrices), `expt_v1/imagenot_mini/` (E2 code, class lists, manifest, aggregation), [`results.md`](results.md), [`CKPT_exp14_ranking_noise.md`](CKPT_exp14_ranking_noise.md).
 
 ## Status (12-30-2026)
-E1, E1c, E3 complete. E2 complete in its reduced CPU form (see `results.md`); the full GPU recipe is open.
+E1, E1c, E3 complete. E2 complete in its reduced CPU form (see `results.md`); the full GPU recipe ran afterwards as [Experiment 17](../17_imagenot_mini_full_gpu_64px_recipe_farmshare_start_30Dec2026/results.md) (tau-b 0.889 [0.722, 0.944]).
 
 **TLDR-end:** [putnam-axiom: ranking-vs-noise] Systematic key errors on Putnam-AXIOM and VeriBench leave model rankings essentially unchanged while simulated absolute scores move about 8 to 39 pp (the real key change moves them up to 12 pp), but independent per-cell noise and errors that favour weaker models do reorder them.
