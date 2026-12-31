@@ -1,0 +1,14 @@
+{
+  "probe": "claude-fable-5-1 max stanford-claude Wave 4 re-probe",
+  "timestamp": "2026-12-31T00:07:18-0600",
+  "profile_label": "stanford-claude",
+  "profile_dir": "~/.claude-su",
+  "model": "claude-fable-5-1",
+  "thinking_effort": "max",
+  "stdout_exact": "Usage credits are required for this model.",
+  "ok": false,
+  "seat_b": "PENDING",
+  "packets_sent": 0,
+  "paid_api_spend_usd": 0.0,
+  "note": "Wave 4 re-probe 12-31-2026 00:04 CST. No Rule 43 packets sent. data/ untouched. personal-claude hold and vals-claude logged-out per Wave 4 dispatch."
+}

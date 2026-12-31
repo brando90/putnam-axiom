@@ -1,0 +1,220 @@
+{
+  "experiment": "16_heldout_variable_variations_frontier_eval_start_30Dec2026",
+  "seed_tag": "exp16_heldout_matched_20261231",
+  "n_pairs": 24,
+  "n_tasks": 48,
+  "n_eligible_clean": 42,
+  "n_unused_clean": 18,
+  "similarity_max_exclusive": 0.95,
+  "released_keys": "K0 only; data/ untouched",
+  "source_sha256": {
+    "Putnam_AXIOM_Original_v3.json": "b763cba941864a53557d603634dd519f2f9edb9eda342fe9cf4826b67da3d00b",
+    "Variations_v4_test.json": "76c46b3626a8e8c4f09ad3431dc3add7a1e4a4a467064226ebfc0fe957dae96f",
+    "tasks.jsonl.gz": "6aeab1547d33bb6054c4fc0c8ce4084c06dce50a15663c0b618d5c196cf6f956",
+    "exp13_manifest": "267918c00966af9c95782db71dd5b0688445da366d85dd23f886c296a9007908"
+  },
+  "panel_sha256": {
+    "original_24.json": "1cba44a3a240bb26f4b9bcaf8a35f71a2c27108578c5a1851a2e313ee4612ec4",
+    "variations_snap1_24.json": "99b2d7363e64da8ae9a465946c45668cc7f529e08bea0ed0a1fb2c188c51fc92",
+    "tasks_48_heldout.jsonl": "5385cb0255829ffccac0adf14593b05d06ff22a8f256bc9058a684dc4e5119d7"
+  },
+  "pairs": [
+    {
+      "pair_id": "2013_B6",
+      "similarity": 0.1642,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "(n+1)/2",
+      "var_boxed": "(n+1)/2"
+    },
+    {
+      "pair_id": "1965_A1",
+      "similarity": 0.9273,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "12",
+      "var_boxed": "12"
+    },
+    {
+      "pair_id": "1939_5",
+      "similarity": 0.8941,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\sqrt{\\frac{a}{g}}\\log(1+\\sqrt{2})",
+      "var_boxed": "\\sqrt{\\frac{l}{g}}\\log(1+\\sqrt{2})"
+    },
+    {
+      "pair_id": "1993_B2",
+      "similarity": 0.4351,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "0",
+      "var_boxed": "0"
+    },
+    {
+      "pair_id": "2023_B2",
+      "similarity": 0.3571,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "3",
+      "var_boxed": "3"
+    },
+    {
+      "pair_id": "1971_B4",
+      "similarity": 0.5989,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\pi",
+      "var_boxed": "\\pi"
+    },
+    {
+      "pair_id": "1947_11",
+      "similarity": 0.9259,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "a+b+c+d",
+      "var_boxed": "a+b+c+d"
+    },
+    {
+      "pair_id": "2023_A3",
+      "similarity": 0.1713,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "\\frac{\\pi}{2}",
+      "var_boxed": "\\frac{\\pi}{2}"
+    },
+    {
+      "pair_id": "2023_A2",
+      "similarity": 0.0053,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\pm1/n!",
+      "var_boxed": "\\pm1/y!"
+    },
+    {
+      "pair_id": "2016_A1",
+      "similarity": 0.8281,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "8",
+      "var_boxed": "8"
+    },
+    {
+      "pair_id": "2017_B2",
+      "similarity": 0.4448,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "16",
+      "var_boxed": "16"
+    },
+    {
+      "pair_id": "1948_11",
+      "similarity": 0.9448,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "\\frac{23}{6}",
+      "var_boxed": "\\frac{23}{6}"
+    },
+    {
+      "pair_id": "1969_B5",
+      "similarity": 0.777,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "0",
+      "var_boxed": "0"
+    },
+    {
+      "pair_id": "2019_A2",
+      "similarity": 0.2633,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "\\frac{\\pi}{2}",
+      "var_boxed": "\\frac{\\pi}{2}"
+    },
+    {
+      "pair_id": "1971_A5",
+      "similarity": 0.9395,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "19",
+      "var_boxed": "19"
+    },
+    {
+      "pair_id": "2023_B3",
+      "similarity": 0.2788,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\frac{2n+2}{3}",
+      "var_boxed": "\\frac{2n+2}{3}"
+    },
+    {
+      "pair_id": "2014_B5",
+      "similarity": 0.5481,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "6",
+      "var_boxed": "6"
+    },
+    {
+      "pair_id": "2016_A2",
+      "similarity": 0.504,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "\\frac{3+\\sqrt{5}}{2}",
+      "var_boxed": "\\frac{3+\\sqrt{5}}{2}"
+    },
+    {
+      "pair_id": "1965_A2",
+      "similarity": 0.9349,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\frac{1}{n}\\binom{2n-2}{n-1}",
+      "var_boxed": "\\frac{1}{g}\\binom{2g-2}{g-1}"
+    },
+    {
+      "pair_id": "1946_5",
+      "similarity": 0.875,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\frac{1}{2}\\sqrt{3}abc",
+      "var_boxed": "\\frac{1}{2}\\sqrt{3}bva"
+    },
+    {
+      "pair_id": "2021_A5",
+      "similarity": 0.0956,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "2020",
+      "var_boxed": "2020"
+    },
+    {
+      "pair_id": "1967_A3",
+      "similarity": 0.193,
+      "var_type": "variable",
+      "answer_type": "numerical",
+      "orig_boxed": "5",
+      "var_boxed": "5"
+    },
+    {
+      "pair_id": "1948_2",
+      "similarity": 0.9469,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\frac{4\\pi}{3}\\cdot\\frac{R^2r^2}{R+r}",
+      "var_boxed": "\\frac{4\\pi}{3}\\cdot\\frac{P^2t^2}{P+t}"
+    },
+    {
+      "pair_id": "2023_B1",
+      "similarity": 0.0184,
+      "var_type": "variable",
+      "answer_type": "algebraic",
+      "orig_boxed": "\\binom{m+n-2}{m-1}",
+      "var_boxed": "\\binom{f+x-2}{f-1}"
+    }
+  ],
+  "skipped_counts": {
+    "near_copy_ge_0.95": 21,
+    "exp13_constant_panel": 23,
+    "exp13_excluded_illposed_or_invariant": 14
+  }
+}

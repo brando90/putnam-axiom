@@ -30,3 +30,8 @@ cd ~/putnam-axiom
 ~/.local/bin/uv run --python ~/.local/bin/python3.12 --with sympy==1.14.0 --with "antlr4-python3-runtime==4.11" --with "math-verify[antlr4_11_0]" --with numpy --with scipy python experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/scripts/rescore_verified_keys.py
 ~/.local/bin/python3.12 experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/expt_v1/scripts/generate_exp12_report_and_tex.py --gdoc-url "https://docs.google.com/document/d/1NeeI1e_hxXlgHIR7XnevfhIgBL_q_AecLArc890Gz-M/edit"
 ```
+
+
+## Wave 4 re-probe
+
+- 12-31-2026 00:04 CST. Stanford Claude `claude-fable-5-1` (max) again returned `Usage credits are required for this model.` Seat B remains PENDING. 0/135 packets sent. `data/` untouched. Receipt: `expt_v1/results/raw_reviews/fable51_max_wave4_reprobe_12-31-2026.json`.
