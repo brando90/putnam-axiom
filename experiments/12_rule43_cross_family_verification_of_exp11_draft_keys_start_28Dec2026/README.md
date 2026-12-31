@@ -49,6 +49,22 @@ experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2
 4. Probe Seat B (`claude-fable-5-1`, `Thinking effort: max`, via `clauded-vals` / `clauded-su` after `18:40 CST` / `19:10 CST` 5-hour window resets; never touching `clauded` personal on hold and never enabling paid API keys). Run all `8` packets on Seat B if subscription-entitled; otherwise record the exact verified CLI blocking receipt and keep Seat B `PENDING` per Hard Rule 8 and Trigger Rule 43.
 5. Keep `data/` gold files 100% untouched (`0` bytes modified). Re-score Experiment 11's archived outputs (`10,154` slot-rows) across `K0`, `K1_strict`, `K1_lenient`, `K1_clean_excl`, and `K1_draft` (plus `K2_strict`).
 
+## Offline packet and merge checks
+
+As of 12-31-2026, [the offline verifier](expt_v1/scripts/verify_rule43_offline.py) checks the frozen blind review inputs and receipt-merging logic. Run both commands from the repository root with Git and Python 3.10 or later. The packet audit reads local Git objects, so the data files can stay outside a sparse checkout.
+
+```bash
+exp12=experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026
+python3 -B "$exp12/expt_v1/scripts/verify_rule43_offline.py" --revision 9ae6ed071ce20e52a166efc5ae82c4f3d1467a95
+python3 -B "$exp12/expt_v1/scripts/test_verify_rule43_offline.py" -v
+```
+
+- **Packet integrity and completeness.** At `9ae6ed071ce20e52a166efc5ae82c4f3d1467a95`, the manifest and review schema matched freeze commit `1377c1a0abbd2b4e3fee63c798f00de593e2568f` by SHA-256. All 8 packet hashes matched the frozen manifest. In packet order, the four original batches contained 10, 9, 9 and 14 decisions, and the four variation batches contained 24, 23, 23 and 23. The hashed rosters covered all 135 decisions once, with 37 original and 93 variation `K1` edits and 5 original `K2` overlays. The verifier reports hashes and counts only.
+- **Implementation tests.** The 19 tests exercised packet checks and a merge of 16 synthetic receipts and 270 synthetic verdict rows over 135 invented IDs. All 16 ordered verdict pairs were represented. Strict acceptance requires `ACCEPT` from both seats. Convention-dependent acceptance stays in `ACCEPT_WITH_CONVENTION_CAVEAT`, and either rejection blocks acceptance. Tests cover incomplete seats, a single missing receipt, repeated packets and runs, incorrect models and efforts, and missing, repeated or unexpected decision IDs.
+- **Scientific status.** This work produced zero new scientific outcomes. The source tree contains 8 Seat A packet receipt files and 0 Seat B packet receipt files. The [12-31-2026 archived probe receipt](expt_v1/results/raw_reviews/fable51_max_wave4_reprobe_12-31-2026.json) records a usage-credit requirement and 0 packets sent. Thinking effort is `ultra` for Seat A (`gpt-6-astra`), `max` for pending Seat B (`claude-fable-5-1`), and inapplicable for the offline checks. Current entitlement was unverified. The outstanding gate is eligible included-subscription access and 135/135 verified Seat B decisions under the [frozen protocol](PROTOCOL.md).
+
+`merge_receipts(packets, receipts)` is a standalone Python function for the coordinator to use with a trusted roster and normalized receipts. Pass a mapping from the eight packet labels to `PacketSpec` objects with the packet digest and ordered audit IDs. Each receipt carries `seat`, `packet_id`, `packet_sha256`, native `run_id`, `verified_model`, `verified_effort`, `returncode`, `schema_valid`, and ordered `reviews` rows with `audit_id` and `verdict`. The coordinator must derive those fields from verified runtime evidence and bind them to the packet and review content before calling the function. The existing Seat B runner records requested effort, which is insufficient evidence of verified effort. The function returns four disjoint groups keyed by the frozen verdicts after all receipts pass. The historical rescoring entry point remains separate, and no real verdicts were merged in this check.
+
 ## Dependencies
 
 - Released datasets on `origin/main` (`0c4e988`): `data/Putnam_AXIOM_Original_v3.json`, `data/Putnam-AXIOM_Variations_v4/test.json`.

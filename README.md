@@ -21,6 +21,8 @@ These scores are editorial judgments. **#1 blocker experiment [p 10/10]** remain
 
 [Current erratum packet](docs/ERRATUM_PACKET_12-30-2026.md) · [Chronological report](paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf) · [Reproduction guide](REPRODUCTION.md) · [Earlier assessment](docs/HONEST_VENUE_ERRATA_AND_AWARD_ASSESSMENT_12-29-2026.md)
 
+[Experiment 12’s offline packet and merge checks](experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/README.md#offline-packet-and-merge-checks) support reliable measurement of mathematical reasoning by checking the input coverage and agreement rules for independent draft-key review.
+
 <a id="ranked-experiment-impact-guide-highest-to-lowest-paper--errata-impact-12-29-2026"></a>
 
 ## Ranked evidence for the correction and follow-up • 12-31-2026
