@@ -1,0 +1,60 @@
+{
+  "experiment": "16_heldout_variable_variations_frontier_eval_start_30Dec2026",
+  "thinking_effort": {
+    "claude-opus-5-5": "high",
+    "gpt-6-astra": "high"
+  },
+  "n_pairs": 24,
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "thinking_effort": "high",
+      "route": "stanford-claude (~/.claude-su)",
+      "n_pairs": 24,
+      "recovered_slots": 48,
+      "declared_slots": 48,
+      "orig_mv": 23,
+      "var_mv": 19,
+      "orig_em": 23,
+      "var_em": 19,
+      "drop_pp": 16.67,
+      "ci95": [
+        4.17,
+        33.33
+      ],
+      "n10": 4,
+      "n01": 0,
+      "p_mcnemar": 0.125,
+      "p_holm": 0.25
+    },
+    {
+      "model": "gpt-6-astra",
+      "thinking_effort": "high",
+      "route": "personal-codex (~/.codex)",
+      "n_pairs": 24,
+      "recovered_slots": 48,
+      "declared_slots": 48,
+      "orig_mv": 21,
+      "var_mv": 18,
+      "orig_em": 21,
+      "var_em": 18,
+      "drop_pp": 12.5,
+      "ci95": [
+        0.0,
+        25.0
+      ],
+      "n10": 3,
+      "n01": 0,
+      "p_mcnemar": 0.25,
+      "p_holm": 0.25
+    }
+  ],
+  "verdict": "MIXED_OR_UNDERPOWERED",
+  "primary_grader": "mv_v2",
+  "keys": "released K0",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261231,
+    "unit": "paired template"
+  }
+}

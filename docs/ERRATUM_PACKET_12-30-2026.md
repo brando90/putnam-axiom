@@ -22,6 +22,8 @@ On a later archive of 15 model configurations, we held responses fixed and compa
 
 The selected version 5 candidate is unreleased. On its 23 templates, each of three models scored 22/23 on both sides with math verification, and 23/23 with normalized exact matching. Only 22 templates used strictly unseen parameter settings. The absence of discordance near ceiling gives little information about harder problems.
 
+A later held-out test used 24 public snapshot-1 variable variations. `claude-opus-5-5` (high) scored 23/24 originals and 19/24 variations under released keys, a drop of 16.67 points [4.17, 33.33]. `gpt-6-astra` (high) scored 21/24 and 18/24, a drop of 12.50 points [0.00, 25.00]. Holm-adjusted McNemar p-values were 0.25 and 0.25. Substituting three first-reviewer accepted keys cut the Opus drop from 16.67 to 8.33 points and the Astra drop from 12.50 to 4.17 points. These figures do not authorize a key release.
+
 ## 3. Internal evidence and release decision
 
 | Claim | Thinking effort | Evidence and limit |
@@ -29,5 +31,6 @@ The selected version 5 candidate is unreleased. On its 23 templates, each of thr
 | Verification coverage | `gpt-6-astra` ultra, `claude-fable-5-1` max pending | [Experiment 12](../experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/results.md) has one review of 130 draft changes and five additional proposals. The first reviewer strictly accepted 32/45 comparable variation edits. Calling all 45 defects overstates this evidence. |
 | Which edits matter | n/a for replay | [Experiment 15](../experiments/15_matched65_key_subset_sensitivity_start_30Dec2026/expt_v1/results/RESULTS_key_sensitivity.md) identifies the nine edited keys in eight retained pairs. The variation of `2018_A1` is outside this analysis. Excluding the eight flagged pairs leaves a median gap of zero on 57 pairs. |
 | Prospective comparison | high for all three | [Experiment 13](../experiments/13_unseen_v5_constant_variations_oracle_and_frontier_eval_start_29Dec2026/results.md) recovered 138 slots from 172 records, including 34 quota failures. Its three models share the same templates. |
+| Held-out variable variations | high for both | [Experiment 16](../experiments/16_heldout_variable_variations_frontier_eval_start_30Dec2026/results.md) recovered 96/96 slots on 24 public pairs. Released-key drops were Holm-unconfirmed. Seat A keys halved the Opus drop and cut the Astra drop by about two-thirds. |
 
 **Decision.** Keep the released files unchanged. The required second review covers all 135 items. Use the original [blind packets and protocol](../experiments/12_rule43_cross_family_verification_of_exp11_draft_keys_start_28Dec2026/PROTOCOL.md), withholding the sensitivity table from the reviewer. Reconcile disagreements per item and report the original two-point criterion and the half-gap test separately. A light editorial review cannot fill either acceptance role. Require both specified reviewers and Brando's approval before any key edit. Seek coauthor sign-off before external publication.

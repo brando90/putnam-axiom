@@ -1,0 +1,31 @@
+%% title: Experiment 16. Held-out variable variations of matched Putnam pairs
+%% result-date: 12-31-2026
+%% result-time: 00:16
+%% experiment: 16_heldout_variable_variations_frontier_eval_start_30Dec2026
+%% headline: Under released keys, Opus dropped 16.67 points and Astra 12.50 on 24 held-out variable pairs. Holm tests did not confirm the gap. Seat A keys halved the Opus drop and cut the Astra drop by about two-thirds.
+% Provenance: Experiment 16, PREREG c293627, results/exp16_summary.json.
+
+\subsection*{Bottom line}
+On 24 held-out snapshot-1 variable variations, \texttt{claude-opus-5-5} (high) scored 23/24 originals and 19/24 variations under released keys, a drop of 16.67 points [4.17, 33.33]. \texttt{gpt-6-astra} (high) scored 21/24 and 18/24, a drop of 12.50 points [0.00, 25.00]. Both recovered 48/48 slots. Exact McNemar $p$-values were 0.125 and 0.25; Holm-adjusted values were 0.25 and 0.25. The preregistered verdict is mixed or underpowered.
+
+\subsection*{Results}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Model & Thinking effort & Original & Variation \\ \midrule
+\texttt{claude-opus-5-5} & high & 23/24 & 19/24 \\
+\texttt{gpt-6-astra} & high & 21/24 & 18/24 \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Three of the released variation keys on this panel were marked wrong by the first Rule 43 reviewer. Substituting those accepted keys left drops of 8.33 and 4.17 points, with intervals that include zero.
+  \item The pairs are public Variations v4 items. Seat B remains pending. Released files were not edited.
+  \item The Opus solver loaded the Stanford Claude global instruction file. 47/48 Opus outputs ended with a TLDR line. Rechecking boxed answers found no score change.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Four-shot Putnam-AXIOM prompt, boxed math-verify grader, 10{,}000-draw paired bootstrap, seed 20261231.
+  \item Ledger: \href{https://github.com/brando90/putnam-axiom/blob/main/experiments/16_heldout_variable_variations_frontier_eval_start_30Dec2026/results.md}{results.md}.
+\end{itemize}

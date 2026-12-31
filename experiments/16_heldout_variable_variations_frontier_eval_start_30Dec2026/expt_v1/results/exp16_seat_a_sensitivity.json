@@ -1,0 +1,61 @@
+{
+  "replacements": {
+    "2013_B6": "(U+1)/2",
+    "1947_11": "j + n + p + s",
+    "2023_B3": "\\frac{2p+2}{3}"
+  },
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "thinking_effort": "high",
+      "orig_mv": 23,
+      "var_mv": 21,
+      "drop_pp": 8.33,
+      "ci95": [
+        0.0,
+        20.83
+      ],
+      "n10": 2,
+      "n01": 0,
+      "p_mcnemar": 0.5,
+      "flips": [
+        {
+          "pair_id": "1947_11",
+          "k0_var": 0,
+          "seat_a_var": 1
+        },
+        {
+          "pair_id": "2023_B3",
+          "k0_var": 0,
+          "seat_a_var": 1
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "thinking_effort": "high",
+      "orig_mv": 21,
+      "var_mv": 20,
+      "drop_pp": 4.17,
+      "ci95": [
+        0.0,
+        12.5
+      ],
+      "n10": 1,
+      "n01": 0,
+      "p_mcnemar": 1.0,
+      "flips": [
+        {
+          "pair_id": "1947_11",
+          "k0_var": 0,
+          "seat_a_var": 1
+        },
+        {
+          "pair_id": "2023_B3",
+          "k0_var": 0,
+          "seat_a_var": 1
+        }
+      ]
+    }
+  ]
+}
