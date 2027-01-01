@@ -1,0 +1,6 @@
+googlenet imagenet100 0
+googlenet places100 0
+googlenet imagenet100 1
+googlenet places100 1
+googlenet imagenet100 2
+googlenet places100 2

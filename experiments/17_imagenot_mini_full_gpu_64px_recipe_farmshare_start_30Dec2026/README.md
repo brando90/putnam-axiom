@@ -17,6 +17,6 @@
 `expt_v1/slurm/` (prep and array scripts as submitted, `sacct`, per-run logs), `expt_v1/imagenot_mini/` (manifest, `results_gpu/bundle_gpu` raw runs and per-run test predictions, `results_gpu/analysis_gpu` tables and summary), `expt_v1/plots/`, [`results.md`](results.md), [`CKPT_exp17_imagenot_gpu.md`](CKPT_exp17_imagenot_gpu.md).
 
 ## Status (12-31-2026)
-9-architecture GPU run COMPLETE (54/54). An addendum with googlenet (6 more runs, the tenth architecture of Experiment 14) is queued and recorded in `results.md` when it finishes.
+9-architecture GPU run COMPLETE (54/54). Addendum DONE (12-31-2026): googlenet (6 more runs, the tenth architecture of Experiment 14, job 2320065) gives 10-architecture Kendall tau-b 0.911 [0.778, 0.956], Spearman 0.976, 2 of 45 pairs flip, googlenet first on both datasets; see `results.md`.
 
 **TLDR-end:** [putnam-axiom: ImageNot GPU] The full 64 px GPU ImageNot-mini run (9 architectures, 3 seeds, 54 runs, FarmShare, $0) keeps the ranking up to two near-ties, Kendall tau-b 0.889 [0.722, 0.944], the same as seed-to-seed tau, so the paper's exact tau = 1 is not reproduced.

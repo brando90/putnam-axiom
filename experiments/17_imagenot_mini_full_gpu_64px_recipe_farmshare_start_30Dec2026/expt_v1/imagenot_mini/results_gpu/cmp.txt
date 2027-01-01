@@ -1,0 +1,10 @@
+{'pearson_chrono': {'point': 0.9883513749759788, 'ci95': [0.9811, 0.9923]}, 'spearman_chrono': {'point': 0.9500000000000001, 'ci95': [0.9167, 0.9667]}, 'A_rank_order_ascending': ['vit_s8', 'alexnet', 'vgg11_bn', 'convnext_tiny', 'mobilenet_v3_large', 'resnet50', 'resnet18', 'efficientnet_b0', 'densenet121', 'googlenet'], 'consecutive_gains_A_rankorder': [0.10019999999999996, 0.09370000000000006, 0.012899999999999967, 0.06703333333333339, 0.007399999999999851, 0.002766666666666806, 0.002766666666666584, 0.022333333333333316, 0.004833333333333356], 'consecutive_gains_B_rankorder': [0.11196666666666671, 0.1073, -0.0198666666666667, 0.051733333333333464, 0.0041999999999999815, 0.0009333333333332305, 0.01203333333333334, -0.0026999999999999247, 0.021133333333333226], 'pearson_rankorder_point': 0.9339582202911775, 'spearman_rankorder_point': 0.5166666666666667, 'rank_order_note': 'gains in A-rank order are all >=0 by construction on A; their correlation with B gains mostly reflects rank agreement', 'relative_improvement_vs_alexnet': {'pearson': {'point': 0.9841941154033473, 'ci95': [0.9757, 0.9899]}, 'slope': 0.9041873177335118}}
+symmetric imagenet100 0.985 0.025
+symmetric places100 0.97 0.0
+confusable_pair imagenet100 0.947 0.03
+confusable_pair places100 0.937 0.0
+[('imagenet100', 0, 61.1), ('imagenet100', 1, 61.22), ('imagenet100', 2, 61.05), ('places100', 0, 55.63), ('places100', 1, 55.88), ('places100', 2, 55.85)]
+['/var/lib/agent/scratch/AT-4628/putnam-axiom/experiments/14_benchmark_noise_vs_model_rankings_putnam_veribench_imagenot_mini_start_30Dec2026/expt_v1/imagenot_mini/results_cpu/analysis_cpu/acc_table.csv']
+imagenet100 cpu vs gpu 10 arch 0.822
+places100 cpu vs gpu 10 arch 0.733
+googlenet cpu {'arch': 'googlenet', 'imagenet100_mean': '0.3996', 'imagenet100_std': '0.0014', 'imagenet100_rank': '2', 'places100_mean': '0.3717', 'places100_std': '0.0010', 'places100_rank': '3', 'n_seeds_A': '3', 'n_seeds_B': '3'}
