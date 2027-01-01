@@ -4,6 +4,8 @@
 
 **TLDR:** The same 15 models gave the same responses, yet six proposed variation-key edits reduced the median accuracy gap from **10.77 to 1.54 percentage points** on 65 pairs. On 24 held-out variable variations, current frontier models dropped 16.67 and 12.50 points under released keys; Holm tests did not confirm the gap, and three first-reviewer keys cut the Opus drop in half and the Astra drop by about two-thirds.
 
+[Experiment 18](experiments/18_cross_model_loss_overlap_variable_pairs_start_01Jan2027/README.md) examines whether the same variable variations account for both models’ score drops, informing how Putnam-AXIOM measures robustness to variable substitutions.
+
 <a id="honest-project-state-venue--errata-readiness-and-award-assessment-12-29-2026"></a>
 
 ## Submission and erratum assessment • 12-31-2026
